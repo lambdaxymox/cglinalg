@@ -520,16 +520,16 @@ impl<S> DualQuaternion<S>
 where
     S: SimdScalarSigned,
 {
-    /// Compute the quaternion conjugate of a dual quaternion.
+    /// Compute the star conjugate of a dual quaternion.
     #[inline]
-    pub fn conjugate_quat(&self) -> Self {
+    pub fn conjugate_star(&self) -> Self {
         Self::from_parts(self.real.conjugate(), self.dual.conjugate())
     }
 
-    /// Compute the quaternion conjugate of a dual quaternion, replacing the original value
+    /// Compute the quat conjugate of a dual quaternion, replacing the original value
     /// with the quaternion conjugated one.
     #[inline]
-    pub fn conjugate_quat_mut(&mut self) {
+    pub fn conjugate_star_mut(&mut self) {
         self.real.conjugate_mut();
         self.dual.conjugate_mut();
     }
@@ -564,20 +564,9 @@ where
 
 impl<S> DualQuaternion<S>
 where
-    S: SimdScalarFloat,
+    S: SimdScalar,
 {
-    /// Computes the real (semi-)norm of a dual quaternion.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// ```
-    #[inline]
-    pub fn real_norm(&self) -> S {
-        self.real.norm()
-    }
-
-    /// Computes the squared real (semi-)norm of a dual quaternion.
+    /// Computes the squared real semi-norm of a dual quaternion.
     ///
     /// # Examples
     ///
@@ -585,6 +574,22 @@ where
     /// ```
     #[inline]
     pub fn real_norm_squared(&self) -> S {
+        self.real.norm_squared()
+    }
+}
+
+impl<S> DualQuaternion<S>
+where
+    S: SimdScalarFloat,
+{
+    /// Computes the real semi-norm of a dual quaternion.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// ```
+    #[inline]
+    pub fn real_norm(&self) -> S {
         self.real.norm()
     }
 
@@ -617,9 +622,9 @@ where
         norm_real
     }
 
-    /// Attempt to normalize a dual quaternion, but give up if the real norm is too small.
+    /// Attempt to normalize a dual quaternion, but give up if the real semi-norm is too small.
     ///
-    /// If the real norm of the dual quaternion is smaller than the threshold `threshold`, the
+    /// If the real semi-norm of the dual quaternion is smaller than the threshold `threshold`, the
     /// function returns `None`.
     ///
     /// # Example
@@ -632,9 +637,10 @@ where
         if norm_real <= threshold { None } else { Some(self.normalize()) }
     }
 
-    /// Attempt to normalize a dual quaternion in place, but give up if the real norm is too small.
+    /// Attempt to normalize a dual quaternion in place, but give up if the real semi-norm is too
+    /// small.
     ///
-    /// If the real norm of the dual quaternion is smaller than the threshold `threshold`, the
+    /// If the real semi-norm of the dual quaternion is smaller than the threshold `threshold`, the
     /// function does not mutate `self` and returns `None`.
     ///
     /// # Example
@@ -690,7 +696,7 @@ where
 
     /// Determine whether a dual quaternion is invertible.
     ///
-    /// If the dual quaternion `self` has zero real norm, it does not have an
+    /// If the dual quaternion `self` has zero real semi-norm, it does not have an
     /// inverse. In this case the function return `None`. Otherwise, it returns
     /// the inverse of `self`.
     ///
@@ -725,7 +731,7 @@ where
 
     /// Compute the inverse of a dual quaternion.
     ///
-    /// If the dual quaternion `self` has zero real norm, it does not have an
+    /// If the dual quaternion `self` has zero real semi-norm, it does not have an
     /// inverse. In this case the function return `None`. Otherwise, it returns
     /// the inverse of `self`.
     ///

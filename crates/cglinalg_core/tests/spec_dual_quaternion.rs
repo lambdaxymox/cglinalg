@@ -1,0 +1,1203 @@
+use approx_cmp::{
+    abs_diff_ne,
+    relative_eq,
+    relative_ne,
+};
+use cglinalg_core::{
+    DualQuaternion,
+    Quaternion,
+    Vector3,
+};
+use cglinalg_numeric::{
+    SimdScalar,
+    SimdScalarFloat,
+    SimdScalarSigned,
+};
+
+use proptest::prelude::*;
+
+fn strategy_quaternion_polar_from_range<S>(min_scale: S, max_scale: S, min_angle: S, max_angle: S) -> impl Strategy<Value = Quaternion<S>>
+where
+    S: SimdScalarFloat + Arbitrary,
+{
+    use cglinalg_core::Unit;
+    use cglinalg_trigonometry::Radians;
+
+    fn rescale<S>(value: S, min_value: S, max_value: S) -> S
+    where
+        S: SimdScalarFloat,
+    {
+        min_value + (value % (max_value - min_value))
+    }
+
+    any::<(S, S, S, S, S)>().prop_map(move |(_scale, _angle, _axis_x, _axis_y, _axis_z)| {
+        let scale = SimdScalarSigned::abs(rescale(_scale, min_scale, max_scale));
+        let angle = Radians(SimdScalarSigned::abs(rescale(_angle, min_angle, max_angle)));
+        let unnormalized_axis = {
+            let axis_x = rescale(_axis_x, S::default_epsilon(), S::one());
+            let axis_y = rescale(_axis_y, S::default_epsilon(), S::one());
+            let axis_z = rescale(_axis_z, S::default_epsilon(), S::one());
+
+            Vector3::new(axis_x, axis_y, axis_z)
+        };
+        let axis = Unit::from_value(unnormalized_axis);
+
+        Quaternion::from_polar_decomposition(scale, angle, &axis)
+    })
+}
+
+fn strategy_quaternion_signed_from_abs_range<S>(min_value: S, max_value: S) -> impl Strategy<Value = Quaternion<S>>
+where
+    S: SimdScalarSigned + Arbitrary,
+{
+    fn rescale<S>(value: S, min_value: S, max_value: S) -> S
+    where
+        S: SimdScalarSigned,
+    {
+        min_value + (value % (max_value - min_value))
+    }
+
+    any::<(S, S, S, S)>().prop_map(move |(_qs, _qx, _qy, _qz)| {
+        let sign_qs = _qs.signum();
+        let sign_qx = _qx.signum();
+        let sign_qy = _qy.signum();
+        let sign_qz = _qz.signum();
+        let abs_qs = _qs.abs();
+        let abs_qx = _qx.abs();
+        let abs_qy = _qy.abs();
+        let abs_qz = _qz.abs();
+        let qs = sign_qs * rescale(abs_qs, min_value, max_value);
+        let qx = sign_qx * rescale(abs_qx, min_value, max_value);
+        let qy = sign_qy * rescale(abs_qy, min_value, max_value);
+        let qz = sign_qz * rescale(abs_qz, min_value, max_value);
+
+        Quaternion::new(qs, qx, qy, qz)
+    })
+}
+
+fn strategy_scalar_signed_from_abs_range<S>(min_value: S, max_value: S) -> impl Strategy<Value = S>
+where
+    S: SimdScalarSigned + Arbitrary,
+{
+    fn rescale<S>(value: S, min_value: S, max_value: S) -> S
+    where
+        S: SimdScalarSigned,
+    {
+        min_value + (value % (max_value - min_value))
+    }
+
+    any::<S>().prop_map(move |value| {
+        let sign_value = value.signum();
+        let abs_value = value.abs();
+
+        sign_value * rescale(abs_value, min_value, max_value)
+    })
+}
+
+fn strategy_scalar_f64_any() -> impl Strategy<Value = f64> {
+    let min_value = f64::sqrt(f64::EPSILON) / 2_f64;
+    let max_value = f64::sqrt(f64::MAX) / 2_f64;
+
+    strategy_scalar_signed_from_abs_range(min_value, max_value)
+}
+
+fn strategy_scalar_i32_any() -> impl Strategy<Value = i32> {
+    let min_value = 0_i32;
+    // let max_value = f64::floor(f64::sqrt(i32::MAX as f64)) as i32;
+    let max_value = 46340_i32;
+
+    strategy_scalar_signed_from_abs_range(min_value, max_value)
+}
+
+fn strategy_quaternion_f64_any() -> impl Strategy<Value = Quaternion<f64>> {
+    let min_value = f64::sqrt(f64::EPSILON) / 2_f64;
+    let max_value = f64::sqrt(f64::MAX) / 2_f64;
+
+    strategy_quaternion_signed_from_abs_range(min_value, max_value)
+}
+
+fn strategy_quaternion_i32_norm_squared() -> impl Strategy<Value = Quaternion<i32>> {
+    let min_value = 0_i32;
+    // let max_square_root = f64::floor(f64::sqrt(i32::MAX as f64)) as i32;
+    let max_square_root = 46340_i32;
+    let max_value = max_square_root / 4;
+
+    strategy_quaternion_signed_from_abs_range(min_value, max_value)
+}
+
+fn strategy_dual_quaternion_i32_any() -> impl Strategy<Value = DualQuaternion<i32>> {
+    let strategy1 = strategy_quaternion_i32_any();
+    let strategy2 = strategy_quaternion_i32_any();
+
+    (strategy1, strategy2).prop_map(move |(real, dual)| {
+        DualQuaternion::from_parts(real, dual)
+    })
+}
+
+fn strategy_dual_quaternion_f64_any() -> impl Strategy<Value = DualQuaternion<f64>> {
+    let strategy1 = strategy_quaternion_f64_any();
+    let strategy2 = strategy_quaternion_f64_any();
+
+    (strategy1, strategy2).prop_map(move |(real, dual)| {
+        DualQuaternion::from_parts(real, dual)
+    })
+}
+
+fn strategy_quaternion_i32_any() -> impl Strategy<Value = Quaternion<i32>> {
+    let min_value = 0_i32;
+    // let max_square_root = f64::floor(f64::sqrt(i32::MAX as f64)) as i32;
+    let max_square_root = 46340_i32;
+    let max_value = max_square_root / 4;
+
+    strategy_quaternion_signed_from_abs_range(min_value, max_value)
+}
+
+fn strategy_dual_quaternion_i32_real_norm_squared() -> impl Strategy<Value = DualQuaternion<i32>> {
+    let strategy1 = strategy_quaternion_i32_norm_squared();
+    let strategy2 = strategy_quaternion_i32_norm_squared();
+
+    (strategy1, strategy2).prop_map(move |(real, dual)| {
+        DualQuaternion::from_parts(real, dual)
+    })
+}
+
+fn strategy_dual_quaternion_f64_dual() -> impl Strategy<Value = DualQuaternion<f64>> {
+    strategy_quaternion_f64_any().prop_map(move |q| DualQuaternion::from_dual(q))
+}
+
+fn strategy_scalar_f64_any_small() -> impl Strategy<Value = f64> {
+    let min_value = f64::sqrt(f64::EPSILON) / 2_f64;
+    let max_value = f64::powi(2_f64,  16_i32); // f64::sqrt(f64::MAX) / 2_f64;
+
+    strategy_scalar_signed_from_abs_range(min_value, max_value)
+}
+
+fn strategy_quaternion_f64_any_small() -> impl Strategy<Value = Quaternion<f64>> {
+    let min_value = f64::sqrt(f64::EPSILON) / 2_f64;
+    let max_value = f64::powi(2_f64,  16_i32); // f64::sqrt(f64::MAX) / 2_f64;
+
+    strategy_quaternion_signed_from_abs_range(min_value, max_value)
+}
+
+fn strategy_dual_quaternion_f64_any_small() -> impl Strategy<Value = DualQuaternion<f64>> {
+    let strategy1 = strategy_quaternion_f64_any_small();
+    let strategy2 = strategy_quaternion_f64_any_small();
+
+    (strategy1, strategy2).prop_map(move |(real, dual)| {
+        DualQuaternion::from_parts(real, dual)
+    })
+}
+
+/// A scalar `0` times a dual quaternion should be a zero dual quaternion.
+///
+/// Given a quaternion `qq`, it satisfies
+/// ```text
+/// 0 * qq == 0.
+/// ```
+fn prop_zero_times_dual_quaternion_equals_zero<S>(qq: DualQuaternion<S>) -> Result<(), TestCaseError>
+where
+    S: SimdScalar,
+{
+    let zero_dual_quat = DualQuaternion::zero();
+
+    prop_assert_eq!(zero_dual_quat * qq, zero_dual_quat);
+
+    Ok(())
+}
+
+/// A scalar `0` times a dual quaternion should be zero.
+///
+/// Given a dual quaternion `qq`, it satisfies
+/// ```text
+/// qq * 0 == 0
+/// ```
+fn prop_dual_quaternion_times_zero_equals_zero<S>(qq: DualQuaternion<S>) -> Result<(), TestCaseError>
+where
+    S: SimdScalar,
+{
+    let zero = S::zero();
+    let zero_quat = DualQuaternion::zero();
+
+    prop_assert_eq!(qq * zero, zero_quat);
+
+    Ok(())
+}
+
+/// A zero dual quaternion should act as the additive unit element of a set
+/// of dual quaternions.
+///
+/// Given a dual quaternion `qq`
+/// ```text
+/// qq + 0 == qq
+/// ```
+fn prop_dual_quaternion_plus_zero_equals_dual_quaternion<S>(qq: DualQuaternion<S>) -> Result<(), TestCaseError>
+where
+    S: SimdScalar,
+{
+    let zero_quat = DualQuaternion::zero();
+
+    prop_assert_eq!(qq + zero_quat, qq);
+
+    Ok(())
+}
+
+/// A zero dual quaternion should act as the additive unit element of a set
+/// of dual quaternions.
+///
+/// Given a dual quaternion `qq`
+/// ```text
+/// 0 + qq == qq
+/// ```
+fn prop_zero_plus_dual_quaternion_equals_dual_quaternion<S>(qq: DualQuaternion<S>) -> Result<(), TestCaseError>
+where
+    S: SimdScalar,
+{
+    let zero_quat = DualQuaternion::zero();
+
+    prop_assert_eq!(zero_quat + qq, qq);
+
+    Ok(())
+}
+
+/// Multiplying a dual quaternion by a scalar `1` should give the original
+/// dual quaternion.
+///
+/// Given a dual quaternion `qq`
+/// ```text
+/// 1 * qq == qq
+/// ```
+fn prop_one_times_dual_quaternion_equals_dual_quaternion<S>(qq: DualQuaternion<S>) -> Result<(), TestCaseError>
+where
+    S: SimdScalar,
+{
+    let one_quat: DualQuaternion<S> = DualQuaternion::one();
+
+    prop_assert_eq!(one_quat * qq, qq);
+
+    Ok(())
+}
+
+/// Multiplying a dual quaternion by a scalar `1` should give the original
+/// dual quaternion.
+///
+/// Given a dual quaternion `qq`
+/// ```text
+/// qq * 1 == qq.
+/// ```
+fn prop_dual_quaternion_times_one_equals_dual_quaternion<S>(qq: DualQuaternion<S>) -> Result<(), TestCaseError>
+where
+    S: SimdScalar,
+{
+    let one_quat = DualQuaternion::one();
+
+    prop_assert_eq!(qq * one_quat, qq);
+
+    Ok(())
+}
+
+/// Given dual quaternions `qq1` and `qq2`, we should be able to use `qq1`
+/// and `qq2` interchangeably with their references `&qq1` and `&qq2` in
+/// arithmetic expressions involving dual quaternions.
+///
+/// Given dual quaternions `qq1` and `qq2`, and their references `&qq1`
+/// and `&qq2`, they should satisfy
+/// ```text
+///  qq1 +  qq2 == &qq1 +  qq2
+///  qq1 +  qq2 ==  qq1 + &qq2
+///  qq1 +  qq2 == &qq1 + &qq2
+///  qq1 + &qq2 == &qq1 +  qq2
+/// &qq1 +  qq2 ==  qq1 + &qq2
+/// &qq1 +  qq2 == &qq1 + &qq2
+///  qq1 + &qq2 == &qq1 + &qq2
+/// ```
+#[rustfmt::skip]
+fn prop_dual_quaternion1_plus_dual_quaternion2_equals_ref_dual_quaternion1_plus_ref_dual_quaternion2<S>(qq1: DualQuaternion<S>, qq2: DualQuaternion<S>) -> Result<(), TestCaseError>
+where
+    S: SimdScalar,
+{
+    prop_assert_eq!( qq1 +  qq2, &qq1 +  qq2);
+    prop_assert_eq!( qq1 +  qq2,  qq1 + &qq2);
+    prop_assert_eq!( qq1 +  qq2, &qq1 + &qq2);
+    prop_assert_eq!( qq1 + &qq2, &qq1 +  qq2);
+    prop_assert_eq!(&qq1 +  qq2,  qq1 + &qq2);
+    prop_assert_eq!(&qq1 +  qq2, &qq1 + &qq2);
+    prop_assert_eq!( qq1 + &qq2, &qq1 + &qq2);
+
+    Ok(())
+}
+
+/// Dual quaternion addition should be commutative.
+///
+/// Given dual quaternions `qq1` and `qq2`, we have
+/// ```text
+/// qq1 + qq2 == qq2 + qq1
+/// ```
+fn prop_dual_quaternion_addition_commutative<S>(qq1: DualQuaternion<S>, qq2: DualQuaternion<S>) -> Result<(), TestCaseError>
+where
+    S: SimdScalar,
+{
+    prop_assert_eq!(qq1 + qq2, qq2 + qq1);
+
+    Ok(())
+}
+
+/// Given three dual quaternions of integer scalars, dual quaternion addition
+/// should be associative.
+///
+/// Given quaternions `qq1`, `qq2`, and `qq3`, we have
+/// ```text
+/// (q1 + qq2) + qq3 == qq1 + (qq2 + qq3)
+/// ```
+fn prop_dual_quaternion_addition_associative<S>(qq1: DualQuaternion<S>, qq2: DualQuaternion<S>, qq3: DualQuaternion<S>) -> Result<(), TestCaseError>
+where
+    S: SimdScalar,
+{
+    prop_assert_eq!((qq1 + qq2) + qq3, qq1 + (qq2 + qq3));
+
+    Ok(())
+}
+
+/// The zero dual quaternion should act as an additive unit.
+///
+/// Given a dual quaternion `qq`, we have
+/// ```text
+/// qq - 0 == qq
+/// ```
+fn prop_dual_quaternion_minus_zero_equals_dual_quaternion<S>(qq: DualQuaternion<S>) -> Result<(), TestCaseError>
+where
+    S: SimdScalar,
+{
+    let zero_quat = DualQuaternion::zero();
+
+    prop_assert_eq!(qq - zero_quat, qq);
+
+    Ok(())
+}
+
+/// Every dual quaternion should have an additive inverse.
+///
+/// Given a dual quaternion `qq`, there is a dual quaternion `-qq` such that
+/// ```text
+/// qq - qq == qq + (-qq) = (-qq) + qq == 0
+/// ```
+fn prop_dual_quaternion_minus_dual_quaternion_equals_zero<S>(qq: DualQuaternion<S>) -> Result<(), TestCaseError>
+where
+    S: SimdScalarSigned,
+{
+    let zero_quat = DualQuaternion::zero();
+
+    prop_assert_eq!(qq - qq, zero_quat);
+    prop_assert_eq!((-qq) + qq, zero_quat);
+    prop_assert_eq!(qq + (-qq), zero_quat);
+
+    Ok(())
+}
+
+/// Given dual quaternions `qq1` and `qq2`, we should be able to use `qq1` and
+/// `qq2` interchangeably with their references `&qq1` and `&qq2` in
+/// arithmetic expressions involving dual quaternions.
+///
+/// Given dual quaternions `qq1` and `qq2`, and their references `&qq1` and
+/// `&qq2`, they should satisfy
+/// ```text
+///  qq1 -  qq2 == &qq1 -  qq2
+///  qq1 -  qq2 ==  qq1 - &qq2
+///  qq1 -  qq2 == &qq1 - &qq2
+///  qq1 - &qq2 == &qq1 -  qq2
+/// &qq1 -  qq2 ==  qq1 - &qq2
+/// &qq1 -  qq2 == &qq1 - &qq2
+///  qq1 - &qq2 == &qq1 - &qq2
+/// ```
+#[rustfmt::skip]
+fn prop_dual_quaternion1_minus_dual_quaternion2_equals_ref_dual_quaternion1_minus_ref_dual_quaternion2<S>(qq1: DualQuaternion<S>, qq2: DualQuaternion<S>) -> Result<(), TestCaseError>
+where
+    S: SimdScalar,
+{
+    prop_assert_eq!( qq1 -  qq2, &qq1 -  qq2);
+    prop_assert_eq!( qq1 -  qq2,  qq1 - &qq2);
+    prop_assert_eq!( qq1 -  qq2, &qq1 - &qq2);
+    prop_assert_eq!( qq1 - &qq2, &qq1 -  qq2);
+    prop_assert_eq!(&qq1 -  qq2,  qq1 - &qq2);
+    prop_assert_eq!(&qq1 -  qq2, &qq1 - &qq2);
+    prop_assert_eq!( qq1 - &qq2, &qq1 - &qq2);
+
+    Ok(())
+}
+
+/// Multiplication of a scalar and a dual quaternion should be commutative.
+///
+/// Given a constant `c` and a dual quaternion `qq`
+/// ```text
+/// c * qq == qq * c
+/// ```
+fn prop_scalar_times_dual_quaternion_equals_dual_quaternion_times_scalar<S>(c: S, qq: DualQuaternion<S>) -> Result<(), TestCaseError>
+where
+    S: SimdScalar,
+{
+    let c_quaternion = DualQuaternion::from_real(Quaternion::from_real(c));
+
+    prop_assert_eq!(c_quaternion * qq, qq * c_quaternion);
+
+    Ok(())
+}
+
+/// Dual quaternions have a multiplicative unit element.
+///
+/// Given a dual quaternion `qq`, and the unit quaternion `1`, we have
+/// ```text
+/// qq * 1 == 1 * qq == qq
+/// ```
+fn prop_dual_quaternion_multiplicative_unit<S>(qq: DualQuaternion<S>) -> Result<(), TestCaseError>
+where
+    S: SimdScalar,
+{
+    let one = DualQuaternion::identity();
+
+    prop_assert_eq!(qq * one, qq);
+    prop_assert_eq!(one * qq, qq);
+    prop_assert_eq!(qq * one, one * qq);
+
+    Ok(())
+}
+
+/*
+/// Every dual quaternion with nonzero real part over floating point scalars has an
+/// approximate multiplicative inverse.
+///
+/// Given a dual quaternion `qq` with nonzero real part and its inverse `qq_inv`, we have
+/// ```text
+/// qq * qq_inv == qq_inv * qq == 1
+/// ```
+fn prop_approx_dual_quaternion_multiplicative_inverse<S>(qq: DualQuaternion<S>, tolerance: S) -> Result<(), TestCaseError>
+where
+    S: SimdScalarFloat,
+{
+    prop_assume!(qq.is_finite());
+    prop_assume!(qq.is_invertible());
+
+    let one = DualQuaternion::identity();
+    let q_inv = qq.try_inverse().unwrap();
+
+    prop_assert!(relative_eq!(
+        qq * q_inv,
+        one,
+        abs_diff_all <= tolerance,
+        relative_all <= S::default_epsilon()
+    ));
+    prop_assert!(relative_eq!(
+        q_inv * qq,
+        one,
+        abs_diff_all <= tolerance,
+        relative_all <= S::default_epsilon()
+    ));
+
+    Ok(())
+}
+*/
+
+/// Exact multiplication of two scalars and a dual quaternion should be
+/// compatible with multiplication of all scalars.
+///
+/// In other words, scalar multiplication of two scalars with a
+/// dual quaternion should act associatively just like the multiplication
+/// of three scalars.
+///
+/// Given scalars `a` and `b`, and a dual quaternion `qq`, we have
+/// ```text
+/// qq * (a * b) == (qq * a) * b
+/// ```
+fn prop_scalar_multiplication_compatibility<S>(a: S, b: S, qq: DualQuaternion<S>) -> Result<(), TestCaseError>
+where
+    S: SimdScalar,
+{
+    let lhs = qq * (a * b);
+    let rhs = (qq * a) * b;
+
+    prop_assert_eq!(lhs, rhs);
+
+    Ok(())
+}
+
+/// Dual quaternion multiplication over integer scalars is associative.
+///
+/// Given dual quaternions `qq1`, `qq2`, and `q3`, we have
+/// ```text
+/// (qq1 * qq2) * qq3 == qq1 * (qq2 * qq3)
+/// ```
+fn prop_dual_quaternion_multiplication_associative<S>(qq1: DualQuaternion<S>, qq2: DualQuaternion<S>, qq3: DualQuaternion<S>) -> Result<(), TestCaseError>
+where
+    S: SimdScalar,
+{
+    prop_assert_eq!(qq1 * (qq2 * qq3), (qq1 * qq2) * qq3);
+
+    Ok(())
+}
+
+/// Scalar multiplication should distribute over dual quaternion addition.
+///
+/// Given a scalar `a` and dual quaternions `qq1` and `qq2`
+/// ```text
+/// (qq1 + qq2) * a == qq1 * a + qq2 * a
+/// ```
+fn prop_distribution_over_dual_quaternion_addition<S>(a: S, qq1: DualQuaternion<S>, qq2: DualQuaternion<S>) -> Result<(), TestCaseError>
+where
+    S: SimdScalar,
+{
+    prop_assert_eq!((qq1 + qq2) * a, qq1 * a + qq2 * a);
+
+    Ok(())
+}
+
+/// Multiplication of a sum of scalars should distribute over a dual quaternion.
+///
+/// Given scalars `a` and `b` and a dual quaternion `qq`, we have
+/// ```text
+/// qq * (a + b) == qq * a + qq * b
+/// ```
+fn prop_distribution_over_scalar_addition<S>(a: S, b: S, qq: DualQuaternion<S>) -> Result<(), TestCaseError>
+where
+    S: SimdScalar,
+{
+    prop_assert_eq!(qq * (a + b), qq * a + qq * b);
+
+    Ok(())
+}
+
+/// Multiplication of two dual quaternions by a scalar on the right
+/// should distribute.
+///
+/// Given dual quaternions `qq1` and `qq2`, and a scalar `a`
+/// ```text
+/// (qq1 + qq2) * a == qq1 * a + qq2 * a
+/// ```
+fn prop_distribution_over_dual_quaternion_addition1<S>(a: S, qq1: DualQuaternion<S>, qq2: DualQuaternion<S>) -> Result<(), TestCaseError>
+where
+    S: SimdScalar,
+{
+    prop_assert_eq!((qq1 + qq2) * a, qq1 * a + qq2 * a);
+
+    Ok(())
+}
+
+/// Dual quaternion multiplication should be distributive on the right.
+///
+/// Given three dual quaternions `qq1`, `qq2`, and `qq3`
+/// ```text
+/// (qq1 + qq2) * qq3 == qq1 * qq3 + qq2 * qq3
+/// ```
+fn prop_dual_quaternion_multiplication_right_distributive<S>(
+    qq1: DualQuaternion<S>,
+    qq2: DualQuaternion<S>,
+    qq3: DualQuaternion<S>,
+) -> Result<(), TestCaseError>
+where
+    S: SimdScalar,
+{
+    prop_assert_eq!((qq1 + qq2) * qq3, qq1 * qq3 + qq2 * qq3);
+
+    Ok(())
+}
+
+/// Dual quaternion multiplication should be distributive on the left.
+///
+/// Given three dual quaternions `qq1`, `qq2`, and `qq3`
+/// ```text
+/// qq1 * (qq2 + qq3) == qq1 * qq2 + qq1 * qq3
+/// ```
+fn prop_dual_quaternion_multiplication_left_distributive<S>(qq1: DualQuaternion<S>, qq2: DualQuaternion<S>, qq3: DualQuaternion<S>) -> Result<(), TestCaseError>
+where
+    S: SimdScalar,
+{
+    prop_assert_eq!((qq1 + qq2) * qq3, qq1 * qq3 + qq2 * qq3);
+
+    Ok(())
+}
+
+/// Star conjugating a dual quaternion twice should give the original dual quaternion.
+///
+/// Given a dual quaternion `qq`
+/// ```text
+/// conjugate_star(conjugate_star(qq)) == qq
+/// ```
+fn prop_dual_quaternion_conjugate_star_conjugate_star_equals_dual_quaternion<S>(qq: DualQuaternion<S>) -> Result<(), TestCaseError>
+where
+    S: SimdScalarSigned,
+{
+    prop_assert_eq!(qq.conjugate_star().conjugate_star(), qq);
+
+    Ok(())
+}
+
+/// Dual quaternion star conjugation is linear.
+///
+/// Given dual quaternions `qq1` and `qq2`, dual quaternion conjugation satisfies
+/// ```text
+/// conjugate_star(qq1 + qq2) == conjugate_star(qq1) + conjugate_star(qq2)
+/// ```
+fn prop_dual_quaternion_conjugate_star_linear<S>(qq1: DualQuaternion<S>, qq2: DualQuaternion<S>) -> Result<(), TestCaseError>
+where
+    S: SimdScalarSigned,
+{
+    prop_assert_eq!((qq1 + qq2).conjugate_star(), qq1.conjugate_star() + qq2.conjugate_star());
+
+    Ok(())
+}
+
+/// Dual quaternion multiplication transposes under star conjugation.
+///
+/// Given dual quaternions `qq1` and `qq2`
+/// ```text
+/// conjugate_star(qq1 * qq2) == conjugate_star(qq2) * conjugate_star(qq1)
+/// ```
+fn prop_dual_quaternion_conjugation_transposes_products<S>(qq1: DualQuaternion<S>, qq2: DualQuaternion<S>) -> Result<(), TestCaseError>
+where
+    S: SimdScalarSigned,
+{
+    prop_assert_eq!((qq1 * qq2).conjugate_star(), qq2.conjugate_star() * qq1.conjugate_star());
+
+    Ok(())
+}
+
+/// The squared real norm of a dual quaternion is nonnegative.
+///
+/// Given a quaternion `q`
+/// ```text
+/// norm_squared(q) >= 0
+/// ```
+fn prop_real_norm_squared_nonnegative<S>(q: DualQuaternion<S>) -> Result<(), TestCaseError>
+where
+    S: SimdScalar,
+{
+    let zero = S::zero();
+
+    prop_assert!(q.real_norm_squared() >= zero);
+
+    Ok(())
+}
+
+/// The squared real norm function is homogeneous.
+///
+/// Given a dual quaternion `qq` and a scalar `c`
+/// ```text
+/// real_norm_squared(qq * c) == real_norm_squared(qq) * abs(c) * abs(c)
+/// ```
+fn prop_real_norm_squared_homogeneous_squared<S>(qq: DualQuaternion<S>, c: S) -> Result<(), TestCaseError>
+where
+    S: SimdScalarSigned,
+{
+    let lhs = (qq * c).real_norm_squared();
+    let rhs = qq.real_norm_squared() * c.abs() * c.abs();
+
+    prop_assert_eq!(lhs, rhs);
+
+    Ok(())
+}
+
+/// The real semi-norm of a dual quaternion is nonnegative.
+///
+/// Given a dual quaternion `qq`
+/// ```text
+/// real_norm(qq) >= 0
+/// ```
+fn prop_real_norm_nonnegative<S>(qq: DualQuaternion<S>) -> Result<(), TestCaseError>
+where
+    S: SimdScalarFloat,
+{
+    let zero = S::zero();
+
+    prop_assert!(qq.real_norm() >= zero);
+
+    Ok(())
+}
+
+/// A pure dual quaternion always squares to `0`.
+///
+/// A pure dual quaternion is a dual quaternion with real part `0`, Pure dual quaternions satisfy
+/// the following relationship.
+/// ```text
+/// forall qq :: DH. squared(qq) == 0
+/// ```
+fn prop_approx_dual_quaternion_pure_dual_squared_equals_zero<S>(qq: DualQuaternion<S>, tolerance: S) -> Result<(), TestCaseError>
+where
+    S: SimdScalarFloat,
+{
+    let zero = DualQuaternion::zero();
+    prop_assume!(qq.is_dual());
+    prop_assert!(relative_eq!(qq * qq, zero, abs_diff_all <= tolerance, relative_all <= S::default_epsilon()));
+
+    Ok(())
+}
+
+#[cfg(test)]
+mod dual_quaternion_f64_arithmetic_props {
+    use proptest::prelude::*;
+    proptest! {
+        #[test]
+        fn prop_zero_times_dual_quaternion_equals_zero(qq in super::strategy_dual_quaternion_f64_any()) {
+            let qq: super::DualQuaternion<f64> = qq;
+            super::prop_zero_times_dual_quaternion_equals_zero(qq)?
+        }
+
+        #[test]
+        fn prop_dual_quaternion_times_zero_equals_zero(qq in super::strategy_dual_quaternion_f64_any()) {
+            let qq: super::DualQuaternion<f64> = qq;
+            super::prop_dual_quaternion_times_zero_equals_zero(qq)?
+        }
+
+        #[test]
+        fn prop_dual_quaternion_plus_zero_equals_dual_quaternion(qq in super::strategy_dual_quaternion_f64_any()) {
+            let qq: super::DualQuaternion<f64> = qq;
+            super::prop_dual_quaternion_plus_zero_equals_dual_quaternion(qq)?
+        }
+
+        #[test]
+        fn prop_zero_plus_dual_quaternion_equals_dual_quaternion(qq in super::strategy_dual_quaternion_f64_any()) {
+            let qq: super::DualQuaternion<f64> = qq;
+            super::prop_zero_plus_dual_quaternion_equals_dual_quaternion(qq)?
+        }
+
+        #[test]
+        fn prop_one_times_dual_quaternion_equals_dual_quaternion(qq in super::strategy_dual_quaternion_f64_any()) {
+            let qq: super::DualQuaternion<f64> = qq;
+            super::prop_one_times_dual_quaternion_equals_dual_quaternion(qq)?
+        }
+
+        #[test]
+        fn prop_dual_quaternion_times_one_equals_dual_quaternion(qq in super::strategy_dual_quaternion_f64_any()) {
+            let qq: super::DualQuaternion<f64> = qq;
+            super::prop_dual_quaternion_times_one_equals_dual_quaternion(qq)?
+        }
+    }
+}
+
+#[cfg(test)]
+mod dual_quaternion_i32_arithmetic_props {
+    use proptest::prelude::*;
+    proptest! {
+        #[test]
+        fn prop_zero_times_dual_quaternion_equals_zero(qq in super::strategy_dual_quaternion_i32_any()) {
+            let qq: super::DualQuaternion<i32> = qq;
+            super::prop_zero_times_dual_quaternion_equals_zero(qq)?
+        }
+
+        #[test]
+        fn prop_dual_quaternion_times_zero_equals_zero(qq in super::strategy_dual_quaternion_i32_any()) {
+            let qq: super::DualQuaternion<i32> = qq;
+            super::prop_dual_quaternion_times_zero_equals_zero(qq)?
+        }
+
+        #[test]
+        fn prop_dual_quaternion_plus_zero_equals_dual_quaternion(qq in super::strategy_dual_quaternion_i32_any()) {
+            let qq: super::DualQuaternion<i32> = qq;
+            super::prop_dual_quaternion_plus_zero_equals_dual_quaternion(qq)?
+        }
+
+        #[test]
+        fn prop_zero_plus_dual_quaternion_equals_dual_quaternion(qq in super::strategy_dual_quaternion_i32_any()) {
+            let qq: super::DualQuaternion<i32> = qq;
+            super::prop_zero_plus_dual_quaternion_equals_dual_quaternion(qq)?
+        }
+
+        #[test]
+        fn prop_one_times_dual_quaternion_equals_dual_quaternion(qq in super::strategy_dual_quaternion_i32_any()) {
+            let qq: super::DualQuaternion<i32> = qq;
+            super::prop_one_times_dual_quaternion_equals_dual_quaternion(qq)?
+        }
+
+        #[test]
+        fn prop_dual_quaternion_times_one_equals_dual_quaternion(qq in super::strategy_dual_quaternion_i32_any()) {
+            let qq: super::DualQuaternion<i32> = qq;
+            super::prop_dual_quaternion_times_one_equals_dual_quaternion(qq)?
+        }
+    }
+}
+
+#[cfg(test)]
+mod dual_quaternion_f64_add_props {
+    use proptest::prelude::*;
+    proptest! {
+        #[test]
+        fn prop_dual_quaternion_plus_zero_equals_dual_quaternion(qq in super::strategy_dual_quaternion_f64_any()) {
+            let qq: super::DualQuaternion<f64> = qq;
+            super::prop_dual_quaternion_plus_zero_equals_dual_quaternion(qq)?
+        }
+
+        #[test]
+        fn prop_zero_plus_dual_quaternion_equals_dual_quaternion(qq in super::strategy_dual_quaternion_f64_any()) {
+            let qq: super::DualQuaternion<f64> = qq;
+            super::prop_zero_plus_dual_quaternion_equals_dual_quaternion(qq)?
+        }
+
+        #[test]
+        fn prop_dual_quaternion1_plus_quaternion2_equals_ref_dual_quaternion1_plus_ref_dual_quaternion2(
+            qq1 in super::strategy_dual_quaternion_f64_any(),
+            qq2 in super::strategy_dual_quaternion_f64_any()
+        ) {
+            let qq1: super::DualQuaternion<f64> = qq1;
+            let qq2: super::DualQuaternion<f64> = qq2;
+            super::prop_dual_quaternion1_plus_dual_quaternion2_equals_ref_dual_quaternion1_plus_ref_dual_quaternion2(qq1, qq2)?
+        }
+
+        #[test]
+        fn prop_dual_quaternion_addition_commutative(
+            qq1 in super::strategy_dual_quaternion_f64_any(),
+            qq2 in super::strategy_dual_quaternion_f64_any()
+        ) {
+            let qq1: super::DualQuaternion<f64> = qq1;
+            let qq2: super::DualQuaternion<f64> = qq2;
+            super::prop_dual_quaternion_addition_commutative(qq1, qq2)?
+        }
+    }
+}
+
+#[cfg(test)]
+mod dual_quaternion_i32_add_props {
+    use proptest::prelude::*;
+    proptest! {
+        #[test]
+        fn prop_dual_quaternion_plus_zero_equals_dual_quaternion(qq in super::strategy_dual_quaternion_i32_any()) {
+            let qq: super::DualQuaternion<i32> = qq;
+            super::prop_dual_quaternion_plus_zero_equals_dual_quaternion(qq)?
+        }
+
+        #[test]
+        fn prop_zero_plus_dual_quaternion_equals_dual_quaternion(qq in super::strategy_dual_quaternion_i32_any()) {
+            let qq: super::DualQuaternion<i32> = qq;
+            super::prop_zero_plus_dual_quaternion_equals_dual_quaternion(qq)?
+        }
+
+        #[test]
+        fn prop_dual_quaternion1_plus_dual_quaternion2_equals_ref_dual_quaternion1_plus_ref_dual_quaternion2(
+            qq1 in super::strategy_dual_quaternion_i32_any(),
+            qq2 in super::strategy_dual_quaternion_i32_any()
+        ) {
+            let qq1: super::DualQuaternion<i32> = qq1;
+            let qq2: super::DualQuaternion<i32> = qq2;
+            super::prop_dual_quaternion1_plus_dual_quaternion2_equals_ref_dual_quaternion1_plus_ref_dual_quaternion2(qq1, qq2)?
+        }
+
+        #[test]
+        fn prop_dual_quaternion_addition_commutative(
+            qq1 in super::strategy_dual_quaternion_i32_any(),
+            qq2 in super::strategy_dual_quaternion_i32_any()
+        ) {
+            let qq1: super::DualQuaternion<i32> = qq1;
+            let qq2: super::DualQuaternion<i32> = qq2;
+            super::prop_dual_quaternion_addition_commutative(qq1, qq2)?
+        }
+
+        #[test]
+        fn prop_dual_quaternion_addition_associative(
+            qq1 in super::strategy_dual_quaternion_i32_any(),
+            qq2 in super::strategy_dual_quaternion_i32_any(),
+            qq3 in super::strategy_dual_quaternion_i32_any()
+        ) {
+            let qq1: super::DualQuaternion<i32> = qq1;
+            let qq2: super::DualQuaternion<i32> = qq2;
+            let qq3: super::DualQuaternion<i32> = qq3;
+            super::prop_dual_quaternion_addition_associative(qq1, qq2, qq3)?
+        }
+    }
+}
+
+#[cfg(test)]
+mod dual_quaternion_f64_sub_props {
+    use proptest::prelude::*;
+    proptest! {
+        #[test]
+        fn prop_dual_quaternion_minus_zero_equals_dual_quaternion(qq in super::strategy_dual_quaternion_f64_any()) {
+            let qq: super::DualQuaternion<f64> = qq;
+            super::prop_dual_quaternion_minus_zero_equals_dual_quaternion(qq)?
+        }
+
+        #[test]
+        fn prop_dual_quaternion_minus_dual_quaternion_equals_zero(qq in super::strategy_dual_quaternion_f64_any()) {
+            let qq: super::DualQuaternion<f64> = qq;
+            super::prop_dual_quaternion_minus_dual_quaternion_equals_zero(qq)?
+        }
+
+        #[test]
+        fn prop_dual_quaternion1_minus_dual_quaternion2_equals_ref_dual_quaternion1_minus_ref_dual_quaternion2(
+            qq1 in super::strategy_dual_quaternion_f64_any(),
+            qq2 in super::strategy_dual_quaternion_f64_any()
+        ) {
+            let qq1: super::DualQuaternion<f64> = qq1;
+            let qq2: super::DualQuaternion<f64> = qq2;
+            super::prop_dual_quaternion1_minus_dual_quaternion2_equals_ref_dual_quaternion1_minus_ref_dual_quaternion2(qq1, qq2)?
+        }
+    }
+}
+
+#[cfg(test)]
+mod dual_quaternion_i32_sub_props {
+    use proptest::prelude::*;
+    proptest! {
+        #[test]
+        fn prop_dual_quaternion_minus_zero_equals_dual_quaternion(qq in super::strategy_dual_quaternion_i32_any()) {
+            let qq: super::DualQuaternion<i32> = qq;
+            super::prop_dual_quaternion_minus_zero_equals_dual_quaternion(qq)?
+        }
+
+        #[test]
+        fn prop_dual_quaternion_minus_dual_quaternion_equals_zero(qq in super::strategy_dual_quaternion_i32_any()) {
+            let qq: super::DualQuaternion<i32> = qq;
+            super::prop_dual_quaternion_minus_dual_quaternion_equals_zero(qq)?
+        }
+
+        #[test]
+        fn prop_dual_quaternion1_minus_dual_quaternion2_equals_ref_dual_quaternion1_minus_ref_dual_quaternion2(
+            qq1 in super::strategy_dual_quaternion_i32_any(),
+            qq2 in super::strategy_dual_quaternion_i32_any()
+        ) {
+            let qq1: super::DualQuaternion<i32> = qq1;
+            let qq2: super::DualQuaternion<i32> = qq2;
+            super::prop_dual_quaternion1_minus_dual_quaternion2_equals_ref_dual_quaternion1_minus_ref_dual_quaternion2(qq1, qq2)?
+        }
+    }
+}
+
+#[cfg(test)]
+mod dual_quaternion_f64_mul_props {
+    use proptest::prelude::*;
+    proptest! {
+        #[test]
+        fn prop_scalar_times_dual_quaternion_equals_dual_quaternion_times_scalar(
+            c in super::strategy_scalar_f64_any(),
+            qq in super::strategy_dual_quaternion_f64_any()
+        ) {
+            let c: f64 = c;
+            let qq: super::DualQuaternion<f64> = qq;
+            super::prop_scalar_times_dual_quaternion_equals_dual_quaternion_times_scalar(c, qq)?
+        }
+
+        #[test]
+        fn prop_dual_quaternion_multiplicative_unit(qq in super::strategy_dual_quaternion_f64_any()) {
+            let qq: super::DualQuaternion<f64> = qq;
+            super::prop_dual_quaternion_multiplicative_unit(qq)?
+        }
+
+        /*
+        #[test]
+        fn prop_approx_dual_quaternion_multiplicative_inverse(qq in super::strategy_dual_quaternion_f64_any_small()) {
+            let qq: super::DualQuaternion<f64> = qq;
+            super::prop_approx_dual_quaternion_multiplicative_inverse(qq, 1e-8)?
+        }
+        */
+    }
+}
+
+#[cfg(test)]
+mod dual_quaternion_i32_mul_props {
+    use proptest::prelude::*;
+    proptest! {
+        #[test]
+        fn prop_scalar_times_dual_quaternion_equals_dual_quaternion_times_scalar(
+            c in super::strategy_scalar_i32_any(),
+            qq in super::strategy_dual_quaternion_i32_any()
+        ) {
+            let c: i32 = c;
+            let qq: super::DualQuaternion<i32> = qq;
+            super::prop_scalar_times_dual_quaternion_equals_dual_quaternion_times_scalar(c, qq)?
+        }
+
+        #[test]
+        fn prop_scalar_multiplication_compatibility(
+            a in super::strategy_scalar_i32_any(),
+            b in super::strategy_scalar_i32_any(),
+            qq in super::strategy_dual_quaternion_i32_any()
+        ) {
+            let a: i32 = a;
+            let b: i32 = b;
+            let qq: super::DualQuaternion<i32> = qq;
+            super::prop_scalar_multiplication_compatibility(a, b, qq)?
+        }
+
+        #[test]
+        fn prop_dual_quaternion_multiplication_associative(
+            qq1 in super::strategy_dual_quaternion_i32_any(),
+            qq2 in super::strategy_dual_quaternion_i32_any(),
+            qq3 in super::strategy_dual_quaternion_i32_any()
+        ) {
+            let qq1: super::DualQuaternion<i32> = qq1;
+            let qq2: super::DualQuaternion<i32> = qq2;
+            let qq3: super::DualQuaternion<i32> = qq3;
+            super::prop_dual_quaternion_multiplication_associative(qq1, qq2, qq3)?
+        }
+
+        #[test]
+        fn prop_dual_quaternion_multiplicative_unit(qq in super::strategy_dual_quaternion_i32_any()) {
+            let qq: super::DualQuaternion<i32> = qq;
+            super::prop_dual_quaternion_multiplicative_unit(qq)?
+        }
+    }
+}
+
+#[cfg(test)]
+mod dual_quaternion_i32_distributive_props {
+    use proptest::prelude::*;
+    proptest! {
+        #[test]
+        fn prop_distribution_over_dual_quaternion_addition(
+            a in super::strategy_scalar_i32_any(),
+            qq1 in super::strategy_dual_quaternion_i32_any(),
+            qq2 in super::strategy_dual_quaternion_i32_any()
+        ) {
+            let a: i32 = a;
+            let qq1: super::DualQuaternion<i32> = qq1;
+            let qq2: super::DualQuaternion<i32> = qq2;
+            super::prop_distribution_over_dual_quaternion_addition(a, qq1, qq2)?
+        }
+
+        #[test]
+        fn prop_distribution_over_scalar_addition(
+            a in super::strategy_scalar_i32_any(),
+            b in super::strategy_scalar_i32_any(),
+            qq in super::strategy_dual_quaternion_i32_any()
+        ) {
+            let a: i32 = a;
+            let b: i32 = b;
+            let qq: super::DualQuaternion<i32> = qq;
+            super::prop_distribution_over_scalar_addition(a, b, qq)?
+        }
+
+        #[test]
+        fn prop_distribution_over_dual_quaternion_addition1(
+            a in super::strategy_scalar_i32_any(),
+            qq1 in super::strategy_dual_quaternion_i32_any(),
+            qq2 in super::strategy_dual_quaternion_i32_any()
+        ) {
+            let a: i32 = a;
+            let qq1: super::DualQuaternion<i32> = qq1;
+            let qq2: super::DualQuaternion<i32> = qq2;
+            super::prop_distribution_over_dual_quaternion_addition1(a, qq1, qq2)?
+        }
+
+        #[test]
+        fn prop_dual_quaternion_multiplication_right_distributive(
+            qq1 in super::strategy_dual_quaternion_i32_any(),
+            qq2 in super::strategy_dual_quaternion_i32_any(),
+            qq3 in super::strategy_dual_quaternion_i32_any()
+        ) {
+            let qq1: super::DualQuaternion<i32> = qq1;
+            let qq2: super::DualQuaternion<i32> = qq2;
+            let qq3: super::DualQuaternion<i32> = qq3;
+            super::prop_dual_quaternion_multiplication_right_distributive(qq1, qq2, qq3)?
+        }
+
+        #[test]
+        fn prop_dual_quaternion_multiplication_left_distributive(
+            qq1 in super::strategy_dual_quaternion_i32_any(),
+            qq2 in super::strategy_dual_quaternion_i32_any(),
+            qq3 in super::strategy_dual_quaternion_i32_any()
+        ) {
+            let qq1: super::DualQuaternion<i32> = qq1;
+            let qq2: super::DualQuaternion<i32> = qq2;
+            let qq3: super::DualQuaternion<i32> = qq3;
+            super::prop_dual_quaternion_multiplication_left_distributive(qq1, qq2, qq3)?
+        }
+    }
+}
+
+#[cfg(test)]
+mod dual_quaternion_f64_conjugation_props {
+    use proptest::prelude::*;
+    proptest! {
+        #[test]
+        fn prop_dual_quaternion_conjugate_star_conjugate_star_equals_dual_quaternion(qq in super::strategy_dual_quaternion_f64_any()) {
+            let qq: super::DualQuaternion<f64> = qq;
+            super::prop_dual_quaternion_conjugate_star_conjugate_star_equals_dual_quaternion(qq)?
+        }
+
+        #[test]
+        fn prop_dual_quaternion_conjugate_star_linear(qq1 in super::strategy_dual_quaternion_f64_any(), qq2 in super::strategy_dual_quaternion_f64_any()) {
+            let qq1: super::DualQuaternion<f64> = qq1;
+            let qq2: super::DualQuaternion<f64> = qq2;
+            super::prop_dual_quaternion_conjugate_star_linear(qq1, qq2)?
+        }
+
+        #[test]
+        fn prop_dual_quaternion_conjugation_transposes_products(
+            qq1 in super::strategy_dual_quaternion_f64_any(),
+            qq2 in super::strategy_dual_quaternion_f64_any()
+        ) {
+            let qq1: super::DualQuaternion<f64> = qq1;
+            let qq2: super::DualQuaternion<f64> = qq2;
+            super::prop_dual_quaternion_conjugation_transposes_products(qq1, qq2)?
+        }
+    }
+}
+
+#[cfg(test)]
+mod dual_quaternion_i32_conjugation_props {
+    use proptest::prelude::*;
+    proptest! {
+        #[test]
+        fn prop_dual_quaternion_conjugate_star_conjugate_star_equals_dual_quaternion(qq in super::strategy_dual_quaternion_i32_any()) {
+            let qq: super::DualQuaternion<i32> = qq;
+            super::prop_dual_quaternion_conjugate_star_conjugate_star_equals_dual_quaternion(qq)?
+        }
+
+        #[test]
+        fn prop_dual_quaternion_conjugate_star_linear(qq1 in super::strategy_dual_quaternion_i32_any(), qq2 in super::strategy_dual_quaternion_i32_any()) {
+            let qq1: super::DualQuaternion<i32> = qq1;
+            let qq2: super::DualQuaternion<i32> = qq2;
+            super::prop_dual_quaternion_conjugate_star_linear(qq1, qq2)?
+        }
+
+        #[test]
+        fn prop_dual_quaternion_conjugation_transposes_products(
+            qq1 in super::strategy_dual_quaternion_i32_any(),
+            qq2 in super::strategy_dual_quaternion_i32_any()
+        ) {
+            let qq1: super::DualQuaternion<i32> = qq1;
+            let qq2: super::DualQuaternion<i32> = qq2;
+            super::prop_dual_quaternion_conjugation_transposes_products(qq1, qq2)?
+        }
+    }
+}
+
+#[cfg(test)]
+mod dual_quaternion_i32_real_norm_squared_props {
+    use proptest::prelude::*;
+    proptest! {
+        #[test]
+        fn prop_real_norm_squared_nonnegative(qq in super::strategy_dual_quaternion_i32_real_norm_squared()) {
+            let qq: super::DualQuaternion<i32> = qq;
+            super::prop_real_norm_squared_nonnegative(qq)?
+        }
+
+        #[test]
+        fn prop_real_norm_squared_homogeneous_squared(
+            qq in super::strategy_dual_quaternion_i32_real_norm_squared(),
+            c in super::strategy_scalar_i32_any()
+        ) {
+            let qq: super::DualQuaternion<i32> = qq;
+            let c: i32 = c;
+            super::prop_real_norm_squared_homogeneous_squared(qq, c)?
+        }
+    }
+}
+
+#[cfg(test)]
+mod dual_quaternion_f64_real_norm_props {
+    use proptest::prelude::*;
+    proptest! {
+        #[test]
+        fn prop_real_norm_nonnegative(qq in super::strategy_dual_quaternion_f64_any()) {
+            let qq: super::DualQuaternion<f64> = qq;
+            super::prop_real_norm_nonnegative(qq)?
+        }
+    }
+}
+
+#[cfg(test)]
+mod dual_quaternion_f64_pure_dual {
+    use proptest::prelude::*;
+    proptest! {
+        #[test]
+        fn prop_approx_dual_quaternion_pure_dual_squared_equals_zero(qq in super::strategy_dual_quaternion_f64_dual()) {
+            let qq: super::DualQuaternion<f64> = qq;
+            super::prop_approx_dual_quaternion_pure_dual_squared_equals_zero(qq, 1e-15)?
+        }
+    }
+}

@@ -333,7 +333,7 @@ where
 ///  q1 + &q2 == &q1 + &q2
 /// ```
 #[rustfmt::skip]
-fn prop_quaternion1_plus_quaternion2_equals_refquaternion1_plus_refquaternion2<S>(q1: Quaternion<S>, q2: Quaternion<S>) -> Result<(), TestCaseError>
+fn prop_quaternion1_plus_quaternion2_equals_ref_quaternion1_plus_ref_quaternion2<S>(q1: Quaternion<S>, q2: Quaternion<S>) -> Result<(), TestCaseError>
 where
     S: SimdScalar,
 {
@@ -431,7 +431,7 @@ where
 ///  q1 - &q2 == &q1 - &q2
 /// ```
 #[rustfmt::skip]
-fn prop_quaternion1_minus_quaternion2_equals_refquaternion1_minus_refquaternion2<S>(q1: Quaternion<S>, q2: Quaternion<S>) -> Result<(), TestCaseError>
+fn prop_quaternion1_minus_quaternion2_equals_ref_quaternion1_minus_ref_quaternion2<S>(q1: Quaternion<S>, q2: Quaternion<S>) -> Result<(), TestCaseError>
 where
     S: SimdScalar,
 {
@@ -1030,7 +1030,7 @@ where
 ///
 /// Given quaternions `q1` and `q2`
 /// ```text
-/// l1_norm(q1 + q1) <= l1_norm(q1) + l1_norm(q2)
+/// l1_norm(q1 + q2) <= l1_norm(q1) + l1_norm(q2)
 /// ```
 fn prop_l1_norm_triangle_inequality<S>(q1: Quaternion<S>, q2: Quaternion<S>) -> Result<(), TestCaseError>
 where
@@ -1802,7 +1802,7 @@ mod quaternion_i32_arithmetic_props {
 }
 
 #[cfg(test)]
-mod complex_f64_add_props {
+mod quaternion_f64_add_props {
     use proptest::prelude::*;
     proptest! {
         #[test]
@@ -1818,13 +1818,13 @@ mod complex_f64_add_props {
         }
 
         #[test]
-        fn prop_quaternion1_plus_quaternion2_equals_refquaternion1_plus_refquaternion2(
+        fn prop_quaternion1_plus_quaternion2_equals_ref_quaternion1_plus_ref_quaternion2(
             q1 in super::strategy_quaternion_f64_any(),
             q2 in super::strategy_quaternion_f64_any()
         ) {
             let q1: super::Quaternion<f64> = q1;
             let q2: super::Quaternion<f64> = q2;
-            super::prop_quaternion1_plus_quaternion2_equals_refquaternion1_plus_refquaternion2(q1, q2)?
+            super::prop_quaternion1_plus_quaternion2_equals_ref_quaternion1_plus_ref_quaternion2(q1, q2)?
         }
 
         #[test]
@@ -1856,13 +1856,13 @@ mod quaternion_i32_add_props {
         }
 
         #[test]
-        fn prop_quaternion1_plus_quaternion2_equals_refquaternion1_plus_refquaternion2(
+        fn prop_quaternion1_plus_quaternion2_equals_ref_quaternion1_plus_ref_quaternion2(
             q1 in super::strategy_quaternion_i32_any(),
             q2 in super::strategy_quaternion_i32_any()
         ) {
             let q1: super::Quaternion<i32> = q1;
             let q2: super::Quaternion<i32> = q2;
-            super::prop_quaternion1_plus_quaternion2_equals_refquaternion1_plus_refquaternion2(q1, q2)?
+            super::prop_quaternion1_plus_quaternion2_equals_ref_quaternion1_plus_ref_quaternion2(q1, q2)?
         }
 
         #[test]
@@ -1906,13 +1906,13 @@ mod quaternion_f64_sub_props {
         }
 
         #[test]
-        fn prop_quaternion1_minus_quaternion2_equals_refquaternion1_minus_refquaternion2(
+        fn prop_quaternion1_minus_quaternion2_equals_ref_quaternion1_minus_ref_quaternion2(
             q1 in super::strategy_quaternion_f64_any(),
             q2 in super::strategy_quaternion_f64_any()
         ) {
             let q1: super::Quaternion<f64> = q1;
             let q2: super::Quaternion<f64> = q2;
-            super::prop_quaternion1_minus_quaternion2_equals_refquaternion1_minus_refquaternion2(q1, q2)?
+            super::prop_quaternion1_minus_quaternion2_equals_ref_quaternion1_minus_ref_quaternion2(q1, q2)?
         }
     }
 }
@@ -1934,13 +1934,13 @@ mod quaternion_i32_sub_props {
         }
 
         #[test]
-        fn prop_quaternion1_minus_quaternion2_equals_refquaternion1_minus_refquaternion2(
+        fn prop_quaternion1_minus_quaternion2_equals_ref_quaternion1_minus_ref_quaternion2(
             q1 in super::strategy_quaternion_i32_any(),
             q2 in super::strategy_quaternion_i32_any()
         ) {
             let q1: super::Quaternion<i32> = q1;
             let q2: super::Quaternion<i32> = q2;
-            super::prop_quaternion1_minus_quaternion2_equals_refquaternion1_minus_refquaternion2(q1, q2)?
+            super::prop_quaternion1_minus_quaternion2_equals_ref_quaternion1_minus_ref_quaternion2(q1, q2)?
         }
     }
 }
