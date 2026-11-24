@@ -10,6 +10,7 @@ use cglinalg_numeric::{
 
 use core::fmt;
 use core::ops;
+use crate::Vector3;
 
 #[repr(C)]
 #[derive(Copy, Clone, Debug, PartialEq, Eq, Hash)]
@@ -259,6 +260,158 @@ impl<S> DualQuaternion<S>
 where
     S: SimdScalar,
 {
+    /// Returns the unit scalar real-only dual quaternion.
+    ///
+    /// A real-only dual quaternion is a dual quaternion with zero dual part.
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use cglinalg_core::DualQuaternion;
+    /// #
+    /// let unit_rs: DualQuaternion<f64> = DualQuaternion::unit_rs();
+    ///
+    /// assert!(unit_rs.is_real());
+    /// assert!(!unit_rs.is_dual());
+    /// ```
+    #[inline]
+    pub fn unit_rs() -> Self {
+        Self::from_parts(Quaternion::unit_s(), Quaternion::zero())
+    }
+
+    /// Return the **x-axis** unit real-only dual quaternion.
+    ///
+    /// A real-only dual quaternion is a dual quaternion with zero dual part.
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use cglinalg_core::DualQuaternion;
+    /// #
+    /// let unit_rx: DualQuaternion<f64> = DualQuaternion::unit_rx();
+    ///
+    /// assert!(unit_rx.is_real());
+    /// assert!(!unit_rx.is_dual());
+    /// ```
+    #[inline]
+    pub fn unit_rx() -> Self {
+        Self::from_parts(Quaternion::unit_x(), Quaternion::zero())
+    }
+
+    /// Returns the **y-axis** unit real-only dual quaternion.
+    ///
+    /// A real-only dual quaternion is a dual quaternion with zero dual part.
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use cglinalg_core::DualQuaternion;
+    /// #
+    /// let unit_ry: DualQuaternion<f64> = DualQuaternion::unit_ry();
+    ///
+    /// assert!(unit_ry.is_real());
+    /// assert!(!unit_ry.is_dual());
+    /// ```
+    #[inline]
+    pub fn unit_ry() -> Self {
+        Self::from_parts(Quaternion::unit_y(), Quaternion::zero())
+    }
+
+    /// Returns the **z-axis** unit real-only dual quaternion.
+    ///
+    /// A real-only dual quaternion is a dual quaternion with zero dual part.
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use cglinalg_core::DualQuaternion;
+    /// #
+    /// let unit_rz: DualQuaternion<f64> = DualQuaternion::unit_rz();
+    ///
+    /// assert!(unit_rz.is_real());
+    /// assert!(!unit_rz.is_dual());
+    /// ```
+    #[inline]
+    pub fn unit_rz() -> Self {
+        Self::from_parts(Quaternion::unit_z(), Quaternion::zero())
+    }
+
+    /// Returns the unit scalar dual-only dual quaternion.
+    ///
+    /// A dual-only dual quaternion is a dual quaternion with zero real part.
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use cglinalg_core::DualQuaternion;
+    /// #
+    /// let unit_ds: DualQuaternion<f64> = DualQuaternion::unit_ds();
+    ///
+    /// assert!(!unit_ds.is_real());
+    /// assert!(unit_ds.is_dual());
+    /// ```
+    #[inline]
+    pub fn unit_ds() -> Self {
+        Self::from_parts(Quaternion::zero(), Quaternion::unit_s())
+    }
+
+    /// Return the **x-axis** unit dual-only dual quaternion.
+    ///
+    /// A dual-only dual quaternion is a dual quaternion with zero real part.
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use cglinalg_core::DualQuaternion;
+    /// #
+    /// let unit_dx: DualQuaternion<f64> = DualQuaternion::unit_dx();
+    ///
+    /// assert!(!unit_dx.is_real());
+    /// assert!(unit_dx.is_dual());
+    /// ```
+    #[inline]
+    pub fn unit_dx() -> Self {
+        Self::from_parts(Quaternion::zero(), Quaternion::unit_x())
+    }
+
+    /// Returns the **y-axis** unit dual-only dual quaternion.
+    ///
+    /// A dual-only dual quaternion is a dual quaternion with zero real part.
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use cglinalg_core::DualQuaternion;
+    /// #
+    /// let unit_dy: DualQuaternion<f64> = DualQuaternion::unit_dy();
+    ///
+    /// assert!(!unit_dy.is_real());
+    /// assert!(unit_dy.is_dual());
+    /// ```
+    #[inline]
+    pub fn unit_dy() -> Self {
+        Self::from_parts(Quaternion::zero(), Quaternion::unit_y())
+    }
+
+    /// Returns the **z-axis** unit dual-only dual quaternion.
+    ///
+    /// A dual-only dual quaternion is a dual quaternion with zero real part.
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use cglinalg_core::DualQuaternion;
+    /// #
+    /// let unit_dz: DualQuaternion<f64> = DualQuaternion::unit_dz();
+    ///
+    /// assert!(!unit_dz.is_real());
+    /// assert!(unit_dz.is_dual());
+    /// ```
+    #[inline]
+    pub fn unit_dz() -> Self {
+        Self::from_parts(Quaternion::zero(), Quaternion::unit_z())
+    }
+
     /// Construct a zero dual quaternion.
     ///
     /// A zero dual quaternion is a dual quaternion `zero` such that given another
@@ -299,13 +452,13 @@ where
     /// #
     /// let zero_dual_quat: DualQuaternion<i32> = DualQuaternion::zero();
     /// let real_dual_quat = DualQuaternion::from_real(Quaternion::from_real(1_i32));
-    /// let pure_dual_quat = DualQuaternion::from_dual(Quaternion::from_pure(Vector3::new(2_i32, 3_i32, 4_i32)));
+    /// let dual_dual_quat = DualQuaternion::from_dual(Quaternion::from_pure(Vector3::new(2_i32, 3_i32, 4_i32)));
     ///
     /// assert!(zero_dual_quat.is_zero());
     /// assert!(!real_dual_quat.is_zero());
-    /// assert!(!pure_dual_quat.is_zero());
+    /// assert!(!dual_dual_quat.is_zero());
     ///
-    /// let dual_quat = real_dual_quat + pure_dual_quat;
+    /// let dual_quat = real_dual_quat + dual_dual_quat;
     ///
     /// assert!(!dual_quat.is_zero());
     /// ```
@@ -432,9 +585,9 @@ where
         self.real.is_zero()
     }
 
-    /// Check whether a dual quaternion is a real dual quaternion.
+    /// Check whether a dual quaternion is a real-only dual quaternion.
     ///
-    /// A real dual quaternion is a dual quaternion with zero dual part.
+    /// A real-only dual quaternion is a dual quaternion with zero dual part.
     ///
     /// # Example
     ///
@@ -445,26 +598,26 @@ where
     /// #     Vector3,
     /// # };
     /// #
-    /// let real_dual = DualQuaternion::from_parts(
+    /// let real_dual_quat = DualQuaternion::from_parts(
     ///     Quaternion::from_parts(1_f64, Vector3::new(2_f64, 3_f64, 4_f64)),
     ///     Quaternion::zero(),
     /// );
     ///
-    /// assert!(real_dual.is_real());
+    /// assert!(real_dual_quat.is_real());
     ///
-    /// let not_real_dual = DualQuaternion::from_parts(
+    /// let not_real_dual_quat = DualQuaternion::from_parts(
     ///     Quaternion::from_parts(1_f64, Vector3::new(2_f64, 3_f64, 4_f64)),
     ///     Quaternion::identity(),
     /// );
     ///
-    /// assert!(!not_real_dual.is_real());
+    /// assert!(!not_real_dual_quat.is_real());
     /// ```
     #[inline]
     pub fn is_real(&self) -> bool {
         self.dual.is_zero()
     }
 
-    /// Construct a real dual quaternion from a quaternion.
+    /// Construct a real-only dual quaternion from a quaternion.
     ///
     /// # Example
     ///
