@@ -355,7 +355,7 @@ where
     /// A zero quaternion is a quaternion `zero` such that given another
     /// quaternion `q`
     /// ```text
-    /// q + zero == zero + q = q
+    /// q + zero == zero + q == q
     /// ```
     ///
     /// # Example
@@ -374,7 +374,7 @@ where
         Self::new(S::zero(), S::zero(), S::zero(), S::zero())
     }
 
-    /// Determine whether is a quaternion is the zero quaternion.
+    /// Determine whether a quaternion is the zero quaternion.
     ///
     /// # Example
     ///
@@ -385,8 +385,8 @@ where
     /// # };
     /// #
     /// let zero_quat: Quaternion<i32> = Quaternion::zero();
-    /// let real_quat = Quaternion::from_real(1);
-    /// let pure_quat = Quaternion::from_pure(Vector3::new(2, 3, 4));
+    /// let real_quat = Quaternion::from_real(1_i32);
+    /// let pure_quat = Quaternion::from_pure(Vector3::new(2_i32, 3_i32, 4_i32));
     ///
     /// assert!(zero_quat.is_zero());
     /// assert!(!real_quat.is_zero());
@@ -4086,7 +4086,7 @@ where
     type Output = Quaternion<S>;
 
     #[inline]
-    fn mul(self, other: S) -> Quaternion<S> {
+    fn mul(self, other: S) -> Self::Output {
         Quaternion::from_parts(self.scalar() * other, self.vector() * other)
     }
 }
@@ -4098,7 +4098,7 @@ where
     type Output = Quaternion<S>;
 
     #[inline]
-    fn mul(self, other: S) -> Quaternion<S> {
+    fn mul(self, other: S) -> Self::Output {
         Quaternion::from_parts(self.scalar() * other, self.vector() * other)
     }
 }
@@ -4110,7 +4110,7 @@ where
     type Output = Quaternion<S>;
 
     #[inline]
-    fn mul(self, other: &S) -> Quaternion<S> {
+    fn mul(self, other: &S) -> Self::Output {
         Quaternion::from_parts(self.scalar() * *other, self.vector() * *other)
     }
 }
@@ -4122,7 +4122,7 @@ where
     type Output = Quaternion<S>;
 
     #[inline]
-    fn mul(self, other: &'b S) -> Quaternion<S> {
+    fn mul(self, other: &'b S) -> Self::Output {
         Quaternion::from_parts(self.scalar() * *other, self.vector() * *other)
     }
 }
@@ -4240,7 +4240,7 @@ where
     type Output = Quaternion<S>;
 
     #[inline]
-    fn div(self, other: S) -> Quaternion<S> {
+    fn div(self, other: S) -> Self::Output {
         Quaternion::from_parts(self.scalar() / other, self.vector() / other)
     }
 }
@@ -4252,7 +4252,7 @@ where
     type Output = Quaternion<S>;
 
     #[inline]
-    fn div(self, other: S) -> Quaternion<S> {
+    fn div(self, other: S) -> Self::Output {
         Quaternion::from_parts(self.scalar() / other, self.vector() / other)
     }
 }
@@ -4264,7 +4264,7 @@ where
     type Output = Quaternion<S>;
 
     #[inline]
-    fn div(self, other: &S) -> Quaternion<S> {
+    fn div(self, other: &S) -> Self::Output {
         Quaternion::from_parts(self.scalar() / *other, self.vector() / *other)
     }
 }
@@ -4276,7 +4276,7 @@ where
     type Output = Quaternion<S>;
 
     #[inline]
-    fn div(self, other: &'b S) -> Quaternion<S> {
+    fn div(self, other: &'b S) -> Self::Output {
         Quaternion::from_parts(self.scalar() / *other, self.vector() / *other)
     }
 }
