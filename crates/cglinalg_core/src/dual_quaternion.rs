@@ -687,16 +687,16 @@ where
         self.dual.conjugate_mut();
     }
 
-    /// Compute the dual conjugate of a dual quaternion.
+    /// Compute the bar conjugate of a dual quaternion.
     #[inline]
-    pub fn conjugate_dual(&self) -> Self {
+    pub fn conjugate_bar(&self) -> Self {
         Self::from_parts(self.real, -self.dual)
     }
 
-    /// Compute the dual conjugate of a dual quaternion, replacing the original value
-    /// with the dual conjugated one.
+    /// Compute the bar conjugate of a dual quaternion, replacing the original value
+    /// with the bar conjugated one.
     #[inline]
-    pub fn conjugate_dual_mut(&mut self) {
+    pub fn conjugate_bar_mut(&mut self) {
         self.dual = -self.dual;
     }
 

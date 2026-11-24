@@ -630,7 +630,7 @@ where
 
 /// Dual quaternion star conjugation is linear.
 ///
-/// Given dual quaternions `qq1` and `qq2`, dual quaternion conjugation satisfies
+/// Given dual quaternions `qq1` and `qq2`, dual quaternion star conjugation satisfies
 /// ```text
 /// conjugate_star(qq1 + qq2) == conjugate_star(qq1) + conjugate_star(qq2)
 /// ```
@@ -649,11 +649,131 @@ where
 /// ```text
 /// conjugate_star(qq1 * qq2) == conjugate_star(qq2) * conjugate_star(qq1)
 /// ```
-fn prop_dual_quaternion_conjugation_transposes_products<S>(qq1: DualQuaternion<S>, qq2: DualQuaternion<S>) -> Result<(), TestCaseError>
+fn prop_dual_quaternion_conjugate_star_transposes_products<S>(qq1: DualQuaternion<S>, qq2: DualQuaternion<S>) -> Result<(), TestCaseError>
 where
     S: SimdScalarSigned,
 {
     prop_assert_eq!((qq1 * qq2).conjugate_star(), qq2.conjugate_star() * qq1.conjugate_star());
+
+    Ok(())
+}
+
+/// Bar conjugating a dual quaternion twice should give the original dual quaternion.
+///
+/// Given a dual quaternion `qq`
+/// ```text
+/// conjugate_dual(conjugate_bar(qq)) == qq
+/// ```
+fn prop_dual_quaternion_conjugate_bar_conjugate_bar_equals_dual_quaternion<S>(qq: DualQuaternion<S>) -> Result<(), TestCaseError>
+where
+    S: SimdScalarSigned,
+{
+    prop_assert_eq!(qq.conjugate_bar().conjugate_bar(), qq);
+
+    Ok(())
+}
+
+/// Dual quaternion bar conjugation is linear.
+///
+/// Given dual quaternions `qq1` and `qq2`, bar conjugation satisfies
+/// ```text
+/// conjugate_bar(qq1 + qq2) == conjugate_bar(qq1) + conjugate_bar(qq2)
+/// ```
+fn prop_dual_quaternion_conjugate_bar_linear<S>(qq1: DualQuaternion<S>, qq2: DualQuaternion<S>) -> Result<(), TestCaseError>
+where
+    S: SimdScalarSigned,
+{
+    prop_assert_eq!((qq1 + qq2).conjugate_bar(), qq1.conjugate_bar() + qq2.conjugate_bar());
+
+    Ok(())
+}
+
+/// Dual quaternion multiplication transposes under bar conjugation.
+///
+/// Given dual quaternions `qq1` and `qq2`
+/// ```text
+/// conjugate_bar(qq1 * qq2) == conjugate_bar(qq2) * conjugate_bar(qq1)
+/// ```
+fn prop_dual_quaternion_conjugate_bar_preserves_products<S>(qq1: DualQuaternion<S>, qq2: DualQuaternion<S>) -> Result<(), TestCaseError>
+where
+    S: SimdScalarSigned,
+{
+    prop_assert_eq!((qq1 * qq2).conjugate_bar(), qq1.conjugate_bar() * qq2.conjugate_bar());
+
+    Ok(())
+}
+
+/// Cross conjugating a dual quaternion twice should give the original dual quaternion.
+///
+/// Given a dual quaternion `qq`
+/// ```text
+/// conjugate_cross(conjugate_cross(qq)) == qq
+/// ```
+fn prop_dual_quaternion_conjugate_cross_conjugate_cross_equals_dual_quaternion<S>(qq: DualQuaternion<S>) -> Result<(), TestCaseError>
+where
+    S: SimdScalarSigned,
+{
+    prop_assert_eq!(qq.conjugate_cross().conjugate_cross(), qq);
+
+    Ok(())
+}
+
+/// Dual quaternion cross conjugation is linear.
+///
+/// Given dual quaternions `qq1` and `qq2`, dual quaternion cross conjugation satisfies
+/// ```text
+/// conjugate_cross(qq1 + qq2) == conjugate_cross(qq1) + conjugate_cross(qq2)
+/// ```
+fn prop_dual_quaternion_conjugate_cross_linear<S>(qq1: DualQuaternion<S>, qq2: DualQuaternion<S>) -> Result<(), TestCaseError>
+where
+    S: SimdScalarSigned,
+{
+    prop_assert_eq!((qq1 + qq2).conjugate_cross(), qq1.conjugate_cross() + qq2.conjugate_cross());
+
+    Ok(())
+}
+
+/// Dual quaternion multiplication transposes under cross conjugation.
+///
+/// Given dual quaternions `qq1` and `qq2`
+/// ```text
+/// conjugate_cross(qq1 * qq2) == conjugate_cross(qq2) * conjugate_cross(qq1)
+/// ```
+fn prop_dual_quaternion_conjugate_cross_transposes_products<S>(qq1: DualQuaternion<S>, qq2: DualQuaternion<S>) -> Result<(), TestCaseError>
+where
+    S: SimdScalarSigned,
+{
+    prop_assert_eq!((qq1 * qq2).conjugate_cross(), qq2.conjugate_cross() * qq1.conjugate_cross());
+
+    Ok(())
+}
+
+/// The cross conjugate of a dual quaternion is the same as the bar conjugate of the star conjugate.
+///
+/// Given a dual quaternion `qq`
+/// ```text
+/// conjugate_cross(qq) == conjugate_bar(conjugate_star(qq))
+/// ```
+fn prop_dual_quaternion_conjugate_bar_conjugate_star_equals_conjugate_cross<S>(qq: DualQuaternion<S>) -> Result<(), TestCaseError>
+where
+    S: SimdScalarSigned,
+{
+    prop_assert_eq!(qq.conjugate_star().conjugate_bar(), qq.conjugate_cross());
+
+    Ok(())
+}
+
+/// The bar conjugate commutes with the star conjugate.
+///
+/// Given a dual quaternion `qq`
+/// ```text
+/// conjugate_bar(conjugate_bar(qq)) == conjugate_bar(conjugate_star(qq))
+/// ```
+fn prop_dual_quaternion_conjugate_bar_conjugate_star_commutes<S>(qq: DualQuaternion<S>) -> Result<(), TestCaseError>
+where
+    S: SimdScalarSigned,
+{
+    prop_assert_eq!(qq.conjugate_star().conjugate_bar(), qq.conjugate_bar().conjugate_star());
 
     Ok(())
 }
@@ -1116,13 +1236,71 @@ mod dual_quaternion_f64_conjugation_props {
         }
 
         #[test]
-        fn prop_dual_quaternion_conjugation_transposes_products(
+        fn prop_dual_quaternion_conjugate_star_transposes_products(
             qq1 in super::strategy_dual_quaternion_f64_any(),
             qq2 in super::strategy_dual_quaternion_f64_any()
         ) {
             let qq1: super::DualQuaternion<f64> = qq1;
             let qq2: super::DualQuaternion<f64> = qq2;
-            super::prop_dual_quaternion_conjugation_transposes_products(qq1, qq2)?
+            super::prop_dual_quaternion_conjugate_star_transposes_products(qq1, qq2)?
+        }
+
+        #[test]
+        fn prop_dual_quaternion_conjugate_bar_conjugate_bar_equals_dual_quaternion(qq in super::strategy_dual_quaternion_f64_any()) {
+            let qq: super::DualQuaternion<f64> = qq;
+            super::prop_dual_quaternion_conjugate_bar_conjugate_bar_equals_dual_quaternion(qq)?
+        }
+
+        #[test]
+        fn prop_dual_quaternion_conjugate_bar_linear(qq1 in super::strategy_dual_quaternion_f64_any(), qq2 in super::strategy_dual_quaternion_f64_any()) {
+            let qq1: super::DualQuaternion<f64> = qq1;
+            let qq2: super::DualQuaternion<f64> = qq2;
+            super::prop_dual_quaternion_conjugate_bar_linear(qq1, qq2)?
+        }
+
+        #[test]
+        fn prop_dual_quaternion_conjugate_bar_preserves_products(
+            qq1 in super::strategy_dual_quaternion_f64_any(),
+            qq2 in super::strategy_dual_quaternion_f64_any()
+        ) {
+            let qq1: super::DualQuaternion<f64> = qq1;
+            let qq2: super::DualQuaternion<f64> = qq2;
+            super::prop_dual_quaternion_conjugate_bar_preserves_products(qq1, qq2)?
+        }
+
+        #[test]
+        fn prop_dual_quaternion_conjugate_cross_conjugate_cross_equals_dual_quaternion(qq in super::strategy_dual_quaternion_f64_any()) {
+            let qq: super::DualQuaternion<f64> = qq;
+            super::prop_dual_quaternion_conjugate_cross_conjugate_cross_equals_dual_quaternion(qq)?
+        }
+
+        #[test]
+        fn prop_dual_quaternion_conjugate_cross_linear(qq1 in super::strategy_dual_quaternion_f64_any(), qq2 in super::strategy_dual_quaternion_f64_any()) {
+            let qq1: super::DualQuaternion<f64> = qq1;
+            let qq2: super::DualQuaternion<f64> = qq2;
+            super::prop_dual_quaternion_conjugate_cross_linear(qq1, qq2)?
+        }
+
+        #[test]
+        fn prop_dual_quaternion_conjugate_cross_transposes_products(
+            qq1 in super::strategy_dual_quaternion_f64_any(),
+            qq2 in super::strategy_dual_quaternion_f64_any()
+        ) {
+            let qq1: super::DualQuaternion<f64> = qq1;
+            let qq2: super::DualQuaternion<f64> = qq2;
+            super::prop_dual_quaternion_conjugate_cross_transposes_products(qq1, qq2)?
+        }
+
+        #[test]
+        fn prop_dual_quaternion_conjugate_bar_conjugate_star_equals_conjugate_cross(qq in super::strategy_dual_quaternion_f64_any()) {
+            let qq: super::DualQuaternion<f64> = qq;
+            super::prop_dual_quaternion_conjugate_bar_conjugate_star_equals_conjugate_cross(qq)?
+        }
+
+        #[test]
+        fn prop_dual_quaternion_conjugate_bar_conjugate_star_commutes(qq in super::strategy_dual_quaternion_f64_any()) {
+            let qq: super::DualQuaternion<f64> = qq;
+            super::prop_dual_quaternion_conjugate_bar_conjugate_star_commutes(qq)?
         }
     }
 }
@@ -1151,7 +1329,7 @@ mod dual_quaternion_i32_conjugation_props {
         ) {
             let qq1: super::DualQuaternion<i32> = qq1;
             let qq2: super::DualQuaternion<i32> = qq2;
-            super::prop_dual_quaternion_conjugation_transposes_products(qq1, qq2)?
+            super::prop_dual_quaternion_conjugate_star_transposes_products(qq1, qq2)?
         }
     }
 }
