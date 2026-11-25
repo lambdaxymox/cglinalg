@@ -982,8 +982,8 @@ where
     /// # };
     /// #
     /// let dual_quaternion = DualQuaternion::from_parts(
-    ///     Quaternion::new(1_f64,   f64::NAN, f64::NEG_INFINITY, 4_f64),
-    ///     Quaternion::new(0.1_f64, 0.2_f64,  0.3_f64,           0.4_f64),
+    ///     Quaternion::new(1_f64,   <f64>::NAN, <f64>::NEG_INFINITY, 4_f64),
+    ///     Quaternion::new(0.1_f64, 0.2_f64,    0.3_f64,             0.4_f64),
     /// );
     ///
     /// assert!(!dual_quaternion.is_finite());

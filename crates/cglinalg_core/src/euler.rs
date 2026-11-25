@@ -119,7 +119,7 @@ use core::fmt;
 /// );
 /// let result = Matrix3x3::from(euler);
 ///
-/// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+/// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
 /// ```
 ///
 /// # Examples (Gimbal Lock)
@@ -140,11 +140,11 @@ use core::fmt;
 /// let euler = Euler::new(roll, yaw, pitch);
 /// let matrix_z_locked = Matrix3x3::from(euler);
 ///
-/// assert_ulps_eq!(matrix_z_locked.c0r0, 0_f64, abs_diff_all <= f64::EPSILON, ulps_all <= f64::default_max_ulps());
-/// assert_ulps_eq!(matrix_z_locked.c1r0, 0_f64, abs_diff_all <= f64::EPSILON, ulps_all <= f64::default_max_ulps());
-/// assert_ulps_eq!(matrix_z_locked.c2r0, 1_f64, abs_diff_all <= f64::EPSILON, ulps_all <= f64::default_max_ulps());
-/// assert_ulps_eq!(matrix_z_locked.c2r1, 0_f64, abs_diff_all <= f64::EPSILON, ulps_all <= f64::default_max_ulps());
-/// assert_ulps_eq!(matrix_z_locked.c2r2, 0_f64, abs_diff_all <= f64::EPSILON, ulps_all <= f64::default_max_ulps());
+/// assert_ulps_eq!(matrix_z_locked.c0r0, 0_f64, abs_diff_all <= <f64>::EPSILON, ulps_all <= f64::default_max_ulps());
+/// assert_ulps_eq!(matrix_z_locked.c1r0, 0_f64, abs_diff_all <= <f64>::EPSILON, ulps_all <= f64::default_max_ulps());
+/// assert_ulps_eq!(matrix_z_locked.c2r0, 1_f64, abs_diff_all <= <f64>::EPSILON, ulps_all <= f64::default_max_ulps());
+/// assert_ulps_eq!(matrix_z_locked.c2r1, 0_f64, abs_diff_all <= <f64>::EPSILON, ulps_all <= f64::default_max_ulps());
+/// assert_ulps_eq!(matrix_z_locked.c2r2, 0_f64, abs_diff_all <= <f64>::EPSILON, ulps_all <= f64::default_max_ulps());
 ///
 /// // Attempt to roll in the gimbal locked state.
 /// let euler_roll = Euler::new(Degrees(15_f64), Degrees(0_f64), Degrees(0_f64));
@@ -152,11 +152,11 @@ use core::fmt;
 /// let matrix = matrix_roll * matrix_z_locked;
 ///
 /// // But the matrix is still gimbal locked.
-/// assert_ulps_eq!(matrix.c0r0, 0_f64, abs_diff_all <= f64::EPSILON, ulps_all <= f64::default_max_ulps());
-/// assert_ulps_eq!(matrix.c1r0, 0_f64, abs_diff_all <= f64::EPSILON, ulps_all <= f64::default_max_ulps());
-/// assert_ulps_eq!(matrix.c2r0, 1_f64, abs_diff_all <= f64::EPSILON, ulps_all <= f64::default_max_ulps());
-/// assert_ulps_eq!(matrix.c2r1, 0_f64, abs_diff_all <= f64::EPSILON, ulps_all <= f64::default_max_ulps());
-/// assert_ulps_eq!(matrix.c2r2, 0_f64, abs_diff_all <= f64::EPSILON, ulps_all <= f64::default_max_ulps());
+/// assert_ulps_eq!(matrix.c0r0, 0_f64, abs_diff_all <= <f64>::EPSILON, ulps_all <= f64::default_max_ulps());
+/// assert_ulps_eq!(matrix.c1r0, 0_f64, abs_diff_all <= <f64>::EPSILON, ulps_all <= f64::default_max_ulps());
+/// assert_ulps_eq!(matrix.c2r0, 1_f64, abs_diff_all <= <f64>::EPSILON, ulps_all <= f64::default_max_ulps());
+/// assert_ulps_eq!(matrix.c2r1, 0_f64, abs_diff_all <= <f64>::EPSILON, ulps_all <= f64::default_max_ulps());
+/// assert_ulps_eq!(matrix.c2r2, 0_f64, abs_diff_all <= <f64>::EPSILON, ulps_all <= f64::default_max_ulps());
 /// ```
 #[repr(C)]
 #[derive(Copy, Clone, Debug, PartialEq, Eq, Hash)]
@@ -340,7 +340,7 @@ where
     /// };
     /// let result = euler_angles.to_matrix();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[rustfmt::skip]
     #[inline]
@@ -475,7 +475,7 @@ where
     /// };
     /// let result = euler_angles.to_affine_matrix();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[rustfmt::skip]
     #[inline]

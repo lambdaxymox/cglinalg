@@ -102,8 +102,8 @@ fn strategy_scalar_i32_any() -> impl Strategy<Value = i32> {
 }
 
 fn strategy_point_f64_max_safe_square_root<const N: usize>() -> impl Strategy<Value = Point<f64, N>> {
-    let min_value = f64::sqrt(f64::EPSILON);
-    let max_value = f64::sqrt(f64::MAX);
+    let min_value = f64::sqrt(<f64>::EPSILON);
+    let max_value = f64::sqrt(<f64>::MAX);
 
     strategy_point_signed_from_abs_range(min_value, max_value)
 }

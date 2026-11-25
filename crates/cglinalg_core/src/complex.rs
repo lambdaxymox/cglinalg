@@ -646,7 +646,7 @@ where
     /// ```
     /// # use cglinalg_core::Complex;
     /// #
-    /// let z = Complex::new(1_f64, f64::NAN);
+    /// let z = Complex::new(1_f64, <f64>::NAN);
     ///
     /// assert!(!z.is_finite());
     /// ```
@@ -664,7 +664,7 @@ where
     /// # use cglinalg_core::Complex;
     /// #
     /// let z1 = Complex::new(1_f64, 2_f64);
-    /// let z2 = Complex::new(1_f64, f64::NAN);
+    /// let z2 = Complex::new(1_f64, <f64>::NAN);
     ///
     /// assert!(!z1.is_nan());
     /// assert!(z2.is_nan());
@@ -684,7 +684,7 @@ where
     /// # use cglinalg_core::Complex;
     /// #
     /// let z1 = Complex::new(1_f64, 2_f64);
-    /// let z2 = Complex::new(1_f64, f64::NEG_INFINITY);
+    /// let z2 = Complex::new(1_f64, <f64>::NEG_INFINITY);
     ///
     /// assert!(!z1.is_infinite());
     /// assert!(z2.is_infinite());
@@ -833,8 +833,8 @@ where
     /// let z1 = Complex::from_polar_decomposition(2_f64, Radians(angle));
     /// let z2 = Complex::from_polar_decomposition(2_f64, Radians(angle + 2_f64 * pi));
     ///
-    /// assert_relative_eq!(z1, z2, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!(z1.arg(), z2.arg(), abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(z1, z2, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(z1.arg(), z2.arg(), abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn arg(self) -> S {
@@ -855,7 +855,7 @@ where
     /// let expected = Complex::new(2_f64 / f64::sqrt(2_f64), 2_f64 / f64::sqrt(2_f64));
     /// let result = Complex::from_polar_decomposition(2_f64, Radians(pi_over_four));
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn from_polar_decomposition<A>(scale: S, angle: A) -> Self
@@ -880,7 +880,7 @@ where
     /// let expected = Complex::new(1_f64 / f64::sqrt(2_f64), 1_f64 / f64::sqrt(2_f64));
     /// let result = Complex::from_angle(Radians(pi_over_four));
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn from_angle<A>(angle: A) -> Self
@@ -930,7 +930,7 @@ where
     /// let expected = Complex::new(2.09599580151_f64, -7.08554526009_f64);
     /// let result = z.exp();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn exp(self) -> Self {
@@ -1003,7 +1003,7 @@ where
     /// let expected = Complex::new(1.440332964556895, 0.7684953440984348);
     /// let result = z.exp2();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn exp2(self) -> Self {
@@ -1027,7 +1027,7 @@ where
     /// let expected = Complex::new(0.6309297535714574_f64, 0.7149002168450318_f64);
     /// let result = z.log(base);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn log(self, base: S) -> Self {
@@ -1052,7 +1052,7 @@ where
     /// let expected = Complex::new(1_f64, 1.1330900354567984_f64);
     /// let result = z.log2();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn log2(self) -> Self {
@@ -1075,7 +1075,7 @@ where
     /// let expected = Complex::new(0.3010299956639812_f64, 0.3410940884604603_f64);
     /// let result = z.log10();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn log10(self) -> Self {
@@ -1148,11 +1148,11 @@ where
     /// let z = Complex::new(1_f64, 4_f64);
     /// let sqrt_z = z.sqrt();
     ///
-    /// assert_relative_eq!(sqrt_z * sqrt_z, z, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(sqrt_z * sqrt_z, z, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     ///
     /// let minus_sqrt_z = -sqrt_z;
     ///
-    /// assert_relative_eq!(minus_sqrt_z * minus_sqrt_z, z, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(minus_sqrt_z * minus_sqrt_z, z, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn sqrt(self) -> Self {
@@ -1178,13 +1178,13 @@ where
     /// let expected1 = Complex::new(f64::sqrt(3_f64) / 2_f64, 1_f64 / 2_f64);
     /// let result1 = z1.cbrt();
     ///
-    /// assert_relative_eq!(result1, expected1, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result1, expected1, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     ///
     /// let z2 = Complex::from_polar_decomposition(2_f64, Radians(f64::consts::FRAC_PI_4));
     /// let expected2 = Complex::new(1.216990281178_f64, 0.326091563038_f64);
     /// let result2 = z2.cbrt();
     ///
-    /// assert_relative_eq!(result2, expected2, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result2, expected2, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn cbrt(self) -> Self {
@@ -1281,7 +1281,7 @@ where
     /// let expected = Complex::from_angle(Radians(f64::consts::PI));
     /// let result = z.powu(4);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn powu(self, exponent: u32) -> Self {
@@ -1328,7 +1328,7 @@ where
     /// let expected = Complex::from_angle(Radians(-f64::consts::PI));
     /// let result = z.powi(-4);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn powi(self, exponent: i32) -> Self {
@@ -1391,7 +1391,7 @@ where
     /// let expected = Complex::from_polar_decomposition(32_f64, Radians(exponent * pi_over_four));
     /// let result = z.powf(exponent);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn powf(self, exponent: S) -> Self {
@@ -1464,7 +1464,7 @@ where
     /// let expected = Complex::new(2.032723007_f64, -3.051897799_f64);
     /// let result = z.cos();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn cos(self) -> Self {
@@ -1486,11 +1486,11 @@ where
     /// let expected = Complex::new(1.2631926773_f64, -1.8641615442_f64);
     /// let result = z.acos();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     ///
     /// let z1 = Complex::new(-2_f64, 5_f64);
     ///
-    /// assert_relative_eq!(z1.acos().cos(), z1, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(z1.acos().cos(), z1, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn acos(self) -> Self {
@@ -1553,7 +1553,7 @@ where
     /// let expected = Complex::new(3.165778513_f64, 1.959601041_f64);
     /// let result = z.sin();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn sin(self) -> Self {
@@ -1577,11 +1577,11 @@ where
     /// let expected = Complex::new(0.307603650_f64, 1.864161544_f64);
     /// let result = z.asin();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     ///
     /// let z1 = Complex::new(-2_f64, 5_f64);
     ///
-    /// assert_relative_eq!(z1.asin().sin(), z1, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(z1.asin().sin(), z1, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn asin(self) -> Self {
@@ -1605,7 +1605,7 @@ where
     /// let expected = Complex::new(0.2717525853_f64, 1.0839233273_f64);
     /// let result = z.tan();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn tan(self) -> Self {
@@ -1629,11 +1629,11 @@ where
     /// let expected = Complex::new(1.0172219679_f64, 0.4023594781_f64);
     /// let result = z.atan();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     ///
     /// let z1 = Complex::new(-2_f64, 5_f64);
     ///
-    /// assert_relative_eq!(z1.atan().tan(), z1, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(z1.atan().tan(), z1, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn atan(self) -> Self {
@@ -1657,7 +1657,7 @@ where
     /// let expected = Complex::new(0.4377136252_f64, 1.1269289521_f64);
     /// let result = z.cosh();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn cosh(self) -> Self {
@@ -1695,11 +1695,11 @@ where
     /// let expected = Complex::new(2.3309746530_f64, -1.3770031902_f64);
     /// let result = z.acosh();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     ///
     /// let z1 = Complex::new(2_f64, 3_f64);
     ///
-    /// assert_relative_eq!(z1.acosh().cosh(), z1, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(z1.acosh().cosh(), z1, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn acosh(self) -> Self {
@@ -1751,7 +1751,7 @@ where
     /// let expected = Complex::new(0.3333601389_f64, 1.4796974784_f64);
     /// let result = z.sinh();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn sinh(self) -> Self {
@@ -1785,11 +1785,11 @@ where
     /// let expected = Complex::new(2.3132209417_f64, -1.3696012470_f64);
     /// let result = z.asinh();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     ///
     /// let z1 = Complex::new(2_f64, 3_f64);
     ///
-    /// assert_relative_eq!(z1.asinh().sinh(), z1, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(z1.asinh().sinh(), z1, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn asinh(self) -> Self {
@@ -1835,7 +1835,7 @@ where
     /// let expected = Complex::new(-1.0007095360_f64, 0.0049082580_f64);
     /// let result = z.tanh();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn tanh(self) -> Self {
@@ -1874,11 +1874,11 @@ where
     /// let expected = Complex::new(-0.1175009073_f64, 1.4099210495_f64);
     /// let result = z.atanh();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     ///
     /// let z1 = Complex::new(2_f64, 3_f64);
     ///
-    /// assert_relative_eq!(z1.atanh().tanh(), z1, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(z1.atanh().tanh(), z1, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn atanh(self) -> Self {
@@ -1934,7 +1934,7 @@ where
     /// let expected = Complex::new(1_f64 / f64::sqrt(2_f64), 1_f64 / f64::sqrt(2_f64));
     /// let result = Complex::cis(phase);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn cis(phase: S) -> Self {

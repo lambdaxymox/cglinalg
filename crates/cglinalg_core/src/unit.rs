@@ -39,7 +39,7 @@ impl<T> Unit<T> {
     /// );
     /// let result = Unit::from_value(vector).into_inner();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn into_inner(self) -> T {

@@ -236,7 +236,7 @@ where
     /// let expected = Vector3::new(0_f64, 0_f64, norm / scale);
     /// let result = vector.unscale(scale);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// assert_eq!(result.norm(), norm / scale);
     /// ```
     ///
@@ -263,7 +263,7 @@ where
     /// );
     /// let result = matrix.unscale(scale);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     fn unscale(&self, scale: Self::Output) -> Self;
 
@@ -288,7 +288,7 @@ where
     /// let expected = Vector3::new(0_f64, 0_f64, norm / scale);
     /// result.unscale_mut(scale);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// assert_eq!(result.norm(), norm / scale);
     /// ```
     ///
@@ -315,7 +315,7 @@ where
     /// );
     /// result.unscale_mut(scale);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     fn unscale_mut(&mut self, scale: Self::Output);
 
@@ -445,8 +445,8 @@ where
     /// # use core::f64;
     /// #
     /// let threshold = 1e-6;
-    /// let failing_vector = Vector3::new(threshold - f64::EPSILON, 0_f64, 0_f64);
-    /// let successful_vector = Vector3::new(threshold + f64::EPSILON, 0_f64, 0_f64);
+    /// let failing_vector = Vector3::new(threshold - <f64>::EPSILON, 0_f64, 0_f64);
+    /// let successful_vector = Vector3::new(threshold + <f64>::EPSILON, 0_f64, 0_f64);
     ///
     /// assert!(failing_vector.try_normalize(threshold).is_none());
     /// assert!(successful_vector.try_normalize(threshold).is_some());
@@ -469,7 +469,7 @@ where
     /// #
     /// let threshold = 1e-6;
     ///
-    /// let mut failing_vector = Vector3::new(threshold - f64::EPSILON, 0_f64, 0_f64);
+    /// let mut failing_vector = Vector3::new(threshold - <f64>::EPSILON, 0_f64, 0_f64);
     /// let old_failing_vector = failing_vector.clone();
     /// let failing_result = failing_vector.try_normalize_mut(threshold);
     ///
@@ -477,7 +477,7 @@ where
     /// // Nothing was changed because the normalization attempt failed.
     /// assert_eq!(failing_vector, old_failing_vector);
     ///
-    /// let mut successful_vector = Vector3::new(threshold + f64::EPSILON, 0_f64, 0_f64);
+    /// let mut successful_vector = Vector3::new(threshold + <f64>::EPSILON, 0_f64, 0_f64);
     /// let old_successful_vector = successful_vector.clone();
     /// let successful_result = successful_vector.try_normalize_mut(threshold);
     ///

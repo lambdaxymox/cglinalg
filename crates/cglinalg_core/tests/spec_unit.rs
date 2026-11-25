@@ -43,8 +43,8 @@ where
 }
 
 fn strategy_vector_f64_any<const N: usize>() -> impl Strategy<Value = Vector<f64, N>> {
-    let min_value = f64::sqrt(f64::EPSILON);
-    let max_value = f64::sqrt(f64::MAX) / f64::sqrt(2_f64);
+    let min_value = f64::sqrt(<f64>::EPSILON);
+    let max_value = f64::sqrt(<f64>::MAX) / f64::sqrt(2_f64);
 
     strategy_vector_any(min_value, max_value)
 }

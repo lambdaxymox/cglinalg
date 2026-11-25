@@ -75,8 +75,8 @@ where
 }
 
 fn strategy_scalar_f64_any() -> impl Strategy<Value = f64> {
-    let min_value = f64::sqrt(f64::EPSILON);
-    let max_value = f64::sqrt(f64::MAX) / f64::sqrt(2_f64);
+    let min_value = f64::sqrt(<f64>::EPSILON);
+    let max_value = f64::sqrt(<f64>::MAX) / f64::sqrt(2_f64);
 
     strategy_scalar_signed_from_abs_range(min_value, max_value)
 }
@@ -90,8 +90,8 @@ fn strategy_scalar_i32_any() -> impl Strategy<Value = i32> {
 }
 
 fn strategy_complex_f64_any() -> impl Strategy<Value = Complex<f64>> {
-    let min_value = f64::sqrt(f64::EPSILON);
-    let max_value = f64::sqrt(f64::MAX) / f64::sqrt(2_f64);
+    let min_value = f64::sqrt(<f64>::EPSILON);
+    let max_value = f64::sqrt(<f64>::MAX) / f64::sqrt(2_f64);
 
     strategy_complex_signed_from_abs_range(min_value, max_value)
 }
@@ -105,8 +105,8 @@ fn strategy_complex_i32_any() -> impl Strategy<Value = Complex<i32>> {
 }
 
 fn strategy_complex_f64_modulus_squared() -> impl Strategy<Value = Complex<f64>> {
-    let min_scale = f64::sqrt(f64::EPSILON);
-    let max_scale = f64::sqrt(f64::MAX) / f64::sqrt(2_f64);
+    let min_scale = f64::sqrt(<f64>::EPSILON);
+    let max_scale = f64::sqrt(<f64>::MAX) / f64::sqrt(2_f64);
     let min_angle = 0_f64;
     let max_angle = f64::two_pi();
 
@@ -151,8 +151,8 @@ where
 }
 
 fn strategy_complex_f64_exp() -> impl Strategy<Value = Complex<f64>> {
-    let min_scale = f64::ln(f64::EPSILON);
-    let max_scale = f64::ln(f64::MAX) / 4_f64;
+    let min_scale = f64::ln(<f64>::EPSILON);
+    let max_scale = f64::ln(<f64>::MAX) / 4_f64;
     let min_angle = 0_f64;
     let max_angle = f64::two_pi();
 
@@ -160,8 +160,8 @@ fn strategy_complex_f64_exp() -> impl Strategy<Value = Complex<f64>> {
 }
 
 fn strategy_complex_f64_ln() -> impl Strategy<Value = Complex<f64>> {
-    let min_scale = f64::ln(f64::EPSILON);
-    let max_scale = f64::ln(f64::MAX) / 4_f64;
+    let min_scale = f64::ln(<f64>::EPSILON);
+    let max_scale = f64::ln(<f64>::MAX) / 4_f64;
     let min_angle = 0_f64;
     let max_angle = f64::two_pi();
 
@@ -169,8 +169,8 @@ fn strategy_complex_f64_ln() -> impl Strategy<Value = Complex<f64>> {
 }
 
 fn strategy_complex_f64_sqrt() -> impl Strategy<Value = Complex<f64>> {
-    let min_scale = f64::EPSILON;
-    let max_scale = f64::sqrt(f64::MAX) / f64::sqrt(2_f64);
+    let min_scale = <f64>::EPSILON;
+    let max_scale = f64::sqrt(<f64>::MAX) / f64::sqrt(2_f64);
     let min_angle = 0_f64;
     let max_angle = f64::two_pi();
 
@@ -179,16 +179,16 @@ fn strategy_complex_f64_sqrt() -> impl Strategy<Value = Complex<f64>> {
 
 fn strategy_complex_f64_sqrt_product() -> impl Strategy<Value = Complex<f64>> {
     strategy_complex_polar_from_range(
-        f64::EPSILON,
-        f64::sqrt(f64::sqrt(f64::MAX)) / f64::sqrt(2_f64),
+        <f64>::EPSILON,
+        f64::sqrt(f64::sqrt(<f64>::MAX)) / f64::sqrt(2_f64),
         0_f64,
         f64::two_pi(),
     )
 }
 
 fn strategy_complex_f64_cbrt() -> impl Strategy<Value = Complex<f64>> {
-    let min_scale = f64::EPSILON;
-    let max_scale = f64::cbrt(f64::MAX) / f64::cbrt(2_f64);
+    let min_scale = <f64>::EPSILON;
+    let max_scale = f64::cbrt(<f64>::MAX) / f64::cbrt(2_f64);
     let min_angle = 0_f64;
     let max_angle = f64::two_pi();
 
@@ -196,103 +196,103 @@ fn strategy_complex_f64_cbrt() -> impl Strategy<Value = Complex<f64>> {
 }
 
 fn strategy_imaginary_f64_cos() -> impl Strategy<Value = Complex<f64>> {
-    strategy_imaginary_from_range(f64::EPSILON, f64::ln(f64::MAX))
+    strategy_imaginary_from_range(<f64>::EPSILON, f64::ln(<f64>::MAX))
 }
 
 fn strategy_imaginary_f64_sin() -> impl Strategy<Value = Complex<f64>> {
-    strategy_imaginary_from_range(f64::EPSILON, f64::ln(f64::MAX))
+    strategy_imaginary_from_range(<f64>::EPSILON, f64::ln(<f64>::MAX))
 }
 
 fn strategy_complex_f64_tan() -> impl Strategy<Value = Complex<f64>> {
-    strategy_complex_polar_from_range(f64::EPSILON, 100_f64, 0_f64, f64::two_pi())
+    strategy_complex_polar_from_range(<f64>::EPSILON, 100_f64, 0_f64, f64::two_pi())
 }
 
 fn strategy_real_f64_tan() -> impl Strategy<Value = Complex<f64>> {
-    strategy_real_from_range(f64::EPSILON, 100_f64)
+    strategy_real_from_range(<f64>::EPSILON, 100_f64)
 }
 
 fn strategy_imaginary_f64_tan() -> impl Strategy<Value = Complex<f64>> {
-    strategy_imaginary_from_range(f64::EPSILON, 100_f64)
+    strategy_imaginary_from_range(<f64>::EPSILON, 100_f64)
 }
 
 fn strategy_complex_f64_cos_double_angle() -> impl Strategy<Value = Complex<f64>> {
-    strategy_complex_polar_from_range(f64::EPSILON, 100_f64, 0_f64, f64::two_pi())
+    strategy_complex_polar_from_range(<f64>::EPSILON, 100_f64, 0_f64, f64::two_pi())
 }
 
 fn strategy_complex_f64_sin_double_angle() -> impl Strategy<Value = Complex<f64>> {
-    strategy_complex_polar_from_range(f64::EPSILON, 100_f64, 0_f64, f64::two_pi())
+    strategy_complex_polar_from_range(<f64>::EPSILON, 100_f64, 0_f64, f64::two_pi())
 }
 
 fn strategy_complex_f64_tan_double_angle() -> impl Strategy<Value = Complex<f64>> {
-    strategy_complex_polar_from_range(f64::EPSILON, 100_f64, 0_f64, f64::two_pi())
+    strategy_complex_polar_from_range(<f64>::EPSILON, 100_f64, 0_f64, f64::two_pi())
 }
 
 fn strategy_complex_f64_cos_angle_sum() -> impl Strategy<Value = Complex<f64>> {
-    strategy_complex_polar_from_range(f64::EPSILON, 100_f64, 0_f64, f64::pi())
+    strategy_complex_polar_from_range(<f64>::EPSILON, 100_f64, 0_f64, f64::pi())
 }
 
 fn strategy_complex_f64_sin_angle_sum() -> impl Strategy<Value = Complex<f64>> {
-    strategy_complex_polar_from_range(f64::EPSILON, 100_f64, 0_f64, f64::pi())
+    strategy_complex_polar_from_range(<f64>::EPSILON, 100_f64, 0_f64, f64::pi())
 }
 
 fn strategy_complex_f64_tan_angle_sum() -> impl Strategy<Value = Complex<f64>> {
-    strategy_complex_polar_from_range(f64::EPSILON, 100_f64, 0_f64, f64::two_pi())
+    strategy_complex_polar_from_range(<f64>::EPSILON, 100_f64, 0_f64, f64::two_pi())
 }
 
 fn strategy_complex_f64_tan_angle_difference() -> impl Strategy<Value = Complex<f64>> {
-    strategy_complex_polar_from_range(f64::EPSILON, 100_f64, 0_f64, f64::two_pi())
+    strategy_complex_polar_from_range(<f64>::EPSILON, 100_f64, 0_f64, f64::two_pi())
 }
 
 fn strategy_complex_f64_cosh() -> impl Strategy<Value = Complex<f64>> {
-    strategy_complex_polar_from_range(f64::EPSILON, f64::ln(f64::MAX), 0_f64, f64::pi())
+    strategy_complex_polar_from_range(<f64>::EPSILON, f64::ln(<f64>::MAX), 0_f64, f64::pi())
 }
 
 fn strategy_complex_f64_sinh() -> impl Strategy<Value = Complex<f64>> {
-    strategy_complex_polar_from_range(f64::EPSILON, f64::ln(f64::MAX), 0_f64, f64::pi())
+    strategy_complex_polar_from_range(<f64>::EPSILON, f64::ln(<f64>::MAX), 0_f64, f64::pi())
 }
 
 fn strategy_complex_f64_tanh() -> impl Strategy<Value = Complex<f64>> {
-    strategy_complex_polar_from_range(f64::EPSILON, 100_f64, 0_f64, f64::two_pi())
+    strategy_complex_polar_from_range(<f64>::EPSILON, 100_f64, 0_f64, f64::two_pi())
 }
 
 fn strategy_complex_f64_cosh_double_angle() -> impl Strategy<Value = Complex<f64>> {
-    strategy_complex_polar_from_range(f64::EPSILON, 100_f64, 0_f64, f64::two_pi())
+    strategy_complex_polar_from_range(<f64>::EPSILON, 100_f64, 0_f64, f64::two_pi())
 }
 
 fn strategy_complex_f64_sinh_double_angle() -> impl Strategy<Value = Complex<f64>> {
-    strategy_complex_polar_from_range(f64::EPSILON, 100_f64, 0_f64, f64::two_pi())
+    strategy_complex_polar_from_range(<f64>::EPSILON, 100_f64, 0_f64, f64::two_pi())
 }
 
 fn strategy_complex_f64_tanh_double_angle() -> impl Strategy<Value = Complex<f64>> {
-    strategy_complex_polar_from_range(f64::EPSILON, 100_f64, 0_f64, f64::two_pi())
+    strategy_complex_polar_from_range(<f64>::EPSILON, 100_f64, 0_f64, f64::two_pi())
 }
 
 fn strategy_complex_f64_cosh_angle_sum() -> impl Strategy<Value = Complex<f64>> {
-    strategy_complex_polar_from_range(f64::EPSILON, 100_f64, 0_f64, f64::frac_pi_2())
+    strategy_complex_polar_from_range(<f64>::EPSILON, 100_f64, 0_f64, f64::frac_pi_2())
 }
 
 fn strategy_complex_f64_sinh_angle_sum() -> impl Strategy<Value = Complex<f64>> {
-    strategy_complex_polar_from_range(f64::EPSILON, 100_f64, 0_f64, f64::frac_pi_2())
+    strategy_complex_polar_from_range(<f64>::EPSILON, 100_f64, 0_f64, f64::frac_pi_2())
 }
 
 fn strategy_complex_f64_tanh_angle_sum() -> impl Strategy<Value = Complex<f64>> {
-    strategy_complex_polar_from_range(f64::EPSILON, 100_f64, 0_f64, f64::pi())
+    strategy_complex_polar_from_range(<f64>::EPSILON, 100_f64, 0_f64, f64::pi())
 }
 
 fn strategy_complex_f64_tanh_angle_difference() -> impl Strategy<Value = Complex<f64>> {
-    strategy_complex_polar_from_range(f64::EPSILON, 100_f64, 0_f64, f64::two_pi())
+    strategy_complex_polar_from_range(<f64>::EPSILON, 100_f64, 0_f64, f64::two_pi())
 }
 
 fn strategy_complex_f64_acosh() -> impl Strategy<Value = Complex<f64>> {
-    strategy_complex_polar_from_range(f64::EPSILON, f64::ln(f64::MAX), 0_f64, f64::frac_pi_2())
+    strategy_complex_polar_from_range(<f64>::EPSILON, f64::ln(<f64>::MAX), 0_f64, f64::frac_pi_2())
 }
 
 fn strategy_complex_f64_asinh() -> impl Strategy<Value = Complex<f64>> {
-    strategy_complex_polar_from_range(f64::EPSILON, f64::ln(f64::MAX), 0_f64, f64::frac_pi_2())
+    strategy_complex_polar_from_range(<f64>::EPSILON, f64::ln(<f64>::MAX), 0_f64, f64::frac_pi_2())
 }
 
 fn strategy_complex_f64_atanh() -> impl Strategy<Value = Complex<f64>> {
-    strategy_complex_polar_from_range(f64::EPSILON, 100_f64, 0_f64, f64::frac_pi_2())
+    strategy_complex_polar_from_range(<f64>::EPSILON, 100_f64, 0_f64, f64::frac_pi_2())
 }
 
 /// A scalar `0` times a complex number should be a zero complex number.

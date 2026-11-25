@@ -93,7 +93,7 @@ where
     /// let expected = Vector3::new(-13_f64 / 3_f64, 23_f64 / 3_f64, -7_f64 / 3_f64);
     /// let result = reflection.apply_vector(&vector);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn from_normal_bias(normal: &Unit<Vector<S, N>>, bias: &Point<S, N>) -> Self {
@@ -303,7 +303,7 @@ where
     /// let expected = Vector2::new(7_f64 / 5_f64, 1_f64 / 5_f64);
     /// let result = reflection.apply_vector(&vector);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// # Examples (Three Dimensions)
@@ -428,7 +428,7 @@ where
     /// let expected = Point2::new(3_f64 / 5_f64, 9_f64 / 5_f64);
     /// let result = reflection.apply_point(&point);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// # Examples (Three Dimensions)
@@ -483,7 +483,7 @@ where
     /// let expected = Vector2::new(7_f64 / 5_f64, 1_f64 / 5_f64);
     /// let result = reflection.inverse_apply_vector(&vector);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// # Examples (Three Dimensions)
@@ -534,7 +534,7 @@ where
     /// let expected = Point2::new(3_f64 / 5_f64, 9_f64 / 5_f64);
     /// let result = reflection.inverse_apply_point(&point);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// # Examples (Three Dimensions)
@@ -775,7 +775,7 @@ where
     /// );
     /// let result = reflection.to_affine_matrix();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn to_affine_matrix(&self) -> Matrix3x3<S> {
@@ -813,7 +813,7 @@ where
     /// ));
     /// let result = reflection.to_transform();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn to_transform(&self) -> Transform2<S> {
@@ -872,7 +872,7 @@ where
     /// );
     /// let result = reflection.to_affine_matrix();
     ///
-    /// assert_relative_eq!(result, &expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, &expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn to_affine_matrix(&self) -> Matrix4x4<S> {
@@ -911,7 +911,7 @@ where
     /// ));
     /// let result = reflection.to_transform();
     ///
-    /// assert_relative_eq!(result, &expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, &expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn to_transform(&self) -> Transform3<S> {

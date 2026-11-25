@@ -344,7 +344,7 @@ where
     /// let expected = 1_f64;
     /// let result = vector.norm_squared();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn norm_squared(&self) -> S {
@@ -386,7 +386,7 @@ where
     /// let expected = 1_f64;
     /// let result = vector.magnitude_squared();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn magnitude_squared(&self) -> S {
@@ -425,7 +425,7 @@ where
     ///     vector.apply_norm(&lp_norm),
     ///     3.07738488539406275,
     ///     abs_diff_all <= 1e-10,
-    ///     relative_all <= f64::EPSILON,
+    ///     relative_all <= <f64>::EPSILON,
     /// );
     /// ```
     #[inline]
@@ -462,7 +462,7 @@ where
     ///     vector1.apply_metric_distance(&vector2, &lp_norm),
     ///     6.18390068614692783,
     ///     abs_diff_all <= 1e-10,
-    ///     relative_all <= f64::EPSILON,
+    ///     relative_all <= <f64>::EPSILON,
     /// );
     /// ```
     #[inline]
@@ -569,7 +569,7 @@ where
     /// let expected = 1_f64;
     /// let result = vector.norm();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn norm(&self) -> S {
@@ -611,7 +611,7 @@ where
     /// let expected = 1_f64;
     /// let result = vector.magnitude();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn magnitude(&self) -> S {
@@ -633,7 +633,7 @@ where
     /// let expected = 1_f64;
     /// let result = vector.l2_norm();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn l2_norm(&self) -> S {
@@ -654,7 +654,7 @@ where
     /// let expected = 1_f64 / f64::powf(3_f64, 3_f64 / 10_f64);
     /// let result = vector.lp_norm(5);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn lp_norm(&self, p: u32) -> S {
@@ -807,7 +807,7 @@ where
     /// ```
     /// # use cglinalg_core::Vector4;
     /// #
-    /// let w = Vector4::new(1_f64, f64::NAN, f64::NEG_INFINITY, 4_f64);
+    /// let w = Vector4::new(1_f64, <f64>::NAN, <f64>::NEG_INFINITY, 4_f64);
     ///
     /// assert!(!w.is_finite());
     /// ```
@@ -888,8 +888,8 @@ where
     /// let expected = Vector2::new(7_f64 / 5_f64, 1_f64 / 5_f64);
     /// let result = vector.reflect(&normal);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!(result.norm(), expected.norm(), abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result.norm(), expected.norm(), abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn reflect(&self, normal: &Self) -> Self {

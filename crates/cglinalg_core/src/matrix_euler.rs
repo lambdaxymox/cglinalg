@@ -54,7 +54,7 @@ where
     /// };
     /// let result = Matrix3x3::from_euler_angles(&euler_angles);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[rustfmt::skip]
     #[inline]
@@ -125,7 +125,7 @@ where
     /// };
     /// let result = euler_angles.to_affine_matrix();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[rustfmt::skip]
     #[inline]

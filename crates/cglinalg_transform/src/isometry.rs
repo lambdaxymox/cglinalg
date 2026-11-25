@@ -185,7 +185,7 @@ where
     /// let expected = Point2::new(0_f64, 1_f64);
     /// let result = rotation.apply_point(&point);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// # Examples (Three Dimensions)
@@ -206,7 +206,7 @@ where
     /// let expected = Point3::new(0_f64, 1_f64, 0_f64);
     /// let result = rotation.apply_point(&point);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn from_rotation(rotation: &Rotation<S, N>) -> Self {
@@ -335,7 +335,7 @@ where
     /// let expected = point;
     /// let result = isometry_inv * (isometry * point);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// # Examples (Three Dimensions)
@@ -359,7 +359,7 @@ where
     /// let expected = point;
     /// let result = isometry_inv * (isometry * point);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn inverse(&self) -> Self {
@@ -450,7 +450,7 @@ where
     /// let expected = Point2::new(1_f64, 4_f64);
     /// let result = isometry.apply_point(&point);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// # Examples (Three Dimensions)
@@ -474,7 +474,7 @@ where
     /// let expected = Point3::new(1_f64, 4_f64, f64::sqrt(2_f64) + 3_f64);
     /// let result = isometry.apply_point(&point);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn apply_point(&self, point: &Point<S, N>) -> Point<S, N> {
@@ -503,7 +503,7 @@ where
     /// let expected = Vector2::new(0_f64, 2_f64);
     /// let result = isometry.apply_vector(&vector);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// # Examples (Three Dimensions)
@@ -526,7 +526,7 @@ where
     /// let expected = Vector3::new(0_f64, 2_f64, f64::sqrt(2_f64));
     /// let result = isometry.apply_vector(&vector);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn apply_vector(&self, vector: &Vector<S, N>) -> Vector<S, N> {
@@ -558,7 +558,7 @@ where
     /// let expected = point;
     /// let result = isometry.inverse_apply_point(&transformed_point);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// # Examples (Three Dimensions)
@@ -583,7 +583,7 @@ where
     /// let transformed_point = isometry.apply_point(&point);
     /// let result = isometry.inverse_apply_point(&transformed_point);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn inverse_apply_point(&self, point: &Point<S, N>) -> Point<S, N> {
@@ -611,7 +611,7 @@ where
     /// let expected = vector;
     /// let result = isometry.inverse_apply_vector(&transformed_vector);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// # Examples (Three Dimensions)
@@ -635,7 +635,7 @@ where
     /// let transformed_vector = isometry.apply_vector(&vector);
     /// let result = isometry.inverse_apply_vector(&transformed_vector);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn inverse_apply_vector(&self, vector: &Vector<S, N>) -> Vector<S, N> {
@@ -716,7 +716,7 @@ where
     /// );
     /// let result = isometry.to_affine_matrix();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// # Examples (Three Dimensions)
@@ -743,7 +743,7 @@ where
     /// );
     /// let result = isometry.to_affine_matrix();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn to_affine_matrix(&self) -> Matrix<S, NPLUS1, NPLUS1> {
@@ -784,7 +784,7 @@ where
     /// ));
     /// let result = isometry.to_transform();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// # Examples (Three Dimensions)
@@ -813,7 +813,7 @@ where
     /// ));
     /// let result = isometry.to_transform();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn to_transform(&self) -> Transform<S, N, NPLUS1> {
@@ -1085,7 +1085,7 @@ where
     /// let expected = Point2::new(0_f64, 4_f64);
     /// let result = isometry.apply_point(&point);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn from_angle<A>(angle: A) -> Self
@@ -1347,7 +1347,7 @@ where
     /// let expected = 3_f64 * Vector3::new(1_f64 / 2_f64, -f64::sqrt(3_f64) / 2_f64, 0_f64);
     /// let result = isometry.apply_vector(&vector);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn rotation_between(v1: &Vector3<S>, v2: &Vector3<S>) -> Option<Self> {
@@ -1381,7 +1381,7 @@ where
     /// let expected = 3_f64 * Vector3::new(1_f64 / 2_f64, -f64::sqrt(3_f64) / 2_f64, 0_f64);
     /// let result = isometry.apply_vector(&vector);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn rotation_between_axis(v1: &Unit<Vector3<S>>, v2: &Unit<Vector3<S>>) -> Option<Self> {
@@ -1424,13 +1424,13 @@ where
     ///     isometry.apply_point(&eye),
     ///     origin,
     ///     abs_diff_all <= 1e-10,
-    ///     relative_all <= f64::EPSILON,
+    ///     relative_all <= <f64>::EPSILON,
     /// );
     /// assert_relative_eq!(
     ///     isometry.apply_vector(&direction).normalize(),
     ///     unit_z,
     ///     abs_diff_all <= 1e-10,
-    ///     relative_all <= f64::EPSILON,
+    ///     relative_all <= <f64>::EPSILON,
     /// );
     /// ```
     #[inline]
@@ -1475,13 +1475,13 @@ where
     ///     isometry.apply_point(&eye),
     ///     origin,
     ///     abs_diff_all <= 1e-10,
-    ///     relative_all <= f64::EPSILON,
+    ///     relative_all <= <f64>::EPSILON,
     /// );
     /// assert_relative_eq!(
     ///     isometry.apply_vector(&direction).normalize(),
     ///     minus_unit_z,
     ///     abs_diff_all <= 1e-10,
-    ///     relative_all <= f64::EPSILON,
+    ///     relative_all <= <f64>::EPSILON,
     /// );
     /// ```
     #[inline]
@@ -1526,13 +1526,13 @@ where
     ///     isometry.apply_vector(&direction).normalize(),
     ///     unit_z,
     ///     abs_diff_all <= 1e-10,
-    ///     relative_all <= f64::EPSILON,
+    ///     relative_all <= <f64>::EPSILON,
     /// );
     /// assert_relative_eq!(
     ///     isometry.apply_point(&eye),
     ///     origin,
     ///     abs_diff_all <= 1e-10,
-    ///     relative_all <= f64::EPSILON,
+    ///     relative_all <= <f64>::EPSILON,
     /// );
     /// ```
     #[inline]
@@ -1577,13 +1577,13 @@ where
     ///     isometry.apply_vector(&direction).normalize(),
     ///     minus_unit_z,
     ///     abs_diff_all <= 1e-10,
-    ///     relative_all <= f64::EPSILON,
+    ///     relative_all <= <f64>::EPSILON,
     /// );
     /// assert_relative_eq!(
     ///     isometry.apply_point(&eye),
     ///     origin,
     ///     abs_diff_all <= 1e-10,
-    ///     relative_all <= f64::EPSILON,
+    ///     relative_all <= <f64>::EPSILON,
     /// );
     /// ```
     #[inline]
@@ -1629,7 +1629,7 @@ where
     ///     isometry.apply_vector(&unit_z).normalize(),
     ///     direction.normalize(),
     ///     abs_diff_all <= 1e-10,
-    ///     relative_all <= f64::EPSILON,
+    ///     relative_all <= <f64>::EPSILON,
     /// );
     /// ```
     #[inline]
@@ -1674,7 +1674,7 @@ where
     ///     isometry.apply_vector(&minus_unit_z),
     ///     direction.normalize(),
     ///     abs_diff_all <= 1e-10,
-    ///     relative_all <= f64::EPSILON,
+    ///     relative_all <= <f64>::EPSILON,
     /// );
     /// ```
     #[inline]
@@ -1719,7 +1719,7 @@ where
     ///     isometry.apply_vector(&unit_z),
     ///     direction.normalize(),
     ///     abs_diff_all <= 1e-10,
-    ///     relative_all <= f64::EPSILON,
+    ///     relative_all <= <f64>::EPSILON,
     /// );
     /// ```
     #[inline]
@@ -1764,7 +1764,7 @@ where
     ///     isometry.apply_vector(&minus_unit_z),
     ///     direction.normalize(),
     ///     abs_diff_all <= 1e-10,
-    ///     relative_all <= f64::EPSILON,
+    ///     relative_all <= <f64>::EPSILON,
     /// );
     /// ```
     #[inline]

@@ -95,8 +95,8 @@ where
 }
 
 fn strategy_scalar_f64_any() -> impl Strategy<Value = f64> {
-    let min_value = f64::sqrt(f64::EPSILON) / 2_f64;
-    let max_value = f64::sqrt(f64::MAX) / 2_f64;
+    let min_value = f64::sqrt(<f64>::EPSILON) / 2_f64;
+    let max_value = f64::sqrt(<f64>::MAX) / 2_f64;
 
     strategy_scalar_signed_from_abs_range(min_value, max_value)
 }
@@ -110,8 +110,8 @@ fn strategy_scalar_i32_any() -> impl Strategy<Value = i32> {
 }
 
 fn strategy_quaternion_f64_any() -> impl Strategy<Value = Quaternion<f64>> {
-    let min_value = f64::sqrt(f64::EPSILON) / 2_f64;
-    let max_value = f64::sqrt(f64::MAX) / 2_f64;
+    let min_value = f64::sqrt(<f64>::EPSILON) / 2_f64;
+    let max_value = f64::sqrt(<f64>::MAX) / 2_f64;
 
     strategy_quaternion_signed_from_abs_range(min_value, max_value)
 }
@@ -174,15 +174,15 @@ fn strategy_dual_quaternion_f64_dual() -> impl Strategy<Value = DualQuaternion<f
 }
 
 fn strategy_scalar_f64_any_small() -> impl Strategy<Value = f64> {
-    let min_value = f64::sqrt(f64::EPSILON) / 2_f64;
-    let max_value = f64::powi(2_f64,  16_i32); // f64::sqrt(f64::MAX) / 2_f64;
+    let min_value = f64::sqrt(<f64>::EPSILON) / 2_f64;
+    let max_value = f64::powi(2_f64,  16_i32); // f64::sqrt(<f64>::MAX) / 2_f64;
 
     strategy_scalar_signed_from_abs_range(min_value, max_value)
 }
 
 fn strategy_quaternion_f64_any_small() -> impl Strategy<Value = Quaternion<f64>> {
-    let min_value = f64::sqrt(f64::EPSILON) / 2_f64;
-    let max_value = f64::powi(2_f64,  16_i32); // f64::sqrt(f64::MAX) / 2_f64;
+    let min_value = f64::sqrt(<f64>::EPSILON) / 2_f64;
+    let max_value = f64::powi(2_f64,  16_i32); // f64::sqrt(<f64>::MAX) / 2_f64;
 
     strategy_quaternion_signed_from_abs_range(min_value, max_value)
 }

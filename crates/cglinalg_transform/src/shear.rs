@@ -276,7 +276,7 @@ where
     /// ];
     /// let result = vertices.map(|v| shear.apply_vector(&v));
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// # Examples (Three Dimensions)
@@ -316,7 +316,7 @@ where
     /// ];
     /// let result = vertices.map(|v| shear.apply_vector(&v));
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn apply_vector(&self, vector: &Vector<S, N>) -> Vector<S, N> {
@@ -357,7 +357,7 @@ where
     /// ];
     /// let result = vertices.map(|p| shear.apply_point(&p));
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// # Examples (Three Dimensions)
@@ -398,7 +398,7 @@ where
     /// ];
     /// let result = vertices.map(|p| shear.apply_point(&p));
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn apply_point(&self, point: &Point<S, N>) -> Point<S, N> {
@@ -549,19 +549,19 @@ where
     /// let shear_inv = shear.inverse();
     /// let point = Point2::new(1_f64, 2_f64);
     ///
-    /// assert_relative_eq!((shear * shear_inv) * point, point, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!((shear_inv * shear) * point, point, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!((shear * shear_inv) * point, point, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!((shear_inv * shear) * point, point, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     ///
     /// let other_shear_inv1 = Shear2::from_affine_shear(shear_factor, &origin, &(-direction), &normal);
     /// let other_shear_inv2 = Shear2::from_affine_shear(shear_factor, &origin, &direction, &(-normal));
     /// let other_shear_inv3 = Shear2::from_affine_shear(-shear_factor, &origin, &(-direction), &(-normal));
     ///
-    /// assert_relative_eq!((shear * other_shear_inv1) * point, point, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!((other_shear_inv1 * shear) * point, point, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!((shear * other_shear_inv2) * point, point, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!((other_shear_inv2 * shear) * point, point, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!((shear * other_shear_inv3) * point, point, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!((other_shear_inv3 * shear) * point, point, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!((shear * other_shear_inv1) * point, point, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!((other_shear_inv1 * shear) * point, point, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!((shear * other_shear_inv2) * point, point, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!((other_shear_inv2 * shear) * point, point, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!((shear * other_shear_inv3) * point, point, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!((other_shear_inv3 * shear) * point, point, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     ///
     /// // The inverse of the shearing transformation is not unique.
     /// assert_ne!(other_shear_inv1, shear_inv);
@@ -593,19 +593,19 @@ where
     /// let shear_inv = shear.inverse();
     /// let point = Point3::new(1_f64, 2_f64, 3_f64);
     ///
-    /// assert_relative_eq!((shear * shear_inv) * point, point, abs_diff_all <= f64::EPSILON, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!((shear_inv * shear) * point, point, abs_diff_all <= f64::EPSILON, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!((shear * shear_inv) * point, point, abs_diff_all <= <f64>::EPSILON, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!((shear_inv * shear) * point, point, abs_diff_all <= <f64>::EPSILON, relative_all <= <f64>::EPSILON);
     ///
     /// let other_shear_inv1 = Shear3::from_affine_shear(shear_factor, &origin, &(-direction), &normal);
     /// let other_shear_inv2 = Shear3::from_affine_shear(shear_factor, &origin, &direction, &(-normal));
     /// let other_shear_inv3 = Shear3::from_affine_shear(-shear_factor, &origin, &(-direction), &(-normal));
     ///
-    /// assert_relative_eq!((shear * other_shear_inv1) * point, point, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!((other_shear_inv1 * shear) * point, point, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!((shear * other_shear_inv2) * point, point, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!((other_shear_inv2 * shear) * point, point, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!((shear * other_shear_inv3) * point, point, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!((other_shear_inv3 * shear) * point, point, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!((shear * other_shear_inv1) * point, point, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!((other_shear_inv1 * shear) * point, point, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!((shear * other_shear_inv2) * point, point, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!((other_shear_inv2 * shear) * point, point, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!((shear * other_shear_inv3) * point, point, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!((other_shear_inv3 * shear) * point, point, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     ///
     /// // The inverse of the shearing transformation is not unique.
     /// assert_ne!(other_shear_inv1, shear_inv);
@@ -655,7 +655,7 @@ where
     /// ];
     /// let result = vertices.map(|v| shear.inverse_apply_vector(&v));
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// # Examples (Three Dimensions)
@@ -695,7 +695,7 @@ where
     /// ];
     /// let result = vertices.map(|v| shear.inverse_apply_vector(&v));
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn inverse_apply_vector(&self, vector: &Vector<S, N>) -> Vector<S, N> {
@@ -739,7 +739,7 @@ where
     /// ];
     /// let result = vertices.map(|p| shear.inverse_apply_point(&p));
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// # Examples (Three Dimensions)
@@ -780,7 +780,7 @@ where
     /// ];
     /// let result = vertices.map(|p| shear.inverse_apply_point(&p));
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn inverse_apply_point(&self, point: &Point<S, N>) -> Point<S, N> {
@@ -854,7 +854,7 @@ where
     /// ];
     /// let result = vertices.map(|p| shear * p);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     ///
     /// let vertices_in_line = [
     ///     Point2::new( 1_f64 / f64::sqrt(5_f64),  1_f64 / (2_f64 * f64::sqrt(5_f64))),
@@ -866,7 +866,7 @@ where
     /// let expected_in_line = vertices_in_line;
     /// let result_in_line = vertices_in_line.map(|p| shear * p);
     ///
-    /// assert_relative_eq!(result_in_line, expected_in_line, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result_in_line, expected_in_line, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// # Examples (Three Dimensions)
@@ -976,7 +976,7 @@ where
     /// ];
     /// let result = vertices.map(|p| shear * p);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     ///
     /// let vertices_in_line = [
     ///     Point2::new( 1_f64, 0_f64),
@@ -986,7 +986,7 @@ where
     /// let expected_in_line = vertices_in_line;
     /// let result_in_line = vertices_in_line.map(|p| shear * p);
     ///
-    /// assert_relative_eq!(result_in_line, expected_in_line, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result_in_line, expected_in_line, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// Shearing along the line `y == (1 / 2) * x + 1` using the origin `(2, 2)`.
@@ -1036,7 +1036,7 @@ where
     /// ];
     /// let result = vertices.map(|p| shear * p);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     ///
     /// let vertices_in_plane = [
     ///     Point2::new( 1_f64 / f64::sqrt(5_f64),  1_f64 / (2_f64 * f64::sqrt(5_f64)) + 1_f64),
@@ -1048,7 +1048,7 @@ where
     /// let expected_in_plane = vertices_in_plane;
     /// let result_in_plane = vertices_in_plane.map(|p| shear * p);
     ///
-    /// assert_relative_eq!(result_in_plane, expected_in_plane, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result_in_plane, expected_in_plane, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// # Examples (Three Dimensions)
@@ -1094,7 +1094,7 @@ where
     /// ];
     /// let result = vertices.map(|p| shear * p);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     ///
     /// let vertices_in_plane = [
     ///     Point3::new( 1_f64,  1_f64, 0_f64),
@@ -1106,7 +1106,7 @@ where
     /// let expected_in_plane = vertices_in_plane;
     /// let result_in_plane = vertices_in_plane.map(|p| shear * p);
     ///
-    /// assert_relative_eq!(result_in_plane, expected_in_plane, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result_in_plane, expected_in_plane, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn from_affine_shear(shear_factor: S, origin: &Point<S, N>, direction: &Unit<Vector<S, N>>, normal: &Unit<Vector<S, N>>) -> Self {
@@ -1364,14 +1364,14 @@ where
     /// assert_relative_eq!(
     ///     result.trace(),
     ///     3_f64,
-    ///     abs_diff_all <= f64::EPSILON,
-    ///     relative_all <= f64::EPSILON,
+    ///     abs_diff_all <= <f64>::EPSILON,
+    ///     relative_all <= <f64>::EPSILON,
     /// );
     /// assert_relative_eq!(
     ///     result.determinant(),
     ///     1_f64,
-    ///     abs_diff_all <= f64::EPSILON,
-    ///     relative_all <= f64::EPSILON,
+    ///     abs_diff_all <= <f64>::EPSILON,
+    ///     relative_all <= <f64>::EPSILON,
     /// );
     /// ```
     #[inline]
@@ -1885,8 +1885,8 @@ where
     ///
     /// assert_eq!(result, expected);
     ///
-    /// assert_relative_eq!(result.trace(), 4_f64, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!(result.determinant(), 1_f64, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result.trace(), 4_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result.determinant(), 1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn to_affine_matrix(&self) -> Matrix4x4<S> {

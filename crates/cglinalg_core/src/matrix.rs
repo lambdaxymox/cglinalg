@@ -1102,7 +1102,7 @@ where
     /// );
     /// let result = matrix0.lerp(&matrix1, amount);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn lerp(&self, other: &Self, amount: S) -> Self {
@@ -1137,10 +1137,10 @@ where
     /// # use cglinalg_core::Matrix4x4;
     /// #
     /// let matrix = Matrix4x4::new(
-    ///     1_f64,             2_f64,             3_f64,             4_f64,
-    ///     f64::NAN,          f64::NAN,          f64::NAN,          f64::NAN,
-    ///     f64::INFINITY,     f64::INFINITY,     f64::INFINITY,     f64::INFINITY,
-    ///     f64::NEG_INFINITY, f64::NEG_INFINITY, f64::NEG_INFINITY, f64::NEG_INFINITY,
+    ///     1_f64,               2_f64,               3_f64,               4_f64,
+    ///     <f64>::NAN,          <f64>::NAN,          <f64>::NAN,          <f64>::NAN,
+    ///     <f64>::INFINITY,     <f64>::INFINITY,     <f64>::INFINITY,     <f64>::INFINITY,
+    ///     <f64>::NEG_INFINITY, <f64>::NEG_INFINITY, <f64>::NEG_INFINITY, <f64>::NEG_INFINITY,
     /// );
     ///
     /// assert!(!matrix.is_finite());
@@ -1613,7 +1613,7 @@ where
     /// let result = matrix.apply_norm(&frobenius_norm);
     /// let expected = 19.209372712298546_f64;
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn apply_norm(&self, norm: &impl Norm<Matrix<S, R, C>, Output = S>) -> S {
@@ -1654,7 +1654,7 @@ where
     /// let result = matrix1.apply_metric_distance(&matrix2, &frobenius_norm);
     /// let expected = 19.05255888325765_f64;
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn apply_metric_distance(&self, other: &Self, norm: &impl Norm<Matrix<S, R, C>, Output = S>) -> S {
@@ -1834,7 +1834,7 @@ where
     /// let expected = 22.715633383201094;
     /// let result = matrix.norm();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn norm(&self) -> S {
@@ -1858,7 +1858,7 @@ where
     /// let expected = 22.715633383201094;
     /// let result = matrix.magnitude();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn magnitude(&self) -> S {
@@ -1887,7 +1887,7 @@ where
     /// let expected = 16.124515496597099;
     /// let result = matrix1.metric_distance(&matrix2);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn metric_distance(&self, other: &Self) -> S {
@@ -2681,7 +2681,7 @@ where
     /// let expected = Matrix1x1::new(1_f64 / 5_f64);
     /// let result = matrix.try_inverse().unwrap();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn try_inverse(&self) -> Option<Self> {
@@ -2757,7 +2757,7 @@ where
     /// let expected = Matrix1x1::new(1_f64 / 5_f64);
     /// let result = matrix.inverse();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn inverse(&self) -> Self {
@@ -3067,7 +3067,7 @@ where
     /// ];
     /// let result = vertices.map(|v| matrix * v);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     ///
     /// let vertices_in_line = [
     ///     Vector2::new( 1_f64 / f64::sqrt(5_f64),  1_f64 / (2_f64 * f64::sqrt(5_f64))),
@@ -3079,7 +3079,7 @@ where
     /// let expected_in_line = vertices_in_line;
     /// let result_in_line = vertices_in_line.map(|v| matrix * v);
     ///
-    /// assert_relative_eq!(result_in_line, expected_in_line, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result_in_line, expected_in_line, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[rustfmt::skip]
     #[inline]
@@ -3211,7 +3211,7 @@ where
     /// let expected = unit_y;
     /// let result = matrix * unit_x;
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[rustfmt::skip]
     #[inline]
@@ -3246,7 +3246,7 @@ where
     /// let expected = -Vector2::unit_x();
     /// let result = matrix * vector;
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// The matrix returned by `rotation_between` should make `v1` and `v2` collinear.
@@ -3264,7 +3264,7 @@ where
     /// let result = matrix * v1;
     /// let expected = v2;
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn rotation_between(v1: &Vector2<S>, v2: &Vector2<S>) -> Self {
@@ -3297,7 +3297,7 @@ where
     /// let expected = -Vector2::unit_x();
     /// let result = matrix * vector;
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// The matrix returned by `rotation_between` should make `v1` and `v2` collinear.
@@ -3318,7 +3318,7 @@ where
     /// let result = matrix * v1;
     /// let expected = v2;
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn rotation_between_axis(v1: &Unit<Vector2<S>>, v2: &Unit<Vector2<S>>) -> Self {
@@ -3355,7 +3355,7 @@ where
     /// );
     /// let result = matrix.try_inverse().unwrap();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[rustfmt::skip]
     #[inline]
@@ -3446,7 +3446,7 @@ where
     /// );
     /// let result = matrix.inverse();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn inverse(&self) -> Self {
@@ -4377,7 +4377,7 @@ where
     /// ];
     /// let result = vertices.map(|v| matrix * v);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     ///
     /// let vertices_in_line = [
     ///     Vector3::new( 1_f64, 0_f64, 1_f64),
@@ -4387,7 +4387,7 @@ where
     /// let expected_in_line = vertices_in_line;
     /// let result_in_line = vertices_in_line.map(|v| matrix * v);
     ///
-    /// assert_relative_eq!(result_in_line, expected_in_line, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result_in_line, expected_in_line, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// Shearing along the line `y == (1 / 2) * x + 1` using the origin `(2, 2)`.
@@ -4442,7 +4442,7 @@ where
     /// ];
     /// let result = vertices.map(|v| matrix * v);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     ///
     /// let vertices_in_plane = [
     ///     Vector3::new( 1_f64 / f64::sqrt(5_f64),  1_f64 / (2_f64 * f64::sqrt(5_f64)) + 1_f64, 1_f64),
@@ -4454,7 +4454,7 @@ where
     /// let expected_in_plane = vertices_in_plane;
     /// let result_in_plane = vertices_in_plane.map(|v| matrix * v);
     ///
-    /// assert_relative_eq!(result_in_plane, expected_in_plane, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result_in_plane, expected_in_plane, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[rustfmt::skip]
     #[inline]
@@ -4643,7 +4643,7 @@ where
     /// let expected = Vector3::new(-1_f64, 4_f64, 1_f64);
     /// let result = matrix * vector;
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[rustfmt::skip]
     #[inline]
@@ -4822,7 +4822,7 @@ where
     /// let expected = Vector3::unit_y();
     /// let result = matrix * unit_x;
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[rustfmt::skip]
     #[inline]
@@ -4864,7 +4864,7 @@ where
     /// let expected = Vector3::new(0_f64, -1_f64, 1_f64);
     /// let result = matrix * vector;
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[rustfmt::skip]
     #[inline]
@@ -4904,7 +4904,7 @@ where
     /// let expected = Vector3::new(1_f64, 0_f64, -1_f64);
     /// let result = matrix * vector;
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[rustfmt::skip]
     #[inline]
@@ -4944,7 +4944,7 @@ where
     /// let expected = Vector3::new(-1_f64, 1_f64, 0_f64);
     /// let result = matrix * vector;
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[rustfmt::skip]
     #[inline]
@@ -4985,7 +4985,7 @@ where
     /// let expected = Vector3::unit_y();
     /// let result = matrix * unit_x;
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[rustfmt::skip]
     #[inline]
@@ -5042,12 +5042,12 @@ where
     /// let result = Matrix3x3::look_to_lh(&direction, &up);
     /// let unit_z = Vector3::unit_z();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// assert_relative_eq!(
     ///     result * direction.normalize(),
     ///     unit_z,
     ///     abs_diff_all <= 1e-10,
-    ///     relative_all <= f64::EPSILON,
+    ///     relative_all <= <f64>::EPSILON,
     /// );
     /// ```
     #[rustfmt::skip]
@@ -5094,12 +5094,12 @@ where
     /// let result = Matrix3x3::look_to_rh(&direction, &up);
     /// let minus_unit_z = -Vector3::unit_z();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// assert_relative_eq!(
     ///     result * direction.normalize(),
     ///     minus_unit_z,
     ///     abs_diff_all <= 1e-10,
-    ///     relative_all <= f64::EPSILON,
+    ///     relative_all <= <f64>::EPSILON,
     /// );
     /// ```
     #[rustfmt::skip]
@@ -5149,12 +5149,12 @@ where
     /// let direction = (target - eye).normalize();
     /// let unit_z = Vector3::unit_z();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// assert_relative_eq!(
     ///     result * direction,
     ///     unit_z,
     ///     abs_diff_all <= 1e-10,
-    ///     relative_all <= f64::EPSILON,
+    ///     relative_all <= <f64>::EPSILON,
     /// );
     /// ```
     #[inline]
@@ -5195,12 +5195,12 @@ where
     /// let direction = (target - eye).normalize();
     /// let minus_unit_z = -Vector3::unit_z();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// assert_relative_eq!(
     ///     result * direction,
     ///     minus_unit_z,
     ///     abs_diff_all <= 1e-10,
-    ///     relative_all <= f64::EPSILON,
+    ///     relative_all <= <f64>::EPSILON,
     /// );
     /// ```
     #[inline]
@@ -5238,12 +5238,12 @@ where
     /// let result = Matrix3x3::look_to_lh_inv(&direction, &up);
     /// let unit_z = Vector3::unit_z();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// assert_relative_eq!(
     ///     result * unit_z,
     ///     direction.normalize(),
     ///     abs_diff_all <= 1e-10,
-    ///     relative_all <= f64::EPSILON,
+    ///     relative_all <= <f64>::EPSILON,
     /// );
     /// ```
     #[inline]
@@ -5281,12 +5281,12 @@ where
     /// let result = Matrix3x3::look_to_rh_inv(&direction, &up);
     /// let minus_unit_z = -Vector3::unit_z();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// assert_relative_eq!(
     ///     result * minus_unit_z,
     ///     direction.normalize(),
     ///     abs_diff_all <= 1e-10,
-    ///     relative_all <= f64::EPSILON,
+    ///     relative_all <= <f64>::EPSILON,
     /// );
     /// ```
     #[inline]
@@ -5328,12 +5328,12 @@ where
     /// let direction = (target - eye).normalize();
     /// let unit_z = Vector3::unit_z();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// assert_relative_eq!(
     ///     result * unit_z,
     ///     direction,
     ///     abs_diff_all <= 1e-10,
-    ///     relative_all <= f64::EPSILON,
+    ///     relative_all <= <f64>::EPSILON,
     /// );
     /// ```
     #[inline]
@@ -5375,12 +5375,12 @@ where
     /// let direction = (target - eye).normalize();
     /// let minus_unit_z = -Vector3::unit_z();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// assert_relative_eq!(
     ///     result * minus_unit_z,
     ///     direction,
     ///     abs_diff_all <= 1e-10,
-    ///     relative_all <= f64::EPSILON,
+    ///     relative_all <= <f64>::EPSILON,
     /// );
     /// ```
     #[inline]
@@ -5410,7 +5410,7 @@ where
     /// let expected = Vector3::new(0_f64, 2_f64, 0_f64);
     /// let result = matrix * v1;
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn rotation_between(v1: &Vector3<S>, v2: &Vector3<S>) -> Option<Self> {
@@ -5458,7 +5458,7 @@ where
     /// let expected = Vector3::unit_y() * 2_f64;
     /// let result = matrix * vector;
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn rotation_between_axis(unit_v1: &Unit<Vector3<S>>, unit_v2: &Unit<Vector3<S>>) -> Option<Self> {
@@ -5510,7 +5510,7 @@ where
     /// );
     /// let result = matrix.try_inverse().unwrap();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[rustfmt::skip]
     #[inline]
@@ -5613,7 +5613,7 @@ where
     /// );
     /// let result = matrix.inverse();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn inverse(&self) -> Self {
@@ -6282,7 +6282,7 @@ where
     /// ];
     /// let result = vertices.map(|v| matrix * v);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     ///
     /// let vertices_in_plane = [
     ///     Vector4::new( 1_f64,  1_f64, 0_f64, 1_f64),
@@ -6294,7 +6294,7 @@ where
     /// let expected_in_plane = vertices_in_plane;
     /// let result_in_plane = vertices_in_plane.map(|v| matrix * v);
     ///
-    /// assert_relative_eq!(result_in_plane, expected_in_plane, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result_in_plane, expected_in_plane, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[rustfmt::skip]
     #[inline]
@@ -6557,7 +6557,7 @@ where
     /// let expected = Vector4::new(0_f64, -1_f64, 1_f64, 1_f64);
     /// let result = matrix * vector;
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[rustfmt::skip]
     #[inline]
@@ -6601,7 +6601,7 @@ where
     /// let expected = Vector4::new(1_f64, 0_f64, -1_f64, 1_f64);
     /// let result = matrix * vector;
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[rustfmt::skip]
     #[inline]
@@ -6645,7 +6645,7 @@ where
     /// let expected = Vector4::new(-1_f64, 1_f64, 0_f64, 1_f64);
     /// let result = matrix * vector;
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[rustfmt::skip]
     #[inline]
@@ -6690,7 +6690,7 @@ where
     /// let expected = Vector4::new(0_f64, 1_f64, 0_f64, 1_f64);
     /// let result = matrix * vector;
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[rustfmt::skip]
     #[inline]
@@ -7387,7 +7387,7 @@ where
     /// );
     /// let result = Matrix4x4::from_perspective_vfov(vfov, aspect_ratio, near, far);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-6, relative_all <= f32::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-6, relative_all <= <f32>::EPSILON);
     /// ```
     #[rustfmt::skip]
     #[inline]
@@ -7464,12 +7464,12 @@ where
     /// let result = Matrix4x4::look_to_lh(&eye, &direction, &up);
     /// let unit_z = Vector4::unit_z();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// assert_relative_eq!(
     ///     (result * direction.to_homogeneous()).normalize(),
     ///     unit_z,
     ///     abs_diff_all <= 1e-10,
-    ///     relative_all <= f64::EPSILON,
+    ///     relative_all <= <f64>::EPSILON,
     /// );
     /// ```
     #[rustfmt::skip]
@@ -7530,12 +7530,12 @@ where
     /// let result = Matrix4x4::look_to_rh(&eye, &direction, &up);
     /// let minus_unit_z = -Vector4::unit_z();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// assert_relative_eq!(
     ///     (result * direction.to_homogeneous()).normalize(),
     ///     minus_unit_z,
     ///     abs_diff_all <= 1e-10,
-    ///     relative_all <= f64::EPSILON,
+    ///     relative_all <= <f64>::EPSILON,
     /// );
     /// ```
     #[rustfmt::skip]
@@ -7596,12 +7596,12 @@ where
     /// let direction = (target - eye).to_homogeneous();
     /// let unit_z = Vector4::unit_z();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// assert_relative_eq!(
     ///     (result * direction).normalize(),
     ///     unit_z,
     ///     abs_diff_all <= 1e-10,
-    ///     relative_all <= f64::EPSILON,
+    ///     relative_all <= <f64>::EPSILON,
     /// );
     /// ```
     #[inline]
@@ -7645,12 +7645,12 @@ where
     /// let direction = (target - eye).to_homogeneous();
     /// let minus_unit_z = -Vector4::unit_z();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// assert_relative_eq!(
     ///     (result * direction).normalize(),
     ///     minus_unit_z,
     ///     abs_diff_all <= 1e-10,
-    ///     relative_all <= f64::EPSILON,
+    ///     relative_all <= <f64>::EPSILON,
     /// );
     /// ```
     #[inline]
@@ -7694,9 +7694,9 @@ where
     /// let unit_z = Vector4::unit_z();
     /// let minus_unit_z = -unit_z;
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!(result * unit_z, direction, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!(result * minus_unit_z, -direction, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result * unit_z, direction, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result * minus_unit_z, -direction, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[rustfmt::skip]
     #[inline]
@@ -7757,9 +7757,9 @@ where
     /// let unit_z = Vector4::unit_z();
     /// let minus_unit_z = -unit_z;
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!(result * unit_z, -direction, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!(result * minus_unit_z, direction, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result * unit_z, -direction, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result * minus_unit_z, direction, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[rustfmt::skip]
     #[inline]
@@ -7820,9 +7820,9 @@ where
     /// let unit_z = Vector4::unit_z();
     /// let minus_unit_z = -unit_z;
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!(result * unit_z, direction, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!(result * minus_unit_z, -direction, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result * unit_z, direction, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result * minus_unit_z, -direction, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn look_at_lh_inv(eye: &Point3<S>, target: &Point3<S>, up: &Vector3<S>) -> Self {
@@ -7866,9 +7866,9 @@ where
     /// let unit_z = Vector4::unit_z();
     /// let minus_unit_z = -unit_z;
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!(result * unit_z, -direction, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!(result * minus_unit_z, direction, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result * unit_z, -direction, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result * minus_unit_z, direction, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn look_at_rh_inv(eye: &Point3<S>, target: &Point3<S>, up: &Vector3<S>) -> Self {
@@ -7906,7 +7906,7 @@ where
     /// );
     /// let result = matrix.try_inverse().unwrap();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[rustfmt::skip]
     #[inline]
@@ -8057,7 +8057,7 @@ where
     /// );
     /// let result = matrix.inverse();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn inverse(&self) -> Self {

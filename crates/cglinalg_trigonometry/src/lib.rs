@@ -107,7 +107,7 @@ where
     /// let expected = 1_f64 / f64::sqrt(2_f64);
     /// let result = pi_over_4.sin();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     fn sin(self) -> Self::Dimensionless;
 
@@ -127,7 +127,7 @@ where
     /// let expected = 1_f64 / f64::sqrt(2_f64);
     /// let result = pi_over_4.cos();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     fn cos(self) -> Self::Dimensionless;
 
@@ -147,7 +147,7 @@ where
     /// let expected = 1_f64;
     /// let result = pi_over_4.tan();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     fn tan(self) -> Self::Dimensionless;
 
@@ -167,7 +167,7 @@ where
     /// let expected = Radians(f64::consts::FRAC_PI_3);
     /// let result = Radians::asin(sin_pi_over_3);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     fn asin(ratio: Self::Dimensionless) -> Self;
 
@@ -187,7 +187,7 @@ where
     /// let expected = Radians(f64::consts::FRAC_PI_3);
     /// let result = Radians::acos(cos_pi_over_3);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     fn acos(ratio: Self::Dimensionless) -> Self;
 
@@ -207,7 +207,7 @@ where
     /// let expected = Radians(f64::consts::FRAC_PI_3);
     /// let result = Radians::atan(tan_pi_over_3);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     fn atan(ratio: Self::Dimensionless) -> Self;
 
@@ -257,8 +257,8 @@ where
     /// let result1 = Radians::atan2(y1, x1);
     /// let result2 = Radians::atan2(y2, x2);
     ///
-    /// assert_relative_eq!(result1, expected1, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!(result2, expected2, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result1, expected1, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result2, expected2, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     fn atan2(y: Self::Dimensionless, x: Self::Dimensionless) -> Self;
 
@@ -278,8 +278,8 @@ where
     /// let expected = (1_f64/ f64::sqrt(2_f64), 1_f64 / f64::sqrt(2_f64));
     /// let result = pi_over_4.sin_cos();
     ///
-    /// assert_relative_eq!(result.0, expected.0, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!(result.1, expected.1, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result.0, expected.0, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result.1, expected.1, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     fn sin_cos(self) -> (Self::Dimensionless, Self::Dimensionless) {
@@ -304,8 +304,8 @@ where
     /// let result_radians = Radians::full_turn_div_2();
     /// let result_degrees = Degrees::full_turn_div_2();
     ///
-    /// assert_relative_eq!(result_radians, expected_radians, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!(result_degrees, expected_degrees, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result_radians, expected_radians, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result_degrees, expected_degrees, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     fn full_turn_div_2() -> Self {
@@ -331,8 +331,8 @@ where
     /// let result_radians = Radians::full_turn_div_4();
     /// let result_degrees = Degrees::full_turn_div_4();
     ///
-    /// assert_relative_eq!(result_radians, expected_radians, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!(result_degrees, expected_degrees, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result_radians, expected_radians, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result_degrees, expected_degrees, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     fn full_turn_div_4() -> Self {
@@ -358,8 +358,8 @@ where
     /// let result_radians = Radians::full_turn_div_6();
     /// let result_degrees = Degrees::full_turn_div_6();
     ///
-    /// assert_relative_eq!(result_radians, expected_radians, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!(result_degrees, expected_degrees, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result_radians, expected_radians, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result_degrees, expected_degrees, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     fn full_turn_div_6() -> Self {
@@ -385,8 +385,8 @@ where
     /// let result_radians = Radians::full_turn_div_8();
     /// let result_degrees = Degrees::full_turn_div_8();
     ///
-    /// assert_relative_eq!(result_radians, expected_radians, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!(result_degrees, expected_degrees, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result_radians, expected_radians, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result_degrees, expected_degrees, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     fn full_turn_div_8() -> Self {
@@ -410,7 +410,7 @@ where
     /// let expected = Radians(f64::consts::FRAC_PI_2);
     /// let result = angle.normalize();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     fn normalize(self) -> Self {
@@ -438,7 +438,7 @@ where
     /// let expected = Radians(f64::consts::FRAC_PI_2);
     /// let result = angle.normalize_signed();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     fn normalize_signed(self) -> Self {
@@ -466,7 +466,7 @@ where
     /// let expected = Degrees(225_f64);
     /// let result = angle.opposite();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     fn opposite(self) -> Self {
@@ -501,7 +501,7 @@ where
     /// let expected = Degrees(60_f64);
     /// let result = Degrees::bisect(angle1, angle2);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     fn bisect(self, other: Self) -> Self {
@@ -525,7 +525,7 @@ where
     /// let expected = 2_f64;
     /// let result = angle.csc();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     fn csc(self) -> Self::Dimensionless {
@@ -548,7 +548,7 @@ where
     /// let expected = f64::sqrt(3_f64);
     /// let result = angle.cot();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     #[inline]
     fn cot(self) -> Self::Dimensionless {
         Self::tan(self).recip()
@@ -570,7 +570,7 @@ where
     /// let expected = 2_f64 / f64::sqrt(3_f64);
     /// let result = angle.sec();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     #[inline]
     fn sec(self) -> Self::Dimensionless {
         Self::cos(self).recip()

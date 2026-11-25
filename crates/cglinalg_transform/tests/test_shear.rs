@@ -771,13 +771,13 @@ mod shear2_noncoordinate_plane_tests {
             rotation_angle.cos(),
             2_f64 / f64::sqrt(5_f64),
             abs_diff_all <= 1e-10,
-            relative_all <= f64::EPSILON
+            relative_all <= <f64>::EPSILON
         );
         assert_relative_eq!(
             rotation_angle.sin(),
             1_f64 / f64::sqrt(5_f64),
             abs_diff_all <= 1e-10,
-            relative_all <= f64::EPSILON
+            relative_all <= <f64>::EPSILON
         );
     }
 
@@ -787,7 +787,7 @@ mod shear2_noncoordinate_plane_tests {
         let expected = rotation_matrix();
         let result = rotation.to_affine_matrix();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -796,7 +796,7 @@ mod shear2_noncoordinate_plane_tests {
         let expected = rotation_matrix_inv();
         let result = rotation_inv.to_affine_matrix();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -819,7 +819,7 @@ mod shear2_noncoordinate_plane_tests {
         let expected = vertices;
         let result = rotated_vertices.map(|v| translation * rotation * v);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -834,7 +834,7 @@ mod shear2_noncoordinate_plane_tests {
             result_rotated_translated_origin,
             origin,
             abs_diff_all <= 1e-10,
-            relative_all <= f64::EPSILON
+            relative_all <= <f64>::EPSILON
         );
     }
 
@@ -849,7 +849,7 @@ mod shear2_noncoordinate_plane_tests {
             translation_inv * rotation_inv * _direction
         };
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -863,7 +863,7 @@ mod shear2_noncoordinate_plane_tests {
             translation_inv * rotation_inv * _normal
         };
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -900,7 +900,7 @@ mod shear2_noncoordinate_plane_tests {
         ];
         let result = vertices.map(|v| shear.apply_vector(&v));
     
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -918,7 +918,7 @@ mod shear2_noncoordinate_plane_tests {
         );
         let result = shear.to_affine_matrix();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -941,7 +941,7 @@ mod shear2_noncoordinate_plane_tests {
             isometry * _shear_matrix_xy * isometry_inv
         };
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -963,7 +963,7 @@ mod shear2_noncoordinate_plane_tests {
         let expected = vertices;
         let result = vertices.map(|v| shear.apply_vector(&v));
     
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 }
 
@@ -1786,7 +1786,7 @@ mod shear3_tests {
         let expected = 4_f64;
         let result = shear.to_affine_matrix().trace();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 }
 
@@ -2619,7 +2619,7 @@ mod shear3_inverse_tests {
         let expected = 4_f64;
         let result = shear_inv.to_affine_matrix().trace();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 }
 
@@ -3509,13 +3509,13 @@ mod shear3_noncoordinate_plane_tests {
             rotation_angle_x_yz.cos(),
             3_f64 / f64::sqrt(13_f64),
             abs_diff_all <= 1e-10,
-            relative_all <= f64::EPSILON
+            relative_all <= <f64>::EPSILON
         );
         assert_relative_eq!(
             rotation_angle_x_yz.sin(),
             2_f64 / f64::sqrt(13_f64),
             abs_diff_all <= 1e-10,
-            relative_all <= f64::EPSILON
+            relative_all <= <f64>::EPSILON
         );
     }
 
@@ -3524,8 +3524,8 @@ mod shear3_noncoordinate_plane_tests {
     fn test_from_affine_shear_rotation_angle_z_xy() {
         let rotation_angle_z_xy = rotation_angle_z_xy();
 
-        assert_relative_eq!(rotation_angle_z_xy.cos(), f64::sqrt(4_f64 / 17_f64),  abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-        assert_relative_eq!(rotation_angle_z_xy.sin(), f64::sqrt(13_f64 / 17_f64), abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(rotation_angle_z_xy.cos(), f64::sqrt(4_f64 / 17_f64),  abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(rotation_angle_z_xy.sin(), f64::sqrt(13_f64 / 17_f64), abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3543,7 +3543,7 @@ mod shear3_noncoordinate_plane_tests {
         let expected = rotation_x_yz();
         let result = Rotation3::from_angle_x(rotation_angle_x_yz);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3552,7 +3552,7 @@ mod shear3_noncoordinate_plane_tests {
         let expected = rotation_x_yz_inv();
         let result = Rotation3::from_angle_x(-rotation_angle_x_yz);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3561,7 +3561,7 @@ mod shear3_noncoordinate_plane_tests {
         let expected = rotation_z_xy();
         let result = Rotation3::from_angle_z(rotation_angle_z_xy);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3570,7 +3570,7 @@ mod shear3_noncoordinate_plane_tests {
         let expected = rotation_z_xy_inv();
         let result = Rotation3::from_angle_z(-rotation_angle_z_xy);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3579,7 +3579,7 @@ mod shear3_noncoordinate_plane_tests {
         let rotation = rotation();
         let result = rotation.to_affine_matrix();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3588,7 +3588,7 @@ mod shear3_noncoordinate_plane_tests {
         let rotation_inv = rotation_inv();
         let result = rotation_inv.to_affine_matrix();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3598,7 +3598,7 @@ mod shear3_noncoordinate_plane_tests {
         let rotation = Rotation3::from_angle_x(rotation_angle_x_yz);
         let result = rotation.to_affine_matrix();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3608,7 +3608,7 @@ mod shear3_noncoordinate_plane_tests {
         let rotation = Rotation3::from_angle_x(-rotation_angle_x_yz);
         let result = rotation.to_affine_matrix();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3618,7 +3618,7 @@ mod shear3_noncoordinate_plane_tests {
         let rotation = Rotation3::from_angle_z(rotation_angle_z_xy);
         let result = rotation.to_affine_matrix();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3628,7 +3628,7 @@ mod shear3_noncoordinate_plane_tests {
         let rotation = Rotation3::from_angle_z(-rotation_angle_z_xy);
         let result = rotation.to_affine_matrix();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3637,7 +3637,7 @@ mod shear3_noncoordinate_plane_tests {
         let expected = shear_matrix_xz_matrix();
         let result = shear.to_affine_matrix();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3649,7 +3649,7 @@ mod shear3_noncoordinate_plane_tests {
         let expected = origin;
         let result = translation * rotation * origin_xz;
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3662,7 +3662,7 @@ mod shear3_noncoordinate_plane_tests {
             rotation_inv * _direction
         };
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3675,7 +3675,7 @@ mod shear3_noncoordinate_plane_tests {
             rotation_inv * _normal
         };
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -3737,7 +3737,7 @@ mod shear3_noncoordinate_plane_tests {
         ];
         let result = vertices_xz.map(|vertex_xz| translation * rotation * vertex_xz);
 
-        assert_relative_eq!(result, vertices, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, vertices, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -3834,7 +3834,7 @@ mod shear3_noncoordinate_plane_tests {
         ];
         let result = vertices.map(|v| shear * v);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -3875,7 +3875,7 @@ mod shear3_noncoordinate_plane_tests {
         };
         let result = shear.to_affine_matrix();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3899,7 +3899,7 @@ mod shear3_noncoordinate_plane_tests {
             isometry * _shear_matrix_xz * isometry_inv
         };
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 }
 
@@ -3982,7 +3982,7 @@ mod shear3_trace_determinant_tests {
         let direction = direction();
         let normal = normal();
 
-        assert_relative_eq!(direction.dot(&normal), 0_f64, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(direction.dot(&normal), 0_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3991,7 +3991,7 @@ mod shear3_trace_determinant_tests {
         let shear = shear_transformation();
         let result = shear.to_affine_matrix();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4001,7 +4001,7 @@ mod shear3_trace_determinant_tests {
         let expected = 4_f64;
         let result = matrix.trace();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4010,7 +4010,7 @@ mod shear3_trace_determinant_tests {
         let expected = 4_f64;
         let result = matrix.trace();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     /// Mathematically, the shearing transformation has a determinant of `1`,
@@ -4022,7 +4022,7 @@ mod shear3_trace_determinant_tests {
         let expected = 1.25_f64;
         let result = matrix.determinant();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     /// Mathematically, the shearing transformation has a determinant of `1`,
@@ -4033,6 +4033,6 @@ mod shear3_trace_determinant_tests {
         let expected = 0.75_f64;
         let result = matrix.determinant();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 }

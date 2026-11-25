@@ -249,7 +249,7 @@ mod matrix2x2_tests {
         );
         let result = a_matrix * b_matrix;
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f32::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f32>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -381,7 +381,7 @@ mod matrix2x2_tests {
         );
         let result = a_matrix * b_matrix;
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f32::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f32>::EPSILON);
     }
 
     #[test]
@@ -518,7 +518,7 @@ mod matrix2x2_tests {
         );
         let result = matrix.try_inverse().unwrap();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -588,7 +588,7 @@ mod matrix2x2_tests {
         let matrix_inverse = matrix.try_inverse().unwrap();
         let identity = Matrix2x2::identity();
 
-        assert_relative_eq!(matrix * matrix_inverse, identity, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(matrix * matrix_inverse, identity, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -601,7 +601,7 @@ mod matrix2x2_tests {
         let matrix_inverse = matrix.try_inverse().unwrap();
         let identity = Matrix2x2::identity();
 
-        assert_relative_eq!(matrix_inverse * matrix, identity, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);        
+        assert_relative_eq!(matrix_inverse * matrix, identity, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -641,7 +641,7 @@ mod matrix2x2_tests {
         let result = matrix.try_inverse().unwrap().try_inverse().unwrap();
         let expected = matrix;
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -750,12 +750,12 @@ mod matrix2x2_rotation_tests {
         let expected = unit_y;
         let result = matrix * unit_x;
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
 
         let expected = -unit_x;
         let result = matrix * unit_y;
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -769,7 +769,7 @@ mod matrix2x2_rotation_tests {
         );
         let result = Matrix2x2::rotation_between(&unit_x, &unit_y);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -783,7 +783,7 @@ mod matrix2x2_rotation_tests {
         );
         let result = Matrix2x2::rotation_between_axis(&unit_x, &unit_y);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 }
 
@@ -879,7 +879,7 @@ mod matrix2x2_reflection_tests {
         );
         let result = Matrix2x2::from_reflection(&normal);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     /// Construct a reflection matrix test case for reflection about the 
@@ -897,7 +897,7 @@ mod matrix2x2_reflection_tests {
         );
         let result = Matrix2x2::from_reflection(&normal);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 }
 
@@ -1072,13 +1072,13 @@ mod matrix2x2_shear_noncoordinate_plane_tests {
             rotation_angle.cos(),
             2_f64 / f64::sqrt(5_f64),
             abs_diff_all <= 1e-10,
-            relative_all <= f64::EPSILON
+            relative_all <= <f64>::EPSILON
         );
         assert_relative_eq!(
             rotation_angle.sin(),
             1_f64 / f64::sqrt(5_f64),
             abs_diff_all <= 1e-10,
-            relative_all <= f64::EPSILON
+            relative_all <= <f64>::EPSILON
         );
     }
 
@@ -1088,7 +1088,7 @@ mod matrix2x2_shear_noncoordinate_plane_tests {
         let expected = rotation();
         let result = Matrix2x2::from_angle(rotation_angle);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1098,7 +1098,7 @@ mod matrix2x2_shear_noncoordinate_plane_tests {
         let expected = rotation_inv();
         let result = computed_rotation.try_inverse().unwrap();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -1120,7 +1120,7 @@ mod matrix2x2_shear_noncoordinate_plane_tests {
         let expected = vertices;
         let result = vertices_xy.map(|v| rotation * v);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1130,7 +1130,7 @@ mod matrix2x2_shear_noncoordinate_plane_tests {
         let expected = Vector2::unit_x();
         let result = rotation_inv * direction.into_inner();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1140,7 +1140,7 @@ mod matrix2x2_shear_noncoordinate_plane_tests {
         let expected = Vector2::unit_y();
         let result = rotation_inv * normal.into_inner();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -1176,7 +1176,7 @@ mod matrix2x2_shear_noncoordinate_plane_tests {
         ];
         let result = vertices.map(|v| matrix * v);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -1191,7 +1191,7 @@ mod matrix2x2_shear_noncoordinate_plane_tests {
         );
         let result = Matrix2x2::from_shear(shear_factor, &direction, &normal);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1205,7 +1205,7 @@ mod matrix2x2_shear_noncoordinate_plane_tests {
         let expected = Matrix2x2::from_shear(shear_factor, &direction, &normal);
         let result = rotation * shear_matrix_xy * rotation_inv;
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -1225,7 +1225,7 @@ mod matrix2x2_shear_noncoordinate_plane_tests {
         let expected = vertices;
         let result = vertices.map(|v| matrix * v);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 }
 
@@ -1517,7 +1517,7 @@ mod matrix3x3_tests {
         );
         let result = a_matrix * b_matrix;
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f32::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f32>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -1667,7 +1667,7 @@ mod matrix3x3_tests {
         );
         let result = a_matrix * b_matrix;
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f32::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f32>::EPSILON);
     }
 
     #[test]
@@ -1817,7 +1817,7 @@ mod matrix3x3_tests {
         );
         let result = matrix.try_inverse().unwrap();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1889,7 +1889,7 @@ mod matrix3x3_tests {
         let matrix_inverse = matrix.try_inverse().unwrap();
         let identity = Matrix3x3::identity();
 
-        assert_relative_eq!(matrix * matrix_inverse, identity, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(matrix * matrix_inverse, identity, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -1932,7 +1932,7 @@ mod matrix3x3_tests {
         let matrix_inverse = matrix.try_inverse().unwrap();
         let identity = Matrix3x3::identity();
 
-        assert_relative_eq!(matrix_inverse * matrix, identity, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(matrix_inverse * matrix, identity, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -1946,7 +1946,7 @@ mod matrix3x3_tests {
         let result = matrix.try_inverse().unwrap().try_inverse().unwrap();
         let expected = matrix;
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -2130,7 +2130,7 @@ mod matrix3x3_rotation_tests {
         let expected = unit_z;
         let result = matrix * unit_y;
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2142,7 +2142,7 @@ mod matrix3x3_rotation_tests {
         let expected = unit_x;
         let result = matrix * unit_z;
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2154,7 +2154,7 @@ mod matrix3x3_rotation_tests {
         let expected = unit_y;
         let result = matrix * unit_x;
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2166,7 +2166,7 @@ mod matrix3x3_rotation_tests {
         let expected = Vector3::new(1_f64, 1_f64, 1_f64);
         let result = matrix * vector;
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2177,12 +2177,12 @@ mod matrix3x3_rotation_tests {
         let expected = unit_y.extend(0_f64);
         let result = matrix * unit_x.extend(0_f64);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
 
         let expected = -unit_x.extend(0_f64);
         let result = matrix * unit_y.extend(0_f64);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2194,7 +2194,7 @@ mod matrix3x3_rotation_tests {
         let expected = unit_z;
         let result = look_to * direction.normalize();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2206,7 +2206,7 @@ mod matrix3x3_rotation_tests {
         let expected = minus_unit_z;
         let result = look_to * direction;
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2220,7 +2220,7 @@ mod matrix3x3_rotation_tests {
         let expected = unit_z;
         let result = look_at * direction.normalize();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2234,7 +2234,7 @@ mod matrix3x3_rotation_tests {
         let expected = minus_unit_z;
         let result = look_at * direction.normalize();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -2249,7 +2249,7 @@ mod matrix3x3_rotation_tests {
         );
         let result = Matrix3x3::rotation_between(&unit_x, &unit_y).unwrap();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 }
 
@@ -2358,7 +2358,7 @@ mod matrix3x3_reflection_tests {
         );
         let result = Matrix3x3::from_affine_reflection(&normal, &bias);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     /// Construct a reflection matrix test case for reflection about the 
@@ -2379,7 +2379,7 @@ mod matrix3x3_reflection_tests {
         );
         let result = Matrix3x3::from_affine_reflection(&normal, &bias);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     /// Construct an affine reflection matrix about the line `y = (1/2)x + 2`.
@@ -2394,7 +2394,7 @@ mod matrix3x3_reflection_tests {
         let expected = Vector3::new(-1_f64, 4_f64, 1_f64);
         let result = matrix * vector;
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     /// Construct an affine reflection matrix about the line `y = (1/2)x + 2`.
@@ -2409,7 +2409,7 @@ mod matrix3x3_reflection_tests {
         let expected = Vector3::new(-1_f64, 4_f64, 1_f64);
         let result = matrix * vector;
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -2943,13 +2943,13 @@ mod matrix3x3_shear_noncoordinate_plane_tests {
             rotation_angle_z_xy.cos(),
             1_f64 / f64::sqrt(2_f64),
             abs_diff_all <= 1e-10,
-            relative_all <= f64::EPSILON
+            relative_all <= <f64>::EPSILON
         );
         assert_relative_eq!(
             rotation_angle_z_xy.sin(),
             1_f64 / f64::sqrt(2_f64),
             abs_diff_all <= 1e-10,
-            relative_all <= f64::EPSILON
+            relative_all <= <f64>::EPSILON
         );
     }
 
@@ -2962,13 +2962,13 @@ mod matrix3x3_shear_noncoordinate_plane_tests {
             rotation_angle_y_zx.cos(),
             f64::sqrt(3_f64 / 5_f64),
             abs_diff_all <= 1e-10,
-            relative_all <= f64::EPSILON
+            relative_all <= <f64>::EPSILON
         );
         assert_relative_eq!(
             rotation_angle_y_zx.sin(),
             -f64::sqrt(2_f64 / 5_f64),
             abs_diff_all <= 1e-10,
-            relative_all <= f64::EPSILON
+            relative_all <= <f64>::EPSILON
         );
     }
 
@@ -2978,7 +2978,7 @@ mod matrix3x3_shear_noncoordinate_plane_tests {
         let expected = rotation_z_xy();
         let result = Matrix3x3::from_angle_z(rotation_angle_z_xy);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2988,7 +2988,7 @@ mod matrix3x3_shear_noncoordinate_plane_tests {
         let result_inv = Matrix3x3::from_angle_z(rotation_angle_z_xy);
         let result = result_inv.try_inverse().unwrap();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2997,7 +2997,7 @@ mod matrix3x3_shear_noncoordinate_plane_tests {
         let expected = rotation_y_zx();
         let result = Matrix3x3::from_angle_y(rotation_angle_y_zx);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3007,7 +3007,7 @@ mod matrix3x3_shear_noncoordinate_plane_tests {
         let result_inv = Matrix3x3::from_angle_y(rotation_angle_y_zx);
         let result = result_inv.try_inverse().unwrap();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3017,7 +3017,7 @@ mod matrix3x3_shear_noncoordinate_plane_tests {
         let expected = rotation();
         let result = rotation_z_xy * rotation_y_zx;
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3027,7 +3027,7 @@ mod matrix3x3_shear_noncoordinate_plane_tests {
         let expected = rotation_inv();
         let result = rotation_y_zx_inv * rotation_z_xy_inv;
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3037,7 +3037,7 @@ mod matrix3x3_shear_noncoordinate_plane_tests {
         let expected = Vector3::unit_x();
         let result = rotation_inv * direction.into_inner();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3047,7 +3047,7 @@ mod matrix3x3_shear_noncoordinate_plane_tests {
         let expected = Vector3::unit_z();
         let result = rotation_inv * normal.into_inner();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -3109,7 +3109,7 @@ mod matrix3x3_shear_noncoordinate_plane_tests {
         let expected = vertices;
         let result = rotated_vertices.map(|v| rotation * v);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -3205,7 +3205,7 @@ mod matrix3x3_shear_noncoordinate_plane_tests {
         ];
         let result = vertices.map(|v| matrix * v);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -3235,7 +3235,7 @@ mod matrix3x3_shear_noncoordinate_plane_tests {
         };
         let result = Matrix3x3::from_shear(shear_factor, &direction, &normal);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3249,7 +3249,7 @@ mod matrix3x3_shear_noncoordinate_plane_tests {
         let expected = Matrix3x3::from_shear(shear_factor, &direction, &normal);
         let result = rotation * shear_matrix_xz * rotation_inv;
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -3309,7 +3309,7 @@ mod matrix3x3_shear_noncoordinate_plane_tests {
         let expected = vertices;
         let result = vertices.map(|v| matrix * v);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 }
 
@@ -3690,13 +3690,13 @@ mod matrix3x3_affine_shear_noncoordinate_plane_tests {
             rotation_angle.cos(),
             2_f64 / f64::sqrt(5_f64),
             abs_diff_all <= 1e-10,
-            relative_all <= f64::EPSILON
+            relative_all <= <f64>::EPSILON
         );
         assert_relative_eq!(
             rotation_angle.sin(),
             1_f64 / f64::sqrt(5_f64),
             abs_diff_all <= 1e-10,
-            relative_all <= f64::EPSILON
+            relative_all <= <f64>::EPSILON
         );
     }
 
@@ -3706,7 +3706,7 @@ mod matrix3x3_affine_shear_noncoordinate_plane_tests {
         let expected = rotation();
         let result = Matrix3x3::from_affine_angle(rotation_angle);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -3729,7 +3729,7 @@ mod matrix3x3_affine_shear_noncoordinate_plane_tests {
         let expected = vertices;
         let result = rotated_vertices.map(|v| translation * rotation * v);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3744,19 +3744,19 @@ mod matrix3x3_affine_shear_noncoordinate_plane_tests {
             result_rotated_translated_origin[0],
             origin[0],
             abs_diff_all <= 1e-10,
-            relative_all <= f64::EPSILON
+            relative_all <= <f64>::EPSILON
         );
         assert_relative_eq!(
             result_rotated_translated_origin[1],
             origin[1],
             abs_diff_all <= 1e-10,
-            relative_all <= f64::EPSILON
+            relative_all <= <f64>::EPSILON
         );
         assert_relative_eq!(
             result_rotated_translated_origin[2],
             1_f64,
             abs_diff_all <= 1e-10,
-            relative_all <= f64::EPSILON
+            relative_all <= <f64>::EPSILON
         );
     }
 
@@ -3771,7 +3771,7 @@ mod matrix3x3_affine_shear_noncoordinate_plane_tests {
             translation_inv * rotation_inv * _direction
         };
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3785,7 +3785,7 @@ mod matrix3x3_affine_shear_noncoordinate_plane_tests {
             translation_inv * rotation_inv * _normal
         };
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -3826,7 +3826,7 @@ mod matrix3x3_affine_shear_noncoordinate_plane_tests {
         ];
         let result = vertices.map(|v| matrix * v);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -3843,7 +3843,7 @@ mod matrix3x3_affine_shear_noncoordinate_plane_tests {
         );
         let result = Matrix3x3::from_affine_shear(shear_factor, &origin, &direction, &normal);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3860,7 +3860,7 @@ mod matrix3x3_affine_shear_noncoordinate_plane_tests {
         let expected = Matrix3x3::from_affine_shear(shear_factor, &origin, &direction, &normal);
         let result = (translation * rotation) * shear_matrix_xy * (rotation_inv * translation_inv);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -3882,7 +3882,7 @@ mod matrix3x3_affine_shear_noncoordinate_plane_tests {
         let expected = vertices;
         let result = vertices.map(|v| matrix * v);
     
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 }
 
@@ -4214,7 +4214,7 @@ mod matrix4x4_tests {
         );
         let result = a_matrix * b_matrix;
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -4382,7 +4382,7 @@ mod matrix4x4_tests {
         );
         let result = a_matrix * b_matrix;
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4576,7 +4576,7 @@ mod matrix4x4_tests {
         );
         let result = matrix.try_inverse().unwrap();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4658,7 +4658,7 @@ mod matrix4x4_tests {
             -0.0007967195911958656_f64, 0.01365031989418242_f64,  0.0001408581712825875_f64, -0.002040325515611523_f64,
         );
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -4673,7 +4673,7 @@ mod matrix4x4_tests {
         let matrix_inverse = matrix.try_inverse().unwrap();
         let identity = Matrix4x4::identity();
 
-        assert_relative_eq!(matrix * matrix_inverse, identity, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(matrix * matrix_inverse, identity, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -4704,7 +4704,7 @@ mod matrix4x4_tests {
         let matrix_transpose_inverse = matrix.transpose().try_inverse().unwrap();
         let matrix_inverse_transpose = matrix.try_inverse().unwrap().transpose();
 
-        assert_relative_eq!(matrix_transpose_inverse, matrix_inverse_transpose, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(matrix_transpose_inverse, matrix_inverse_transpose, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -4719,7 +4719,7 @@ mod matrix4x4_tests {
         let matrix_inverse = matrix.try_inverse().unwrap();
         let identity = Matrix4x4::identity();
 
-        assert_relative_eq!(matrix_inverse * matrix, identity, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(matrix_inverse * matrix, identity, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -4734,7 +4734,7 @@ mod matrix4x4_tests {
         let result = matrix.try_inverse().unwrap().try_inverse().unwrap();
         let expected = matrix;
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -4917,7 +4917,7 @@ mod matrix4x4_projection_tests {
         );
         let result = Matrix4x4::from_perspective_vfov(vfov, aspect_ratio, near, far);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f32::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f32>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -4966,7 +4966,7 @@ mod matrix4x4_rotation_tests {
         let expected = unit_z.extend(0_f64);
         let result = matrix * unit_y.extend(0_f64);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4978,7 +4978,7 @@ mod matrix4x4_rotation_tests {
         let expected = unit_x.extend(0_f64);
         let result = matrix * unit_z.extend(0_f64);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4990,7 +4990,7 @@ mod matrix4x4_rotation_tests {
         let expected = unit_y.extend(0_f64);
         let result = matrix * unit_x.extend(0_f64);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5002,7 +5002,7 @@ mod matrix4x4_rotation_tests {
         let expected = unit_z.extend(0_f64);
         let result = matrix * unit_y.extend(0_f64);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5014,7 +5014,7 @@ mod matrix4x4_rotation_tests {
         let expected = unit_x.extend(0_f64);
         let result = matrix * unit_z.extend(0_f64);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5026,7 +5026,7 @@ mod matrix4x4_rotation_tests {
         let expected = unit_y.extend(0_f64);
         let result = matrix * unit_x.extend(0_f64);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5038,7 +5038,7 @@ mod matrix4x4_rotation_tests {
         let expected = Vector4::new(1_f64, 1_f64, 1_f64, 0_f64);
         let result = matrix * vector;
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5052,7 +5052,7 @@ mod matrix4x4_rotation_tests {
         let expected = minus_unit_z.extend(0_f64);
         let result = look_at * direction.normalize().extend(0_f64);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5066,7 +5066,7 @@ mod matrix4x4_rotation_tests {
         let expected = unit_z.extend(0_f64);
         let result = look_at * direction.normalize().extend(0_f64);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5128,7 +5128,7 @@ mod matrix4x4_rotation_tests {
         let expected = unit_z;
         let result = look_to * direction.normalize().to_homogeneous();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5141,7 +5141,7 @@ mod matrix4x4_rotation_tests {
         let expected = minus_unit_z;
         let result = look_to * (-direction).normalize().to_homogeneous();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 }
 
@@ -6279,13 +6279,13 @@ mod matrix4x4_affine_shear_noncoordinate_plane_tests {
             rotation_angle_x_yz.cos(),
             3_f64 / f64::sqrt(13_f64),
             abs_diff_all <= 1e-10,
-            relative_all <= f64::EPSILON
+            relative_all <= <f64>::EPSILON
         );
         assert_relative_eq!(
             rotation_angle_x_yz.sin(),
             2_f64 / f64::sqrt(13_f64),
             abs_diff_all <= 1e-10,
-            relative_all <= f64::EPSILON
+            relative_all <= <f64>::EPSILON
         );
     }
 
@@ -6297,13 +6297,13 @@ mod matrix4x4_affine_shear_noncoordinate_plane_tests {
             rotation_angle_z_xy.cos(),
             f64::sqrt(4_f64 / 17_f64),
             abs_diff_all <= 1e-10,
-            relative_all <= f64::EPSILON
+            relative_all <= <f64>::EPSILON
         );
         assert_relative_eq!(
             rotation_angle_z_xy.sin(),
             f64::sqrt(13_f64 / 17_f64),
             abs_diff_all <= 1e-10,
-            relative_all <= f64::EPSILON
+            relative_all <= <f64>::EPSILON
         );
     }
 
@@ -6322,7 +6322,7 @@ mod matrix4x4_affine_shear_noncoordinate_plane_tests {
         let expected = rotation_x_yz();
         let result = Matrix4x4::from_affine_angle_x(rotation_angle_x_yz);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6331,7 +6331,7 @@ mod matrix4x4_affine_shear_noncoordinate_plane_tests {
         let expected = rotation_x_yz_inv();
         let result = Matrix4x4::from_affine_angle_x(-rotation_angle_x_yz);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6340,7 +6340,7 @@ mod matrix4x4_affine_shear_noncoordinate_plane_tests {
         let expected = rotation_z_xy();
         let result = Matrix4x4::from_affine_angle_z(rotation_angle_z_xy);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6349,7 +6349,7 @@ mod matrix4x4_affine_shear_noncoordinate_plane_tests {
         let expected = rotation_z_xy_inv();
         let result = Matrix4x4::from_affine_angle_z(-rotation_angle_z_xy);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6359,7 +6359,7 @@ mod matrix4x4_affine_shear_noncoordinate_plane_tests {
         let rotation_z_xy = rotation_z_xy();
         let result = rotation_x_yz * rotation_z_xy;
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6368,7 +6368,7 @@ mod matrix4x4_affine_shear_noncoordinate_plane_tests {
         let rotation = rotation();
         let result = rotation.try_inverse().unwrap();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6384,7 +6384,7 @@ mod matrix4x4_affine_shear_noncoordinate_plane_tests {
             Point3::new(_origin_xz[0], _origin_xz[1], _origin_xz[2])
         };
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6397,7 +6397,7 @@ mod matrix4x4_affine_shear_noncoordinate_plane_tests {
             rotation_inv * _direction
         };
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6410,7 +6410,7 @@ mod matrix4x4_affine_shear_noncoordinate_plane_tests {
             rotation_inv * _normal
         };
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -6480,7 +6480,7 @@ mod matrix4x4_affine_shear_noncoordinate_plane_tests {
         ];
         let result = vertices_xz.map(|v| translation * rotation * v);
 
-        assert_relative_eq!(result, vertices, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, vertices, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -6593,7 +6593,7 @@ mod matrix4x4_affine_shear_noncoordinate_plane_tests {
         ];
         let result = vertices.map(|v| matrix * v);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -6633,7 +6633,7 @@ mod matrix4x4_affine_shear_noncoordinate_plane_tests {
         };
         let result = Matrix4x4::from_affine_shear(shear_factor, &origin, &direction, &normal);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6650,7 +6650,7 @@ mod matrix4x4_affine_shear_noncoordinate_plane_tests {
         let expected = Matrix4x4::from_affine_shear(shear_factor, &origin, &direction, &normal);
         let result = (translation * rotation) * shear_matrix_xz * (rotation_inv * translation_inv);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6746,7 +6746,7 @@ mod matrix4x4_trace_determinant_tests {
         let direction = direction();
         let normal = normal();
 
-        assert_relative_eq!(direction.dot(&normal), 0_f64, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(direction.dot(&normal), 0_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6754,7 +6754,7 @@ mod matrix4x4_trace_determinant_tests {
         let expected = expected_matrix();
         let result = shear_matrix();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6763,7 +6763,7 @@ mod matrix4x4_trace_determinant_tests {
         let expected = 4_f64;
         let result = matrix.trace();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6772,7 +6772,7 @@ mod matrix4x4_trace_determinant_tests {
         let expected = 4_f64;
         let result = matrix.trace();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     /// Mathematically, the shearing transformation has a determinant of `1`,
@@ -6783,7 +6783,7 @@ mod matrix4x4_trace_determinant_tests {
         let expected = 1.25_f64;
         let result = matrix.determinant();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     /// Mathematically, the shearing transformation has a determinant of `1`,
@@ -6794,7 +6794,7 @@ mod matrix4x4_trace_determinant_tests {
         let expected = 0.75_f64;
         let result = matrix.determinant();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 }
 

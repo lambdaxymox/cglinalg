@@ -108,8 +108,8 @@ pub trait SimdScalarSigned: SimdScalar + num_traits::Signed {
     /// # use cglinalg_numeric::SimdScalarSigned;
     /// # use core::f64;
     /// #
-    /// let nan = f64::NAN;
-    /// let neg_nan = -f64::NAN;
+    /// let nan = <f64>::NAN;
+    /// let neg_nan = -<f64>::NAN;
     /// let value = 7_f64;
     /// let neg_value = -7_f64;
     ///
@@ -143,8 +143,8 @@ pub trait SimdScalarSigned: SimdScalar + num_traits::Signed {
     /// # use cglinalg_numeric::SimdScalarSigned;
     /// # use core::f64;
     /// #
-    /// let nan = f64::NAN;
-    /// let neg_nan = -f64::NAN;
+    /// let nan = <f64>::NAN;
+    /// let neg_nan = -<f64>::NAN;
     /// let value = 7_f64;
     /// let neg_value = -7_f64;
     ///
@@ -192,8 +192,8 @@ pub trait SimdScalarSigned: SimdScalar + num_traits::Signed {
     /// assert_eq!((-value).copysign(sign),   value);
     /// assert_eq!((-value).copysign(-sign), -value);
     ///
-    /// assert!(f64::NAN.copysign(1_f64).is_nan());
-    /// assert!(f64::NAN.copysign(-1_f64).is_nan());
+    /// assert!(<f64>::NAN.copysign(1_f64).is_nan());
+    /// assert!(<f64>::NAN.copysign(-1_f64).is_nan());
     /// ```
     ///
     /// Examples of using `copysign` with integers.
@@ -249,10 +249,10 @@ pub trait SimdScalarSigned: SimdScalar + num_traits::Signed {
     /// assert_eq!(0_f64.signum(), 1_f64);
     /// assert_eq!((-0_f64).signum(), -1_f64);
     ///
-    /// assert!(f64::NAN.signum().is_nan());
+    /// assert!(<f64>::NAN.signum().is_nan());
     ///
-    /// assert_eq!(f64::INFINITY.signum(), 1_f64);
-    /// assert_eq!(f64::NEG_INFINITY.signum(), -1_f64);
+    /// assert_eq!(<f64>::INFINITY.signum(), 1_f64);
+    /// assert_eq!(<f64>::NEG_INFINITY.signum(), -1_f64);
     /// ```
     ///
     /// Examples of using `signum` with integers.
@@ -302,7 +302,7 @@ pub trait SimdScalarSigned: SimdScalar + num_traits::Signed {
     /// assert_eq!(value1.abs(), value1);
     /// assert_eq!(value2.abs(), value1);
     ///
-    /// assert!(f64::NAN.abs().is_nan());
+    /// assert!(<f64>::NAN.abs().is_nan());
     /// ```
     ///
     /// Examples of using `abs` with integers.
@@ -388,7 +388,7 @@ pub trait SimdScalarOrd: SimdScalar + PartialOrd {
     /// assert_eq!(SimdScalarOrd::clamp(-3_f64, -2_f64, 1_f64), -2_f64);
     /// assert_eq!(SimdScalarOrd::clamp(0_f64, -2_f64, 1_f64), 0_f64);
     /// assert_eq!(SimdScalarOrd::clamp(2_f64, -2_f64, 1_f64), 1_f64);
-    /// assert!(SimdScalarOrd::clamp(f64::NAN, -2_f64, 1_f64).is_nan());
+    /// assert!(SimdScalarOrd::clamp(<f64>::NAN, -2_f64, 1_f64).is_nan());
     /// ```
     ///
     /// Examples of using `clamp` with integers.
@@ -438,7 +438,7 @@ pub trait SimdScalarBounded: SimdScalar + SimdScalarOrd {
     /// #
     /// let min_value_f64 = f64::min_value();
     ///
-    /// assert_eq!(min_value_f64, f64::MIN);
+    /// assert_eq!(min_value_f64, <f64>::MIN);
     /// ```
     ///
     /// An example of using `min_value` with integers.
@@ -465,7 +465,7 @@ pub trait SimdScalarBounded: SimdScalar + SimdScalarOrd {
     /// #
     /// let max_value_f64 = f64::max_value();
     ///
-    /// assert_eq!(max_value_f64, f64::MAX);
+    /// assert_eq!(max_value_f64, <f64>::MAX);
     /// ```
     ///
     /// An example of using `max_value` with integers.
@@ -553,8 +553,8 @@ pub trait SimdScalarCmp:
     /// # use core::f32;
     /// # use core::f64;
     /// #
-    /// assert_eq!(f32::default_epsilon(), f32::EPSILON);
-    /// assert_eq!(f64::default_epsilon(), f64::EPSILON);
+    /// assert_eq!(f32::default_epsilon(), <f32>::EPSILON);
+    /// assert_eq!(f64::default_epsilon(), <f64>::EPSILON);
     /// ```
     fn default_epsilon() -> Self;
 
@@ -648,8 +648,8 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// # use cglinalg_numeric::SimdScalarFloat;
     /// # use core::f64;
     /// #
-    /// assert_relative_eq!(SimdScalarFloat::fract(3.6_f64), 0.6_f64, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!(SimdScalarFloat::fract(-3.6_f64), -0.6_f64, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(SimdScalarFloat::fract(3.6_f64), 0.6_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(SimdScalarFloat::fract(-3.6_f64), -0.6_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     fn fract(self) -> Self;
 
@@ -678,7 +678,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// let a = 4_f64;
     /// let b = 60_f64;
     ///
-    /// assert_relative_eq!(m.mul_add(a, b), m * a + b, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(m.mul_add(a, b), m * a + b, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     fn mul_add(self, a: Self, b: Self) -> Self;
 
@@ -756,13 +756,13 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     ///     SimdScalarFloat::atan2(y1, x1),
     ///     -pi / 4_f64,
     ///     abs_diff_all <= 1e-10,
-    ///     relative_all <= f64::EPSILON,
+    ///     relative_all <= <f64>::EPSILON,
     /// );
     /// assert_relative_eq!(
     ///     SimdScalarFloat::atan2(y2, x2),
     ///     3_f64 * pi / 4_f64,
     ///     abs_diff_all <= 1e-10,
-    ///     relative_all <= f64::EPSILON,
+    ///     relative_all <= <f64>::EPSILON,
     /// );
     /// ```
     fn atan2(self, other: Self) -> Self;
@@ -780,8 +780,8 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// let expected = (f64::frac_1_sqrt_2(), f64::frac_1_sqrt_2());
     /// let result = SimdScalarFloat::sin_cos(pi_over_4);
     ///
-    /// assert_relative_eq!(result.0, expected.0, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!(result.1, expected.1, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result.0, expected.0, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result.1, expected.1, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     fn sin_cos(self) -> (Self, Self);
 
@@ -798,7 +798,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// let expected = f64::frac_1_sqrt_2();
     /// let result = SimdScalarFloat::sin(pi_over_4);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     fn sin(self) -> Self;
 
@@ -815,7 +815,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// let expected = f64::frac_1_sqrt_2();
     /// let result = SimdScalarFloat::cos(pi_over_4);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     fn cos(self) -> Self;
 
@@ -832,7 +832,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// let expected = 1_f64;
     /// let result = SimdScalarFloat::tan(pi_over_4);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     fn tan(self) -> Self;
 
@@ -905,7 +905,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// let expected = 1_f64 / 2_f64;
     /// let result = SimdScalarFloat::sinh(SimdScalarFloat::ln(phi));
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     fn sinh(self) -> Self;
 
@@ -930,7 +930,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// let expected = (1_f64 / 2_f64) * f64::sqrt(5_f64);
     /// let result = SimdScalarFloat::cosh(SimdScalarFloat::ln(phi));
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     fn cosh(self) -> Self;
 
@@ -955,7 +955,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// let expected = (1_f64 / 5_f64) * f64::sqrt(5_f64);
     /// let result = SimdScalarFloat::tanh(SimdScalarFloat::ln(phi));
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     fn tanh(self) -> Self;
 
@@ -972,7 +972,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// let expected = 1_f64;
     /// let result = x.sinh().asinh();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     fn asinh(self) -> Self;
 
@@ -989,7 +989,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// let expected = 1_f64;
     /// let result = x.cosh().acosh();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     fn acosh(self) -> Self;
 
@@ -1006,7 +1006,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// let expected = e;
     /// let result = e.tanh().atanh();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     fn atanh(self) -> Self;
 
@@ -1047,7 +1047,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// let expected = 3_f64;
     /// let result = value.log(base);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     fn log(self, base: Self) -> Self;
 
@@ -1062,7 +1062,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// let expected = 5_f64;
     /// let result = value.log2();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     fn log2(self) -> Self;
 
@@ -1077,7 +1077,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// let expected = 2_f64;
     /// let result = value.log10();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     fn log10(self) -> Self;
 
@@ -1094,7 +1094,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// let expected = 1_f64;
     /// let result = value.ln();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     fn ln(self) -> Self;
 
@@ -1112,7 +1112,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// let expected = 1_f64;
     /// let result = value.ln_1p();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     fn ln_1p(self) -> Self;
 
@@ -1169,7 +1169,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// let e = SimdScalarFloat::exp(1_f64);
     /// let result = SimdScalarFloat::ln(e);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     fn exp(self) -> Self;
 
@@ -1192,7 +1192,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// let expected = 4_f64;
     /// let result = SimdScalarFloat::exp2(value);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     fn exp2(self) -> Self;
 
@@ -1210,7 +1210,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// let expected = 6_f64;
     /// let result = SimdScalarFloat::exp_m1(SimdScalarFloat::ln(value));
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     fn exp_m1(self) -> Self;
 
@@ -1227,7 +1227,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// let expected = x * x;
     /// let result = x.powi(2_i32);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     fn powi(self, n: i32) -> Self;
 
@@ -1244,7 +1244,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// let expected = x * x;
     /// let result = x.powf(2_f64);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     fn powf(self, n: Self) -> Self;
 
@@ -1257,9 +1257,9 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// # use core::f64;
     /// #
     /// let value = 7_f64;
-    /// let infinity = f64::INFINITY;
-    /// let neg_infinity = f64::NEG_INFINITY;
-    /// let nan = f64::NAN;
+    /// let infinity = <f64>::INFINITY;
+    /// let neg_infinity = <f64>::NEG_INFINITY;
+    /// let nan = <f64>::NAN;
     ///
     /// assert!(value.is_finite());
     ///
@@ -1279,9 +1279,9 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// # use core::f64;
     /// #
     /// let value = 7_f64;
-    /// let infinity = f64::INFINITY;
-    /// let neg_infinity = f64::NEG_INFINITY;
-    /// let nan = f64::NAN;
+    /// let infinity = <f64>::INFINITY;
+    /// let neg_infinity = <f64>::NEG_INFINITY;
+    /// let nan = <f64>::NAN;
     ///
     /// assert!(!value.is_infinite());
     ///
@@ -1300,9 +1300,9 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// # use core::f64;
     /// #
     /// let value = 7_f64;
-    /// let infinity = f64::INFINITY;
-    /// let neg_infinity = f64::NEG_INFINITY;
-    /// let nan = f64::NAN;
+    /// let infinity = <f64>::INFINITY;
+    /// let neg_infinity = <f64>::NEG_INFINITY;
+    /// let nan = <f64>::NAN;
     ///
     /// assert!(!value.is_nan());
     ///
@@ -1321,12 +1321,12 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// # use cglinalg_numeric::SimdScalarFloat;
     /// # use core::f64;
     /// #
-    /// let min_positive_value = f64::MIN_POSITIVE;
-    /// let max_value = f64::MAX;
+    /// let min_positive_value = <f64>::MIN_POSITIVE;
+    /// let max_value = <f64>::MAX;
     /// let less_than_min_value = 1e-308;
     /// let zero = 0_f64;
-    /// let nan = f64::NAN;
-    /// let infinity = f64::INFINITY;
+    /// let nan = <f64>::NAN;
+    /// let infinity = <f64>::INFINITY;
     ///
     /// assert!(min_positive_value.is_normal());
     /// assert!(max_value.is_normal());
@@ -1348,12 +1348,12 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// # use cglinalg_numeric::SimdScalarFloat;
     /// # use core::f64;
     /// #
-    /// let min_positive_value = f64::MIN_POSITIVE;
-    /// let max_value = f64::MAX;
+    /// let min_positive_value = <f64>::MIN_POSITIVE;
+    /// let max_value = <f64>::MAX;
     /// let zero = 0_f64;
-    /// let nan = f64::NAN;
-    /// let infinity = f64::INFINITY;
-    /// let neg_infinity = f64::NEG_INFINITY;
+    /// let nan = <f64>::NAN;
+    /// let infinity = <f64>::INFINITY;
+    /// let neg_infinity = <f64>::NEG_INFINITY;
     /// let less_than_min_value = 1e-308;
     ///
     /// assert!(!min_positive_value.is_subnormal());
@@ -1381,7 +1381,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// #
     /// let min_positive = f64::min_positive_value();
     ///
-    /// assert_eq!(min_positive, f64::MIN_POSITIVE);
+    /// assert_eq!(min_positive, <f64>::MIN_POSITIVE);
     /// ```
     fn min_positive_value() -> Self;
 
@@ -1447,8 +1447,8 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     ///
     /// assert!(nan.is_nan());
     ///
-    /// let infinity = f64::INFINITY;
-    /// let neg_infinity = f64::NEG_INFINITY;
+    /// let infinity = <f64>::INFINITY;
+    /// let neg_infinity = <f64>::NEG_INFINITY;
     /// let e = f64::e();
     ///
     /// assert!(!infinity.is_nan());
@@ -1527,8 +1527,8 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// # use core::f32;
     /// # use core::f64;
     /// #
-    /// assert_eq!(f32::machine_epsilon(), f32::EPSILON);
-    /// assert_eq!(f64::machine_epsilon(), f64::EPSILON);
+    /// assert_eq!(f32::machine_epsilon(), <f32>::EPSILON);
+    /// assert_eq!(f64::machine_epsilon(), <f64>::EPSILON);
     /// ```
     fn machine_epsilon() -> Self;
 }
@@ -1683,7 +1683,7 @@ impl_simd_scalar_bounded!(i128, i128::MIN, i128::MAX);
 impl_simd_scalar_bounded!(isize, isize::MIN, isize::MAX);
 
 impl_simd_scalar_bounded!(f32, f32::MIN, f32::MAX);
-impl_simd_scalar_bounded!(f64, f64::MIN, f64::MAX);
+impl_simd_scalar_bounded!(f64, <f64>::MIN, <f64>::MAX);
 
 macro_rules! impl_simd_scalar_float {
     ($ScalarType:ty, $IntegerType:ty) => {

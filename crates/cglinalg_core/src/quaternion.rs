@@ -702,7 +702,7 @@ where
     /// let expected = f64::sqrt(2_f64) * (f64::sqrt(2_f64) - 1_f64);
     /// let result = quaternion1.metric_distance_squared(&quaternion2);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn metric_distance_squared(&self, other: &Self) -> S {
@@ -969,7 +969,7 @@ where
     /// let expected = f64::sqrt(f64::sqrt(2_f64) * (f64::sqrt(2_f64) - 1_f64));
     /// let result = quaternion1.metric_distance(&quaternion2);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn metric_distance(&self, other: &Self) -> S {
@@ -1063,11 +1063,11 @@ where
     /// let sin_pi_over_12 = (f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(2_f64));
     /// let expected = Quaternion::new(cos_pi_over_12, 0_f64, 0_f64, sin_pi_over_12);
     ///
-    /// assert_relative_eq!(expected.norm_squared(), 1_f64, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(expected.norm_squared(), 1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     ///
     /// let result = Quaternion::from_axis_angle(&axis, pi_over_6);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// A quaternion constructed from an axis and an angle will have the
@@ -1108,7 +1108,7 @@ where
     /// let q_inv = q.try_inverse().unwrap();
     /// let result = q * p * q_inv;
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn from_axis_angle<A>(axis: &Unit<Vector3<S>>, angle: A) -> Self
@@ -1220,7 +1220,7 @@ where
     /// );
     /// let result = quaternion.to_matrix();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// The following example shows the result of converting a unit
@@ -1246,7 +1246,7 @@ where
     /// );
     /// let result = quaternion.to_matrix();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[rustfmt::skip]
     #[inline]
@@ -1307,7 +1307,7 @@ where
     ///
     /// quaternion.to_matrix_mut(&mut result);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// The following example shows the result of converting a unit
@@ -1337,7 +1337,7 @@ where
     ///
     /// quaternion.to_matrix_mut(&mut result);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn to_matrix_mut(&self, matrix: &mut Matrix3x3<S>) {
@@ -1387,7 +1387,7 @@ where
     /// );
     /// let result = quaternion.to_affine_matrix();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// The following example shows the result of converting a unit
@@ -1414,7 +1414,7 @@ where
     /// );
     /// let result = quaternion.to_affine_matrix();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[rustfmt::skip]
     #[inline]
@@ -1486,7 +1486,7 @@ where
     ///
     /// quaternion.to_affine_matrix_mut(&mut result);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// The following example shows the result of converting a unit
@@ -1517,7 +1517,7 @@ where
     ///
     /// quaternion.to_affine_matrix_mut(&mut result);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn to_affine_matrix_mut(&self, matrix: &mut Matrix4x4<S>) {
@@ -1695,7 +1695,7 @@ where
     /// let expected = pi_over_three;
     /// let result = quaternion.arg();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn arg(&self) -> S {
@@ -1758,7 +1758,7 @@ where
     /// let result = (unit_x * pi).exp();
     /// let expected = Quaternion::from_parts(-1_f64, zero_vector);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// A computation involving the unit **y-axis** pure quaternion.
@@ -1777,7 +1777,7 @@ where
     /// let result = (unit_y * pi).exp();
     /// let expected = Quaternion::from_parts(-1_f64, zero_vector);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// A computation involving the unit **z-axis** pure quaternion.
@@ -1796,7 +1796,7 @@ where
     /// let result = (unit_z * pi).exp();
     /// let expected = Quaternion::from_parts(-1_f64, zero_vector);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// A computation involving the unit **z-axis** pure quaternion again.
@@ -1814,7 +1814,7 @@ where
     /// let result = (unit_z * pi_over_two).exp();
     /// let expected = unit_z;
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn exp(&self) -> Self {
@@ -1884,7 +1884,7 @@ where
     /// let expected = Quaternion::new(f64::ln(f64::sqrt(2_f64)), 0_f64, 0_f64, pi / 4_f64);
     /// let result = quaternion.ln();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// # Examples
@@ -1904,7 +1904,7 @@ where
     /// let expected = Quaternion::from_parts(scalar, vector);
     /// let result = quaternion.ln();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn ln(&self) -> Self {
@@ -1951,7 +1951,7 @@ where
     /// let expected = 2_f64 * Quaternion::unit_z();
     /// let result = quaternion.powf(exponent);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn powf(&self, exponent: S) -> Self {
@@ -2076,15 +2076,15 @@ where
     /// # );
     /// # let result = q.sqrt();
     /// #
-    /// # assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// # assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// #
     /// let sqrt_q = q.sqrt();
     ///
-    /// assert_relative_eq!(sqrt_q * sqrt_q, q, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(sqrt_q * sqrt_q, q, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     ///
     /// let minus_sqrt_q = -sqrt_q;
     ///
-    /// assert_relative_eq!(minus_sqrt_q * minus_sqrt_q, q, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(minus_sqrt_q * minus_sqrt_q, q, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// # Discussion
@@ -2213,7 +2213,7 @@ where
     ///
     /// let result = result.unwrap();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn div_left(&self, left: &Self) -> Option<Self> {
@@ -2249,7 +2249,7 @@ where
     ///
     /// let result = result.unwrap();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn div_right(&self, right: &Self) -> Option<Self> {
@@ -2379,7 +2379,7 @@ where
     /// );
     /// let result = Quaternion::rotation_between(&v1, &v2).unwrap();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn rotation_between(v1: &Vector3<S>, v2: &Vector3<S>) -> Option<Self> {
@@ -2416,7 +2416,7 @@ where
     /// );
     /// let result = Quaternion::rotation_between_axis(&unit_x, &unit_y).unwrap();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn rotation_between_axis(unit_v1: &Unit<Vector3<S>>, unit_v2: &Unit<Vector3<S>>) -> Option<Self> {
@@ -2484,9 +2484,9 @@ where
     /// let unit_z = Vector3::unit_z();
     /// let minus_unit_z = - unit_z;
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!(rotation * direction, unit_z, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!(rotation * (-direction), minus_unit_z, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(rotation * direction, unit_z, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(rotation * (-direction), minus_unit_z, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn look_to_lh(direction: &Vector3<S>, up: &Vector3<S>) -> Self {
@@ -2533,9 +2533,9 @@ where
     /// let unit_z = Vector3::unit_z();
     /// let minus_unit_z = -unit_z;
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!((rotation * (-direction)).normalize(), unit_z, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!((rotation * direction).normalize(), minus_unit_z, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!((rotation * (-direction)).normalize(), unit_z, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!((rotation * direction).normalize(), minus_unit_z, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn look_to_rh(direction: &Vector3<S>, up: &Vector3<S>) -> Self {
@@ -2573,13 +2573,13 @@ where
     ///     (rotation * direction).normalize(),
     ///     unit_z,
     ///     abs_diff_all <= 1e-10,
-    ///     relative_all <= f64::EPSILON,
+    ///     relative_all <= <f64>::EPSILON,
     /// );
     /// assert_relative_eq!(
     ///     (rotation * (-direction)).normalize(),
     ///     minus_unit_z,
     ///     abs_diff_all <= 1e-10,
-    ///     relative_all <= f64::EPSILON,
+    ///     relative_all <= <f64>::EPSILON,
     /// );
     /// ```
     #[inline]
@@ -2618,13 +2618,13 @@ where
     ///     (rotation * direction).normalize(),
     ///     minus_unit_z,
     ///     abs_diff_all <= 1e-10,
-    ///     relative_all <= f64::EPSILON,
+    ///     relative_all <= <f64>::EPSILON,
     /// );
     /// assert_relative_eq!(
     ///     (rotation * (-direction)).normalize(),
     ///     unit_z,
     ///     abs_diff_all <= 1e-10,
-    ///     relative_all <= f64::EPSILON,
+    ///     relative_all <= <f64>::EPSILON,
     /// );
     /// ```
     #[inline]
@@ -2661,9 +2661,9 @@ where
     /// let unit_z = Vector3::unit_z();
     /// let minus_unit_z = -unit_z;
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!(rotation * unit_z, direction, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!(rotation * minus_unit_z, -direction, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(rotation * unit_z, direction, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(rotation * minus_unit_z, -direction, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn look_to_lh_inv(direction: &Vector3<S>, up: &Vector3<S>) -> Self {
@@ -2710,9 +2710,9 @@ where
     /// let unit_z = Vector3::unit_z();
     /// let minus_unit_z = -unit_z;
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!(rotation * unit_z, -direction, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!(rotation * minus_unit_z, direction, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(rotation * unit_z, -direction, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(rotation * minus_unit_z, direction, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn look_to_rh_inv(direction: &Vector3<S>, up: &Vector3<S>) -> Self {
@@ -2757,8 +2757,8 @@ where
     /// let direction = (target - eye).normalize();
     /// let unit_z = Vector3::unit_z();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!(rotation * unit_z, direction, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(rotation * unit_z, direction, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn look_at_lh_inv(eye: &Point3<S>, target: &Point3<S>, up: &Vector3<S>) -> Self {
@@ -2804,8 +2804,8 @@ where
     /// let direction = (target - eye).normalize();
     /// let minus_unit_z = -Vector3::unit_z();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!(rotation * minus_unit_z, direction, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(rotation * minus_unit_z, direction, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn look_at_rh_inv(eye: &Point3<S>, target: &Point3<S>, up: &Vector3<S>) -> Self {
@@ -2893,7 +2893,7 @@ where
     /// );
     /// let result = q1.slerp(&q2, 0.5);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn slerp(&self, other: &Self, amount: S) -> Self {
@@ -2979,7 +2979,7 @@ where
     /// ```
     /// # use cglinalg_core::Quaternion;
     /// #
-    /// let quaternion = Quaternion::new(1_f64, f64::NAN, f64::NEG_INFINITY, 4_f64);
+    /// let quaternion = Quaternion::new(1_f64, <f64>::NAN, <f64>::NEG_INFINITY, 4_f64);
     ///
     /// assert!(!quaternion.is_finite());
     /// ```
@@ -3052,9 +3052,9 @@ where
     /// let q_proj = q.project(&p);
     /// let q_rej = q.reject(&p);
     ///
-    /// assert_relative_eq!(q_proj + q_rej, q, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
-    /// assert_relative_ne!(q_proj.dot(&p), 0_f64, abs_diff_all <= f64::EPSILON, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!(q_rej.dot(&p), 0_f64, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(q_proj + q_rej, q, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_ne!(q_proj.dot(&p), 0_f64, abs_diff_all <= <f64>::EPSILON, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(q_rej.dot(&p), 0_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn reject(&self, other: &Self) -> Self {
@@ -3102,14 +3102,14 @@ where
     /// let expected = (norm, angle_over_two, Some(axis));
     /// let result = quaternion.polar_decomposition();
     ///
-    /// assert_relative_eq!(result.0, expected.0, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
-    /// assert_relative_eq!(result.1, expected.1, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result.0, expected.0, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result.1, expected.1, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     /// assert!(result.2.is_some());
     /// assert_relative_eq!(
     ///     result.2.unwrap().as_ref(),
     ///     expected.2.unwrap().as_ref(),
     ///     abs_diff_all <= 1e-8,
-    ///     relative_all <= f64::EPSILON,
+    ///     relative_all <= <f64>::EPSILON,
     /// );
     /// ```
     #[inline]
@@ -3207,7 +3207,7 @@ where
     /// let expected = Quaternion::new(0_f64, 0_f64, 0_f64, -3_f64 / 4_f64);
     /// let result = quaternion.cos();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn cos(&self) -> Self {
@@ -3250,7 +3250,7 @@ where
     /// );
     /// let result = quaternion.acos();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn acos(&self) -> Self {
@@ -3293,7 +3293,7 @@ where
     /// let expected = Quaternion::from_real(5_f64 / 4_f64);
     /// let result = quaternion.sin();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn sin(&self) -> Self {
@@ -3336,7 +3336,7 @@ where
     /// );
     /// let result = quaternion.asin();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn asin(&self) -> Self {
@@ -3393,7 +3393,7 @@ where
     /// let expected = Quaternion::new(0_f64, 0_f64, 0_f64, 5_f64 / 3_f64);
     /// let result = quaternion.tan();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn tan(&self) -> Self {
@@ -3440,7 +3440,7 @@ where
     /// );
     /// let result = quaternion.atan();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn atan(&self) -> Self {
@@ -3486,7 +3486,7 @@ where
     /// let expected = Quaternion::new(0_f64, f64::sqrt(5_f64) / 2_f64, 0_f64, 0_f64);
     /// let result = quaternion.cosh();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn cosh(&self) -> Self {
@@ -3523,7 +3523,7 @@ where
     /// let expected = Quaternion::new(f64::ln(1_f64 + phi), pi_over_two, 0_f64, 0_f64);
     /// let result = quaternion.acosh();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn acosh(&self) -> Self {
@@ -3566,7 +3566,7 @@ where
     /// let expected = Quaternion::new(0_f64, 3_f64 / 2_f64, 0_f64, 0_f64);
     /// let result = quaternion.sinh();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn sinh(&self) -> Self {
@@ -3603,7 +3603,7 @@ where
     /// let expected = Quaternion::new(f64::ln(1_f64 + phi), pi_over_two, 0_f64, 0_f64);
     /// let result = quaternion.asinh();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn asinh(&self) -> Self {
@@ -3661,7 +3661,7 @@ where
     /// let expected = Quaternion::from_real(3_f64 / f64::sqrt(5_f64));
     /// let result = quaternion.tanh();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn tanh(&self) -> Self {
@@ -3702,7 +3702,7 @@ where
     /// let expected = Quaternion::new(f64::ln(1_f64 + phi), 0_f64, 0_f64, 0_f64);
     /// let result = quaternion.atanh();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn atanh(&self) -> Self {

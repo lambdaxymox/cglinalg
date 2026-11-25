@@ -168,21 +168,21 @@ where
 }
 
 fn strategy_vector_f64_any<const N: usize>() -> impl Strategy<Value = Vector<f64, N>> {
-    let min_value = f64::sqrt(f64::EPSILON);
+    let min_value = f64::sqrt(<f64>::EPSILON);
     let max_value = 1_000_000_f64;
 
     strategy_vector_signed_from_abs_range(min_value, max_value)
 }
 
 fn strategy_unit_vector_f64_any<const N: usize>() -> impl Strategy<Value = Unit<Vector<f64, N>>> {
-    let min_value = f64::sqrt(f64::EPSILON);
+    let min_value = f64::sqrt(<f64>::EPSILON);
     let max_value = 1_f64 + min_value;
 
     strategy_vector_signed_from_abs_range(min_value, max_value).prop_map(Unit::from_value)
 }
 
 fn strategy_point_f64_any<const N: usize>() -> impl Strategy<Value = Point<f64, N>> {
-    let min_value = f64::sqrt(f64::EPSILON);
+    let min_value = f64::sqrt(<f64>::EPSILON);
     let max_value = 1_000_000_f64;
 
     strategy_point_signed_from_abs_range(min_value, max_value)

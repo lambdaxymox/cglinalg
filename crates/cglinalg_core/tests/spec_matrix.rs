@@ -83,8 +83,8 @@ where
 }
 
 fn strategy_matrix_f64_any<const R: usize, const C: usize>() -> impl Strategy<Value = Matrix<f64, R, C>> {
-    let min_value = f64::sqrt(f64::sqrt(f64::EPSILON));
-    let max_value = f64::sqrt(f64::sqrt(f64::MAX)) / 2_f64;
+    let min_value = f64::sqrt(f64::sqrt(<f64>::EPSILON));
+    let max_value = f64::sqrt(f64::sqrt(<f64>::MAX)) / 2_f64;
 
     strategy_matrix_signed_from_abs_range(min_value, max_value)
 }
@@ -105,8 +105,8 @@ fn strategy_matrix_i32_norm<const R: usize, const C: usize>() -> impl Strategy<V
 }
 
 fn strategy_scalar_f64_any() -> impl Strategy<Value = f64> {
-    let min_value = f64::sqrt(f64::EPSILON);
-    let max_value = f64::sqrt(f64::MAX) / f64::sqrt(2_f64);
+    let min_value = f64::sqrt(<f64>::EPSILON);
+    let max_value = f64::sqrt(<f64>::MAX) / f64::sqrt(2_f64);
 
     strategy_scalar_signed_from_abs_range(min_value, max_value)
 }

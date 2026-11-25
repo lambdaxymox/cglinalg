@@ -249,7 +249,7 @@ mod slerp_tests {
         );
         let result = q1.slerp(&q2, 0.5_f64);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -273,7 +273,7 @@ mod slerp_tests {
         );
         let result = q1.slerp(&q2, 0.2_f64);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -297,7 +297,7 @@ mod slerp_tests {
         );
         let result = q1.slerp(&q2, 0.5_f64);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -321,7 +321,7 @@ mod slerp_tests {
         );
         let result = q1.slerp(&q2, 0.5_f64);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -419,7 +419,7 @@ mod arg_tests {
         let expected = f64::consts::FRAC_PI_4;
         let result = quaternion.arg();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -430,7 +430,7 @@ mod arg_tests {
         let expected = f64::consts::FRAC_PI_2;
         let result = quaternion.arg();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -441,7 +441,7 @@ mod arg_tests {
         let expected = f64::consts::FRAC_PI_4;
         let result = quaternion.arg();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -452,7 +452,7 @@ mod arg_tests {
         let expected = f64::consts::FRAC_PI_2;
         let result = quaternion.arg();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -468,7 +468,7 @@ mod arg_tests {
             principal_arg_q,
             f64::consts::FRAC_PI_8,
             abs_diff_all <= 1e-10,
-            relative_all <= f64::EPSILON
+            relative_all <= <f64>::EPSILON
         );
 
         for k in 0..100 {
@@ -479,7 +479,7 @@ mod arg_tests {
             let expected = principal_arg_q;
             let result = new_q.arg();
 
-            assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+            assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         }
     }
 }
@@ -511,7 +511,7 @@ mod exp_tests {
         let expected = -Quaternion::identity();
         let result = (sgn_qv * pi).exp();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -521,7 +521,7 @@ mod exp_tests {
         let result = (unit_x * pi_over_two).exp();
         let expected = unit_x;
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -531,7 +531,7 @@ mod exp_tests {
         let result = (unit_y * pi_over_two).exp();
         let expected = unit_y;
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -541,7 +541,7 @@ mod exp_tests {
         let result = (unit_z * pi_over_two).exp();
         let expected = unit_z;
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -562,7 +562,7 @@ mod exp_tests {
         let result = (unit_x * pi).exp();
         let expected = Quaternion::from_parts(-1_f64, zero_vector);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -573,7 +573,7 @@ mod exp_tests {
         let result = (unit_y * pi).exp();
         let expected = Quaternion::from_parts(-1_f64, zero_vector);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -584,7 +584,7 @@ mod exp_tests {
         let result = (unit_z * pi).exp();
         let expected = Quaternion::from_parts(-1_f64, zero_vector);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -593,7 +593,7 @@ mod exp_tests {
         let expected = Quaternion::identity();
         let result = (-q).exp() * q.exp();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -633,9 +633,9 @@ mod logarithm_tests {
         let exp_j = j.exp();
         let exp_k = k.exp();
 
-        assert_relative_eq!(exp_i.ln(), i, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
-        assert_relative_eq!(exp_j.ln(), j, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
-        assert_relative_eq!(exp_k.ln(), k, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(exp_i.ln(), i, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(exp_j.ln(), j, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(exp_k.ln(), k, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -704,7 +704,7 @@ mod exp_ln_tests {
         let expected = Quaternion::zero();
         let result = quaternion.exp().ln();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -714,7 +714,7 @@ mod exp_ln_tests {
         let expected = Quaternion::zero();
         let result = quaternion.exp().ln();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -724,13 +724,13 @@ mod exp_ln_tests {
         let expected = Quaternion::zero();
         let result = quaternion.exp().ln();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
     fn test_quaternion_ln_exp_inside_principal_branch_xy() {
         let scalar = 100_f64;
-        let norm_vector = f64::consts::PI - 2_f64 * f64::EPSILON;
+        let norm_vector = f64::consts::PI - 2_f64 * <f64>::EPSILON;
         let axis = Unit::from_value(Vector3::unit_z());
         for i in 0..400 {
             let angle = Radians(f64::consts::FRAC_PI_8 * (i as f64));
@@ -739,14 +739,14 @@ mod exp_ln_tests {
             let expected = quaternion;
             let result = quaternion.exp().ln();
 
-            assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+            assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         }
     }
 
     #[test]
     fn test_quaternion_ln_exp_inside_principal_branch_yz() {
         let scalar = 100_f64;
-        let norm_vector = f64::consts::PI - 2_f64 * f64::EPSILON;
+        let norm_vector = f64::consts::PI - 2_f64 * <f64>::EPSILON;
         let axis = Unit::from_value(Vector3::unit_x());
         for i in 0..400 {
             let angle = Radians(f64::consts::FRAC_PI_8 * (i as f64));
@@ -755,14 +755,14 @@ mod exp_ln_tests {
             let expected = quaternion;
             let result = quaternion.exp().ln();
 
-            assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+            assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         }
     }
 
     #[test]
     fn test_quaternion_ln_exp_inside_principal_branch_zx() {
         let scalar = 100_f64;
-        let norm_vector = f64::consts::PI - 2_f64 * f64::EPSILON;
+        let norm_vector = f64::consts::PI - 2_f64 * <f64>::EPSILON;
         let axis = Unit::from_value(Vector3::unit_y());
         for i in 0..400 {
             let angle = Radians(f64::consts::FRAC_PI_8 * (i as f64));
@@ -771,7 +771,7 @@ mod exp_ln_tests {
             let expected = quaternion;
             let result = quaternion.exp().ln();
 
-            assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+            assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         }
     }
 }
@@ -799,7 +799,7 @@ mod power_tests {
         let expected = q;
         let result = q.powf(exponent);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -809,7 +809,7 @@ mod power_tests {
         let expected = Quaternion::new(-1_f64, 0_f64, 0_f64, 0_f64);
         let result = i.powf(exponent);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -819,7 +819,7 @@ mod power_tests {
         let expected = Quaternion::new(-1_f64, 0_f64, 0_f64, 0_f64);
         let result = j.powf(exponent);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -829,7 +829,7 @@ mod power_tests {
         let expected = Quaternion::new(-1_f64, 0_f64, 0_f64, 0_f64);
         let result = k.powf(exponent);
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
     }
 }
 
@@ -854,7 +854,7 @@ mod rotation_tests {
         let expected = Quaternion::from_axis_angle(&unit_z, Radians::full_turn_div_4());
         let result = Quaternion::rotation_between_axis(&unit_x, &unit_y).unwrap();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -876,7 +876,7 @@ mod rotation_tests {
         let expected = Quaternion::from_axis_angle(&Unit::from_value(unit_z), Radians::full_turn_div_4());
         let result = Quaternion::rotation_between(&unit_x, &unit_y).unwrap();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -952,7 +952,7 @@ mod division_tests {
      
         let result = result.unwrap();
      
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -970,7 +970,7 @@ mod division_tests {
      
         let result = result.unwrap();
      
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -985,7 +985,7 @@ mod division_tests {
         );
         let result = q.div_left(&scalar).unwrap();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -1000,7 +1000,7 @@ mod division_tests {
         );
         let result = q.div_right(&scalar).unwrap();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -1014,7 +1014,7 @@ mod division_tests {
         );
         let result = q.div_left(&v).unwrap();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[rustfmt::skip]
@@ -1028,7 +1028,7 @@ mod division_tests {
         );
         let result = q.div_right(&v).unwrap();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 }
 
@@ -1086,7 +1086,7 @@ mod square_tests {
             let vector = Vector3::new(cos_angle, sin_angle, 0_f64);
             let sqrt_q = Quaternion::from_pure(vector);
 
-            assert_relative_eq!(sqrt_q.squared(), q, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+            assert_relative_eq!(sqrt_q.squared(), q, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         }
     }
 
@@ -1101,7 +1101,7 @@ mod square_tests {
             let vector = Vector3::new(0_f64, cos_angle, sin_angle);
             let sqrt_q = Quaternion::from_pure(vector);
 
-            assert_relative_eq!(sqrt_q.squared(), q, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+            assert_relative_eq!(sqrt_q.squared(), q, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         }
     }
 
@@ -1116,7 +1116,7 @@ mod square_tests {
             let vector = Vector3::new(cos_angle, 0_f64, sin_angle);
             let sqrt_q = Quaternion::from_pure(vector);
 
-            assert_relative_eq!(sqrt_q.squared(), q, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+            assert_relative_eq!(sqrt_q.squared(), q, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         }
     }
 }
@@ -1143,7 +1143,7 @@ mod square_root_tests {
         let expected = Quaternion::from_real(f64::sqrt(scalar_part));
         let result = scalar.sqrt();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1156,7 +1156,7 @@ mod square_root_tests {
             sqrt_scalar * sqrt_scalar,
             scalar,
             abs_diff_all <= 1e-10,
-            relative_all <= f64::EPSILON
+            relative_all <= <f64>::EPSILON
         );
     }
 
@@ -1167,7 +1167,7 @@ mod square_root_tests {
         let expected = Quaternion::from_parts(3_f64, qv) * (1_f64 / f64::sqrt(6_f64));
         let result = q.sqrt();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1183,7 +1183,7 @@ mod square_root_tests {
         let expected = Quaternion::from_parts(expected_s, expected_v);
         let result = q.sqrt();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1199,7 +1199,7 @@ mod square_root_tests {
         let expected = Quaternion::from_parts(expected_s, expected_v);
         let result = q.sqrt();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1215,7 +1215,7 @@ mod square_root_tests {
         let expected = Quaternion::from_parts(expected_s, expected_v);
         let result = quaternion.sqrt();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1235,7 +1235,7 @@ mod square_root_tests {
         let expected = Quaternion::from_parts(expected_s, expected_v);
         let result = quaternion.sqrt();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 }
 
@@ -1278,7 +1278,7 @@ mod trigonometry_cos_tests {
             let expected = Quaternion::from_real(angle.cos());
             let result = quaternion.cos();
 
-            assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+            assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
         }
     }
 
@@ -1290,7 +1290,7 @@ mod trigonometry_cos_tests {
             let expected = Quaternion::zero();
             let result = quaternion.cos();
 
-            assert_relative_eq!(result, expected, abs_diff_all <= 1e-12, relative_all <= f64::EPSILON);
+            assert_relative_eq!(result, expected, abs_diff_all <= 1e-12, relative_all <= <f64>::EPSILON);
         }
 
         for i in 0..400 {
@@ -1299,7 +1299,7 @@ mod trigonometry_cos_tests {
             let expected = Quaternion::zero();
             let result = quaternion.cos();
 
-            assert_relative_eq!(result, expected, abs_diff_all <= 1e-12, relative_all <= f64::EPSILON);
+            assert_relative_eq!(result, expected, abs_diff_all <= 1e-12, relative_all <= <f64>::EPSILON);
         }
     }
 
@@ -1311,7 +1311,7 @@ mod trigonometry_cos_tests {
             let expected = Quaternion::from_real(-1_f64);
             let result = quaternion.cos();
 
-            assert_relative_eq!(result, expected, abs_diff_all <= 1e-12, relative_all <= f64::EPSILON);
+            assert_relative_eq!(result, expected, abs_diff_all <= 1e-12, relative_all <= <f64>::EPSILON);
         }
 
         for i in 0..400 {
@@ -1320,7 +1320,7 @@ mod trigonometry_cos_tests {
             let expected = Quaternion::from_real(-1_f64);
             let result = quaternion.cos();
 
-            assert_relative_eq!(result, expected, abs_diff_all <= 1e-12, relative_all <= f64::EPSILON);
+            assert_relative_eq!(result, expected, abs_diff_all <= 1e-12, relative_all <= <f64>::EPSILON);
         }
     }
 
@@ -1332,7 +1332,7 @@ mod trigonometry_cos_tests {
             let expected = Quaternion::from_real(1_f64);
             let result = quaternion.cos();
 
-            assert_relative_eq!(result, expected, abs_diff_all <= 1e-12, relative_all <= f64::EPSILON);
+            assert_relative_eq!(result, expected, abs_diff_all <= 1e-12, relative_all <= <f64>::EPSILON);
         }
 
         for i in 0..400 {
@@ -1341,7 +1341,7 @@ mod trigonometry_cos_tests {
             let expected = Quaternion::from_real(1_f64);
             let result = quaternion.cos();
 
-            assert_relative_eq!(result, expected, abs_diff_all <= 1e-12, relative_all <= f64::EPSILON);
+            assert_relative_eq!(result, expected, abs_diff_all <= 1e-12, relative_all <= <f64>::EPSILON);
         }
     }
 
@@ -1360,7 +1360,7 @@ mod trigonometry_cos_tests {
         };
         let result = quaternion.cos();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1378,7 +1378,7 @@ mod trigonometry_cos_tests {
         };
         let result = quaternion.cos();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1396,7 +1396,7 @@ mod trigonometry_cos_tests {
         };
         let result = quaternion.cos();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1414,7 +1414,7 @@ mod trigonometry_cos_tests {
         };
         let result = quaternion.cos();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1432,7 +1432,7 @@ mod trigonometry_cos_tests {
         };
         let result = quaternion.cos();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1450,7 +1450,7 @@ mod trigonometry_cos_tests {
         };
         let result = quaternion.cos();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1468,7 +1468,7 @@ mod trigonometry_cos_tests {
         };
         let result = quaternion.cos();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1486,7 +1486,7 @@ mod trigonometry_cos_tests {
         };
         let result = quaternion.cos();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1504,7 +1504,7 @@ mod trigonometry_cos_tests {
         };
         let result = quaternion.cos();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1522,7 +1522,7 @@ mod trigonometry_cos_tests {
         };
         let result = quaternion.cos();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1540,7 +1540,7 @@ mod trigonometry_cos_tests {
         };
         let result = quaternion.cos();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1558,7 +1558,7 @@ mod trigonometry_cos_tests {
         };
         let result = quaternion.cos();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1576,7 +1576,7 @@ mod trigonometry_cos_tests {
         };
         let result = quaternion.cos();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1594,7 +1594,7 @@ mod trigonometry_cos_tests {
         };
         let result = quaternion.cos();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1612,7 +1612,7 @@ mod trigonometry_cos_tests {
         };
         let result = quaternion.cos();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1630,7 +1630,7 @@ mod trigonometry_cos_tests {
         };
         let result = quaternion.cos();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1648,7 +1648,7 @@ mod trigonometry_cos_tests {
         };
         let result = quaternion.cos();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1666,7 +1666,7 @@ mod trigonometry_cos_tests {
         };
         let result = quaternion.cos();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1684,7 +1684,7 @@ mod trigonometry_cos_tests {
         };
         let result = quaternion.cos();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1702,7 +1702,7 @@ mod trigonometry_cos_tests {
         };
         let result = quaternion.cos();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1720,7 +1720,7 @@ mod trigonometry_cos_tests {
         };
         let result = quaternion.cos();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1738,7 +1738,7 @@ mod trigonometry_cos_tests {
         };
         let result = quaternion.cos();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1756,7 +1756,7 @@ mod trigonometry_cos_tests {
         };
         let result = quaternion.cos();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1774,7 +1774,7 @@ mod trigonometry_cos_tests {
         };
         let result = quaternion.cos();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1792,7 +1792,7 @@ mod trigonometry_cos_tests {
         };
         let result = quaternion.cos();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 }
 
@@ -1840,7 +1840,7 @@ mod trigonometry_acos_tests {
         };
         let result = quaternion.acos();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1858,7 +1858,7 @@ mod trigonometry_acos_tests {
         };
         let result = quaternion.acos();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1876,7 +1876,7 @@ mod trigonometry_acos_tests {
         };
         let result = quaternion.acos();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1894,7 +1894,7 @@ mod trigonometry_acos_tests {
         };
         let result = quaternion.acos();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1912,7 +1912,7 @@ mod trigonometry_acos_tests {
         };
         let result = quaternion.acos();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1930,7 +1930,7 @@ mod trigonometry_acos_tests {
         };
         let result = quaternion.acos();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1948,7 +1948,7 @@ mod trigonometry_acos_tests {
         };
         let result = quaternion.acos();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -1966,7 +1966,7 @@ mod trigonometry_acos_tests {
         };
         let result = quaternion.acos();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 }
 
@@ -2009,7 +2009,7 @@ mod trigonometry_sin_tests {
             let expected = Quaternion::from_real(angle.sin());
             let result = quaternion.sin();
 
-            assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+            assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
         }
     }
 
@@ -2021,7 +2021,7 @@ mod trigonometry_sin_tests {
             let expected = Quaternion::zero();
             let result = quaternion.sin();
 
-            assert_relative_eq!(result, expected, abs_diff_all <= 1e-12, relative_all <= f64::EPSILON);
+            assert_relative_eq!(result, expected, abs_diff_all <= 1e-12, relative_all <= <f64>::EPSILON);
         }
 
         for i in 0..400 {
@@ -2030,7 +2030,7 @@ mod trigonometry_sin_tests {
             let expected = Quaternion::zero();
             let result = quaternion.sin();
 
-            assert_relative_eq!(result, expected, abs_diff_all <= 1e-12, relative_all <= f64::EPSILON);
+            assert_relative_eq!(result, expected, abs_diff_all <= 1e-12, relative_all <= <f64>::EPSILON);
         }
     }
 
@@ -2042,7 +2042,7 @@ mod trigonometry_sin_tests {
             let expected = Quaternion::from_real(1_f64);
             let result = quaternion.sin();
 
-            assert_relative_eq!(result, expected, abs_diff_all <= 1e-12, relative_all <= f64::EPSILON);
+            assert_relative_eq!(result, expected, abs_diff_all <= 1e-12, relative_all <= <f64>::EPSILON);
         }
 
         for i in 0..400 {
@@ -2051,7 +2051,7 @@ mod trigonometry_sin_tests {
             let expected = Quaternion::from_real(-1_f64);
             let result = quaternion.sin();
 
-            assert_relative_eq!(result, expected, abs_diff_all <= 1e-12, relative_all <= f64::EPSILON);
+            assert_relative_eq!(result, expected, abs_diff_all <= 1e-12, relative_all <= <f64>::EPSILON);
         }
     }
 
@@ -2063,7 +2063,7 @@ mod trigonometry_sin_tests {
             let expected = Quaternion::from_real(1_f64);
             let result = quaternion.cos();
 
-            assert_relative_eq!(result, expected, abs_diff_all <= 1e-12, relative_all <= f64::EPSILON);
+            assert_relative_eq!(result, expected, abs_diff_all <= 1e-12, relative_all <= <f64>::EPSILON);
         }
 
         for i in 0..400 {
@@ -2072,7 +2072,7 @@ mod trigonometry_sin_tests {
             let expected = Quaternion::from_real(1_f64);
             let result = quaternion.cos();
 
-            assert_relative_eq!(result, expected, abs_diff_all <= 1e-12, relative_all <= f64::EPSILON);
+            assert_relative_eq!(result, expected, abs_diff_all <= 1e-12, relative_all <= <f64>::EPSILON);
         }
     }
 
@@ -2091,7 +2091,7 @@ mod trigonometry_sin_tests {
         };
         let result = quaternion.sin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2109,7 +2109,7 @@ mod trigonometry_sin_tests {
         };
         let result = quaternion.sin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2127,7 +2127,7 @@ mod trigonometry_sin_tests {
         };
         let result = quaternion.sin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2145,7 +2145,7 @@ mod trigonometry_sin_tests {
         };
         let result = quaternion.sin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2163,7 +2163,7 @@ mod trigonometry_sin_tests {
         };
         let result = quaternion.sin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2181,7 +2181,7 @@ mod trigonometry_sin_tests {
         };
         let result = quaternion.sin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2199,7 +2199,7 @@ mod trigonometry_sin_tests {
         };
         let result = quaternion.sin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2217,7 +2217,7 @@ mod trigonometry_sin_tests {
         };
         let result = quaternion.sin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2235,7 +2235,7 @@ mod trigonometry_sin_tests {
         };
         let result = quaternion.sin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2253,7 +2253,7 @@ mod trigonometry_sin_tests {
         };
         let result = quaternion.sin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2271,7 +2271,7 @@ mod trigonometry_sin_tests {
         };
         let result = quaternion.sin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2289,7 +2289,7 @@ mod trigonometry_sin_tests {
         };
         let result = quaternion.sin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2307,7 +2307,7 @@ mod trigonometry_sin_tests {
         };
         let result = quaternion.sin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2325,7 +2325,7 @@ mod trigonometry_sin_tests {
         };
         let result = quaternion.sin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2343,7 +2343,7 @@ mod trigonometry_sin_tests {
         };
         let result = quaternion.sin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2361,7 +2361,7 @@ mod trigonometry_sin_tests {
         };
         let result = quaternion.sin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2379,7 +2379,7 @@ mod trigonometry_sin_tests {
         };
         let result = quaternion.sin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2397,7 +2397,7 @@ mod trigonometry_sin_tests {
         };
         let result = quaternion.sin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2415,7 +2415,7 @@ mod trigonometry_sin_tests {
         };
         let result = quaternion.sin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2433,7 +2433,7 @@ mod trigonometry_sin_tests {
         };
         let result = quaternion.sin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2451,7 +2451,7 @@ mod trigonometry_sin_tests {
         };
         let result = quaternion.sin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2469,7 +2469,7 @@ mod trigonometry_sin_tests {
         };
         let result = quaternion.sin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2487,7 +2487,7 @@ mod trigonometry_sin_tests {
         };
         let result = quaternion.sin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2505,7 +2505,7 @@ mod trigonometry_sin_tests {
         };
         let result = quaternion.sin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2523,7 +2523,7 @@ mod trigonometry_sin_tests {
         };
         let result = quaternion.sin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 }
 
@@ -2571,7 +2571,7 @@ mod trigonometry_asin_tests {
         };
         let result = quaternion.asin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2589,7 +2589,7 @@ mod trigonometry_asin_tests {
         };
         let result = quaternion.asin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2607,7 +2607,7 @@ mod trigonometry_asin_tests {
         };
         let result = quaternion.asin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2625,7 +2625,7 @@ mod trigonometry_asin_tests {
         };
         let result = quaternion.asin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2643,7 +2643,7 @@ mod trigonometry_asin_tests {
         };
         let result = quaternion.asin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2661,7 +2661,7 @@ mod trigonometry_asin_tests {
         };
         let result = quaternion.asin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2679,7 +2679,7 @@ mod trigonometry_asin_tests {
         };
         let result = quaternion.asin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2697,7 +2697,7 @@ mod trigonometry_asin_tests {
         };
         let result = quaternion.asin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2715,7 +2715,7 @@ mod trigonometry_asin_tests {
         };
         let result = quaternion.asin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2733,7 +2733,7 @@ mod trigonometry_asin_tests {
         };
         let result = quaternion.asin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2751,7 +2751,7 @@ mod trigonometry_asin_tests {
         };
         let result = quaternion.asin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2769,7 +2769,7 @@ mod trigonometry_asin_tests {
         };
         let result = quaternion.asin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2787,7 +2787,7 @@ mod trigonometry_asin_tests {
         };
         let result = quaternion.asin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2805,7 +2805,7 @@ mod trigonometry_asin_tests {
         };
         let result = quaternion.asin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2823,7 +2823,7 @@ mod trigonometry_asin_tests {
         };
         let result = quaternion.asin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2841,7 +2841,7 @@ mod trigonometry_asin_tests {
         };
         let result = quaternion.asin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2859,7 +2859,7 @@ mod trigonometry_asin_tests {
         };
         let result = quaternion.asin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2877,7 +2877,7 @@ mod trigonometry_asin_tests {
         };
         let result = quaternion.asin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2895,7 +2895,7 @@ mod trigonometry_asin_tests {
         };
         let result = quaternion.asin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2913,7 +2913,7 @@ mod trigonometry_asin_tests {
         };
         let result = quaternion.asin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2931,7 +2931,7 @@ mod trigonometry_asin_tests {
         };
         let result = quaternion.asin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2949,7 +2949,7 @@ mod trigonometry_asin_tests {
         };
         let result = quaternion.asin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2967,7 +2967,7 @@ mod trigonometry_asin_tests {
         };
         let result = quaternion.asin();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 }
 
@@ -3010,7 +3010,7 @@ mod trigonometry_tan_tests {
             let expected = Quaternion::from_real(angle.tan());
             let result = quaternion.tan();
 
-            assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+            assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
         }
     }
 
@@ -3029,7 +3029,7 @@ mod trigonometry_tan_tests {
         };
         let result = quaternion.tan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3057,7 +3057,7 @@ mod trigonometry_tan_tests {
         };
         let result = quaternion.tan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3085,7 +3085,7 @@ mod trigonometry_tan_tests {
         };
         let result = quaternion.tan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3103,7 +3103,7 @@ mod trigonometry_tan_tests {
         };
         let result = quaternion.tan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3121,7 +3121,7 @@ mod trigonometry_tan_tests {
         };
         let result = quaternion.tan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3139,7 +3139,7 @@ mod trigonometry_tan_tests {
         };
         let result = quaternion.tan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3157,7 +3157,7 @@ mod trigonometry_tan_tests {
         };
         let result = quaternion.tan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3184,7 +3184,7 @@ mod trigonometry_tan_tests {
         };
         let result = quaternion.tan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3211,7 +3211,7 @@ mod trigonometry_tan_tests {
         };
         let result = quaternion.tan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3238,7 +3238,7 @@ mod trigonometry_tan_tests {
         };
         let result = quaternion.tan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3265,7 +3265,7 @@ mod trigonometry_tan_tests {
         };
         let result = quaternion.tan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3292,7 +3292,7 @@ mod trigonometry_tan_tests {
         };
         let result = quaternion.tan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3319,7 +3319,7 @@ mod trigonometry_tan_tests {
         };
         let result = quaternion.tan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3337,7 +3337,7 @@ mod trigonometry_tan_tests {
         };
         let result = quaternion.tan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3355,7 +3355,7 @@ mod trigonometry_tan_tests {
         };
         let result = quaternion.tan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3373,7 +3373,7 @@ mod trigonometry_tan_tests {
         };
         let result = quaternion.tan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3391,7 +3391,7 @@ mod trigonometry_tan_tests {
         };
         let result = quaternion.tan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3409,7 +3409,7 @@ mod trigonometry_tan_tests {
         };
         let result = quaternion.tan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3427,7 +3427,7 @@ mod trigonometry_tan_tests {
         };
         let result = quaternion.tan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3445,7 +3445,7 @@ mod trigonometry_tan_tests {
         };
         let result = quaternion.tan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3463,7 +3463,7 @@ mod trigonometry_tan_tests {
         };
         let result = quaternion.tan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3481,7 +3481,7 @@ mod trigonometry_tan_tests {
         };
         let result = quaternion.tan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3499,7 +3499,7 @@ mod trigonometry_tan_tests {
         };
         let result = quaternion.tan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3517,7 +3517,7 @@ mod trigonometry_tan_tests {
         };
         let result = quaternion.tan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3535,7 +3535,7 @@ mod trigonometry_tan_tests {
         };
         let result = quaternion.tan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 }
 
@@ -3593,7 +3593,7 @@ mod trigonometry_atan_tests {
         };
         let result = quaternion.atan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3621,7 +3621,7 @@ mod trigonometry_atan_tests {
         };
         let result = quaternion.atan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3639,7 +3639,7 @@ mod trigonometry_atan_tests {
         };
         let result = quaternion.atan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3657,7 +3657,7 @@ mod trigonometry_atan_tests {
         };
         let result = quaternion.atan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3675,7 +3675,7 @@ mod trigonometry_atan_tests {
         };
         let result = quaternion.atan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3702,7 +3702,7 @@ mod trigonometry_atan_tests {
         };
         let result = quaternion.atan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3729,7 +3729,7 @@ mod trigonometry_atan_tests {
         };
         let result = quaternion.atan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3756,7 +3756,7 @@ mod trigonometry_atan_tests {
         };
         let result = quaternion.atan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3783,7 +3783,7 @@ mod trigonometry_atan_tests {
         };
         let result = quaternion.atan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3810,7 +3810,7 @@ mod trigonometry_atan_tests {
         };
         let result = quaternion.atan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3837,7 +3837,7 @@ mod trigonometry_atan_tests {
         };
         let result = quaternion.atan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3855,7 +3855,7 @@ mod trigonometry_atan_tests {
         };
         let result = quaternion.atan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3873,7 +3873,7 @@ mod trigonometry_atan_tests {
         };
         let result = quaternion.atan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3891,7 +3891,7 @@ mod trigonometry_atan_tests {
         };
         let result = quaternion.atan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3909,7 +3909,7 @@ mod trigonometry_atan_tests {
         };
         let result = quaternion.atan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3927,7 +3927,7 @@ mod trigonometry_atan_tests {
         };
         let result = quaternion.atan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3945,7 +3945,7 @@ mod trigonometry_atan_tests {
         };
         let result = quaternion.atan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3963,7 +3963,7 @@ mod trigonometry_atan_tests {
         };
         let result = quaternion.atan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3981,7 +3981,7 @@ mod trigonometry_atan_tests {
         };
         let result = quaternion.atan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -3999,7 +3999,7 @@ mod trigonometry_atan_tests {
         };
         let result = quaternion.atan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4017,7 +4017,7 @@ mod trigonometry_atan_tests {
         };
         let result = quaternion.atan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4035,7 +4035,7 @@ mod trigonometry_atan_tests {
         };
         let result = quaternion.atan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4053,7 +4053,7 @@ mod trigonometry_atan_tests {
         };
         let result = quaternion.atan();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 }
 
@@ -4096,7 +4096,7 @@ mod trigonometry_cosh_tests {
             let expected = Quaternion::from_real(angle.cosh());
             let result = quaternion.cosh();
 
-            assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+            assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
         }
     }
 
@@ -4115,7 +4115,7 @@ mod trigonometry_cosh_tests {
         };
         let result = quaternion.cosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4133,7 +4133,7 @@ mod trigonometry_cosh_tests {
         };
         let result = quaternion.cosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4151,7 +4151,7 @@ mod trigonometry_cosh_tests {
         };
         let result = quaternion.cosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4169,7 +4169,7 @@ mod trigonometry_cosh_tests {
         };
         let result = quaternion.cosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4187,7 +4187,7 @@ mod trigonometry_cosh_tests {
         };
         let result = quaternion.cosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4205,7 +4205,7 @@ mod trigonometry_cosh_tests {
         };
         let result = quaternion.cosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4223,7 +4223,7 @@ mod trigonometry_cosh_tests {
         };
         let result = quaternion.cosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4241,7 +4241,7 @@ mod trigonometry_cosh_tests {
         };
         let result = quaternion.cosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4259,7 +4259,7 @@ mod trigonometry_cosh_tests {
         };
         let result = quaternion.cosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4277,7 +4277,7 @@ mod trigonometry_cosh_tests {
         };
         let result = quaternion.cosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4295,7 +4295,7 @@ mod trigonometry_cosh_tests {
         };
         let result = quaternion.cosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4313,7 +4313,7 @@ mod trigonometry_cosh_tests {
         };
         let result = quaternion.cosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4331,7 +4331,7 @@ mod trigonometry_cosh_tests {
         };
         let result = quaternion.cosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4349,7 +4349,7 @@ mod trigonometry_cosh_tests {
         };
         let result = quaternion.cosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4367,7 +4367,7 @@ mod trigonometry_cosh_tests {
         };
         let result = quaternion.cosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4385,7 +4385,7 @@ mod trigonometry_cosh_tests {
         };
         let result = quaternion.cosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4403,7 +4403,7 @@ mod trigonometry_cosh_tests {
         };
         let result = quaternion.cosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4421,7 +4421,7 @@ mod trigonometry_cosh_tests {
         };
         let result = quaternion.cosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4439,7 +4439,7 @@ mod trigonometry_cosh_tests {
         };
         let result = quaternion.cosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4457,7 +4457,7 @@ mod trigonometry_cosh_tests {
         };
         let result = quaternion.cosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4475,7 +4475,7 @@ mod trigonometry_cosh_tests {
         };
         let result = quaternion.cosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4493,7 +4493,7 @@ mod trigonometry_cosh_tests {
         };
         let result = quaternion.cosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4511,7 +4511,7 @@ mod trigonometry_cosh_tests {
         };
         let result = quaternion.cosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4529,7 +4529,7 @@ mod trigonometry_cosh_tests {
         };
         let result = quaternion.cosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4547,7 +4547,7 @@ mod trigonometry_cosh_tests {
         };
         let result = quaternion.cosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 }
 
@@ -4595,7 +4595,7 @@ mod trigonometry_acosh_tests {
         };
         let result = quaternion.acosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4613,7 +4613,7 @@ mod trigonometry_acosh_tests {
         };
         let result = quaternion.acosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4631,7 +4631,7 @@ mod trigonometry_acosh_tests {
         };
         let result = quaternion.acosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4649,7 +4649,7 @@ mod trigonometry_acosh_tests {
         };
         let result = quaternion.acosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4667,7 +4667,7 @@ mod trigonometry_acosh_tests {
         };
         let result = quaternion.acosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4686,7 +4686,7 @@ mod trigonometry_acosh_tests {
         };
         let result = quaternion.acosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4705,7 +4705,7 @@ mod trigonometry_acosh_tests {
         };
         let result = quaternion.acosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4723,7 +4723,7 @@ mod trigonometry_acosh_tests {
         };
         let result = quaternion.acosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4741,7 +4741,7 @@ mod trigonometry_acosh_tests {
         };
         let result = quaternion.acosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4759,7 +4759,7 @@ mod trigonometry_acosh_tests {
         };
         let result = quaternion.acosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4777,7 +4777,7 @@ mod trigonometry_acosh_tests {
         };
         let result = quaternion.acosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4795,7 +4795,7 @@ mod trigonometry_acosh_tests {
         };
         let result = quaternion.acosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4813,7 +4813,7 @@ mod trigonometry_acosh_tests {
         };
         let result = quaternion.acosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4833,7 +4833,7 @@ mod trigonometry_acosh_tests {
         };
         let result = quaternion.acosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4853,7 +4853,7 @@ mod trigonometry_acosh_tests {
         };
         let result = quaternion.acosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4873,7 +4873,7 @@ mod trigonometry_acosh_tests {
         };
         let result = quaternion.acosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4893,7 +4893,7 @@ mod trigonometry_acosh_tests {
         };
         let result = quaternion.acosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4913,7 +4913,7 @@ mod trigonometry_acosh_tests {
         };
         let result = quaternion.acosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4933,7 +4933,7 @@ mod trigonometry_acosh_tests {
         };
         let result = quaternion.acosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4953,7 +4953,7 @@ mod trigonometry_acosh_tests {
         };
         let result = quaternion.acosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4973,7 +4973,7 @@ mod trigonometry_acosh_tests {
         };
         let result = quaternion.acosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -4993,7 +4993,7 @@ mod trigonometry_acosh_tests {
         };
         let result = quaternion.acosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5013,7 +5013,7 @@ mod trigonometry_acosh_tests {
         };
         let result = quaternion.acosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5033,7 +5033,7 @@ mod trigonometry_acosh_tests {
         };
         let result = quaternion.acosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5053,7 +5053,7 @@ mod trigonometry_acosh_tests {
         };
         let result = quaternion.acosh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 }
 
@@ -5096,7 +5096,7 @@ mod trigonometry_sinh_tests {
             let expected = Quaternion::from_real(angle.sinh());
             let result = quaternion.sinh();
 
-            assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+            assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
         }
     }
 
@@ -5115,7 +5115,7 @@ mod trigonometry_sinh_tests {
         };
         let result = quaternion.sinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5133,7 +5133,7 @@ mod trigonometry_sinh_tests {
         };
         let result = quaternion.sinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5151,7 +5151,7 @@ mod trigonometry_sinh_tests {
         };
         let result = quaternion.sinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5169,7 +5169,7 @@ mod trigonometry_sinh_tests {
         };
         let result = quaternion.sinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5187,7 +5187,7 @@ mod trigonometry_sinh_tests {
         };
         let result = quaternion.sinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5205,7 +5205,7 @@ mod trigonometry_sinh_tests {
         };
         let result = quaternion.sinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5223,7 +5223,7 @@ mod trigonometry_sinh_tests {
         };
         let result = quaternion.sinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5241,7 +5241,7 @@ mod trigonometry_sinh_tests {
         };
         let result = quaternion.sinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5259,7 +5259,7 @@ mod trigonometry_sinh_tests {
         };
         let result = quaternion.sinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5277,7 +5277,7 @@ mod trigonometry_sinh_tests {
         };
         let result = quaternion.sinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5295,7 +5295,7 @@ mod trigonometry_sinh_tests {
         };
         let result = quaternion.sinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5313,7 +5313,7 @@ mod trigonometry_sinh_tests {
         };
         let result = quaternion.sinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5331,7 +5331,7 @@ mod trigonometry_sinh_tests {
         };
         let result = quaternion.sinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5349,7 +5349,7 @@ mod trigonometry_sinh_tests {
         };
         let result = quaternion.sinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5367,7 +5367,7 @@ mod trigonometry_sinh_tests {
         };
         let result = quaternion.sinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5385,7 +5385,7 @@ mod trigonometry_sinh_tests {
         };
         let result = quaternion.sinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5403,7 +5403,7 @@ mod trigonometry_sinh_tests {
         };
         let result = quaternion.sinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5421,7 +5421,7 @@ mod trigonometry_sinh_tests {
         };
         let result = quaternion.sinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5439,7 +5439,7 @@ mod trigonometry_sinh_tests {
         };
         let result = quaternion.sinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5457,7 +5457,7 @@ mod trigonometry_sinh_tests {
         };
         let result = quaternion.sinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5475,7 +5475,7 @@ mod trigonometry_sinh_tests {
         };
         let result = quaternion.sinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5493,7 +5493,7 @@ mod trigonometry_sinh_tests {
         };
         let result = quaternion.sinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5511,7 +5511,7 @@ mod trigonometry_sinh_tests {
         };
         let result = quaternion.sinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5529,7 +5529,7 @@ mod trigonometry_sinh_tests {
         };
         let result = quaternion.sinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5547,7 +5547,7 @@ mod trigonometry_sinh_tests {
         };
         let result = quaternion.sinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 }
 
@@ -5595,7 +5595,7 @@ mod trigonometry_asinh_tests {
         };
         let result = quaternion.asinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5613,7 +5613,7 @@ mod trigonometry_asinh_tests {
         };
         let result = quaternion.asinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5631,7 +5631,7 @@ mod trigonometry_asinh_tests {
         };
         let result = quaternion.asinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5649,7 +5649,7 @@ mod trigonometry_asinh_tests {
         };
         let result = quaternion.asinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5667,7 +5667,7 @@ mod trigonometry_asinh_tests {
         };
         let result = quaternion.asinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5685,7 +5685,7 @@ mod trigonometry_asinh_tests {
         };
         let result = quaternion.asinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5703,7 +5703,7 @@ mod trigonometry_asinh_tests {
         };
         let result = quaternion.asinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5721,7 +5721,7 @@ mod trigonometry_asinh_tests {
         };
         let result = quaternion.asinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5739,7 +5739,7 @@ mod trigonometry_asinh_tests {
         };
         let result = quaternion.asinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5757,7 +5757,7 @@ mod trigonometry_asinh_tests {
         };
         let result = quaternion.asinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5775,7 +5775,7 @@ mod trigonometry_asinh_tests {
         };
         let result = quaternion.asinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5793,7 +5793,7 @@ mod trigonometry_asinh_tests {
         };
         let result = quaternion.asinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5811,7 +5811,7 @@ mod trigonometry_asinh_tests {
         };
         let result = quaternion.asinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5829,7 +5829,7 @@ mod trigonometry_asinh_tests {
         };
         let result = quaternion.asinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5847,7 +5847,7 @@ mod trigonometry_asinh_tests {
         };
         let result = quaternion.asinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5865,7 +5865,7 @@ mod trigonometry_asinh_tests {
         };
         let result = quaternion.asinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5883,7 +5883,7 @@ mod trigonometry_asinh_tests {
         };
         let result = quaternion.asinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5901,7 +5901,7 @@ mod trigonometry_asinh_tests {
         };
         let result = quaternion.asinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5919,7 +5919,7 @@ mod trigonometry_asinh_tests {
         };
         let result = quaternion.asinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5937,7 +5937,7 @@ mod trigonometry_asinh_tests {
         };
         let result = quaternion.asinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5955,7 +5955,7 @@ mod trigonometry_asinh_tests {
         };
         let result = quaternion.asinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5973,7 +5973,7 @@ mod trigonometry_asinh_tests {
         };
         let result = quaternion.asinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -5991,7 +5991,7 @@ mod trigonometry_asinh_tests {
         };
         let result = quaternion.asinh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
     }
 }
 
@@ -6034,7 +6034,7 @@ mod trigonometry_tanh_tests {
             let expected = Quaternion::from_real(angle.tanh());
             let result = quaternion.tanh();
 
-            assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
+            assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= <f64>::EPSILON);
         }
     }
 
@@ -6053,7 +6053,7 @@ mod trigonometry_tanh_tests {
         };
         let result = quaternion.tanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6081,7 +6081,7 @@ mod trigonometry_tanh_tests {
         };
         let result = quaternion.tanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6109,7 +6109,7 @@ mod trigonometry_tanh_tests {
         };
         let result = quaternion.tanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6127,7 +6127,7 @@ mod trigonometry_tanh_tests {
         };
         let result = quaternion.tanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6145,7 +6145,7 @@ mod trigonometry_tanh_tests {
         };
         let result = quaternion.tanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6163,7 +6163,7 @@ mod trigonometry_tanh_tests {
         };
         let result = quaternion.tanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6181,7 +6181,7 @@ mod trigonometry_tanh_tests {
         };
         let result = quaternion.tanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6208,7 +6208,7 @@ mod trigonometry_tanh_tests {
         };
         let result = quaternion.tanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6235,7 +6235,7 @@ mod trigonometry_tanh_tests {
         };
         let result = quaternion.tanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6262,7 +6262,7 @@ mod trigonometry_tanh_tests {
         };
         let result = quaternion.tanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6289,7 +6289,7 @@ mod trigonometry_tanh_tests {
         };
         let result = quaternion.tanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6316,7 +6316,7 @@ mod trigonometry_tanh_tests {
         };
         let result = quaternion.tanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6343,7 +6343,7 @@ mod trigonometry_tanh_tests {
         };
         let result = quaternion.tanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6361,7 +6361,7 @@ mod trigonometry_tanh_tests {
         };
         let result = quaternion.tanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6379,7 +6379,7 @@ mod trigonometry_tanh_tests {
         };
         let result = quaternion.tanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6397,7 +6397,7 @@ mod trigonometry_tanh_tests {
         };
         let result = quaternion.tanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6415,7 +6415,7 @@ mod trigonometry_tanh_tests {
         };
         let result = quaternion.tanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6433,7 +6433,7 @@ mod trigonometry_tanh_tests {
         };
         let result = quaternion.tanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6451,7 +6451,7 @@ mod trigonometry_tanh_tests {
         };
         let result = quaternion.tanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6469,7 +6469,7 @@ mod trigonometry_tanh_tests {
         };
         let result = quaternion.tanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6487,7 +6487,7 @@ mod trigonometry_tanh_tests {
         };
         let result = quaternion.tanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6505,7 +6505,7 @@ mod trigonometry_tanh_tests {
         };
         let result = quaternion.tanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6523,7 +6523,7 @@ mod trigonometry_tanh_tests {
         };
         let result = quaternion.tanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6541,7 +6541,7 @@ mod trigonometry_tanh_tests {
         };
         let result = quaternion.tanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6559,7 +6559,7 @@ mod trigonometry_tanh_tests {
         };
         let result = quaternion.tanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 }
 
@@ -6607,7 +6607,7 @@ mod trigonometry_atanh_tests {
         };
         let result = quaternion.atanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6625,7 +6625,7 @@ mod trigonometry_atanh_tests {
         };
         let result = quaternion.atanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6643,7 +6643,7 @@ mod trigonometry_atanh_tests {
         };
         let result = quaternion.atanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6661,7 +6661,7 @@ mod trigonometry_atanh_tests {
         };
         let result = quaternion.atanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6679,7 +6679,7 @@ mod trigonometry_atanh_tests {
         };
         let result = quaternion.atanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6706,7 +6706,7 @@ mod trigonometry_atanh_tests {
         };
         let result = quaternion.atanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6733,7 +6733,7 @@ mod trigonometry_atanh_tests {
         };
         let result = quaternion.atanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6760,7 +6760,7 @@ mod trigonometry_atanh_tests {
         };
         let result = quaternion.atanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6787,7 +6787,7 @@ mod trigonometry_atanh_tests {
         };
         let result = quaternion.atanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6814,7 +6814,7 @@ mod trigonometry_atanh_tests {
         };
         let result = quaternion.atanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6841,7 +6841,7 @@ mod trigonometry_atanh_tests {
         };
         let result = quaternion.atanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6859,7 +6859,7 @@ mod trigonometry_atanh_tests {
         };
         let result = quaternion.atanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6877,7 +6877,7 @@ mod trigonometry_atanh_tests {
         };
         let result = quaternion.atanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6895,7 +6895,7 @@ mod trigonometry_atanh_tests {
         };
         let result = quaternion.atanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6913,7 +6913,7 @@ mod trigonometry_atanh_tests {
         };
         let result = quaternion.atanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6931,7 +6931,7 @@ mod trigonometry_atanh_tests {
         };
         let result = quaternion.atanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6949,7 +6949,7 @@ mod trigonometry_atanh_tests {
         };
         let result = quaternion.atanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6967,7 +6967,7 @@ mod trigonometry_atanh_tests {
         };
         let result = quaternion.atanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -6985,7 +6985,7 @@ mod trigonometry_atanh_tests {
         };
         let result = quaternion.atanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -7003,7 +7003,7 @@ mod trigonometry_atanh_tests {
         };
         let result = quaternion.atanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -7021,7 +7021,7 @@ mod trigonometry_atanh_tests {
         };
         let result = quaternion.atanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -7039,7 +7039,7 @@ mod trigonometry_atanh_tests {
         };
         let result = quaternion.atanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -7057,6 +7057,6 @@ mod trigonometry_atanh_tests {
         };
         let result = quaternion.atanh();
 
-        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= f64::EPSILON);
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-13, relative_all <= <f64>::EPSILON);
     }
 }

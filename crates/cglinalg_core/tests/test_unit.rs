@@ -104,7 +104,7 @@ fn test_unit_vector1() {
     let (wrapped, norm) = Unit::from_value_with_norm(vector);
     let unit_vector = wrapped.as_ref();
 
-    assert_relative_eq!(unit_vector.norm(), 1_f64, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    assert_relative_eq!(unit_vector.norm(), 1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     assert_eq!(vector.norm(), norm);
 }
 
@@ -114,7 +114,7 @@ fn test_unit_vector2() {
     let (wrapped, norm) = Unit::from_value_with_norm(vector);
     let unit_vector = wrapped.as_ref();
 
-    assert_relative_eq!(unit_vector.norm(), 1_f64, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    assert_relative_eq!(unit_vector.norm(), 1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     assert_eq!(vector.norm(), norm);
 }
 
@@ -124,7 +124,7 @@ fn test_unit_vector3() {
     let (wrapped, norm) = Unit::from_value_with_norm(vector);
     let unit_vector = wrapped.as_ref();
 
-    assert_relative_eq!(unit_vector.norm(), 1_f64, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    assert_relative_eq!(unit_vector.norm(), 1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     assert_eq!(vector.norm(), norm);
 }
 
@@ -134,14 +134,14 @@ fn test_unit_vector4() {
     let (wrapped, norm) = Unit::from_value_with_norm(vector);
     let unit_vector = wrapped.as_ref();
 
-    assert_relative_eq!(unit_vector.norm(), 1_f64, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
+    assert_relative_eq!(unit_vector.norm(), 1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     assert_eq!(vector.norm(), norm);
 }
 
 #[test]
 fn test_unit_vector1_close_to_zero_returns_none() {
-    let threshold = 3_f64 * f64::EPSILON;
-    let vector = Vector1::new(f64::EPSILON);
+    let threshold = 3_f64 * <f64>::EPSILON;
+    let vector = Vector1::new(<f64>::EPSILON);
     let result = Unit::try_from_value(vector, threshold);
 
     assert!(result.is_none());
@@ -149,8 +149,8 @@ fn test_unit_vector1_close_to_zero_returns_none() {
 
 #[test]
 fn test_unit_vector2_close_to_zero_returns_none1() {
-    let threshold = 3_f64 * f64::EPSILON;
-    let vector = Vector2::new(f64::EPSILON, 0_f64);
+    let threshold = 3_f64 * <f64>::EPSILON;
+    let vector = Vector2::new(<f64>::EPSILON, 0_f64);
     let result = Unit::try_from_value(vector, threshold);
 
     assert!(result.is_none());
@@ -158,8 +158,8 @@ fn test_unit_vector2_close_to_zero_returns_none1() {
 
 #[test]
 fn test_unit_vector2_close_to_zero_returns_none2() {
-    let threshold = 3_f64 * f64::EPSILON;
-    let vector = Vector2::new(0_f64, f64::EPSILON);
+    let threshold = 3_f64 * <f64>::EPSILON;
+    let vector = Vector2::new(0_f64, <f64>::EPSILON);
     let result = Unit::try_from_value(vector, threshold);
 
     assert!(result.is_none());
@@ -167,8 +167,8 @@ fn test_unit_vector2_close_to_zero_returns_none2() {
 
 #[test]
 fn test_unit_vector3_close_to_zero_returns_none1() {
-    let threshold = 3_f64 * f64::EPSILON;
-    let vector = Vector3::new(f64::EPSILON, 0_f64, 0_f64);
+    let threshold = 3_f64 * <f64>::EPSILON;
+    let vector = Vector3::new(<f64>::EPSILON, 0_f64, 0_f64);
     let result = Unit::try_from_value(vector, threshold);
 
     assert!(result.is_none());
@@ -176,8 +176,8 @@ fn test_unit_vector3_close_to_zero_returns_none1() {
 
 #[test]
 fn test_unit_vector3_close_to_zero_returns_none2() {
-    let threshold = 3_f64 * f64::EPSILON;
-    let vector = Vector3::new(0_f64, f64::EPSILON, 0_f64);
+    let threshold = 3_f64 * <f64>::EPSILON;
+    let vector = Vector3::new(0_f64, <f64>::EPSILON, 0_f64);
     let result = Unit::try_from_value(vector, threshold);
 
     assert!(result.is_none());
@@ -185,8 +185,8 @@ fn test_unit_vector3_close_to_zero_returns_none2() {
 
 #[test]
 fn test_unit_vector3_close_to_zero_returns_none3() {
-    let threshold = 3_f64 * f64::EPSILON;
-    let vector = Vector3::new(0_f64, 0_f64, f64::EPSILON);
+    let threshold = 3_f64 * <f64>::EPSILON;
+    let vector = Vector3::new(0_f64, 0_f64, <f64>::EPSILON);
     let result = Unit::try_from_value(vector, threshold);
 
     assert!(result.is_none());
@@ -194,8 +194,8 @@ fn test_unit_vector3_close_to_zero_returns_none3() {
 
 #[test]
 fn test_unit_vector4_close_to_zero_returns_none1() {
-    let threshold = 3_f64 * f64::EPSILON;
-    let vector = Vector4::new(f64::EPSILON, 0_f64, 0_f64, 0_f64);
+    let threshold = 3_f64 * <f64>::EPSILON;
+    let vector = Vector4::new(<f64>::EPSILON, 0_f64, 0_f64, 0_f64);
     let result = Unit::try_from_value(vector, threshold);
 
     assert!(result.is_none());
@@ -203,8 +203,8 @@ fn test_unit_vector4_close_to_zero_returns_none1() {
 
 #[test]
 fn test_unit_vector4_close_to_zero_returns_none2() {
-    let threshold = 3_f64 * f64::EPSILON;
-    let vector = Vector4::new(0_f64, f64::EPSILON, 0_f64, 0_f64);
+    let threshold = 3_f64 * <f64>::EPSILON;
+    let vector = Vector4::new(0_f64, <f64>::EPSILON, 0_f64, 0_f64);
     let result = Unit::try_from_value(vector, threshold);
 
     assert!(result.is_none());
@@ -212,8 +212,8 @@ fn test_unit_vector4_close_to_zero_returns_none2() {
 
 #[test]
 fn test_unit_vector4_close_to_zero_returns_none3() {
-    let threshold = 3_f64 * f64::EPSILON;
-    let vector = Vector4::new(0_f64, 0_f64, f64::EPSILON, 0_f64);
+    let threshold = 3_f64 * <f64>::EPSILON;
+    let vector = Vector4::new(0_f64, 0_f64, <f64>::EPSILON, 0_f64);
     let result = Unit::try_from_value(vector, threshold);
 
     assert!(result.is_none());
@@ -221,8 +221,8 @@ fn test_unit_vector4_close_to_zero_returns_none3() {
 
 #[test]
 fn test_unit_vector4_close_to_zero_returns_none4() {
-    let threshold = 3_f64 * f64::EPSILON;
-    let vector = Vector4::new(0_f64, 0_f64, 0_f64, f64::EPSILON);
+    let threshold = 3_f64 * <f64>::EPSILON;
+    let vector = Vector4::new(0_f64, 0_f64, 0_f64, <f64>::EPSILON);
     let result = Unit::try_from_value(vector, threshold);
 
     assert!(result.is_none());
@@ -266,8 +266,8 @@ fn test_unit_quaternion_unit_z() {
 
 #[test]
 fn test_unit_quaternion_close_to_zero_returns_none1() {
-    let threshold = 3_f64 * f64::EPSILON;
-    let vector = Quaternion::new(f64::EPSILON, 0_f64, 0_f64, 0_f64);
+    let threshold = 3_f64 * <f64>::EPSILON;
+    let vector = Quaternion::new(<f64>::EPSILON, 0_f64, 0_f64, 0_f64);
     let result = Unit::try_from_value(vector, threshold);
 
     assert!(result.is_none());
@@ -275,8 +275,8 @@ fn test_unit_quaternion_close_to_zero_returns_none1() {
 
 #[test]
 fn test_unit_quaternion_close_to_zero_returns_none2() {
-    let threshold = 3_f64 * f64::EPSILON;
-    let vector = Quaternion::new(0_f64, f64::EPSILON, 0_f64, 0_f64);
+    let threshold = 3_f64 * <f64>::EPSILON;
+    let vector = Quaternion::new(0_f64, <f64>::EPSILON, 0_f64, 0_f64);
     let result = Unit::try_from_value(vector, threshold);
 
     assert!(result.is_none());
@@ -284,8 +284,8 @@ fn test_unit_quaternion_close_to_zero_returns_none2() {
 
 #[test]
 fn test_unit_quaternion_close_to_zero_returns_none3() {
-    let threshold = 3_f64 * f64::EPSILON;
-    let vector = Quaternion::new(0_f64, 0_f64, f64::EPSILON, 0_f64);
+    let threshold = 3_f64 * <f64>::EPSILON;
+    let vector = Quaternion::new(0_f64, 0_f64, <f64>::EPSILON, 0_f64);
     let result = Unit::try_from_value(vector, threshold);
 
     assert!(result.is_none());
@@ -293,8 +293,8 @@ fn test_unit_quaternion_close_to_zero_returns_none3() {
 
 #[test]
 fn test_unit_quaternion_close_to_zero_returns_none4() {
-    let threshold = 3_f64 * f64::EPSILON;
-    let vector = Quaternion::new(0_f64, 0_f64, 0_f64, f64::EPSILON);
+    let threshold = 3_f64 * <f64>::EPSILON;
+    let vector = Quaternion::new(0_f64, 0_f64, 0_f64, <f64>::EPSILON);
     let result = Unit::try_from_value(vector, threshold);
 
     assert!(result.is_none());
