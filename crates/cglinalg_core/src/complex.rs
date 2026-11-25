@@ -411,11 +411,14 @@ where
     ///
     /// The **modulus** of a complex number is its Euclidean norm, defined as follows.
     /// Given a complex number `z`
+    /// 
     /// ```text
     /// modulus(z) := sqrt(re(z) * re(z) + im(z) * im(z))
     /// ```
+    /// 
     /// where `re(z)` is the real part of `z`, and `im(z)` is the imaginary part
     /// of `z`. The **squared modulus** of `z` is then defined to be
+    /// 
     /// ```text
     /// modulus_squared(z) := modulus(z) * modulus(z)
     ///                    == sqrt(re(z) * re(z) + im(z) * im(z)) * sqrt(re(z) * re(z) + im(z) * im(z))
@@ -511,6 +514,7 @@ where
     /// Compute the square of the complex number `self`.
     ///
     /// Given a complex number `z`, the **square** of `z` is given by
+    /// 
     /// ```text
     /// squared(z) := z * z
     /// ```
@@ -534,6 +538,7 @@ where
     /// Compute the cube of the complex number `self`.
     ///
     /// Given a complex number `z`, the **cube** of `z` is given by
+    /// 
     /// ```text
     /// cubed(z) := z * z * z
     /// ```
@@ -564,6 +569,7 @@ where
     /// Given a complex number `z`, the **complex conjugate** of `z`
     /// is `z` with the sign of the imaginary part flipped, i.e.
     /// let `z := a + ib`, then `z* := a - ib`. Stated as a function, we have
+    /// 
     /// ```text
     /// conjugate(a + ib) := a - ib
     /// ```
@@ -594,6 +600,7 @@ where
     /// # Examples
     ///
     /// An example computing the **L1** norm of a floating point complex number.
+    /// 
     /// ```
     /// # use cglinalg_core::Complex;
     /// #
@@ -603,6 +610,7 @@ where
     /// ```
     ///
     /// An example computing the **L1** norm of an integer complex number.
+    /// 
     /// ```
     /// # use cglinalg_core::Complex;
     /// #
@@ -690,9 +698,11 @@ where
     ///
     /// The **modulus** of a complex number is its Euclidean norm, defined as follows.
     /// Given a complex number `z`
+    /// 
     /// ```text
     /// modulus(z) := sqrt(re(z) * re(z) + im(z) * im(z))
     /// ```
+    /// 
     /// where `re(z)` is the real part of `z`, and `im(z)` is the imaginary part
     /// of `z`.
     ///
@@ -767,9 +777,11 @@ where
     /// Calculate the principal argument of a complex number.
     ///
     /// In polar form, a complex number `z` can be written as
+    /// 
     /// ```text
     /// z := |z| * exp(i * angle) := |z| * (cos(angle) + i * sin(angle))
     /// ```
+    /// 
     /// Consequently, there is an ambiguity in choosing the angle for `z` in its
     /// polar form; two complex numbers in polar form are equal if they have
     /// identical norms, and they differ by a factor of `2 * pi` in their
@@ -782,6 +794,7 @@ where
     /// argument of `z`, and let `angle1` be the argument of `z1` that we defined
     /// earlier, such that `angle1 == angle + 2 * pi * n1` for some integer `n1`.
     /// We have
+    /// 
     /// ```text
     /// z1 == |z1| * exp(i * angle1)
     ///    == |z1| * ( cos(angle1) + i * sin(angle1) )
@@ -791,15 +804,20 @@ where
     ///    == |z| * exp(i * angle)
     ///    == z
     /// ```
+    /// 
     /// as desired. Incidentally, the principal argument is given by
+    /// 
     /// ```text
     /// Arg(z) == Arg(a + ib) := atan2(b, a)`
     /// ```
+    /// 
     /// where `a + ib` is the complex number `z` written out in cartesian form.
     /// This can be obtained from polar form by writing
+    /// 
     /// ```text
     /// z == |z| * (cos(angle) + i * sin(angle)) == |z| * cos(angle) + i * |z| * sin(angle)
     /// ```
+    /// 
     /// and reading off the resulting components.
     ///  
     /// # Examples
@@ -894,6 +912,7 @@ where
     /// Compute the exponential of a complex number.
     ///
     /// Given a complex number `z := a + ib`, the **exponential** of `z` is given by
+    /// 
     /// ```text
     /// exp(z) := exp(a + ib)
     ///        == exp(a) * exp(ib)
@@ -934,9 +953,11 @@ where
     /// way to choose a single canonical value in order to make the natural logarithm
     /// well-defined. That canonical value is the principal value. The principal value
     /// has the form
+    /// 
     /// ```text
     /// Log(z) := ln(|z|) + i * Arg(z)
     /// ```
+    /// 
     /// where `Arg(z)` is the principal argument of `z`.
     ///
     /// # Examples
@@ -966,6 +987,7 @@ where
     /// Compute the exponential of `self` with respect to base `2`.
     ///
     /// Given a complex number `2`, `exp2` is defined by
+    /// 
     /// ```text
     /// exp2(z) := 2^z
     /// ```
@@ -1066,33 +1088,42 @@ where
     /// `w` such that `w * w == z`. The formula for `sqrt(z)` is given by the following
     /// formula. Let `z := a + ib` where `a` is the real parts of `z`, and `b` is the
     /// imaginary part of `z`.
+    /// 
     /// ```text
     ///                               t + 2 * pi * n              t + 2 * pi * n
     /// sqrt(z) := sqrt(|z|) * ( cos(----------------) + i * sin(----------------) )
     ///                                     2                           2
     /// ```
+    /// 
     /// where `|z|` is the modulus (norm) of `z`, `t` is the principal argument of `z`, and `n`
     /// is the nth angle satisfying the above equation. In the case of the square root, there
     /// are two solutions: `n == 0` and `n == 1`. The `n == 0` solution corresponds
     /// to the solution returned by the function, and the `n == 1` case corresponds to the
     /// solution `-w` which differs only by a sign. Indeed, let
+    /// 
     /// ```text
     ///                                          t               t
     /// w0 := w := sqrt(z) == sqrt(|z|) * ( cos(---) + i * sin (---) )
     ///                                          2               2
     /// ```
+    /// 
     /// which is the `n == 0` solution. Let
+    /// 
     /// ```text
     ///                          t + 2 * pi              t + 2 * pi
     /// w1 := sqrt(|z|) * ( cos(------------) + i * sin(------------) )
     ///                               2                       2
     /// ```
+    /// 
     /// Observe that
+    /// 
     /// ```text
     /// cos((t + 2 * pi) / 2) == cos((t / 2) + pi) == -cos(t / 2)
     /// sin((t + 2 * pi) / 2) == sin((t / 2) + pi) == -sin(t / 2)
     /// ```
+    /// 
     /// so that
+    /// 
     /// ```text
     ///                           t                 t
     /// w1 == sqrt(|z|) * ( -cos(---) + i * ( -sin(---) )
@@ -1104,6 +1135,7 @@ where
     ///
     ///    == -w
     /// ```
+    /// 
     /// Thus, the complex number square root is indeed a proper square root with two
     /// solutions given by `p` and `-p`. We illustrate this with an example.
     ///
@@ -1371,6 +1403,7 @@ where
     ///
     /// The **complex power** of a complex number `z` raised to the power of a complex
     /// number `w` is given by
+    /// 
     /// ```text
     /// powc(z, w) := exp(w * ln(z))
     /// ```
@@ -1885,6 +1918,7 @@ where
     ///
     /// The complex `cis` function is defined as follows. Given a floating point
     /// number `phase`
+    /// 
     /// ```text
     /// cis(phase) := exp(i * phase) := cos(phase) + i * sin(phase).
     /// ```

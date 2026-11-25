@@ -123,6 +123,7 @@ fn strategy_scalar_i32_any() -> impl Strategy<Value = i32> {
 /// over their underlying scalars.
 ///
 /// Given a matrix `m` and a zero matrix `0`
+///
 /// ```text
 /// 0 + m == m
 /// ```
@@ -141,6 +142,7 @@ where
 /// over their underlying scalars.
 ///
 /// Given a matrix `m` and a zero matrix `0`
+///
 /// ```text
 /// m + 0 == m
 /// ```
@@ -158,6 +160,7 @@ where
 /// Matrix addition is commutative.
 ///
 /// Given matrices `m1` and `m2`
+///
 /// ```text
 /// m1 + m2 == m2 + m1
 /// ```
@@ -176,6 +179,7 @@ where
 /// Matrix addition over exact scalars is associative.
 ///
 /// Given matrices `m1`, `m2`, and `m3`
+///
 /// ```text
 /// (m1 + m2) + m3 == m1 + (m2 + m3)
 /// ```
@@ -196,6 +200,7 @@ where
 /// subtracting the two matrices from each other.
 ///
 /// Given matrices `m1` and `m2`
+///
 /// ```text
 /// m1 + (-m2) == m1 - m2
 /// ```
@@ -211,9 +216,11 @@ where
 /// Multiplication of a matrix by a scalar zero is the zero matrix.
 ///
 /// Given a matrix `m` and a zero scalar `0`
+///
 /// ```text
 /// 0 * m == m * 0 == 0
 /// ```
+///
 /// Note that we diverge from traditional formalisms of matrix arithmetic
 /// in that we allow multiplication of matrices by scalars on the right-hand
 /// side as well as left-hand side.
@@ -232,9 +239,11 @@ where
 /// Multiplication of a matrix by a scalar one is the original matrix.
 ///
 /// Given a matrix `m` and a unit scalar `1`
+///
 /// ```text
 /// 1 * m == m * 1 == m
 /// ```
+///
 /// Note that we diverge from traditional formalisms of matrix arithmetic
 /// in that we allow multiplication of matrices by scalars on the right-hand
 /// side as well as left-hand side.
@@ -253,9 +262,11 @@ where
 /// inverse of the original matrix.
 ///
 /// Given a matrix `m` and a negative unit scalar `-1`
+///
 /// ```text
 /// (-1) * m == m * (-1) == -m
 /// ```
+///
 /// Note that we diverge from traditional formalisms of matrix arithmetic
 /// in that we allow multiplication of matrices by scalars on the right-hand
 /// side as well as left-hand side.
@@ -275,6 +286,7 @@ where
 /// addition.
 ///
 /// Given matrices `m1` and `m2`, and a scalar `c`
+///
 /// ```text
 /// (m1 + m2) * c == m1 * c + m2 * c
 /// ```
@@ -295,6 +307,7 @@ where
 /// subtraction.
 ///
 /// Given matrices `m1` and `m2`, and a scalar `c`
+///
 /// ```text
 /// (m1 - m2) * c == m1 * c - m2 * c
 /// ```
@@ -315,9 +328,11 @@ where
 ///
 /// Given a matrix `m`, a scalar `c`, and a matrix `c_matrix` that is `c` on the
 /// diagonal and zero elsewhere
+///
 /// ```text
 /// c_matrix * m == m * c_matrix
 /// ```
+///
 /// Note that we diverge from traditional formalisms of matrix arithmetic
 /// in that we allow multiplication of matrices by scalars on the left-hand
 /// side as well as the right-hand side.
@@ -337,6 +352,7 @@ where
 /// Scalar multiplication of a matrix by scalars is compatible.
 ///
 /// Given a matrix `m` and scalars `a` and `b`
+///
 /// ```text
 /// m * (a * b) == (m * a) * b
 /// ```
@@ -357,6 +373,7 @@ where
 /// multiplicative identity.
 ///
 /// Given a matrix `m` there is a matrix `identity` such that
+///
 /// ```text
 /// m * identity == identity * m == m
 /// ```
@@ -377,6 +394,7 @@ where
 /// Multiplication of a matrix by the zero matrix is the zero matrix.
 ///
 /// Given a matrix `m`, and the zero matrix `0`
+///
 /// ```text
 /// 0 * m == m * 0 == 0
 /// ```
@@ -397,6 +415,7 @@ where
 /// Matrix multiplication over exact scalars is associative.
 ///
 /// Given matrices `m1`, `m2`, and `m3`
+///
 /// ```text
 /// (m1 * m2) * m3 == m1 * (m2 * m3)
 /// ```
@@ -418,6 +437,7 @@ where
 /// Matrix multiplication is distributive over matrix addition.
 ///
 /// Given matrices `m1`, `m2`, and `m3`
+///
 /// ```text
 /// m1 * (m2 + m3) == m1 * m2 + m1 * m3
 /// ```
@@ -439,6 +459,7 @@ where
 /// Matrix multiplication is compatible with scalar multiplication.
 ///
 /// Given matrices `m1` and `m2` and a scalar `c`
+///
 /// ```text
 /// (m1 * m2) * c == m1 * (m2 * c)
 /// ```
@@ -460,6 +481,7 @@ where
 /// Matrix multiplication is compatible with scalar multiplication.
 ///
 /// Given a matrix `m`, scalars `c1` and `c2`
+///
 /// ```text
 /// m * (c1 * c2) == (m * c1) * c2
 /// ```
@@ -479,6 +501,7 @@ where
 /// The double transpose of a matrix is the original matrix.
 ///
 /// Given a matrix `m`
+///
 /// ```text
 /// transpose(transpose(m)) == m
 /// ```
@@ -494,6 +517,7 @@ where
 /// The transposition operation is linear.
 ///
 /// Given matrices `m1` and `m2`
+///
 /// ```text
 /// transpose(m1 + m2) == transpose(m1) + transpose(m2)
 /// ```
@@ -510,6 +534,7 @@ where
 /// transposition.
 ///
 /// Given a matrix `m` and a scalar `c`
+///
 /// ```text
 /// transpose(m * c) == transpose(m) * c
 /// ```
@@ -526,6 +551,7 @@ where
 /// of the transposes of the two matrices swapped.
 ///
 /// Given matrices `m1` and `m2`
+///
 /// ```text
 /// transpose(m1 * m2) == transpose(m2) * transpose(m1)
 /// ```
@@ -543,6 +569,7 @@ where
 /// Swapping rows is commutative in the row arguments.
 ///
 /// Given a matrix `m`, and rows `row1` and `row2`
+///
 /// ```text
 /// m.swap_rows(row1, row2) == m.swap_rows(row2, row1)
 /// ```
@@ -563,6 +590,7 @@ where
 /// Swapping the same row in both arguments is the identity map.
 ///
 /// Given a matrix `m`, and a row `row`
+///
 /// ```text
 /// m.swap_rows(row, row) == m
 /// ```
@@ -582,6 +610,7 @@ where
 /// matrix.
 ///
 /// Given a matrix `m`, and rows `row1` and `row2`
+///
 /// ```text
 /// m.swap_rows(row1, row2).swap_rows(row1, row2) == m
 /// ```
@@ -605,6 +634,7 @@ where
 /// Swapping columns is commutative in the column arguments.
 ///
 /// Given a matrix `m`, and columns `col1` and `col2`
+///
 /// ```text
 /// m.swap_columns(col1, col2) == m.swap_columns(col2, col1)
 /// ```
@@ -629,6 +659,7 @@ where
 /// Swapping the same column in both arguments is the identity map.
 ///
 /// Given a matrix `m`, and a column `col`
+///
 /// ```text
 /// m.swap_columns(col, col) == m
 /// ```
@@ -648,6 +679,7 @@ where
 /// original matrix.
 ///
 /// Given a matrix `m`, and columns `col1` and `col2`
+///
 /// ```text
 /// m.swap_columns(col1, col2).swap_columns(col1, col2) == m
 /// ```
@@ -671,6 +703,7 @@ where
 /// Swapping elements is commutative in the arguments.
 ///
 /// Given a matrix `m`, and elements `(col1, row1)` and `(col2, row2)`
+///
 /// ```text
 /// m.swap_elements((col1, row1), (col2, row2)) == m.swap_elements((col2, row2), (col1, row1))
 /// ```
@@ -697,6 +730,7 @@ where
 /// Swapping the same element in both arguments is the identity map.
 ///
 /// Given a matrix `m`, and an element index `(col, row)`
+///
 /// ```text
 /// m.swap_elements((col, row), (col, row)) == m
 /// ```
@@ -720,6 +754,7 @@ where
 /// original matrix.
 ///
 /// Given a matrix `m`, and elements `(col1, row1)` and `(col2, row2)`
+///
 /// ```text
 /// m.swap_elements((col1, row1), (col2, row2)).swap_elements((col1, row1), (col2, row2)) == m
 /// ```
@@ -745,6 +780,7 @@ where
 /// The matrix dot product is nonnegative.
 ///
 /// Given a matrix `m` the dot product of `m` satisfies
+///
 /// ```text
 /// dot(m, m) >= 0
 /// ```
@@ -762,13 +798,17 @@ where
 /// The matrix dot product is point separating.
 ///
 /// Given a matrix `m`, the dot product of `m` with itself satisfies the property
+///
 /// ```text
 /// dot(m, m) != 0 ==> m != 0
 /// ```
+///
 /// Equivalently, the matrix dot product satisfies
+///
 /// ```text
 /// m != 0 ==> dot(m, m) != 0
 /// ```
+///
 /// which is the relation the property uses for testability reasons.
 fn prop_matrix_dot_product_nonzero<S, const R: usize, const C: usize>(m: Matrix<S, R, C>) -> Result<(), TestCaseError>
 where
@@ -786,6 +826,7 @@ where
 /// The matrix dot product is left bilinear.
 ///
 /// Given matrices `m1`, `m2`, and `m3`, the matrix dot product satisfies
+///
 /// ```text
 /// dot(m1 + m2, m3) == dot(m1, m3) + dot(m2, m3)
 /// ```
@@ -808,6 +849,7 @@ where
 /// The matrix dot product is right bilinear
 ///
 /// Given matrices `m1`, `m2`, and `m3`, the matrix dot product satisfies
+///
 /// ```text
 /// dot(m1, m2 + m3) == dot(m1, m2) + dot(m1, m3)
 /// ```
@@ -831,6 +873,7 @@ where
 ///
 /// Given constants `c1` and `c2`, and matrices `m1` and `m2`, the matrix dot
 /// product satisfies
+///
 /// ```text
 /// dot(m1 * c1, m2 * c2) == dot(m1, m2) * (c1 * c2)
 /// ```
@@ -854,6 +897,7 @@ where
 /// The matrix **L1** norm is nonnegative.
 ///
 /// Given a matrix `m`
+///
 /// ```text
 /// l1_norm(m) >= 0
 /// ```
@@ -871,13 +915,17 @@ where
 /// The matrix **L1** norm is point separating.
 ///
 /// Given matrices `m1` and `m2`
+///
 /// ```text
 /// l1_norm(m1) == l1_norm(m2) ==> m1 == m2
 /// ```
+///
 /// Equivalently
+///
 /// ```text
 /// m1 != m2 ==> l1_norm(m1) != l1_norm(m2)
 /// ```
+///
 /// For the sake of testability, we test point separation from zero.
 fn prop_matrix_l1_norm_point_separating<S, const R: usize, const C: usize>(m: Matrix<S, R, C>) -> Result<(), TestCaseError>
 where
@@ -895,6 +943,7 @@ where
 /// The matrix **L1** norm is homogeneous.
 ///
 /// Given a constant `c` and a matrix `m`
+///
 /// ```text
 /// l1_norm(m * c) == l1_norm(m) * abs(c)
 /// ```
@@ -913,6 +962,7 @@ where
 /// The matrix **L1** norm satisfies the triangle inequality.
 ///
 /// Given matrices `m1` and `m2`
+///
 /// ```text
 /// l1_norm(m1 + m2) <= l1_norm(m1) + l1_norm(m2)
 /// ```
@@ -934,13 +984,17 @@ where
 /// The matrix **L1** norm is point separating.
 ///
 /// Given matrices `m1` and `m2`
+///
 /// ```text
 /// l1_norm(m1) == l1_norm(m2) ==> m1 == m2
 /// ```
+///
 /// Equivalently
+///
 /// ```text
 /// m1 != m2 ==> l1_norm(m1) != l1_norm(m2)
 /// ```
+///
 /// For the sake of testability, we test point separation from zero.
 fn prop_approx_matrix_l1_norm_point_separating<S, const R: usize, const C: usize>(
     m: Matrix<S, R, C>,
@@ -965,6 +1019,7 @@ where
 /// The matrix **L-infinity** norm is nonnegative.
 ///
 /// Given a matrix `m`
+///
 /// ```text
 /// linf_norm(m) >= 0
 /// ```
@@ -982,13 +1037,17 @@ where
 /// The matrix **L-infinity** norm is point separating.
 ///
 /// Given matrices `m1` and `m2`
+///
 /// ```text
 /// linf_norm(m1) == linf_norm(m2) ==> m1 == m2
 /// ```
+///
 /// Equivalently
+///
 /// ```text
 /// m1 != m2 ==> linf_norm(m1) != linf_norm(m2)
 /// ```
+///
 /// For the sake of testability, we test point separation from zero.
 fn prop_matrix_linf_norm_point_separating<S, const R: usize, const C: usize>(m: Matrix<S, R, C>) -> Result<(), TestCaseError>
 where
@@ -1006,6 +1065,7 @@ where
 /// The matrix **L-infinity** norm is homogeneous.
 ///
 /// Given a constant `c` and a matrix `m`
+///
 /// ```text
 /// linf_norm(m * c) == linf_norm(m) * abs(c)
 /// ```
@@ -1024,13 +1084,17 @@ where
 /// The matrix **L-infinity** norm is point separating.
 ///
 /// Given matrices `m1` and `m2`
+///
 /// ```text
 /// linf_norm(m1) == linf_norm(m2) ==> m1 == m2
 /// ```
+///
 /// Equivalently
+///
 /// ```text
 /// m1 != m2 ==> linf_norm(m1) != linf_norm(m2)
 /// ```
+///
 /// For the sake of testability, we test point separation from zero.
 fn prop_approx_matrix_linf_norm_point_separating<S, const R: usize, const C: usize>(
     m: Matrix<S, R, C>,
@@ -1055,6 +1119,7 @@ where
 /// The matrix **L-infinity** norm satisfies the triangle inequality.
 ///
 /// Given matrices `m1` and `m2`
+///
 /// ```text
 /// linf_norm(m1 + m2) <= linf_norm(m1) + linf_norm(m2)
 /// ```
@@ -1076,6 +1141,7 @@ where
 /// The squared matrix **Frobenius** norm is nonnegative.
 ///
 /// Given a matrix `m`
+///
 /// ```text
 /// norm_squared(m) >= 0
 /// ```
@@ -1093,13 +1159,17 @@ where
 /// The squared matrix **Frobenius** norm is point separating.
 ///
 /// Given matrices `m1` and `m2`
+///
 /// ```text
 /// norm_squared(m1) == norm_squared(m2) ==> m1 == m2
 /// ```
+///
 /// Equivalently
+///
 /// ```text
 /// m1 != m2 ==> norm_squared(m1) != norm_squared(m2)
 /// ```
+///
 /// For the sake of testability, we test point separation from zero.
 fn prop_matrix_norm_squared_point_separating<S, const R: usize, const C: usize>(m: Matrix<S, R, C>) -> Result<(), TestCaseError>
 where
@@ -1117,6 +1187,7 @@ where
 /// The squared matrix **Frobenius** norm is homogeneous.
 ///
 /// Given a constant `c` and a matrix `m`
+///
 /// ```text
 /// norm_squared(m * c) == norm_squared(m) * abs(c) * abs(c)
 /// ```
@@ -1135,6 +1206,7 @@ where
 /// The [`Matrix::magnitude`] function and [`Matrix::norm`] function are synonyms.
 ///
 /// Given a matrix `m`
+///
 /// ```text
 /// magnitude(m) == norm(m)
 /// ```
@@ -1151,6 +1223,7 @@ where
 /// are synonyms.
 ///
 /// Given a matrix `m`
+///
 /// ```text
 /// magnitude_squared(m) == norm_squared(m)
 /// ```
@@ -1166,6 +1239,7 @@ where
 /// The matrix **Frobenius** norm is nonnegative.
 ///
 /// Given a matrix `m`
+///
 /// ```text
 /// norm(m) >= 0
 /// ```
@@ -1183,13 +1257,17 @@ where
 /// The matrix **Frobenius** norm is point separating.
 ///
 /// Given matrices `m1` and `m2`
+///
 /// ```text
 /// norm(m1) == norm(m2) ==> m1 == m2
 /// ```
+///
 /// Equivalently
+///
 /// ```text
 /// m1 != m2 ==> norm(m1) != norm(m2)
 /// ```
+///
 /// For the sake of testability, we test point separation from zero.
 fn prop_approx_matrix_norm_point_separating<S, const R: usize, const C: usize>(
     m: Matrix<S, R, C>,
@@ -1220,6 +1298,7 @@ where
 /// The matrix trace is linear.
 ///
 /// Given square matrices `m1` and `m2`
+///
 /// ```text
 /// trace(m1 + m2) == trace(m1) + trace(m2)
 /// ```
@@ -1238,6 +1317,7 @@ where
 /// The matrix trace satisfies the following relation.
 ///
 /// Given a square matrix `m`
+///
 /// ```text
 /// trace(transpose(m)) == trace(m)
 /// ```
@@ -1256,6 +1336,7 @@ where
 /// Matrix multiplication is commutative under the matrix trace.
 ///
 /// Given two square matrices `m1` and `m2` of identical shape
+///
 /// ```text
 /// trace(m1 * m2) == trace(m2 * m1)
 /// ```
@@ -1275,6 +1356,7 @@ where
 /// The matrix trace satisfies the following relation.
 ///
 /// Given a matrix `m` and a constant `c`
+///
 /// ```text
 /// trace(m * c) == trace(m) * c
 /// ```
@@ -1293,6 +1375,7 @@ where
 /// The matrix trace is linear.
 ///
 /// Given two square matrices `m1` and `m2` of identical shape
+///
 /// ```text
 /// trace(m1 + m2) == trace(m1) = trace(m2)
 /// ```
@@ -1316,6 +1399,7 @@ where
 /// Matrix multiplication is commutative under the matrix trace.
 ///
 /// Given two square matrices `m1` and `m2` of identical shape
+///
 /// ```text
 /// trace(m1 * m2) == trace(m2 * m1)
 /// ```
@@ -1340,6 +1424,7 @@ where
 /// The matrix trace satisfies the following relation.
 ///
 /// Given a matrix `m` and a constant `c`
+///
 /// ```text
 /// trace(m * c) == trace(m) * c
 /// ```
@@ -1363,6 +1448,7 @@ where
 /// Matrix multiplication of two row vectors satisfies the following relation.
 ///
 /// Given two row vectors `m1` and `m2` with the same number of columns, we have
+///
 /// ```text
 /// dot(m1, m2) == m1 * transpose(m2) == m2 * transpose(m1)
 /// ```

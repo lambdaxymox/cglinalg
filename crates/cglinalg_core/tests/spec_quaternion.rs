@@ -213,6 +213,7 @@ fn strategy_quaternion_f64_sqrt_product() -> impl Strategy<Value = Quaternion<f6
 /// A scalar `0` times a quaternion should be a zero quaternion.
 ///
 /// Given a quaternion `q`, it satisfies
+///
 /// ```text
 /// 0 * q == 0.
 /// ```
@@ -230,6 +231,7 @@ where
 /// A scalar `0` times a quaternion should be zero.
 ///
 /// Given a quaternion `q`, it satisfies
+///
 /// ```text
 /// q * 0 == 0
 /// ```
@@ -249,6 +251,7 @@ where
 /// of quaternions.
 ///
 /// Given a quaternion `q`
+///
 /// ```text
 /// q + 0 == q
 /// ```
@@ -267,6 +270,7 @@ where
 /// of quaternions.
 ///
 /// Given a quaternion `q`
+///
 /// ```text
 /// 0 + q == q
 /// ```
@@ -285,6 +289,7 @@ where
 /// quaternion.
 ///
 /// Given a quaternion `q`
+///
 /// ```text
 /// 1 * q == q
 /// ```
@@ -303,6 +308,7 @@ where
 /// quaternion.
 ///
 /// Given a quaternion `q`
+///
 /// ```text
 /// q * 1 == q.
 /// ```
@@ -323,6 +329,7 @@ where
 ///
 /// Given quaternions `q1` and `q2`, and their references `&q1`
 /// and `&q2`, they should satisfy
+///
 /// ```text
 ///  q1 +  q2 == &q1 +  q2
 ///  q1 +  q2 ==  q1 + &q2
@@ -351,6 +358,7 @@ where
 /// Quaternion addition should be commutative.
 ///
 /// Given quaternions `q1` and `q2`, we have
+///
 /// ```text
 /// q1 + q2 == q2 + q1
 /// ```
@@ -367,6 +375,7 @@ where
 /// should be associative.
 ///
 /// Given quaternions `q1`, `q2`, and `q3`, we have
+///
 /// ```text
 /// (q1 + q2) + q3 == q1 + (q2 + q3)
 /// ```
@@ -382,6 +391,7 @@ where
 /// The zero quaternion should act as an additive unit.
 ///
 /// Given a quaternion `q`, we have
+///
 /// ```text
 /// q - 0 == q
 /// ```
@@ -399,6 +409,7 @@ where
 /// Every quaternion should have an additive inverse.
 ///
 /// Given a quaternion `q`, there is a quaternion `-q` such that
+///
 /// ```text
 /// q - q == q + (-q) = (-q) + q == 0
 /// ```
@@ -421,6 +432,7 @@ where
 ///
 /// Given quaternions `q1` and `q2`, and their references `&q1` and
 /// `&q2`, they should satisfy
+///
 /// ```text
 ///  q1 -  q2 == &q1 -  q2
 ///  q1 -  q2 ==  q1 - &q2
@@ -449,6 +461,7 @@ where
 /// Multiplication of a scalar and a quaternion should be commutative.
 ///
 /// Given a constant `c` and a quaternion `q`
+///
 /// ```text
 /// c * q == q * c
 /// ```
@@ -466,6 +479,7 @@ where
 /// Quaternions have a multiplicative unit element.
 ///
 /// Given a quaternion `q`, and the unit quaternion `1`, we have
+///
 /// ```text
 /// q * 1 == 1 * q == q
 /// ```
@@ -486,6 +500,7 @@ where
 /// approximate multiplicative inverse.
 ///
 /// Given a quaternion `q` and its inverse `q_inv`, we have
+///
 /// ```text
 /// q * q_inv == q_inv * q == 1
 /// ```
@@ -523,6 +538,7 @@ where
 /// of three scalars.
 ///
 /// Given scalars `a` and `b`, and a quaternion `q`, we have
+///
 /// ```text
 /// q * (a * b) == (q * a) * b
 /// ```
@@ -541,6 +557,7 @@ where
 /// Quaternion multiplication over integer scalars is associative.
 ///
 /// Given quaternions `q1`, `q2`, and `q3`, we have
+///
 /// ```text
 /// (q1 * q2) * q3 == q1 * (q2 * q3)
 /// ```
@@ -556,6 +573,7 @@ where
 /// Scalar multiplication should distribute over quaternion addition.
 ///
 /// Given a scalar `a` and quaternions `q1` and `q2`
+///
 /// ```text
 /// (q1 + q2) * a == q1 * a + q2 * a
 /// ```
@@ -571,6 +589,7 @@ where
 /// Multiplication of a sum of scalars should distribute over a quaternion.
 ///
 /// Given scalars `a` and `b` and a quaternion `q`, we have
+///
 /// ```text
 /// q * (a + b) == q * a + q * b
 /// ```
@@ -587,6 +606,7 @@ where
 /// should distribute.
 ///
 /// Given quaternions `q1` and `q2`, and a scalar `a`
+///
 /// ```text
 /// (q1 + q2) * a == q1 * a + q2 * a
 /// ```
@@ -602,6 +622,7 @@ where
 /// Quaternion multiplication should be distributive on the right.
 ///
 /// Given three quaternions `q1`, `q2`, and `q3`
+///
 /// ```text
 /// (q1 + q2) * q3 == q1 * q3 + q2 * q3
 /// ```
@@ -621,6 +642,7 @@ where
 /// Quaternion multiplication should be distributive on the left.
 ///
 /// Given three quaternions `q1`, `q2`, and `q3`
+///
 /// ```text
 /// q1 * (q2 + q3) == q1 * q2 + q1 * q3
 /// ```
@@ -636,6 +658,7 @@ where
 /// The dot product of quaternions over integer scalars is commutative.
 ///
 /// Given quaternions `q1` and `q2`
+///
 /// ```text
 /// dot(q1, q2) == dot(q2, q1)
 /// ```
@@ -651,6 +674,7 @@ where
 /// The dot product of quaternions over integer scalars is right distributive.
 ///
 /// Given quaternions `q1`, `q2`, and `q3`
+///
 /// ```text
 /// dot(q1, q2 + q3) == dot(q1, q2) + dot(q1, q3)
 /// ```
@@ -667,6 +691,7 @@ where
 /// distributive.
 ///
 /// Given quaternions `q1`, `q2`, and `q3`
+///
 /// ```text
 /// dot(q1 + q2,  q3) == dot(q1, q3) + dot(q2, q3)
 /// ```
@@ -683,6 +708,7 @@ where
 /// scalars.
 ///
 /// Given quaternions `q1` and `q2`, and scalars `a` and `b`
+///
 /// ```text
 /// dot(q1 * a, q2 * b) == dot(q1, q2) * (a * b)
 /// ```
@@ -702,6 +728,7 @@ where
 /// bilinear.
 ///
 /// Given quaternions `q1`, `q2` and `q3`, and scalars `a` and `b`
+///
 /// ```text
 /// dot(q1, q2 * a + q3 * b) == dot(q1, q2) * a + dot(q1, q3) * b
 /// ```
@@ -727,6 +754,7 @@ where
 /// bilinear.
 ///
 /// Given quaternions `q1`, `q2` and `q3`, and scalars `a` and `b`
+///
 /// ```text
 /// dot(q1 * a + q2 * b, q3) == dot(q1, q3) * a + dot(q2, q3) * b
 /// ```
@@ -751,6 +779,7 @@ where
 /// Conjugating a quaternion twice should give the original quaternion.
 ///
 /// Given a quaternion `q`
+///
 /// ```text
 /// conjugate(conjugate(q)) == q
 /// ```
@@ -766,6 +795,7 @@ where
 /// Quaternion conjugation is linear.
 ///
 /// Given quaternions `q1` and `q2`, quaternion conjugation satisfies
+///
 /// ```text
 /// conjugate(q1 + q2) == conjugate(q1) + conjugate(q2)
 /// ```
@@ -781,6 +811,7 @@ where
 /// Quaternion multiplication transposes under conjugation.
 ///
 /// Given quaternions `q1` and `q2`
+///
 /// ```text
 /// conjugate(q1 * q2) == conjugate(q2) * conjugate(q1)
 /// ```
@@ -796,6 +827,7 @@ where
 /// The squared modulus of a quaternion is nonnegative.
 ///
 /// Given a quaternion `q`
+///
 /// ```text
 /// norm_squared(q) >= 0
 /// ```
@@ -815,14 +847,18 @@ where
 /// zero, then `q1 == q2`.
 ///
 /// Given quaternions `q1` and `q2`
+///
 /// ```text
 /// modulus_squared(q1 - q2) == 0 ==> q1 == q2
 /// ```
+///
 /// Equivalently, if `q1` is not equal to `q2`, then their squared distance is
 /// nonzero
+///
 /// ```text
 /// q1 != q2 ==> modulus_squared(q1 - q2) != 0
 /// ```
+///
 /// For the sake of testability, we test point separation from zero.
 fn prop_modulus_squared_point_separating<S>(q: Quaternion<S>) -> Result<(), TestCaseError>
 where
@@ -840,6 +876,7 @@ where
 /// The squared modulus function is homogeneous.
 ///
 /// Given a quaternion `q` and a scalar `c`
+///
 /// ```text
 /// modulus_squared(q * c) == modulus_squared(q) * abs(c) * abs(c)
 /// ```
@@ -860,14 +897,18 @@ where
 /// zero, then `q1 == q2`.
 ///
 /// Given quaternions `q1` and `q2`
+///
 /// ```text
 /// modulus_squared(q1 - q2) == 0 ==> q1 == q2
 /// ```
+///
 /// Equivalently, if `q1` is not equal to `q2`, then their squared distance is
 /// nonzero
+///
 /// ```text
 /// q1 != q2 ==> modulus_squared(q1 - q2) != 0
 /// ```
+///
 /// For the sake of testability, we test point separation from zero.
 fn prop_approx_modulus_squared_point_separating<S>(q: Quaternion<S>, input_tolerance: S, output_tolerance: S) -> Result<(), TestCaseError>
 where
@@ -888,9 +929,11 @@ where
 
 /// The [`Quaternion::norm_squared`] function and the [`Quaternion::modulus_squared`]
 /// function are synonyms. In particular, given a quaternion `q`
+///
 /// ```text
 /// norm_squared(q) == modulus_squared(q)
 /// ```
+///
 /// where equality is exact.
 fn prop_norm_squared_modulus_squared<S>(q: Quaternion<S>) -> Result<(), TestCaseError>
 where
@@ -903,9 +946,11 @@ where
 
 /// The [`Quaternion::magnitude_squared`] function and the [`Quaternion::modulus_squared`]
 /// function are synonyms. In particular, given a quaternion `q`
+///
 /// ```text
 /// magnitude_squared(q) == modulus_squared(q)
 /// ```
+///
 /// where equality is exact.
 fn prop_magnitude_squared_modulus_squared<S>(q: Quaternion<S>) -> Result<(), TestCaseError>
 where
@@ -919,6 +964,7 @@ where
 /// The modulus of a quaternion is nonnegative.
 ///
 /// Given a quaternion `q`
+///
 /// ```text
 /// modulus(q) >= 0
 /// ```
@@ -938,14 +984,18 @@ where
 /// zero, then `q1 == q2`.
 ///
 /// Given quaternions `q1` and `q2`
+///
 /// ```text
 /// modulus(q1 - q2) == 0 ==> q1 == q2
 /// ```
+///
 /// Equivalently, if `q1` is not equal to `q2`, then their distance is
 /// nonzero
+///
 /// ```text
 /// q1 != q2 ==> modulus(q1 - q2) != 0
 /// ```
+///
 /// For the sake of testability, we test point separation from zero.
 fn prop_approx_modulus_point_separating<S>(q: Quaternion<S>, tolerance: S) -> Result<(), TestCaseError>
 where
@@ -967,6 +1017,7 @@ where
 /// The **L1** norm of a quaternion is nonnegative.
 ///
 /// Given a quaternion `q`
+///
 /// ```text
 /// l1_norm(q) >= 0
 /// ```
@@ -986,14 +1037,18 @@ where
 /// zero, then `q1 = q2`.
 ///
 /// Given quaternions `q1` and `q2`
+///
 /// ```text
 /// l1_norm(q1 - q2) = 0 ==> q1 = q2
 /// ```
+///
 /// Equivalently, if `q1` is not equal to `q2`, then their distance is
 /// nonzero
+///
 /// ```text
 /// q1 != q2 ==> l1_norm(q1 - q2) != 0
 /// ```
+///
 /// For the sake of testability, we test point separation from zero.
 fn prop_l1_norm_point_separating<S>(q: Quaternion<S>) -> Result<(), TestCaseError>
 where
@@ -1011,6 +1066,7 @@ where
 /// The quaternion **L1** norm is homogeneous.
 ///
 /// Given a quaternion `q` and a constant scalar `c`
+///
 /// ```text
 /// l1_norm(q * c) == l1_norm(q) * abs(c)
 /// ```
@@ -1029,6 +1085,7 @@ where
 /// The quaternion **L1** norm satisfies the triangle inequality.
 ///
 /// Given quaternions `q1` and `q2`
+///
 /// ```text
 /// l1_norm(q1 + q2) <= l1_norm(q1) + l1_norm(q2)
 /// ```
@@ -1049,14 +1106,18 @@ where
 /// zero, then `q1 == q2`.
 ///
 /// Given quaternions `q1` and `q2`
+///
 /// ```text
 /// l1_norm(q1 - q2) == 0 ==> q1 == q2
 /// ```
+///
 /// Equivalently, if `q1` is not equal to `q2`, then their distance is
 /// nonzero
+///
 /// ```text
 /// q1 != q2 ==> l1_norm(q1 - q2) != 0
 /// ```
+///
 /// For the sake of testability, we test point separation from zero.
 fn prop_approx_l1_norm_point_separating<S>(q: Quaternion<S>, tolerance: S) -> Result<(), TestCaseError>
 where
@@ -1077,9 +1138,11 @@ where
 
 /// The [`Quaternion::norm`] function and the [`Quaternion::modulus`] function
 /// are synonyms. In particular, given a quaternion `q`
+///
 /// ```text
 /// norm(q) == modulus(q)
 /// ```
+///
 /// where equality is exact.
 fn prop_norm_modulus_synonyms<S>(q: Quaternion<S>) -> Result<(), TestCaseError>
 where
@@ -1092,9 +1155,11 @@ where
 
 /// The [`Quaternion::magnitude`] function and the [`Quaternion::modulus`] function
 /// are synonyms. In particular, given a quaternion `q`
+///
 /// ```text
 /// magnitude(q) == modulus(q)
 /// ```
+///
 /// where equality is exact.
 fn prop_magnitude_modulus_synonyms<S>(q: Quaternion<S>) -> Result<(), TestCaseError>
 where
@@ -1107,9 +1172,11 @@ where
 
 /// The [`Quaternion::l2_norm`] function and the [`Quaternion::modulus`] function
 /// are synonyms. In particular, given a quaternion `q`
+///
 /// ```text
 /// l2_norm(q) == modulus(q)
 /// ```
+///
 /// where equality is exact.
 fn prop_l2_norm_modulus_synonyms<S>(q: Quaternion<S>) -> Result<(), TestCaseError>
 where
@@ -1124,6 +1191,7 @@ where
 ///
 /// Given a quaternion `q`, let `s := scalar(q)` be the scalar part of `q`, and
 /// let `v := vector(q)` be the vector part of `q`. Then
+///
 /// ```text
 /// exp(q) == exp(s + v) == exp(s) * exp(v)
 /// ```
@@ -1144,6 +1212,7 @@ where
 /// The exponential of a quaternion is non-zero.
 ///
 /// Given a quaternion `q`
+///
 /// ```text
 /// exp(q) != 0
 /// ```
@@ -1161,6 +1230,7 @@ where
 /// The quaternion exponential satisfies the following relation.
 ///
 /// Given a quaternion `q`
+///
 /// ```text
 /// exp(q) * exp(-q) == exp(-q) * exp(q) == 1
 /// ```
@@ -1192,6 +1262,7 @@ where
 /// relation.
 ///
 /// Given a quaternion `q`
+///
 /// ```text
 /// scalar(ln(q)) == ln(norm(q))
 /// ```
@@ -1216,6 +1287,7 @@ where
 /// quaternion lies in the range `[0, pi]`.
 ///
 /// Given a quaternion `q`
+///
 /// ```text
 /// 0 <= arg(ln(q)) <= pi
 /// ```
@@ -1235,6 +1307,7 @@ where
 /// satisfy the following relation.
 ///
 /// Given a quaternion `q`
+///
 /// ```text
 /// exp(ln(q)) == q
 /// ```
@@ -1256,9 +1329,11 @@ where
 /// Given quaternions `q1` and `q2` such that `q1 := r * exp(v * angle)` and
 /// `q2 := r * exp(v * (angle + 2 * pi * k))` where `r` is a floating point number
 /// and `k` is an integer
+///
 /// ```text
 /// arg(q1) == arg(q2)
 /// ```
+///
 /// Moreover, this indicates that the `arg` function correctly implements the fact
 /// that the principal argument is unique on the interval `[0, pi]`.
 fn prop_approx_arg_congruent<S>(q: Quaternion<S>, k: i32, tolerance: S) -> Result<(), TestCaseError>
@@ -1295,6 +1370,7 @@ where
 /// The principal argument of a quaternion is in the closed interval `[0, pi]`.
 ///
 /// Given a quaternion `q`
+///
 /// ```text
 /// 0 =< arg(q) <= pi
 /// ```
@@ -1314,9 +1390,11 @@ where
 /// quaternion.
 ///
 /// Given a quaternion `q` such that `vector(q) != 0`
+///
 /// ```text
 /// sqrt(q) * sqrt(q) == q
 /// ```
+///
 /// When `vector(q) == 0`, the quaternion square root is not well-defined.
 fn prop_approx_square_root_quaternion_squared<S>(q: Quaternion<S>, tolerance: S, max_relative: S) -> Result<(), TestCaseError>
 where
@@ -1343,6 +1421,7 @@ where
 /// conjugate of the quaternion.
 ///
 /// Given a quaternion `q`
+///
 /// ```text
 /// sqrt(conjugate(q)) * sqrt(conjugate(q)) == conjugate(q)
 /// ```
@@ -1372,6 +1451,7 @@ where
 /// of the norms of the square roots of the two quaternions separately.
 ///
 /// Given quaternions `q1` and `q2`
+///
 /// ```text
 /// norm(sqrt(q1 * q2)) == norm(sqrt(q2)) * norm(sqrt(q2))
 /// ```
@@ -1390,6 +1470,7 @@ where
 /// The principal argument of the square root of a quaternion is in the range `[0, pi / 2]`.
 ///
 /// Given a quaternion `q`
+///
 /// ```text
 /// 0 =< arg(sqrt(q)) <= pi / 2
 /// ```
@@ -1409,13 +1490,17 @@ where
 ///
 /// A pure unit quaternion is a quaternion with scalar part `0`, whose vector part
 /// is a unit vector. Pure unit quaternions satisfy the following relationship.
+///
 /// ```text
 /// forall q :: H. norm(q) == 1 and scalar(q) == 0 ==> squared(q) == -1
 /// ```
+///
 /// There are infinitely many solutions to the quaternion polynomial equation
+///
 /// ```text
 /// q * q + 1 == 0
 /// ```
+///
 /// whose solutions are the square roots of a quaternion `q` whose square is `-1`.
 /// In particular, the solution set is a unit two-sphere centered at the origin
 /// in the pure vector subspace of the space of quaternions. This solution set
@@ -1443,6 +1528,7 @@ where
 /// The quaternionic cosine and quaternionic sine satisfy the following relation.
 ///
 /// Given a quaternion `q` and the identity quaternion `1`
+///
 /// ```text
 /// cos(q) * cos(q) + sin(q) + sin(q) == 1
 /// ```
@@ -1466,6 +1552,7 @@ where
 /// The quaternionic cosine satisfies the following relation.
 ///
 /// Given a quaternion `q` and the identity quaternion `1`
+///
 /// ```text
 /// cos(2 * q) == 2 * cos(q) * cos(q) - 1
 /// ```
@@ -1486,6 +1573,7 @@ where
 /// The quaternionic sine satisfies the following relation.
 ///
 /// Given a quaternion `q`
+///
 /// ```text
 /// sin(2 * q) == 2 * sin(q) * cos(q)
 /// ```
@@ -1505,6 +1593,7 @@ where
 /// The quaternionic tangent satisfies the following relation.
 ///
 /// Given a quaternion `q` and the identity quaternion `1`
+///
 /// ```text
 /// tan(2 * q) * (1 - tan(q) * tan(q)) == 2 * tan(q)
 /// ```
@@ -1527,6 +1616,7 @@ where
 /// The quaternionic cosine satisfies the following relation.
 ///
 /// Given a quaternion `q`
+///
 /// ```text
 /// cos(-q) == cos(q)
 /// ```
@@ -1545,6 +1635,7 @@ where
 /// The quaternionic sine satisfies the following the relation.
 ///
 /// Given a quaternion `q`
+///
 /// ```text
 /// sin(-q) == -sin(q)
 /// ```
@@ -1563,6 +1654,7 @@ where
 /// The quaternionic tangent satisfies the following relation.
 ///
 /// Given a quaternion `q`
+///
 /// ```text
 /// tan(-q) = -tan(q)
 /// ```
@@ -1582,6 +1674,7 @@ where
 /// satisfy the following relation.
 ///
 /// Given a quaternion `q` and the identity quaternion `1`
+///
 /// ```text
 /// cosh(q) * cosh(q) - sinh(q) * sinh(q) == 1
 /// ```
@@ -1605,6 +1698,7 @@ where
 /// The quaternionic hyperbolic cosine satisfies the following relation.
 ///
 /// Given a quaternion `q` and the identity quaternion `1`
+///
 /// ```text
 /// cosh(2 * q) == 2 * sinh(q) * sinh(q) + 1
 /// ```
@@ -1625,6 +1719,7 @@ where
 /// The quaternionic hyperbolic sine satisfies the following relation.
 ///
 /// Given a quaternion `q`
+///
 /// ```text
 /// sinh(2 * q) == 2 * sinh(q) * cosh(q)
 /// ```
@@ -1644,6 +1739,7 @@ where
 /// The quaternionic hyperbolic tangent satisfies the following relation.
 ///
 /// Given a quaternion `q` and the identity quaternion `1`
+///
 /// ```text
 /// tanh(2 * q) * (1 + tanh(q) * tanh(q)) == 2 * tanh(q)
 /// ```
@@ -1666,6 +1762,7 @@ where
 /// The quaternionic hyperbolic cosine satisfies the following relation.
 ///
 /// Given a quaternion `q`
+///
 /// ```text
 /// cosh(-q) == cosh(q)
 /// ```
@@ -1684,6 +1781,7 @@ where
 /// The quaternionic hyperbolic sine satisfies the following relation.
 ///
 /// Given a quaternion `q`
+///
 /// ```text
 /// sinh(-q) == -sinh(q)
 /// ```
@@ -1702,6 +1800,7 @@ where
 /// The quaternionic hyperbolic tangent satisfies the following relation.
 ///
 /// Given a quaternion `q`
+/// 
 /// ```text
 /// tanh(-q) == -tanh(q)
 /// ```

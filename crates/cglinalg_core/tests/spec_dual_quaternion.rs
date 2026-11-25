@@ -199,6 +199,7 @@ fn strategy_dual_quaternion_f64_any_small() -> impl Strategy<Value = DualQuatern
 /// A scalar `0` times a dual quaternion should be a zero dual quaternion.
 ///
 /// Given a quaternion `qq`, it satisfies
+///
 /// ```text
 /// 0 * qq == 0.
 /// ```
@@ -216,6 +217,7 @@ where
 /// A scalar `0` times a dual quaternion should be zero.
 ///
 /// Given a dual quaternion `qq`, it satisfies
+///
 /// ```text
 /// qq * 0 == 0
 /// ```
@@ -235,6 +237,7 @@ where
 /// of dual quaternions.
 ///
 /// Given a dual quaternion `qq`
+///
 /// ```text
 /// qq + 0 == qq
 /// ```
@@ -253,6 +256,7 @@ where
 /// of dual quaternions.
 ///
 /// Given a dual quaternion `qq`
+///
 /// ```text
 /// 0 + qq == qq
 /// ```
@@ -271,6 +275,7 @@ where
 /// dual quaternion.
 ///
 /// Given a dual quaternion `qq`
+///
 /// ```text
 /// 1 * qq == qq
 /// ```
@@ -289,6 +294,7 @@ where
 /// dual quaternion.
 ///
 /// Given a dual quaternion `qq`
+///
 /// ```text
 /// qq * 1 == qq.
 /// ```
@@ -309,6 +315,7 @@ where
 ///
 /// Given dual quaternions `qq1` and `qq2`, and their references `&qq1`
 /// and `&qq2`, they should satisfy
+///
 /// ```text
 ///  qq1 +  qq2 == &qq1 +  qq2
 ///  qq1 +  qq2 ==  qq1 + &qq2
@@ -337,6 +344,7 @@ where
 /// Dual quaternion addition should be commutative.
 ///
 /// Given dual quaternions `qq1` and `qq2`, we have
+///
 /// ```text
 /// qq1 + qq2 == qq2 + qq1
 /// ```
@@ -353,6 +361,7 @@ where
 /// should be associative.
 ///
 /// Given quaternions `qq1`, `qq2`, and `qq3`, we have
+///
 /// ```text
 /// (q1 + qq2) + qq3 == qq1 + (qq2 + qq3)
 /// ```
@@ -368,6 +377,7 @@ where
 /// The zero dual quaternion should act as an additive unit.
 ///
 /// Given a dual quaternion `qq`, we have
+///
 /// ```text
 /// qq - 0 == qq
 /// ```
@@ -385,6 +395,7 @@ where
 /// Every dual quaternion should have an additive inverse.
 ///
 /// Given a dual quaternion `qq`, there is a dual quaternion `-qq` such that
+///
 /// ```text
 /// qq - qq == qq + (-qq) = (-qq) + qq == 0
 /// ```
@@ -407,6 +418,7 @@ where
 ///
 /// Given dual quaternions `qq1` and `qq2`, and their references `&qq1` and
 /// `&qq2`, they should satisfy
+///
 /// ```text
 ///  qq1 -  qq2 == &qq1 -  qq2
 ///  qq1 -  qq2 ==  qq1 - &qq2
@@ -435,6 +447,7 @@ where
 /// Multiplication of a scalar and a dual quaternion should be commutative.
 ///
 /// Given a constant `c` and a dual quaternion `qq`
+///
 /// ```text
 /// c * qq == qq * c
 /// ```
@@ -452,6 +465,7 @@ where
 /// Dual quaternions have a multiplicative unit element.
 ///
 /// Given a dual quaternion `qq`, and the unit quaternion `1`, we have
+///
 /// ```text
 /// qq * 1 == 1 * qq == qq
 /// ```
@@ -473,6 +487,7 @@ where
 /// approximate multiplicative inverse.
 ///
 /// Given a dual quaternion `qq` with nonzero real part and its inverse `qq_inv`, we have
+///
 /// ```text
 /// qq * qq_inv == qq_inv * qq == 1
 /// ```
@@ -511,6 +526,7 @@ where
 /// of three scalars.
 ///
 /// Given scalars `a` and `b`, and a dual quaternion `qq`, we have
+///
 /// ```text
 /// qq * (a * b) == (qq * a) * b
 /// ```
@@ -529,6 +545,7 @@ where
 /// Dual quaternion multiplication over integer scalars is associative.
 ///
 /// Given dual quaternions `qq1`, `qq2`, and `q3`, we have
+///
 /// ```text
 /// (qq1 * qq2) * qq3 == qq1 * (qq2 * qq3)
 /// ```
@@ -544,6 +561,7 @@ where
 /// Scalar multiplication should distribute over dual quaternion addition.
 ///
 /// Given a scalar `a` and dual quaternions `qq1` and `qq2`
+///
 /// ```text
 /// (qq1 + qq2) * a == qq1 * a + qq2 * a
 /// ```
@@ -559,6 +577,7 @@ where
 /// Multiplication of a sum of scalars should distribute over a dual quaternion.
 ///
 /// Given scalars `a` and `b` and a dual quaternion `qq`, we have
+///
 /// ```text
 /// qq * (a + b) == qq * a + qq * b
 /// ```
@@ -575,6 +594,7 @@ where
 /// should distribute.
 ///
 /// Given dual quaternions `qq1` and `qq2`, and a scalar `a`
+///
 /// ```text
 /// (qq1 + qq2) * a == qq1 * a + qq2 * a
 /// ```
@@ -590,6 +610,7 @@ where
 /// Dual quaternion multiplication should be distributive on the right.
 ///
 /// Given three dual quaternions `qq1`, `qq2`, and `qq3`
+///
 /// ```text
 /// (qq1 + qq2) * qq3 == qq1 * qq3 + qq2 * qq3
 /// ```
@@ -609,6 +630,7 @@ where
 /// Dual quaternion multiplication should be distributive on the left.
 ///
 /// Given three dual quaternions `qq1`, `qq2`, and `qq3`
+///
 /// ```text
 /// qq1 * (qq2 + qq3) == qq1 * qq2 + qq1 * qq3
 /// ```
@@ -624,6 +646,7 @@ where
 /// Star conjugating a dual quaternion twice should give the original dual quaternion.
 ///
 /// Given a dual quaternion `qq`
+///
 /// ```text
 /// conjugate_star(conjugate_star(qq)) == qq
 /// ```
@@ -639,6 +662,7 @@ where
 /// Dual quaternion star conjugation is linear.
 ///
 /// Given dual quaternions `qq1` and `qq2`, dual quaternion star conjugation satisfies
+///
 /// ```text
 /// conjugate_star(qq1 + qq2) == conjugate_star(qq1) + conjugate_star(qq2)
 /// ```
@@ -654,6 +678,7 @@ where
 /// Dual quaternion multiplication transposes under star conjugation.
 ///
 /// Given dual quaternions `qq1` and `qq2`
+///
 /// ```text
 /// conjugate_star(qq1 * qq2) == conjugate_star(qq2) * conjugate_star(qq1)
 /// ```
@@ -669,6 +694,7 @@ where
 /// Bar conjugating a dual quaternion twice should give the original dual quaternion.
 ///
 /// Given a dual quaternion `qq`
+///
 /// ```text
 /// conjugate_dual(conjugate_bar(qq)) == qq
 /// ```
@@ -684,6 +710,7 @@ where
 /// Dual quaternion bar conjugation is linear.
 ///
 /// Given dual quaternions `qq1` and `qq2`, bar conjugation satisfies
+///
 /// ```text
 /// conjugate_bar(qq1 + qq2) == conjugate_bar(qq1) + conjugate_bar(qq2)
 /// ```
@@ -699,6 +726,7 @@ where
 /// Dual quaternion multiplication transposes under bar conjugation.
 ///
 /// Given dual quaternions `qq1` and `qq2`
+///
 /// ```text
 /// conjugate_bar(qq1 * qq2) == conjugate_bar(qq2) * conjugate_bar(qq1)
 /// ```
@@ -714,6 +742,7 @@ where
 /// Cross conjugating a dual quaternion twice should give the original dual quaternion.
 ///
 /// Given a dual quaternion `qq`
+///
 /// ```text
 /// conjugate_cross(conjugate_cross(qq)) == qq
 /// ```
@@ -729,6 +758,7 @@ where
 /// Dual quaternion cross conjugation is linear.
 ///
 /// Given dual quaternions `qq1` and `qq2`, dual quaternion cross conjugation satisfies
+///
 /// ```text
 /// conjugate_cross(qq1 + qq2) == conjugate_cross(qq1) + conjugate_cross(qq2)
 /// ```
@@ -744,6 +774,7 @@ where
 /// Dual quaternion multiplication transposes under cross conjugation.
 ///
 /// Given dual quaternions `qq1` and `qq2`
+///
 /// ```text
 /// conjugate_cross(qq1 * qq2) == conjugate_cross(qq2) * conjugate_cross(qq1)
 /// ```
@@ -759,6 +790,7 @@ where
 /// The cross conjugate of a dual quaternion is the same as the bar conjugate of the star conjugate.
 ///
 /// Given a dual quaternion `qq`
+///
 /// ```text
 /// conjugate_cross(qq) == conjugate_bar(conjugate_star(qq))
 /// ```
@@ -774,6 +806,7 @@ where
 /// The bar conjugate commutes with the star conjugate.
 ///
 /// Given a dual quaternion `qq`
+///
 /// ```text
 /// conjugate_bar(conjugate_bar(qq)) == conjugate_bar(conjugate_star(qq))
 /// ```
@@ -788,9 +821,10 @@ where
 
 /// The squared real norm of a dual quaternion is nonnegative.
 ///
-/// Given a quaternion `q`
+/// Given a dual quaternion `qq`
+///
 /// ```text
-/// norm_squared(q) >= 0
+/// real_norm_squared(qq) >= 0
 /// ```
 fn prop_real_norm_squared_nonnegative<S>(q: DualQuaternion<S>) -> Result<(), TestCaseError>
 where
@@ -806,6 +840,7 @@ where
 /// The squared real norm function is homogeneous.
 ///
 /// Given a dual quaternion `qq` and a scalar `c`
+///
 /// ```text
 /// real_norm_squared(qq * c) == real_norm_squared(qq) * abs(c) * abs(c)
 /// ```
@@ -824,6 +859,7 @@ where
 /// The real semi-norm squared of a dual quaternion equals the norm squared of the real part.
 ///
 /// Given a dual quaternion `qq`
+///
 /// ```text
 /// real_norm_squared(qq) == norm_squared(real(qq)).
 /// ```
@@ -839,6 +875,7 @@ where
 /// The real semi-norm of a dual quaternion is nonnegative.
 ///
 /// Given a dual quaternion `qq`
+///
 /// ```text
 /// real_norm(qq) >= 0
 /// ```
@@ -856,6 +893,7 @@ where
 /// The real semi-norm of a dual quaternion equals the norm of the real part.
 ///
 /// Given a dual quaternion `qq`
+///
 /// ```text
 /// real_norm(qq) == norm(real(qq)).
 /// ```
@@ -872,6 +910,7 @@ where
 ///
 /// A dual-only dual quaternion is a dual quaternion with real part `0`, dual-only dual quaternions
 /// satisfy the following relationship.
+///
 /// ```text
 /// forall qq :: DH. squared(qq) == 0
 /// ```
@@ -886,6 +925,19 @@ where
     Ok(())
 }
 
+/// The product of a real-only dual quaternion and a dual-only dual quaternion is a dual-only
+/// dual quaternion.
+///
+/// Let `qq := qr` be a real-only dual quaternion, `pp := pd * eps` be a dual-only dual quaternion,
+/// `qr` be a quaternion, and `pd` be a quaternion. Then the product of `qq` and `pp` satisfies
+///
+/// ```text
+/// qq * pp == (qr + 0 * eps) * (0 + pd * eps)
+///         == qr * 0 + (qr * pd + 0 * 0) * eps
+///         == (qr * pd) * eps
+/// ```
+///
+/// so that the product is a dual-only dual quaternion.
 fn prop_dual_quaternion_real_times_dual_is_dual<S>(qq1: DualQuaternion<S>, qq2: DualQuaternion<S>) -> Result<(), TestCaseError>
 where
     S: SimdScalarSigned,
@@ -897,6 +949,19 @@ where
     Ok(())
 }
 
+/// The product of a dual-only dual quaternion and a real-only dual quaternion is a dual-only
+/// dual quaternion.
+///
+/// Let `qq := qd * eps` be a dual-only dual quaternion, `pp := pr` be a real-only dual quaternion,
+/// `qd` be a quaternion, and `pr` be a quaternion. Then the product of `qq` and `pp` satisfies
+///
+/// ```text
+/// qq * pp == (0 + qd * eps) * (pr + 0 * eps)
+///         == 0 * pr + (0 * 0 + qd * pr) * eps
+///         == (qd * pr) * eps
+/// ```
+///
+/// so that the product is a dual-only dual quaternion.
 fn prop_dual_quaternion_dual_times_real_is_dual<S>(qq1: DualQuaternion<S>, qq2: DualQuaternion<S>) -> Result<(), TestCaseError>
 where
     S: SimdScalarSigned,
@@ -908,6 +973,21 @@ where
     Ok(())
 }
 
+/// The product of a real-only dual quaternion and a real-only dual quaternion is a real-only
+/// dual quaternion.
+///
+/// Let `qq := qr + 0 * eps` be a real-only dual quaternion, `pp := pr + 0 * eps` be a real-only
+/// dual quaternion, `qr` be a quaternion, and `pr` be a quaternion. Then the product of `qq` and
+/// `pp` satisfies
+///
+/// ```text
+/// qq * pp == (qr + 0 * eps) * (pr + 0 * eps)
+///         == qr * pr + (qr * 0 + 0 * pr) * eps
+///         == (qr * pr) + 0 * eps
+///         == qr * pr
+/// ```
+///
+/// so that the product is a real-only dual quaternion.
 fn prop_dual_quaternion_real_times_real_is_real<S>(qq1: DualQuaternion<S>, qq2: DualQuaternion<S>) -> Result<(), TestCaseError>
 where
     S: SimdScalarSigned,
@@ -919,6 +999,20 @@ where
     Ok(())
 }
 
+/// The product of a dual-only dual quaternion and a dual-only dual quaternion is zero.
+///
+/// Let `qq := 0 + qd * eps` be a dual-only dual quaternion, `pp := 0 + pd * eps` be a dual-only
+/// dual quaternion, `qd` be a quaternion, and `pd` be a quaternion. Then the product of `qq` and
+/// `pp` satisfies
+///
+/// ```text
+/// qq * pp == (0 + qd * eps) * (0 + pd * eps)
+///         == 0 * 0 + (0 * pd + qd * 0) * eps
+///         == 0 + 0 * eps
+///         == 0
+/// ```
+///
+/// so that the product is the zero dual quaternion.
 fn prop_dual_quaternion_dual_times_dual_is_zero<S>(qq1: DualQuaternion<S>, qq2: DualQuaternion<S>) -> Result<(), TestCaseError>
 where
     S: SimdScalarSigned,

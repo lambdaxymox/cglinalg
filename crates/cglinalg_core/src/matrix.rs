@@ -684,9 +684,11 @@ where
     /// Compute the transpose of a matrix.
     ///
     /// Given a matrix `m`, the transpose of `m` is the matrix `m_tr` such that
+    ///
     /// ```text
     /// forall c :: [0..C]. forall r :: [0..R]. m_tr[c][r] == m[r][c].
     /// ```
+    ///
     /// In other words, every column of `m_tr` is a row of `m`, and every row of
     /// `m_tr` is a column of `m`.
     ///
@@ -730,6 +732,7 @@ where
     /// A zero matrix is a matrix in which all of its elements are zero. In
     /// particular, the **(R row, C column)** zero matrix is the matrix `zero`
     /// such that
+    ///
     /// ```text
     /// forall c :: [0..C]. forall r :: [0..R]. zero[c][r] == 0
     /// ```
@@ -779,6 +782,7 @@ where
     /// Given two matrices `m1` and `m2` with `rows` rows and `columns` columns,
     /// the **component-wise product** of `m1` and `m2` is a matrix `m3` with `rows` rows
     /// and `columns` such that
+    ///
     /// ```text
     /// forall c :: [0..C]. forall r :: [0..R]. m3[c][r] := m1[c][r] * m2[c][r]
     /// ```
@@ -866,6 +870,7 @@ where
     /// # Examples
     ///
     /// An example involving integer scalars.
+    ///
     /// ```
     /// # use cglinalg_core::Matrix2x3;
     /// #
@@ -907,6 +912,7 @@ where
     /// `m2` with `R1` rows and `C1` columns, and a matrix `m2` with `R2` rows
     /// and `C2` columns, such that `R1 == R2`, the **transpose product** of `m1`
     /// and `m2` is given by
+    ///
     /// ```text
     /// tr_mul(m1, m2) := transpose(m1) * m2
     /// ```
@@ -968,9 +974,11 @@ where
     /// Given a matrix `m1` with `R1` rows and `C1` columns, and a matrix `m2` with
     /// `R2` rows and `C2` columns, such that `C1 == R2` and `R1 == C2`, the
     /// **transpose dot product** of `m1` and `m2` is given by
+    ///
     /// ```text
     /// tr_dot(m1, m2) := dot(transpose(m1), m2)
     /// ```
+    ///
     /// where `transpose(m1)` has a shape of `C1` rows and `R1` columns, so that we can
     /// indeed compute the matrix dot product for `transpose(m1)` and `m2`.
     ///
@@ -1065,6 +1073,7 @@ where
     /// Let `m1` be a matrix `m1` with `R` rows and `C` columns. Let `m2` be a
     /// matrix with `R` rows and `C` columns. Let `t` be a number in the interval
     /// `[0, 1]`. The **linear interpolation** of `m1` and `m2` is defined by
+    ///
     /// ```text
     /// lerp(m1, m2, t) := m1 + t * (m2 - m1)
     /// ```
@@ -1307,10 +1316,12 @@ where
     ///
     /// The resulting matrix `matrix` satisfies the following. Given a vector
     /// `diagonal` of length `N`
+    ///
     /// ```text
     /// forall i :: [0..N]. m[i][i] == diagonal[i]
     /// forall i :: [0..N]. forall j :: [0..N]. i != j ==> matrix[i][j] == 0
     /// ```
+    ///
     /// In other words, every off-diagonal element is zero.
     ///
     /// # Examples
@@ -1348,6 +1359,7 @@ where
     ///
     /// The resulting vector is a vector of all elements of the matrix `matrix`
     /// on the diagonal. It is the vector `diagonal` such that
+    ///
     /// ```text
     /// forall i :: [0..N]. diagonal[i] == matrix[i][i]
     /// ```
@@ -1387,6 +1399,7 @@ where
     /// The trace of a matrix is the sum of the diagonal elements. More precisely,
     /// given a square matrix `m` with `N` rows and `N` columns, the **trace**
     /// of `m` is defined to be
+    ///
     /// ```text
     /// trace(m) := m[0][0] + m[1][1] + ... + m[i][i] + ... + m[N - 1][N - 1]
     /// ```
@@ -1425,9 +1438,11 @@ where
     /// A square matrix is a diagonal matrix if every off-diagonal element is zero.
     /// More precisely, given a square matrix `m` with `N` rows and `N` columns, we
     /// say that `m` is **diagonal** provided that
+    ///
     /// ```text
     /// forall i :: [0..N]. forall j :: [0..N]. i != j ==> m[i][j] == m[j][i] == 0
     /// ```
+    ///
     /// Every diagonal matrix is automatically symmetric. The zero matrix is also
     /// a diagonal matrix. That is, we only require that off-diagonal elements be zero.
     ///
@@ -1482,9 +1497,11 @@ where
     /// A matrix is symmetric when element `(i, j)` is equal to element `(j, i)`
     /// for each row `i` and column `j`. More precisely, let `m` be a
     /// (`R` row, `C` column) matrix. Then `m` is symmetric provided that
+    ///
     /// ```text
     /// forall c :: [0..C]. forall r :: [0..R]. m[c][r] == m[r][c]
     /// ```
+    ///
     /// and `m` is asymmetric otherwise. In particular, every diagonal matrix is
     /// automatically symmetric.
     ///
@@ -1733,6 +1750,7 @@ where
     /// The matrix **L1** norm is also called the **maximum column sum norm**.
     ///
     /// # Examples
+    ///
     /// ```
     /// # use cglinalg_core::Matrix3x3;
     /// #
@@ -2145,17 +2163,22 @@ where
     /// The matrix applies the same scale factor to all dimensions, so each
     /// component of a vector will be scaled by the same factor. In particular,
     /// given a vector `v`, the resulting matrix `m` satisfies
+    ///
     /// ```text
     /// forall i :: [0..(N - 1)]. (m * v)[i] == scale * v[i]
     /// ```
+    ///
     /// where `scale` is the uniform scaling factor, and `N` is the dimensionality
     /// of the matrix. Moreover, the matrix `m` has a form that satisfies
+    ///
     /// ```text
     /// forall i :: [0..(N - 1)]. m[i][i] == scale
     /// m[N - 1][N - 1] == 1
     /// forall i :: [0..N]. forall j :: [0..N]. i != j ==> m[i][j] == 0
     /// ```
+    ///
     /// The uniform affine scaling matrix has the general form
+    ///
     /// ```text
     /// [ scale  0      ...  0       0 ]
     /// [ 0      scale  ...  0       0 ]
@@ -2164,6 +2187,7 @@ where
     /// [ 0      ...    ...  scale   0 ]
     /// [ 0      ...    ...  0       1 ]
     /// ```
+    ///
     /// In particular, this is a special case of the more general form in
     /// [`Self::from_affine_nonuniform_scale`].
     ///
@@ -2185,6 +2209,7 @@ where
     /// ```
     ///
     /// The form of the uniform affine scaling matrix in two dimensions.
+    ///
     /// ```
     /// # use cglinalg_core::{
     /// #     Matrix3x3,
@@ -2220,6 +2245,7 @@ where
     /// ```
     ///
     /// The form of the uniform affine scaling matrix in three dimensions.
+    ///
     /// ```
     /// # use cglinalg_core::{
     /// #     Matrix4x4,
@@ -2265,17 +2291,22 @@ where
     /// scale factor for component `i` of a vector. Let `m` be the affine
     /// scaling matrix corresponding to `scale`. The matrix `m` satisfies the
     /// following: given a vector `v`
+    ///
     /// ```text
     /// forall i :: [0..(N - 1)]. (m * v)[i] == scale[i] * v[i]
     /// ```
+    ///
     /// where `N` is the dimensionality of `m`. Since `m` is affine, `v` has
     /// dimension `N - 1`. Morever, the matrix `m` has a form that satisfies
+    ///
     /// ```text
     /// forall i :: [0..(N - 1)]. m[i][i] == scale[i]
     /// m[N - 1][N - 1] == 1
     /// forall i :: [0..N]. forall j :: [0..N]. i != j ==> m[i][j] == 0
     /// ```
+    ///
     /// The affine scaling matrix has the general form
+    ///
     /// ```text
     /// [ scale[0] 0         ...  0             0 ]
     /// [ 0        scale[1]  ...  0             0 ]
@@ -2308,6 +2339,7 @@ where
     /// ```
     ///
     /// The form of the affine scaling matrix in two dimensions.
+    ///
     /// ```
     /// # use cglinalg_core::{
     /// #     Matrix3x3,
@@ -2354,6 +2386,7 @@ where
     /// ```
     ///
     /// The form of the affine scaling matrix in three dimensions.
+    ///
     /// ```
     /// # use cglinalg_core::{
     /// #     Matrix4x4,
@@ -2393,22 +2426,27 @@ where
     /// adds `distance[i]` to component `i` of a vector. Let `m` be the affine
     /// translation matrix corresponding to `distance`. Then the matrix `m` satisfies
     /// the following: given a vector `v`
+    ///
     /// ```text
     /// forall i :: [0..(N - 1)]. (m * v)[i] == v[i] + distance[i]
     /// ```
+    ///
     /// where `N` is the dimensionality of `m`. Since `m` is affine, `distance`
     /// and `v` have dimensionality `N - 1`. Moreover, form of the matrix `m` is all `
     /// 1`'s along the diagonal, and `0` among all over elements except for the last
     /// column, where each row except the last is the corresponding entry of `distance`.
     /// More precisely, the form of the matrix `m` satisfies
+    ///
     /// ```text
     /// forall i :: [0..N]. m[i][i] == 1
     /// forall r :: [0..(N - 1)]. m[N - 1][r] == distance[r]
     /// forall c :: [0..(N - 1)]. forall r :: [0..N]. c != r ==> m[c][r] == 0
     /// ```
+    ///
     /// Note that we are indexing in column-major order, so that the last constraint clause
     /// indicates that every entry except the last one in the bottom row is zero. In
     /// particular, the affine translation matrix has the form
+    ///
     /// ```text
     /// [ 1  0   ...   distance[0]     ]
     /// [ 0  1   ...   distance[1]     ]
@@ -2421,6 +2459,7 @@ where
     /// # Examples (Two Dimensions)
     ///
     /// A homogeneous vector with a zero **z-component** should not translate.
+    ///
     /// ```
     /// # use cglinalg_core::{
     /// #     Matrix3x3,
@@ -2438,6 +2477,7 @@ where
     /// ```
     ///
     /// A homogeneous vector with a unit **z-component** should translate.
+    ///
     /// ```
     /// # use cglinalg_core::{
     /// #     Matrix3x3,
@@ -2455,6 +2495,7 @@ where
     /// ```
     ///
     /// The form of the affine translation matrix in two dimensions.
+    ///
     /// ```
     /// # use cglinalg_core::{
     /// #     Matrix3x3,
@@ -2476,6 +2517,7 @@ where
     /// # Examples (Three Dimensions)
     ///
     /// A homogeneous vector with a zero **w-component** should not translate.
+    ///
     /// ```
     /// # use cglinalg_core::{
     /// #     Matrix4x4,
@@ -2493,6 +2535,7 @@ where
     /// ```
     ///
     /// A homogeneous vector with a unit **w-component** should translate.
+    ///
     /// ```
     /// # use cglinalg_core::{
     /// #     Matrix4x4,
@@ -2515,6 +2558,7 @@ where
     /// ```
     ///
     /// The form of the affine translation matrix in three dimensions.
+    ///
     /// ```
     /// # use cglinalg_core::{
     /// #     Matrix4x4,
@@ -2620,9 +2664,11 @@ where
     ///
     /// Given a square matrix `self`, the **inverse** of `self` is the matrix
     /// `m` such that
+    ///
     /// ```text
     /// m * self == self * m == 1.
     /// ```
+    ///
     /// provided that `m` exists. Not every square matrix has an inverse.
     ///
     /// # Examples
@@ -2655,14 +2701,18 @@ where
     ///
     /// More precisely, given the matrix `self`, the **inverse** of the matrix
     /// `self` is a matrix `m` such that
+    ///
     /// ```text
     /// self * m == m * self == 1
     /// ```
+    ///
     /// where `1` denotes the identity matrix. The matrix `m` is unique. The matrix
     /// `self` is **invertible** if and only if
+    ///
     /// ```text
     /// det(self) != 0
     /// ```
+    ///
     /// where `det(self)` is the determinant of `self`.
     ///
     /// # Examples
@@ -2688,9 +2738,11 @@ where
     /// Compute the inverse of a square matrix.
     ///
     /// The **inverse** of the matrix `self` is a matrix `m` such that
+    ///
     /// ```text
     /// self * m == m * self == 1
     /// ```
+    ///
     /// where `1` denotes the identity matrix. The matrix `m` is unique.
     ///
     /// # Safety
@@ -2876,6 +2928,7 @@ where
     /// # Parameters
     ///
     /// The shearing matrix constructor has the following parameters
+    ///
     /// * `shear_factor`: The amount by which a point in a line parallel to the shearing
     ///    line gets sheared.
     /// * `direction`: The direction along which the shearing happens.
@@ -2893,29 +2946,38 @@ where
     /// form a coordinate frame in conjunction with the origin. Let `m` be the shearing
     /// factor. Let `q` be the point that results from applying the shearing
     /// transformation to `p`. The point `q` is defined precisely as
+    ///
     /// ```text
     /// q := p + (m * p_n) * v
     /// ```
+    ///
     /// where `p_n` is the component of `p` projected onto the normal vector `n`.
     /// In particular, `p_n := dot(p, n)`, so `q` is given by
+    ///
     /// ```text
     /// q == p + (m * dot(p, n)) * v
     ///   == I * p + (m * dot(p, n)) * v == I * p + m * (dot(p, n) * v)
     ///   == I * p + m * (v * n^T) * p
     ///   == (I + m * (v * n^T)) * p
     /// ```
+    ///
     /// where `v * n^T` denotes the outer product of `v` and `n`. The shearing matrix
     /// in geometric form is given by
+    ///
     /// ```text
     /// M := I + m * (v * n^T) == I + m * outer(v, n)
     /// ```
+    ///
     /// where `I` denotes the identity matrix. In the standard basis in Euclidean
     /// space, the outer product of `v` and `n` is given by
+    ///
     /// ```text
     /// outer(v, n) := [ v.x * n.x   v.x * n.y ]
     ///                [ v.y * n.x   v.y * n.y ]
     /// ```
+    ///
     /// so the right-hand side of the expression for the shearing matrix is
+    ///
     /// ```text
     /// I + m * outer(v, n) == [ 1 0 ] + m * [ v.x * n.x   v.x * n.y ]
     ///                        [ 0 1 ]       [ v.y * n.x   v.y * n.y ]
@@ -2923,7 +2985,9 @@ where
     ///                     == [ 1 + m * v.x * n.x   m * v.x * n.y     ]
     ///                        [ m * v.y * n.x       1 + m * v.y * n.y ]
     /// ```
+    ///
     /// which leads to the formula used to implement the shearing transformation
+    ///
     /// ```text
     /// M == [ 1 + m * v.x * n.x   m * v.x * n.y     ]
     ///      [ m * v.y * n.x       1 + m * v.y * n.y ]
@@ -2933,14 +2997,17 @@ where
     ///
     /// The projection of the vector `p` onto `v` is given by `p_v := dot(p, v) * v`.
     /// Observe that
+    ///
     /// ```text
     /// q - p == m * dot(p, n) * v
     /// p - p_v == p_n * n == dot(p, n) * n
     /// ```
+    ///
     /// With the two vectors define above as a vector with a purely `v` component,
     /// and a purely `n` component, respectively, the three points form a triangle.
     /// The tangent of the angle `phi` with respect to the normal vector at `p_v`
     /// is then given by
+    ///
     /// ```text
     /// tan(phi) := (q - p)_v / (p - p_v)_n
     ///          == dot(q - p, v) / dot(p - p_v, n)
@@ -2948,6 +3015,7 @@ where
     ///          == m * (dot(p, n) / dot(p, n))
     ///          == m
     /// ```
+    ///
     /// so the shearing factor `m` represents the tangent of the shearing angle `phi`
     /// with respect to the unit normal `n`.
     ///
@@ -2956,6 +3024,7 @@ where
     ///
     /// Shearing a rotated square parallel to the line `y == (1 / 2) * x` along the
     /// line `y == (1 / 2) * x`.
+    ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
     /// # use cglinalg_core::{
@@ -3038,6 +3107,7 @@ where
     /// # Examples
     ///
     /// Here is an example of reflecting a vector across the **x-axis**.
+    ///
     /// ```
     /// # use cglinalg_core::{
     /// #     Matrix2x2,
@@ -3057,6 +3127,7 @@ where
     /// In two dimensions there is an ambiguity in the choice of normal
     /// vector, and as a result, a normal vector to the line---or
     /// its negation---will produce the same reflection.
+    ///
     /// ```
     /// # use cglinalg_core::{
     /// #     Matrix2x2,
@@ -3177,7 +3248,9 @@ where
     ///
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
     /// ```
+    ///
     /// The matrix returned by `rotation_between` should make `v1` and `v2` collinear.
+    ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
     /// # use cglinalg_core::{
@@ -3226,7 +3299,9 @@ where
     ///
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
     /// ```
+    ///
     /// The matrix returned by `rotation_between` should make `v1` and `v2` collinear.
+    ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
     /// # use cglinalg_core::{
@@ -3257,9 +3332,11 @@ where
     ///
     /// Given a square matrix `self`, the **inverse** of `self` is the matrix
     /// `m` such that
+    ///
     /// ```text
     /// m * self == self * m == 1.
     /// ```
+    ///
     /// provided that `m` exists. Not every square matrix has an inverse.
     ///
     /// # Examples
@@ -3302,14 +3379,18 @@ where
     ///
     /// More precisely, given the matrix `self`, the **inverse** of the matrix
     /// `self` is a matrix `m` such that
+    ///
     /// ```text
     /// self * m == m * self == 1
     /// ```
+    ///
     /// where `1` denotes the identity matrix. The matrix `m` is unique. The matrix
     /// `self` is **invertible** if and only if
+    ///
     /// ```text
     /// det(self) != 0
     /// ```
+    ///
     /// where `det(self)` is the determinant of `self`.
     ///
     /// # Examples
@@ -3338,9 +3419,11 @@ where
     /// Compute the inverse of a square matrix.
     ///
     /// The **inverse** of the matrix `self` is a matrix `m` such that
+    ///
     /// ```text
     /// self * m == m * self == 1
     /// ```
+    ///
     /// where `1` denotes the identity matrix. The matrix `m` is unique.
     ///
     /// # Safety
@@ -3854,6 +3937,7 @@ where
     /// # Parameters
     ///
     /// The shearing matrix constructor has the following parameters
+    ///
     /// * `shear_factor`: The amount by which a point in a plane parallel to the shearing
     ///    plane gets sheared.
     /// * `direction`: The direction along which the shearing happens.
@@ -3871,30 +3955,39 @@ where
     /// `v x n` form a coordinate frame in conjunction with the origin. Let `m` be the
     /// shearing factor. Let `q` be the point that results from applying the shearing
     /// transformation to `p`. The point `q` is defined precisely as
+    ///
     /// ```text
     /// q := p + (m * p_n) * v
     /// ```
+    ///
     /// where `p_n` is the component of `p` projected onto the normal vector `n`.
     /// In particular, `p_n := dot(p, n)`, so `q` is given by
+    ///
     /// ```text
     /// q == p + (m * dot(p, n)) * v
     ///   == I * p + (m * dot(p, n)) * v == I * p + m * (dot(p, n) * v)
     ///   == I * p + m * (v * n^T) * p
     ///   == (I + m * (v * n^T)) * p
     /// ```
+    ///
     /// where `v * n^T` denotes the outer product of `v` and `n`. The shearing matrix
     /// in geometric form is given by
+    ///
     /// ```text
     /// M := I + m * (v * n^T) == I + m * outer(v, n)
     /// ```
+    ///
     /// where `I` denotes the identity matrix. In the standard basis in Euclidean
     /// space, the outer product of `v` and `n` is given by
+    ///
     /// ```text
     ///                [ v.x * n.x   v.x * n.y   v.x * n.z ]
     /// outer(v, n) := [ v.y * n.x   v.y * n.y   v.y * n.z ]
     ///                [ v.z * n.x   v.z * n.y   v.z * n.z ]
     /// ```
+    ///
     /// so the right-hand side of the expression for the shearing matrix is
+    ///
     /// ```text
     ///                        [ 1 0 0 ]       [ v.x * n.x   v.x * n.y   v.x * n.z ]
     /// I + m * outer(v, n) == [ 0 1 0 ] + m * [ v.y * n.x   v.y * n.y   v.y * n.z ]
@@ -3904,7 +3997,9 @@ where
     ///                     == [ m * v.y * n.x       1 + m * v.y * n.y   m * v.y * n.z     ]
     ///                        [ m * v.z * n.x       m * v.z * n.y       1 + m * v.z * n.z ]
     /// ```
+    ///
     /// which leads to the formula used to implement the shearing transformation
+    ///
     /// ```text
     ///      [ 1 + m * v.x * n.x   m * v.x * n.y       m * v.x * n.z     ]
     /// M == [ m * v.y * n.x       1 + m * v.y * n.y   m * v.y * n.z     ]
@@ -3915,14 +4010,17 @@ where
     ///
     /// The projection of the vector `p` onto `v` is given by `p_v := dot(p, v) * v`.
     /// Observe that
+    ///
     /// ```text
     /// q - p == m * dot(p, n) * v
     /// p - p_v == p_n * n == dot(p, n) * n
     /// ```
+    ///
     /// With the two vectors define above as a vector with a purely `v` component,
     /// and a purely `n` component, respectively, the three points form a triangle.
     /// The tangent of the angle `phi` with respect to the normal vector at `p_v`
     /// is then given by
+    ///
     /// ```text
     /// tan(phi) := (q - p)_v / (p - p_v)_n
     ///          == dot(q - p, v) / dot(p - p_v, n)
@@ -3930,6 +4028,7 @@ where
     ///          == m * (dot(p, n) / dot(p, n))
     ///          == m
     /// ```
+    ///
     /// so the shearing factor `m` represents the tangent of the shearing angle `phi`
     /// with respect to the unit normal `n`.
     ///
@@ -4144,6 +4243,7 @@ where
     /// # Parameters
     ///
     /// The affine shearing matrix constructor has four parameters
+    ///
     /// * `origin`: The origin of the affine frame for the shearing transformation.
     /// * `shear_factor`: The amount by which a point in a plane parallel to the shearing
     ///    line gets sheared.
@@ -4164,11 +4264,14 @@ where
     /// form a coordinate frame in conjunction with the origin `Q`. Let `m` be the shearing
     /// factor. Let `q` be the point that results from applying the shearing
     /// transformation to `p`. The point `q` is defined precisely as
+    ///
     /// ```text
     /// q := p + (m * (p - Q)_n) * v
     /// ```
+    ///
     /// where `(p - Q)_n` is the component of `p - Q` projected onto the normal vector `n`.
     /// In particular, `(p - Q)_n := dot(p - Q, n)`, so `q` is given by
+    ///
     /// ```text
     /// q == p + (m * dot(p - Q, n)) * v
     ///   == I * p + (m * dot(p - Q, n)) * v == I * p + m * (dot(p - Q, n) * v)
@@ -4176,8 +4279,10 @@ where
     ///   == I * p + m * (v * n^T) * p - m * dot(Q, n) * v
     ///   == (I + m * (v * n^T)) * p - m * dot(Q, n) * v
     /// ```
+    ///
     /// where `v * n^T` denotes the outer product of `v` and `n`. The shearing matrix
     /// in geometric form is given by
+    ///
     /// ```text
     /// M := [ I + m * (v * n^T)   -m * dot(Q, n) * v ]
     ///      [ 0^T                  1                 ]
@@ -4185,14 +4290,18 @@ where
     ///   == [ I + m * outer(v, t)   -m * dot(Q, n) * v ]
     ///      [ 0^T                    1                 ]
     /// ```
+    ///
     /// where `I` denotes the identity matrix, and `0^T` denotes the transpose of
     /// the zero vector. In the standard basis in Euclidean space, the outer product
     /// of `v` and `n` is given by
+    ///
     /// ```text
     /// outer(v, n) := [ v.x * n.x   v.x * n.y ]
     ///                [ v.y * n.x   v.y * n.y ]
     /// ```
+    ///
     /// so the right-hand side of the expression for the shearing matrix is
+    ///
     /// ```text
     /// I + m * outer(v, n) == [ 1 0 ] + m * [ v.x * n.x   v.x * n.y ]
     ///                        [ 0 1 ]       [ v.y * n.x   v.y * n.y ]
@@ -4200,7 +4309,9 @@ where
     ///                     == [ 1 + m * v.x * n.x   m * v.x * n.y     ]
     ///                        [ m * v.y * n.x       1 + m * v.y * n.y ]
     /// ```
+    ///
     /// which leads to the formula used to implement the shearing transformation
+    ///
     /// ```text
     ///      [ 1 + m * v.x * n.x   m * v.x * n.y      -m * dot(Q, n) * v ]
     /// M == [ m * v.y * n.x       1 + m* v.y * n.y   -m * dot(Q, n) * v ]
@@ -4211,14 +4322,17 @@ where
     ///
     /// The projection of the vector `p - Q` onto `v` is given by `p_v := dot(p - Q, v) * v`.
     /// Observe that
+    ///
     /// ```text
     /// q - p == m * dot(p - Q, n) * v
     /// p - p_v == (p - Q)_n * n == dot(p - Q, n) * n
     /// ```
+    ///
     /// With the two vectors define above as a vector with a purely `v` component,
     /// and a purely `n` component, respectively, the three points form a triangle.
     /// The tangent of the angle `phi` with respect to the normal vector at `p_v`
     /// is then given by
+    ///
     /// ```text
     /// tan(phi) := (q - p)_v / (p - p_v)_n
     ///          == dot(q - p, v) / dot(p - p_v, n)
@@ -4226,6 +4340,7 @@ where
     ///          == m * (dot(p - Q, n) / dot(p - Q, n))
     ///          == m
     /// ```
+    ///
     /// so the shearing factor `m` represents the tangent of the shearing angle `phi`
     /// with respect to the unit normal `n`.
     ///
@@ -4404,11 +4519,14 @@ where
     /// parallel to `n`. Stated different, `v_per` is parallel to the mirror plane `M`
     /// and `v_par` is perpendicular to the mirror plane `M`. The reflection `Ref` acts
     /// on `v_per` and `v_par` as follows
+    ///
     /// ```text
     /// Ref(v_per) :=  v_per
     /// Ref(v_par) := -v_par
     /// ```
+    ///
     /// by definition. This means that the reflection on vectors is defined by
+    ///
     /// ```text
     /// Ref(v) := Ref(v_per + v_par)
     ///        := Ref(v_per) + Ref(v_par)
@@ -4418,7 +4536,9 @@ where
     ///        == v - 2 * v_par
     ///        == v - (2 * dot(v, n)) * n
     /// ```
+    ///
     /// and reflection on points is defined by
+    ///
     /// ```text
     /// Ref(P) := Ref(Q + (P - Q))
     ///        := Q + Ref(P - Q)
@@ -4427,31 +4547,39 @@ where
     ///        == I * P - (2 * dot(P, n)) * n + (2 * dot(Q, n)) * n
     ///        == [I - 2 * outer(n, n)] * P + (2 * dot(Q, n)) * n
     /// ```
+    ///
     /// and the corresponding affine matrix has the form
+    ///
     /// ```text
     /// M := [ I - 2 * outer(n, n)   2 * dot(Q, n) * n ]
     ///      [ 0^T                   1                 ]
     /// ```
+    ///
     /// geometrically. In the standard basis in two-dimensional Euclidean space, we
     /// have
+    ///
     /// ```text
     ///      [  1 - 2 * n.x * n.x   -2 * n.x * n.y       2 * dot(Q, n) * n.x ]
     /// M == [ -2 * n.y * n.x        1 - 2 * n.y * n.y   2 * dot(Q, n) * n.y ]
     ///      [  0                    0                   1                   ]
     /// ```
+    ///
     /// and in three-dimensional Euclidean space we have
+    ///
     /// ```text
     ///      [  1 - 2 * n.x * n.x   -2 * n.x * n.y       -2 * n.x * n.z        2 * dot(Q, n) * n.x ]
     /// M == [ -2 * n.y * n.x        1 - 2 * n.y * n.y   -2 * n.y * n.z        2 * dot(Q, n) * n.y ]
     ///      [ -2 * n.z * n.x       -2 * n.z * n.y        1 - 2 * n.z * n.z    2 * dot(Q, n) * n.z ]
     ///      [  0                    0                    0                    1                   ]
     /// ```
+    ///
     /// which correspond exactly to how the respective matrices are implemented.
     ///
     /// # Examples (Line Through The Origin)
     ///
     /// Here is an example of reflecting a vector across the **x-axis** with
     /// the line of reflection passing through the origin.
+    ///
     /// ```
     /// # use cglinalg_core::{
     /// #     Matrix3x3,
@@ -4474,6 +4602,7 @@ where
     /// In two dimensions there is an ambiguity in the choice of normal
     /// vector, and as a result, a normal vector to the line---or
     /// its negation---will produce the same reflection.
+    ///
     /// ```
     /// # use cglinalg_core::{
     /// #     Matrix3x3,
@@ -4622,16 +4751,20 @@ where
     ///
     /// The cross matrix for a vector `a` is the matrix `A` such that for any
     /// vector `v`, `A` satisfies
+    ///
     /// ```text
     /// A * v == cross(a, v)
     /// ```
+    ///
     /// In Euclidean space in the standard basis, the cross matrix has the
     /// following form. Given a vector `a`, the cross matrix for `a` is
+    ///
     /// ```text
     ///                  [ 0    -a.z   a.y ]
     /// A := cross(a) := [ a.z   0    -a.x ]
     ///                  [ -a.y  a.x   0   ]
     /// ```
+    ///
     /// where `a.*` denote the components of the vector `a` in the standard Euclidean
     /// basis.
     ///
@@ -4713,6 +4846,7 @@ where
     /// # Examples
     ///
     /// In this example the rotation is in the **yz-plane**.
+    ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
     /// # use cglinalg_core::{
@@ -4752,6 +4886,7 @@ where
     /// # Examples
     ///
     /// In this example the rotation is in the **zx-plane**.
+    ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
     /// # use cglinalg_core::{
@@ -4791,6 +4926,7 @@ where
     /// # Examples
     ///
     /// In this example the rotation is in the **xy-plane**.
+    ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
     /// # use cglinalg_core::{
@@ -4884,7 +5020,6 @@ where
     /// The function maps the direction `direction` to the **positive z-axis**
     /// in the new coordinate system. This corresponds to a rotation matrix.
     /// This transformation is a **left-handed** coordinate transformation.
-    ///
     ///
     /// # Examples
     ///
@@ -5350,9 +5485,11 @@ where
     ///
     /// Given a square matrix `self`, the **inverse** of `self` is the matrix
     /// `m` such that
+    ///
     /// ```text
     /// m * self == self * m == 1.
     /// ```
+    ///
     /// provided that `m` exists. Not every square matrix has an inverse.
     ///
     /// # Examples
@@ -5406,14 +5543,18 @@ where
     ///
     /// More precisely, given the matrix `self`, the **inverse** of the matrix
     /// `self` is a matrix `m` such that
+    ///
     /// ```text
     /// self * m == m * self == 1
     /// ```
+    ///
     /// where `1` denotes the identity matrix. The matrix `m` is unique. The matrix
     /// `self` is **invertible** if and only if
+    ///
     /// ```text
     /// det(self) != 0
     /// ```
+    ///
     /// where `det(self)` is the determinant of `self`.
     ///
     /// # Examples
@@ -5443,9 +5584,11 @@ where
     /// Compute the inverse of a square matrix.
     ///
     /// The **inverse** of the matrix `self` is a matrix `m` such that
+    ///
     /// ```text
     /// self * m == m * self == 1
     /// ```
+    ///
     /// where `1` denotes the identity matrix. The matrix `m` is unique.
     ///
     /// # Safety
@@ -5898,7 +6041,6 @@ where
     ///
     /// assert_eq!(result_in_plane, expected_in_plane);
     /// ```
-    /// ```
     #[rustfmt::skip]
     #[inline]
     pub fn from_affine_shear_zx(shear_factor: S) -> Self {
@@ -5991,6 +6133,7 @@ where
     /// # Parameters
     ///
     /// The affine shearing matrix constructor has four parameters
+    ///
     /// * `origin`: The origin of the affine frame for the shearing transformation.
     /// * `shear_factor`: The amount by which a point in a plane parallel to the shearing
     ///    plane gets sheared.
@@ -6011,11 +6154,14 @@ where
     /// `v x n` form a coordinate frame in conjunction with the origin `Q`. Let `m` be the
     /// shearing factor. Let `q` be the point that results from applying the shearing
     /// transformation to `p`. The point `q` is defined precisely as
+    ///
     /// ```text
     /// q := p + (m * (p - Q)_n) * v
     /// ```
+    ///
     /// where `(p - Q)_n` is the component of `p - Q` projected onto the normal vector `n`.
     /// In particular, `(p - Q)_n := dot(p - Q, n)`, so `q` is given by
+    ///
     /// ```text
     /// q == p + (m * dot(p - Q, n)) * v
     ///   == I * p + (m * dot(p - Q, n)) * v == I * p + m * (dot(p - Q, n) * v)
@@ -6023,8 +6169,10 @@ where
     ///   == I * p + m * (v * n^T) * p - m * dot(Q, n) * v
     ///   == (I + m * (v * n^T)) * p - m * dot(Q, n) * v
     /// ```
+    ///
     /// where `v * n^T` denotes the outer product of `v` and `n`. The shearing matrix
     /// in geometric form is given by
+    ///
     /// ```text
     /// M := [ I + m * (v * n^T)   -m * dot(Q, n) * v ]
     ///      [ 0^T                  1                 ]
@@ -6032,15 +6180,19 @@ where
     ///   == [ I + m * outer(v, t)   -m * dot(Q, n) * v ]
     ///      [ 0^T                    1                 ]
     /// ```
+    ///
     /// where `I` denotes the identity matrix, and `0^T` denotes the transpose of
     /// the zero vector. In the standard basis in Euclidean space, the outer product
     /// of `v` and `n` is given by
+    ///
     /// ```text
     ///                [ v.x * n.x   v.x * n.y   v.x * n.z ]
     /// outer(v, n) := [ v.y * n.x   v.y * n.y   v.y * n.z ]
     ///                [ v.z * n.x   v.z * n.y   v.z * n.z ]
     /// ```
+    ///
     /// so the right-hand side of the expression for the shearing matrix is
+    ///
     /// ```text
     ///                        [ 1 0 0 ]       [ v.x * n.x   v.x * n.y   v.x * n.z ]
     /// I + m * outer(v, n) == [ 0 1 0 ] + m * [ v.y * n.x   v.y * n.y   v.y * n.z ]
@@ -6050,7 +6202,9 @@ where
     ///                     == [ m * v.y * n.x       1 + m * v.y * n.y   m * v.y * n.z     ]
     ///                        [ m * v.z * n.x       m * v.z * n.y       1 + m * v.z * n.z ]
     /// ```
+    ///
     /// which leads to the formula used to implement the shearing transformation
+    ///
     /// ```text
     ///      [ 1 + m * v.x * n.x   m * v.x * n.y       m * v.x * n.z       -m * dot(Q, n) * v ]
     /// M == [ m * v.y * n.x       1 + m * v.y * n.y   m * v.y * n.z       -m * dot(Q, n) * v ]
@@ -6062,14 +6216,17 @@ where
     ///
     /// The projection of the vector `p - Q` onto `v` is given by `p_v := dot(p - Q, v) * v`.
     /// Observe that
+    ///
     /// ```text
     /// q - p == m * dot(p - Q, n) * v
     /// p - p_v == (p - Q)_n * n == dot(p - Q, n) * n
     /// ```
+    ///
     /// With the two vectors define above as a vector with a purely `v` component,
     /// and a purely `n` component, respectively, the three points form a triangle.
     /// The tangent of the angle `phi` with respect to the normal vector at `p_v`
     /// is then given by
+    ///
     /// ```text
     /// tan(phi) := (q - p)_v / (p - p_v)_n
     ///          == dot(q - p, v) / dot(p - p_v, n)
@@ -6077,6 +6234,7 @@ where
     ///          == m * (dot(p - Q, n) / dot(p - Q, n))
     ///          == m
     /// ```
+    ///
     /// so the shearing factor `m` represents the tangent of the shearing angle `phi`
     /// with respect to the unit normal `n`.
     ///
@@ -6210,11 +6368,14 @@ where
     /// parallel to `n`. Stated different, `v_per` is parallel to the mirror plane `M`
     /// and `v_par` is perpendicular to the mirror plane `M`. The reflection `Ref` acts
     /// on `v_per` and `v_par` as follows
+    ///
     /// ```text
     /// Ref(v_per) :=  v_per
     /// Ref(v_par) := -v_par
     /// ```
+    ///
     /// by definition. This means that the reflection on vectors is defined by
+    ///
     /// ```text
     /// Ref(v) := Ref(v_per + v_par)
     ///        := Ref(v_per) + Ref(v_par)
@@ -6224,7 +6385,9 @@ where
     ///        == v - 2 * v_par
     ///        == v - (2 * dot(v, n)) * n
     /// ```
+    ///
     /// and reflection on points is defined by
+    ///
     /// ```text
     /// Ref(P) := Ref(Q + (P - Q))
     ///        := Q + Ref(P - Q)
@@ -6233,25 +6396,32 @@ where
     ///        == I * P - (2 * dot(P, n)) * n + (2 * dot(Q, n)) * n
     ///        == [I - 2 * outer(n, n)] * P + (2 * dot(Q, n)) * n
     /// ```
+    ///
     /// and the corresponding affine matrix has the form
+    ///
     /// ```text
     /// M := [ I - 2 * outer(n, n)   2 * dot(Q, n) * n ]
     ///      [ 0^T                   1                 ]
     /// ```
+    ///
     /// geometrically. In the standard basis in two-dimensional Euclidean space, we
     /// have
+    ///
     /// ```text
     ///      [  1 - 2 * n.x * n.x   -2 * n.x * n.y       2 * dot(Q, n) * n.x ]
     /// M == [ -2 * n.y * n.x        1 - 2 * n.y * n.y   2 * dot(Q, n) * n.y ]
     ///      [  0                    0                   1                   ]
     /// ```
+    ///
     /// and in three-dimensional Euclidean space we have
+    ///
     /// ```text
     ///      [  1 - 2 * n.x * n.x   -2 * n.x * n.y       -2 * n.x * n.z        2 * dot(Q, n) * n.x ]
     /// M == [ -2 * n.y * n.x        1 - 2 * n.y * n.y   -2 * n.y * n.z        2 * dot(Q, n) * n.y ]
     ///      [ -2 * n.z * n.x       -2 * n.z * n.y        1 - 2 * n.z * n.z    2 * dot(Q, n) * n.z ]
     ///      [  0                    0                    0                    1                   ]
     /// ```
+    ///
     /// which correspond exactly to how the respective matrices are implemented.
     ///
     /// # Examples
@@ -6413,6 +6583,7 @@ where
     /// # Examples
     ///
     /// In this example the rotation is in the **zx-plane**.
+    ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
     /// # use cglinalg_core::{
@@ -6456,6 +6627,7 @@ where
     /// # Examples
     ///
     /// In this example the rotation is in the **xy-plane**.
+    ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
     /// # use cglinalg_core::{
@@ -6580,7 +6752,7 @@ where
     /// * The **positive z-axis** is the depth direction and points away from the
     ///   viewing frustum.
     /// * The **negative z-axis** is the viewing direction and points into the viewing
-    /// frustum away from the viewer.
+    ///   frustum away from the viewer.
     ///
     /// The **clip space** is a vector space with a left-handed orthonormal frame defined
     /// as follows.
@@ -6597,6 +6769,7 @@ where
     /// ## A Mathematically Precise Description Of The Vector Spaces.
     ///
     /// The **view space** is the vector space `V_v := (R^3, O_v, B_v)` where
+    ///
     /// * The underlying vector space is `R^3`.
     /// * The **origin** is `O_v := [0, 0, 0]^T`.
     /// * The **basis** is `B_v := { [1, 0, 0]^T, [0, 1, 0]^T, [0, 0, 1]^T }` where
@@ -6604,6 +6777,7 @@ where
     /// * The orthonormal frame `(O_v, B_v)` has a right-handed orientation.
     ///
     /// The **clip space** is the vector space `V_c := (R^3, O_c, B_c)` where
+    ///
     /// * The underlying vector space is `R^3`.
     /// * The **origin** is `O_c := [0, 0, 0]^T`.
     /// * The **basis** is `B_c := { [1, 0, 0]^T, [0, 1, 0]^T, [0, 0, 1]^T }` where
@@ -6612,6 +6786,7 @@ where
     /// * The **view volume** is parametrized by `[-left, right] x [-bottom, top] x [near, far]`.
     ///
     /// The **canonical view volume** is the vector space `V_cvv := (R^3, O_cvv, B_cvv)` where
+    ///
     /// * The underlying vector space is `R^3`.
     /// * The **origin** is `O_cvv := [0, 0, 0]^T`.
     /// * The **basis** is `B_cvv := { [1, 0, 0]^T, [0, 1, 0]^T, [0, 0, 1]^T }` where
@@ -6679,6 +6854,7 @@ where
     /// m[2, 2] == -2 / (far - near)
     /// m[3, 2] == -(far + near) / (far - near)
     /// ```
+    ///
     /// where the matrix entries are indexed in column-major order.
     ///
     /// # Examples
@@ -6766,7 +6942,7 @@ where
     /// * The **positive z-axis** is the depth direction and points away from the
     ///   viewing frustum.
     /// * The **negative z-axis** is the viewing direction and points into the viewing
-    /// frustum away from the viewer.
+    ///   frustum away from the viewer.
     ///
     /// The **clip space** is a vector space with a left-handed orthonormal frame defined
     /// as follows.
@@ -6783,6 +6959,7 @@ where
     /// ## A Mathematically Precise Description Of The Vector Spaces.
     ///
     /// The **view space** is the vector space `V_v := (R^3, O_v, B_v)` where
+    ///
     /// * The underlying vector space is `R^3`.
     /// * The **origin** is `O_v := [0, 0, 0]^T`.
     /// * The **basis** is `B_v := { [1, 0, 0]^T, [0, 1, 0]^T, [0, 0, 1]^T }` where
@@ -6790,6 +6967,7 @@ where
     /// * The orthonormal frame `(O_v, B_v)` has a right-handed orientation.
     ///
     /// The **clip space** is the vector space `V_c := (R^3, O_c, B_c)` where
+    ///
     /// * The underlying vector space is `R^3`.
     /// * The **origin** is `O_c := [0, 0, 0]^T`.
     /// * The **basis** is `B_c := { [1, 0, 0]^T, [0, 1, 0]^T, [0, 0, 1]^T }` where
@@ -6798,6 +6976,7 @@ where
     /// * The **view volume** is parametrized by `[-left, right] x [-bottom, top] x [near, far]`.
     ///
     /// The **canonical view volume** is the vector space `V_cvv := (R^3, O_cvv, B_cvv)` where
+    ///
     /// * The underlying vector space is `R^3`.
     /// * The **origin** is `O_cvv := [0, 0, 0]^T`.
     /// * The **basis** is `B_cvv := { [1, 0, 0]^T, [0, 1, 0]^T, [0, 0, 1]^T }` where
@@ -6960,7 +7139,7 @@ where
     /// * The **positive z-axis** is the depth direction and points away from the
     ///   viewing frustum.
     /// * The **negative z-axis** is the viewing direction and points into the viewing
-    /// frustum away from the viewer.
+    ///   frustum away from the viewer.
     ///
     /// The **clip space** is a vector space with a left-handed orthonormal frame defined
     /// as follows.
@@ -6977,6 +7156,7 @@ where
     /// ## A Mathematically Precise Description Of The Vector Spaces.
     ///
     /// The **view space** is the vector space `V_v := (R^3, O_v, B_v)` where
+    ///
     /// * The underlying vector space is `R^3`.
     /// * The **origin** is `O_v := [0, 0, 0]^T`.
     /// * The **basis** is `B_v := { [1, 0, 0]^T, [0, 1, 0]^T, [0, 0, 1]^T }` where
@@ -6984,6 +7164,7 @@ where
     /// * The orthonormal frame `(O_v, B_v)` has a right-handed orientation.
     ///
     /// The **clip space** is the vector space `V_c := (R^3, O_c, B_c)` where
+    ///
     /// * The underlying vector space is `R^3`.
     /// * The **origin** is `O_c := [0, 0, 0]^T`.
     /// * The **basis** is `B_c := { [1, 0, 0]^T, [0, 1, 0]^T, [0, 0, 1]^T }` where
@@ -6992,6 +7173,7 @@ where
     /// * The **view volume** is parametrized by `[-left, right] x [-bottom, top] x [near, far]`.
     ///
     /// The **canonical view volume** is the vector space `V_cvv := (R^3, O_cvv, B_cvv)` where
+    ///
     /// * The underlying vector space is `R^3`.
     /// * The **origin** is `O_cvv := [0, 0, 0]^T`.
     /// * The **basis** is `B_cvv := { [1, 0, 0]^T, [0, 1, 0]^T, [0, 0, 1]^T }` where
@@ -7697,9 +7879,11 @@ where
     ///
     /// Given a square matrix `self`, the **inverse** of `self` is the matrix
     /// `m` such that
+    ///
     /// ```text
     /// m * self == self * m == 1.
     /// ```
+    ///
     /// provided that `m` exists. Not every square matrix has an inverse.
     ///
     /// # Examples
@@ -7800,14 +7984,18 @@ where
     ///
     /// More precisely, given the matrix `self`, the **inverse** of the matrix
     /// `self` is a matrix `m` such that
+    ///
     /// ```text
     /// self * m == m * self == 1
     /// ```
+    ///
     /// where `1` denotes the identity matrix. The matrix `m` is unique. The matrix
     /// `self` is **invertible** if and only if
+    ///
     /// ```text
     /// det(self) != 0
     /// ```
+    ///
     /// where `det(self)` is the determinant of `self`.
     ///
     /// # Examples
@@ -7838,9 +8026,11 @@ where
     /// Compute the inverse of a square matrix.
     ///
     /// The **inverse** of the matrix `self` is a matrix `m` such that
+    ///
     /// ```text
     /// self * m == m * self == 1
     /// ```
+    ///
     /// where `1` denotes the identity matrix. The matrix `m` is unique.
     ///
     /// # Safety

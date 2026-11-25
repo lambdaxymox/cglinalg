@@ -50,6 +50,7 @@ fn strategy_euler_angles_radians_f64_any() -> impl Strategy<Value = Euler<Radian
 /// matrix.
 ///
 /// Given a set of Euler angles `euler`, we have
+///
 /// ```text
 /// inverse(to_matrix(euler)) == transpose(to_matrix(euler))
 /// ```
@@ -76,6 +77,7 @@ where
 /// matrix.
 ///
 /// Given a set of Euler angles `euler`, we have
+///
 /// ```text
 /// inverse(to_affine_matrix(euler)) == transpose(to_affine_matrix(euler))
 /// ```
@@ -102,6 +104,7 @@ where
 /// determinant of one.
 ///
 /// Given a set of Euler angles `euler`, we have
+///
 /// ```text
 /// determinant(to_matrix(euler)) == 1
 /// ```
@@ -128,6 +131,7 @@ where
 /// determinant of one.
 ///
 /// Given a set of Euler angles `euler`, we have
+/// 
 /// ```text
 /// determinant(to_affine_matrix(euler)) == 1
 /// ```

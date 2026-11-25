@@ -56,6 +56,7 @@ where
     /// # Examples
     ///
     /// Computing the squared **L2** norm of a vector.
+    ///
     /// ```
     /// # use cglinalg_core::{
     /// #     Normed,
@@ -68,6 +69,7 @@ where
     /// ```
     ///
     /// Computing the squared **Frobenius** norm of a matrix.
+    ///
     /// ```
     /// # use cglinalg_core::{
     /// #     Matrix3x3,
@@ -91,6 +93,7 @@ where
     /// # Examples
     ///
     /// Computing the **L2** norm of a vector.
+    ///
     /// ```
     /// # use cglinalg_core::{
     /// #     Normed,
@@ -103,6 +106,7 @@ where
     /// ```
     ///
     /// Computing the **Frobenius** norm of a matrix.
+    ///
     /// ```
     /// # use cglinalg_core::{
     /// #     Matrix3x3,
@@ -128,6 +132,7 @@ where
     /// # Examples
     ///
     /// Scaling a vector.
+    ///
     /// ```
     /// # use cglinalg_core::{
     /// #     Normed,
@@ -145,6 +150,7 @@ where
     /// ```
     ///
     /// Scaling a matrix.
+    ///
     /// ```
     /// # use cglinalg_core::{
     /// #     Matrix3x3,
@@ -171,6 +177,7 @@ where
     /// # Examples
     ///
     /// Mutably scaling a vector.
+    ///
     /// ```
     /// # use cglinalg_core::{
     /// #     Normed,
@@ -188,6 +195,7 @@ where
     /// ```
     ///
     /// Mutably scaling a matrix.
+    ///
     /// ```
     /// # use cglinalg_core::{
     /// #     Matrix3x3,
@@ -214,6 +222,7 @@ where
     /// # Examples
     ///
     /// Unscaling a vector.
+    ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
     /// # use cglinalg_core::{
@@ -232,6 +241,7 @@ where
     /// ```
     ///
     /// Unscaling a matrix.
+    ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
     /// # use cglinalg_core::{
@@ -264,6 +274,7 @@ where
     /// # Examples
     ///
     /// Mutably unscaling a vector.
+    ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
     /// # use cglinalg_core::{
@@ -282,6 +293,7 @@ where
     /// ```
     ///
     /// Mutably unscaling a matrix.
+    ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
     /// # use cglinalg_core::{
@@ -312,6 +324,7 @@ where
     /// # Examples
     ///
     /// Normalizing a vector.
+    ///
     /// ```
     /// # use cglinalg_core::{
     /// #     Normed,
@@ -331,6 +344,7 @@ where
     /// ```
     ///
     /// Normalizing a matrix.
+    ///
     /// ```
     /// # use cglinalg_core::{
     /// #     Matrix3x3,
@@ -363,6 +377,7 @@ where
     /// # Examples
     ///
     /// Mutably normalizing a vector.
+    ///
     /// ```
     /// # use cglinalg_core::{
     /// #     Normed,
@@ -383,6 +398,7 @@ where
     /// ```
     ///
     /// Mutably normalizing a matrix.
+    ///
     /// ```
     /// # use cglinalg_core::{
     /// #     Matrix3x3,
@@ -517,11 +533,12 @@ where
 /// We say that a type `Self` is a norm on elements of a vector type `V` over
 /// a set of scalars `S` if each instance `norm` of the type `Self` satisfies the
 /// following properties.
+///
 /// ```text
-/// (1) forall v :: V. norm.norm(v) >= 0
-/// (2) forall v :: V. norn.norm(v) == 0 ==> v == 0
-/// (3) forall v :: V. forall c :: S. norm.norm(v * c) == norm.norm(v) * abs(c)
-/// (4) forall v1 :: V. forall v2 :: V. norm.norm(v1 + v2) <= norm.norm(v1) + norm.norm(v2)
+/// forall v :: V. norm.norm(v) >= 0
+/// forall v :: V. norn.norm(v) == 0 ==> v == 0
+/// forall v :: V. forall c :: S. norm.norm(v * c) == norm.norm(v) * abs(c)
+/// forall v1 :: V. forall v2 :: V. norm.norm(v1 + v2) <= norm.norm(v1) + norm.norm(v2)
 /// ```
 pub trait Norm<V> {
     type Output: SimdScalarSigned;

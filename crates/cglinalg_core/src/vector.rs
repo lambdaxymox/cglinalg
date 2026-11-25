@@ -250,6 +250,7 @@ where
     ///
     /// Given `N`-dimensional vectors `v1` and `v2`, the **component-wise product** of `v1`
     /// and `v2` is a `N`-dimensional vector `v3` such that
+    ///
     /// ```text
     /// forall i :: [0..N]. v3[i] := v1[i] * v2[i]
     /// ```
@@ -474,6 +475,7 @@ where
     /// # Examples
     ///
     /// An example computing the **L1** norm of a vector of [`f64`] scalars.
+    ///
     /// ```
     /// # use cglinalg_core::Vector3;
     /// #
@@ -485,6 +487,7 @@ where
     /// ```
     ///
     /// An example of computing the **L1** norm of a vector of [`i32`] scalars.
+    ///
     /// ```
     /// # use cglinalg_core::Vector3;
     /// #
@@ -515,6 +518,7 @@ where
     /// # Examples
     ///
     /// An example of computing the **L-infinity** norm of a vector of [`f64`] scalars.
+    ///
     /// ```
     /// # use cglinalg_core::Vector4;
     /// #
@@ -526,6 +530,7 @@ where
     /// ```
     ///
     /// An example of computing the **L-infinity** norm of a vector of [`i32`] scalars.
+    ///
     /// ```
     /// # use cglinalg_core::Vector4;
     /// #
@@ -898,6 +903,7 @@ where
     ///
     /// Given two vectors `v1` and `v2`, the **component-wise minimum** of `v1` and `v2` is
     /// a vector `v3` such that
+    ///
     /// ```text
     /// forall i :: [0..N]. v3[i] := min(v1[i], v2[i])
     /// ```
@@ -929,6 +935,7 @@ where
     ///
     /// Given two vectors `v1` and `v2`, the **component-wise maximum** of `v1` and `v2` is
     /// a vector `v3` such that
+    ///
     /// ```text
     /// forall i :: [0..N]. v3[i] := max(v1[i], v2[i])
     /// ```
@@ -2175,25 +2182,34 @@ where
     /// The scalar triple product of three vectors `u`, `v`, and `w` is the
     /// signed volume of the parallelepiped formed by the three vectors. In
     /// symbols, the triple product is given by
+    ///
     /// ```text
     /// triple(u, v, w) = dot(cross(u, v), w)
     /// ```
+    ///
     /// The order of the dot product and the cross product can be interchanged
     /// in the triple product without affecting the end result
+    ///
     /// ```text
     /// dot(cross(u, v), w) = dot(u, cross(v, w))
     /// ```
+    ///
     /// The scalar triple product also remains constant under cyclic permutations
     /// of its three arguments. Given that
+    ///
     /// ```text
     /// dot(cross(u, v), w) = dot(cross(v, w), u) = dot(cross(w, v), u)
     /// ```
+    ///
     /// it follows that
+    ///
     /// ```text
     /// triple(u, v, w) = triple(v, w, u) = triple(w, u, v)
     /// ```
+    ///
     /// Under noncyclic permutations, the scalar triple product changes sign
     /// due to the cross product
+    ///
     /// ```text
     /// triple(u, v, w) = -triple(u, w, v) = -triple(v, u, w) = -triple(w, v, u)
     /// ```

@@ -162,6 +162,7 @@ fn strategy_transform3_i32_any() -> impl Strategy<Value = Transform3<i32>> {
 /// scalars.
 ///
 /// Given transformations `t1`, `t2`, and `t3`
+///
 /// ```text
 /// (t1 * t2) * t3 == t1 * (t2 * t3)
 /// ```
@@ -189,6 +190,7 @@ where
 /// The composition of transformations satisfies the following.
 ///
 /// Given transformations `t1` and `t2`, and a point `p`
+///
 /// ```text
 /// (t1 * t2) * p == t1 * (t2 * p)
 /// ```
@@ -218,6 +220,7 @@ where
 /// The composition of transformations satisfies the following.
 ///
 /// Given transformations `t1` and `t2`, and a vector `v`
+///
 /// ```text
 /// (t1 * t2) * v == t1 * (t2 * v)
 /// ```

@@ -160,6 +160,7 @@ where
     ///
     /// Here is an example where the function returns `None` because the vector
     /// norm is too small.
+    ///
     /// ```
     /// # use cglinalg_core::{
     /// #     Normed,

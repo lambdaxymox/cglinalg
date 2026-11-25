@@ -217,15 +217,19 @@ where
     /// The return value is the arctangent of the quotient of the two input values.
     /// That is, given inputs `x` and `y`, and an angle `theta` whose tangent
     /// satisfies
+    ///
     /// ```text
     /// tan2(theta) := y / x
     /// ```
+    ///
     /// The `atan2` function is defined as
+    ///
     /// ```text
     /// atan2(y, x) := atan(y / x) == theta
     /// ```
     ///
     /// The return values fall into the following value ranges.
+    ///
     /// ```text
     /// x = 0 and y = 0 -> 0
     /// x >= 0          ->  arctan(y / x)       in [-pi / 2, pi / 2]
@@ -474,9 +478,11 @@ where
     ///
     /// The interior bisector between two congruent angles `angle1` and `angle2` is
     /// given by
+    ///
     /// ```text
     /// bisect(angle1, angle2) := angle1 + (1 / 2) * (angle2 - angle1)
     /// ```
+    ///
     /// That is, the interior bisector between two angles is the angle that is
     /// interpolated half-way between `angle1` and `angle2`.
     ///

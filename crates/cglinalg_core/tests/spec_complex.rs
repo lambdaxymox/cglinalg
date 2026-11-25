@@ -298,6 +298,7 @@ fn strategy_complex_f64_atanh() -> impl Strategy<Value = Complex<f64>> {
 /// A scalar `0` times a complex number should be a zero complex number.
 ///
 /// Given a complex number `z`, it satisfies
+///
 /// ```text
 /// 0 * z == 0.
 /// ```
@@ -315,6 +316,7 @@ where
 /// A scalar `0` times a complex number should be zero.
 ///
 /// Given a complex number `z`, it satisfies
+///
 /// ```text
 /// z * 0 == 0
 /// ```
@@ -334,6 +336,7 @@ where
 /// of complex numbers.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// z + 0 == z
 /// ```
@@ -352,6 +355,7 @@ where
 /// of complex numbers.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// 0 + z == z
 /// ```
@@ -370,6 +374,7 @@ where
 /// complex number.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// 1 * z == z
 /// ```
@@ -388,6 +393,7 @@ where
 /// complex number.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// z * 1 == z.
 /// ```
@@ -408,6 +414,7 @@ where
 ///
 /// Given complex numbers `z1` and `z2`, and their references `&z1` 
 /// and `&z2`, they should satisfy
+///
 /// ```text
 ///  z1 +  z2 == &z1 +  z2
 ///  z1 +  z2 ==  z1 + &z2
@@ -436,6 +443,7 @@ where
 /// Complex number addition over floating point scalars should be commutative.
 ///
 /// Given complex numbers `z1` and `z2`, we have
+///
 /// ```text
 /// z1 + z2 == z2 + z1
 /// ```
@@ -452,6 +460,7 @@ where
 /// should be associative.
 ///
 /// Given complex numbers `z1`, `z2`, and `z3`, we have
+///
 /// ```text
 /// (z1 + z2) + z3 == z1 + (z2 + z3)
 /// ```
@@ -467,6 +476,7 @@ where
 /// The zero complex number should act as an additive unit.
 ///
 /// Given a complex number `z`, we have
+///
 /// ```text
 /// z - 0 == z
 /// ```
@@ -484,6 +494,7 @@ where
 /// Every complex number should have an additive inverse.
 ///
 /// Given a complex number `z`, there is a complex number `-z` such that
+///
 /// ```text
 /// z - z == z + (-z) == (-z) + z == 0
 /// ```
@@ -504,6 +515,7 @@ where
 ///
 /// Given complex numbers `z1` and `z2`, and their references `&z1` 
 /// and `&z2`, they should satisfy
+///
 /// ```text
 ///  z1 -  z2 == &z1 -  z2
 ///  z1 -  z2 ==  z1 - &z2
@@ -532,6 +544,7 @@ where
 /// Multiplication of a scalar and a complex number should be commutative.
 ///
 /// Given a constant `c` and a complex number `z`
+///
 /// ```text
 /// c * z == z * c
 /// ```
@@ -549,6 +562,7 @@ where
 /// Complex numbers have a multiplicative unit element.
 ///
 /// Given a complex number `z`, and the unit complex number `1`, we have
+///
 /// ```text
 /// z * 1 == 1 * z == z
 /// ```
@@ -569,6 +583,7 @@ where
 /// approximate multiplicative inverse.
 ///
 /// Given a complex number `z` and its inverse `z_inv`, we have
+///
 /// ```text
 /// z * z_inv == z_inv * z == 1
 /// ```
@@ -606,6 +621,7 @@ where
 ///
 /// Given scalars `a` and `b`, and a complex number `z`, observe that `a == a + i0`
 /// and `b == b + i0`. We have
+///
 /// ```text
 /// (a * b) * z == a * (b * z)
 /// z * (a * b) == (z * a) * b
@@ -631,6 +647,7 @@ where
 /// of three scalars.
 ///
 /// Given scalars `a` and `b`, and a complex number `z`, we have
+///
 /// ```text
 /// z * (a * b) == (z * a) * b
 /// ```
@@ -646,6 +663,7 @@ where
 /// Complex number multiplication over integer scalars is exactly associative.
 ///
 /// Given complex numbers `z1`, `z2`, and `z3`, we have
+///
 /// ```text
 /// (z1 * z2) * z3 == z1 * (z2 * z3)
 /// ```
@@ -661,6 +679,7 @@ where
 /// Multiplication of complex numbers over integer scalars is commutative.
 ///
 /// Given a complex number `z1` and another complex number `z2`, we have
+///
 /// ```text
 /// z1 * z2 == z2 * z1
 /// ```
@@ -676,6 +695,7 @@ where
 /// Scalar multiplication should distribute over complex number addition.
 ///
 /// Given a scalar `a` and complex numbers `z1` and `z2`
+///
 /// ```text
 /// a * (z1 + z2) == a * z1 + a * z2
 /// ```
@@ -695,6 +715,7 @@ where
 /// complex number.
 ///
 /// Given scalars `a` and `b` and a complex number `z`, we have
+///
 /// ```text
 /// (a + b) * z == a * z + b * z
 /// ```
@@ -715,6 +736,7 @@ where
 /// should distribute.
 ///
 /// Given complex numbers `z1` and `z2`, and a scalar `a`
+///
 /// ```text
 /// (z1 + z2) * a == z1 * a + z2 * a
 /// ```
@@ -731,6 +753,7 @@ where
 /// scalars should distribute over the two scalars.
 ///
 /// Given a complex number `z` and scalars `a` and `b`
+///
 /// ```text
 /// z * (a + b) == z * a + z * b
 /// ```
@@ -746,6 +769,7 @@ where
 /// Complex number multiplication should be distributive on the right.
 ///
 /// Given three complex numbers `z1`, `z2`, and `z3`
+///
 /// ```text
 /// (z1 + z2) * z3 == z1 * z3 + z2 * z3
 /// ```
@@ -761,6 +785,7 @@ where
 /// Complex Number multiplication should be distributive on the left.
 ///
 /// Given three complex numbers `z1`, `z2`, and `z3`
+///
 /// ```text
 /// z1 * (z2 + z3) == z1 * z2 + z1 * z3
 /// ```
@@ -776,6 +801,7 @@ where
 /// Conjugating a complex number twice should give the original complex number.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// conjugate(conjugate(z)) == z
 /// ```
@@ -791,6 +817,7 @@ where
 /// Complex conjugation is linear.
 ///
 /// Given complex numbers `z1` and `z2`, complex number conjugation satisfies
+///
 /// ```text
 /// conjugate(z1 + z2) == conjugate(z1) + conjugate(z2)
 /// ```
@@ -806,6 +833,7 @@ where
 /// Complex multiplication transposes under conjugation.
 ///
 /// Given complex numbers `z1` and `z2`
+///
 /// ```text
 /// conjugate(z1 * z2) == conjugate(z2) * conjugate(z1)
 /// ```
@@ -821,6 +849,7 @@ where
 /// The squared modulus of a complex number is nonnegative.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// modulus_squared(z) >= 0
 /// ```
@@ -840,14 +869,18 @@ where
 /// zero, then `z1 == z2`.
 ///
 /// Given complex numbers `z1` and `z2`
+///
 /// ```text
 /// modulus_squared(z1 - z2) == 0 ==> z1 == z2
 /// ```
+///
 /// Equivalently, if `z1` is not equal to `z2`, then their squared distance is
 /// nonzero
+///
 /// ```text
 /// z1 != z2 ==> modulus_squared(z1 - z2) != 0
 /// ```
+///
 /// For the sake of testability, we test point separation from zero.
 fn prop_approx_modulus_squared_point_separating<S>(z: Complex<S>, input_tolerance: S, output_tolerance: S) -> Result<(), TestCaseError>
 where
@@ -868,9 +901,11 @@ where
 
 /// The [`Complex::magnitude_squared`] function and the [`Complex::modulus_squared`]
 /// function are synonyms. In particular, given a complex number `z`
+///
 /// ```text
 /// magnitude_squared(z) == modulus_squared(z)
 /// ```
+///
 /// where equality is exact.
 fn prop_magnitude_squared_modulus_squared_synonyms<S>(z: Complex<S>) -> Result<(), TestCaseError>
 where
@@ -883,6 +918,7 @@ where
 
 /// The [`Complex::norm_squared`] function and the [`Complex::modulus_squared`]
 /// functions are synonyms. In particular, given a complex number `z`
+///
 /// ```text
 /// norm_squared(z) == modulus_squared(z)
 /// ```
@@ -900,14 +936,18 @@ where
 /// zero, then `z1 == z2`.
 ///
 /// Given complex numbers `z1` and `z2`
+///
 /// ```text
 /// modulus_squared(z1 - z2) == 0 ==> z1 == z2
 /// ```
+///
 /// Equivalently, if `z1` is not equal to `z2`, then their squared distance is
 /// nonzero
+///
 /// ```text
 /// z1 != z2 ==> modulus_squared(z1 - z2) != 0
 /// ```
+///
 /// For the sake of testability, we test point separation from zero.
 fn prop_modulus_squared_point_separating<S>(z: Complex<S>) -> Result<(), TestCaseError>
 where
@@ -925,6 +965,7 @@ where
 /// The squared modulus function is homogeneous.
 ///
 /// Given a complex number `z` and a scalar `c`
+///
 /// ```text
 /// modulus_squared(z * c) == modulus_squared(z) * abs(c) * abs(c)
 /// ```
@@ -943,6 +984,7 @@ where
 /// The modulus of a complex number is nonnegative.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// modulus(z) >= 0
 /// ```
@@ -962,14 +1004,18 @@ where
 /// zero, then `z1 == z2`.
 ///
 /// Given complex numbers `z1` and `z2`
+///
 /// ```text
 /// modulus(z1 - z2) == 0 ==> z1 == z2
 /// ```
+///
 /// Equivalently, if `z1` is not equal to `z2`, then their distance is
 /// nonzero
+///
 /// ```text
 /// z1 != z2 ==> modulus(z1 - z2) != 0
 /// ```
+///
 /// For the sake of testability, we test point separation from zero.
 fn prop_approx_modulus_point_separating<S>(z: Complex<S>, tolerance: S) -> Result<(), TestCaseError>
 where
@@ -999,9 +1045,11 @@ where
 
 /// The [`Complex::magnitude`] function and the [`Complex::modulus`] function
 /// are synonyms. In particular, given a complex number `z`
+///
 /// ```text
 /// magnitude(z) == norm(z)
 /// ```
+///
 /// where equality is exact.
 fn prop_magnitude_modulus_synonyms<S>(z: Complex<S>) -> Result<(), TestCaseError>
 where
@@ -1014,9 +1062,11 @@ where
 
 /// The [`Complex::norm`] function and the [`Complex::modulus`] function
 /// are synonyms. In particular, given a complex number `z`
+///
 /// ```text
 /// norm(z) == modulus(z)
 /// ```
+///
 /// where equality is exact.
 fn prop_norm_modulus_synonyms<S>(z: Complex<S>) -> Result<(), TestCaseError>
 where
@@ -1029,9 +1079,11 @@ where
 
 /// The [`Complex::l2_norm`] function and the [`Complex::modulus`] function
 /// are synonyms. In particular, given a complex number `z`
+///
 /// ```text
 /// l2_norm(z) == modulus(z)
 /// ```
+///
 /// where equality is exact.
 fn prop_l2_norm_modulus_synonyms<S>(z: Complex<S>) -> Result<(), TestCaseError>
 where
@@ -1045,6 +1097,7 @@ where
 /// The **L1** norm of a complex number is nonnegative.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// l1_norm(z) >= 0
 /// ```
@@ -1062,6 +1115,7 @@ where
 /// The **L1** norm function is homogeneous.
 ///
 /// Given a complex number `z` and a scalar `c`
+///
 /// ```text
 /// l1_norm(z * c) == l1_norm(z) * abs(c)
 /// ```
@@ -1080,6 +1134,7 @@ where
 /// The **L1** norm satisfies the triangle inequality.
 ///
 /// Given complex numbers `z1` and `z2`
+///
 /// ```text
 /// l1_norm(z1 + z2) <= l1_norm(z1) + l1_norm(z2)
 /// ```
@@ -1100,14 +1155,18 @@ where
 /// zero, then `z1 == z2`.
 ///
 /// Given complex numbers `z1` and `z2`
+///
 /// ```text
 /// l1_norm(z1 - z2) == 0 ==> z1 == z2
 /// ```
+///
 /// Equivalently, if `z1` is not equal to `z2`, then their distance is
 /// nonzero
+///
 /// ```text
 /// z1 != z2 ==> l1_norm(z1 - z2) != 0
 /// ```
+///
 /// For the sake of testability, we test point separation from zero.
 fn prop_approx_l1_norm_point_separating<S>(z: Complex<S>, tolerance: S) -> Result<(), TestCaseError>
 where
@@ -1131,14 +1190,18 @@ where
 /// zero, then `z1 == z2`.
 ///
 /// Given complex numbers `z1` and `z2`
+///
 /// ```text
 /// l1_norm(z1 - z2) == 0 ==> z1 == z2
 /// ```
+///
 /// Equivalently, if `z1` is not equal to `z2`, then their distance is
 /// nonzero
+///
 /// ```text
 /// z1 != z2 ==> l1_norm(z1 - z2) != 0
 /// ```
+///
 /// For the sake of testability, we test point separation from zero.
 fn prop_l1_norm_point_separating<S>(z: Complex<S>) -> Result<(), TestCaseError>
 where
@@ -1157,6 +1220,7 @@ where
 /// exponential of each of the two complex numbers.
 ///
 /// Given complex numbers `z1` and `z2`
+///
 /// ```text
 /// exp(z1 + z2) == exp(z1) * exp(z2)
 /// ```
@@ -1175,6 +1239,7 @@ where
 /// The complex exponential of a complex number is nonzero.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// exp(z) != 0
 /// ```
@@ -1192,6 +1257,7 @@ where
 /// The complex exponential satisfies the following relation.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// exp(-z) * exp(z) == exp(z) * exp(-z) == 1
 /// ```
@@ -1229,30 +1295,39 @@ where
 /// The principal value of the complex logarithm satisfies the following relation.
 ///
 /// Given non-zero complex numbers `z1` and `z2`, there is an integer `k` such that
+///
 /// ```text
 /// ln(z1 * z2) - (ln(z1) + ln(z2)) == 2 * pi * k * i
 /// ```
+///
 /// In particular `ln(z1 * z2)` and `ln(z1) + ln(z2)` are the same
 /// modulo a branch cut. In particular, if we write `z1 := |z1| * exp(i * Arg(z1))`
 /// and `z2 := |z2| * exp(i * Arg(z2))`, we see that
+///
 /// ```text
 /// z1 * z2 == |z1| * exp(i * Arg(z1)) * |z2| * exp(i * Arg(z2))
 ///         == |z1| * |z2| * exp(i * Arg(z1)) * exp(i * Arg(z2))
 ///         == |z1| * |z2| * exp(i * (Arg(z1) + Arg(z2)))
 /// ```
+///
 /// Thus, if the sum of principal arguments of `z1` and `z2` lie in the principal
 /// branch of the complex numbers, i.e. `Arg(z1) + Arg(z2) in (-pi, pi]`, we see
 /// that
+///
 /// ```text
 /// Arg(z1) + Arg(z2) == Arg(z1 * z2)
 /// ```
+///
 /// and therefore
+///
 /// ```text
 /// z1 * z2 == |z1| * |z2| * exp(i * (Arg(z1) + Arg(z2)))
 ///         == |z1| * |z2| * exp(i * Arg(z1 * z2))
 ///         == |z1 * z2| * exp(i * Arg(z1 * z2))
 /// ```
+///
 /// and taking principal values of the logarithm of both sides yields
+///
 /// ```text
 /// Ln(z1 * z2) == Ln(|z1| * |z2| * exp(i * Arg(z1 * z2)))
 ///             == ln(|z1|) + ln(|z2|) + Ln(exp(i * Arg(z1 * z2)))
@@ -1262,10 +1337,13 @@ where
 ///             == [ln(|z1|) + i * Arg(z1)] + [ln(|z2|) + i * Arg(z2)]
 ///             == Ln(z1)                   + Ln(z2)
 /// ```
+///
 /// which implies that
+///
 /// ```text
 /// Ln(z1 * z2) - [Ln(z1) + Ln(z2)] == 0 == 2 * pi * 0 * i
 /// ```
+///
 /// which implies that when `z1 * z2` is on the principal branch,
 /// that `k == 0`.
 fn prop_approx_ln_product<S>(z1: Complex<S>, z2: Complex<S>, tolerance: S) -> Result<(), TestCaseError>
@@ -1293,6 +1371,7 @@ where
 /// The real part of the complex logarithm is the logarithm of the complex modulus.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// re(ln(z)) == ln(modulus(z))
 /// ```
@@ -1317,6 +1396,7 @@ where
 /// satisfy the following relation.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// exp(ln(z)) == z
 /// ```
@@ -1341,9 +1421,11 @@ where
 /// satisfy the following relation.
 ///
 /// Given a complex number `z`, there is an integer `k` such that
+///
 /// ```text
 /// ln(exp(z)) - z == 2 * pi * k * i
 /// ```
+///
 /// In particular, when the logarithm acts on the exponential of `z`,
 /// the difference between `ln(exp(z))` and `z` is the same up to
 /// the numbers of crossings of a branch cut.
@@ -1371,9 +1453,11 @@ where
 /// Given complex numbers `z1` and `z2` such that `z1 := r * exp(i * angle)` and
 /// `z2 := r * exp(i * (angle + 2 * pi * k))` where `r` is a floating point number
 /// and `k` is an integer
+///
 /// ```text
 /// arg(z1) == arg(z2)
 /// ```
+///
 /// Moreover, this indicates that the `arg` function correctly implements the fact
 /// that the principal argument is unique on the interval `[-pi, pi]`.
 fn prop_approx_arg_congruent<S>(z: Complex<S>, k: i32, tolerance: S) -> Result<(), TestCaseError>
@@ -1407,6 +1491,7 @@ where
 ///
 /// Given two non-zero complex numbers `z1` and `z2`, there exists an integer `k` such
 /// that
+///
 /// ```text
 /// arg(z1 * z2) - (arg(z1) + arg(z2)) == 2 * pi * k * i
 /// ```
@@ -1441,6 +1526,7 @@ where
 ///
 /// Given two non-zero complex numbers `z1` and `z2`, there exists an integer `k` such
 /// that
+///
 /// ```text
 /// arg(z1 / z2) - (arg(z1) - arg(z2)) == 2 * pi * k * i
 /// ```
@@ -1473,6 +1559,7 @@ where
 /// The principal argument of a complex number is in the range `[-pi, pi]`.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// -pi =< arg(z) <= pi
 /// ```
@@ -1492,6 +1579,7 @@ where
 /// complex number.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// sqrt(z) * sqrt(z) == z
 /// ```
@@ -1512,16 +1600,20 @@ where
 /// complex number is negation of the original complex number.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// sqrt(-z) * sqrt(-z) == -z
 /// ```
+///
 /// Indeed, we can write
+///
 /// ```text
 /// sqrt(-z) * sqrt(-z) == (i * sqrt(z)) * (i * sqrt(z))
 ///                     == i * i * sqrt(z) * sqrt(z)
 ///                     == -(sqrt(z) * sqrt(z)
 ///                     == -z
 /// ```
+///
 /// as desired.
 fn prop_approx_square_root_negative_complex_squared<S>(z: Complex<S>, tolerance: S, max_relative: S) -> Result<(), TestCaseError>
 where
@@ -1543,6 +1635,7 @@ where
 /// the conjugate of the original complex number.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// sqrt(conjugate(z)) * sqrt(conjugate(z)) == conjugate(z)
 /// ```
@@ -1563,6 +1656,7 @@ where
 /// product of the moduli of the square roots of the individual complex numbers.
 ///
 /// Given complex numbers `z1` and `z2`
+///
 /// ```text
 /// modulus(sqrt(z1 * z2)) == modulus(sqrt(z1)) * modulus(sqrt(z2))
 /// ```
@@ -1582,6 +1676,7 @@ where
 /// following property.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// pi / 2 =< arg(sqrt(z)) <= pi / 2
 /// ```
@@ -1600,6 +1695,7 @@ where
 /// The cube of the cubed root of a complex number is the original complex number.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// cubed(cbrt(z)) == z
 /// ```
@@ -1620,6 +1716,7 @@ where
 /// cosine of the real part.
 ///
 /// Given a complex number `z` with imaginary part `im(z) == 0`
+///
 /// ```text
 /// cos(z) == cos(re(z))
 /// ```
@@ -1646,6 +1743,7 @@ where
 /// complex number.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// cos(-z) == cos(z)
 /// ```
@@ -1670,6 +1768,7 @@ where
 /// hyperbolic cosine of the imaginary part.
 ///
 /// Given a complex number `z` with real part `re(z) == 0`
+///
 /// ```text
 /// cos(z) == i * cosh(im(z))
 /// ```
@@ -1695,6 +1794,7 @@ where
 /// of the real part.
 ///
 /// Given a complex number `z` such that `im(z) == 0`
+///
 /// ```text
 /// sin(z) == sin(re(z))
 /// ```
@@ -1719,6 +1819,7 @@ where
 /// of the complex number.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// sin(-z) == -sin(z)
 /// ```
@@ -1743,6 +1844,7 @@ where
 /// hyperbolic sine of the imaginary part.
 ///
 /// Given a complex number `z` with real part `re(z) == 0`
+///
 /// ```text
 /// sin(z) == i * sinh(im(z))
 /// ```
@@ -1769,6 +1871,7 @@ where
 /// of the real part.
 ///
 /// Given a complex number `z` such that `im(z) == 0`
+///
 /// ```text
 /// tan(z) == tan(re(z))
 /// ```
@@ -1794,6 +1897,7 @@ where
 /// tangent of a complex number.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// tan(-z) == -tan(z)
 /// ```
@@ -1818,6 +1922,7 @@ where
 /// hyperbolic tangent of the imaginary part.
 ///
 /// Given a complex number `z` such that `re(z) == 0`
+///
 /// ```text
 /// tan(z) == i * tanh(im(z))
 /// ```
@@ -1843,6 +1948,7 @@ where
 /// The complex cosine function satisfies the following relation.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// cos(2 * z) == cos(z) * cos(z) - sin(z) * sin(z)
 /// ```
@@ -1869,6 +1975,7 @@ where
 /// The complex sine function satisfies the following relation.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// sin(2 * z) == 2 * sin(z) * cos(z)
 /// ```
@@ -1893,6 +2000,7 @@ where
 /// The complex tangent function satisfies the following relation.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// tan(z) * (1 - tan(z) * tan(z)) == 2 * tan(z)
 /// ```
@@ -1915,6 +2023,7 @@ where
 /// The complex cosine function satisfies the following relation.
 ///
 /// Given two complex numbers `z1` and `z2`
+///
 /// ```text
 /// cos(z1 + z2) == cos(z1) * cos(z2) - sin(z1) * cos(z2)
 /// ```
@@ -1933,6 +2042,7 @@ where
 /// The complex sine function satisfies the following relation.
 ///
 /// Given complex numbers `z1` and `z2`
+///
 /// ```text
 /// sin(z1 + z2) == sin(z1) * cos(z2) + cos(z1) * sin(z2)
 /// ```
@@ -1951,6 +2061,7 @@ where
 /// The complex tangent function satisfies the following relation.
 ///
 /// Given complex numbers `z1` and `z2`
+///
 /// ```text
 /// tan(z1 + z2) * (1 - tan(z1) * tan(z2)) == tan(z1) + tan(z2)
 /// ```
@@ -1970,6 +2081,7 @@ where
 /// The complex tangent function satisfies the following relation.
 ///
 /// Given complex numbers `z1` and `z2`
+///
 /// ```text
 /// tan(z1 - z2) * (1 - tan(z1) * tan(z2)) == tan(z1) - tan(z2)
 /// ```
@@ -1989,6 +2101,7 @@ where
 /// The complex arccosine function satisfies the following relation.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// acos(conjugate(z)) == conjugate(acos(z))
 /// ```
@@ -2012,6 +2125,7 @@ where
 /// The complex arcsine function satisfies the following relation.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// asin(conjugate(z)) == conjugate(asin(z))
 /// ```
@@ -2035,6 +2149,7 @@ where
 /// The complex arctangent function satisfies the following relation.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// atan(conjugate(z)) == conjugate(atan(z))
 /// ```
@@ -2058,6 +2173,7 @@ where
 /// The cosine and arccosine functions satisfy the following relation.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// cos(acos(z)) == z
 /// ```
@@ -2081,6 +2197,7 @@ where
 /// The sine and arcsine functions satisfy the following relation.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// sin(asin(z)) == z
 /// ```
@@ -2105,6 +2222,7 @@ where
 /// The tangent and arctangent functions satisfy the following relation.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// tan(atan(z)) == z
 /// ```
@@ -2128,6 +2246,7 @@ where
 /// The complex hyperbolic cosine function satisfies the following relation.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// cosh(conjugate(z)) == conjugate(cosh(z))
 /// ```
@@ -2143,6 +2262,7 @@ where
 /// The complex hyperbolic cosine function satisfies the following relation.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// cosh(-z) == cosh(z)
 /// ```
@@ -2163,6 +2283,7 @@ where
 /// The complex hyperbolic sine function satisfies the following relation.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// sinh(conjugate(z)) == conjugate(sinh(z))
 /// ```
@@ -2178,6 +2299,7 @@ where
 /// The complex hyperbolic sine function satisfies the following relation.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// sinh(-z) == -sinh(z)
 /// ```
@@ -2198,6 +2320,7 @@ where
 /// The complex hyperbolic tangent function satisfies the following relation.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// tanh(conjugate(z)) == conjugate(tanh(z))
 /// ```
@@ -2213,6 +2336,7 @@ where
 /// The complex hyperbolic tangent function satisfies the following relation.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// tanh(-z) == -tanh(z)
 /// ```
@@ -2236,6 +2360,7 @@ where
 /// The complex hyperbolic cosine satisfies the following relation.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// cosh(2 * z) == cosh(z) * cosh(z) + sinh(z) * sinh(z)
 /// ```
@@ -2260,6 +2385,7 @@ where
 /// The complex hyperbolic sine function satisfies the following relation.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// sinh(2 * z) == 2 * sinh(z) * cosh(z)
 /// ```
@@ -2280,6 +2406,7 @@ where
 /// The complex hyperbolic tangent function satisfies the following relation.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// tanh(2 * z) * (1 + tanh(z) * tanh(z)) == 2 * tanh(z)
 /// ```
@@ -2302,6 +2429,7 @@ where
 /// The complex hyperbolic cosine function satisfies the following relation.
 ///
 /// Given complex numbers `z1` and `z2`
+///
 /// ```text
 /// cosh(z1 + z2) == cosh(z1) * cosh(z2) + sinh(z1) * sinh(z2)
 /// ```
@@ -2320,6 +2448,7 @@ where
 /// The complex hyperbolic sine function satisfies the following relation.
 ///
 /// Given complex numbers `z1` and `z1`
+///
 /// ```text
 /// sinh(z1 + z2) == sinh(z1) * cosh(z2) + cosh(z1) * sinh(z2)
 /// ```
@@ -2338,6 +2467,7 @@ where
 /// The hyperbolic tangent function satisfies the following relation.
 ///
 /// Given complex numbers `z1` and `z2`
+///
 /// ```text
 /// tanh(z1 + z2) * (1 + tanh(z1) * tanh(z2)) == tanh(z1) + tanh(z2)
 /// ```
@@ -2357,6 +2487,7 @@ where
 /// The hyperbolic tangent function satisfies the following relation.
 ///
 /// Given complex numbers `z1` and `z2`
+///
 /// ```text
 /// tanh(z1 - z2) * (1 - tanh(z1) * tanh(z2)) == tanh(z1) - tanh(z2)
 /// ```
@@ -2377,6 +2508,7 @@ where
 /// following relation.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// cosh(acosh(z)) == z
 /// ```
@@ -2401,6 +2533,7 @@ where
 /// following relation.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// sinh(asinh(z)) == z
 /// ```
@@ -2425,6 +2558,7 @@ where
 /// following relation.
 ///
 /// Given a complex number `z`
+///
 /// ```text
 /// tanh(atanh(z)) == z
 /// ```

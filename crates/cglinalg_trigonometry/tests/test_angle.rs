@@ -127,10 +127,13 @@ mod degrees_arithmetic_tests {
 
     /// The remainder of an angle by a modulus smaller than the modulus should be
     /// the same as the original angle. That is, angles satisfy
+    ///
     /// ```text
     /// For each angle smaller than modulus angle is congruent to itself modulo modulus.
     /// ```
+    ///
     /// That is,
+    ///
     /// ```text
     /// For each angle < modulus, angle = angle (mod modulus).
     /// ```
@@ -155,6 +158,7 @@ mod degrees_arithmetic_tests {
 
     /// The remainder of an angle by a modulus larger than the modulus should be
     /// smaller than the modulus. That is, angles satisfy
+    ///
     /// ```text
     /// For each angle > modulus, angle (mod modulus) < modulus.
     /// ```
@@ -273,6 +277,7 @@ mod radians_arithmetic_tests {
     ///
     /// That is, given an angle `angle` smaller than modulus `modulus`, `angle`
     /// is congruent to itself modulo `modulus`
+    ///
     /// ```text
     /// angle = angle (mod modulus).
     /// ```
@@ -297,6 +302,7 @@ mod radians_arithmetic_tests {
 
     /// The remainder of an angle by a modulus larger than the modulus should be
     /// smaller than the modulus. That is, angles satisfy
+    ///
     /// ```text
     /// For each angle > modulus, angle (mod modulus) < modulus.
     /// ```

@@ -405,6 +405,7 @@ where
 ///
 /// Given a perspective projection `m` and a point `p` on the **xy-plane**
 /// at `-near`
+/// 
 /// ```text
 /// (m * p).z == -1
 /// ```
@@ -431,6 +432,7 @@ where
 ///
 /// Given a perspective projection `m` and a vector `v` on the **xy-plane**
 /// at `-near`
+/// 
 /// ```text
 /// (m * v).z == -1
 /// ```
@@ -457,6 +459,7 @@ where
 ///
 /// Given a perspective projection `m` and a point `p` on the **xy-plane**
 /// at `-far`
+/// 
 /// ```text
 /// (m * p).z == 1
 /// ```
@@ -483,6 +486,7 @@ where
 ///
 /// Given a perspective projection `m` and a vector `v` on the **xy-plane**
 /// at `-far`
+/// 
 /// ```text
 /// (m * v).z == 1
 /// ```
@@ -508,6 +512,7 @@ where
 ///
 /// Given a perspective projection `m` and points `p1`, `p2` such that
 /// `p1.z < p2.z` inside the viewing frustum
+/// 
 /// ```text
 /// (m * p1).z < (m * p2).z
 /// ```
@@ -541,6 +546,7 @@ where
 ///
 /// Given a perspective projection `m` and vectors `v1`, `v2` such that
 /// `v1.z < v2.z` inside the viewing frustum
+/// 
 /// ```text
 /// (m * v1).z < (m * v2).z
 /// ```
@@ -627,6 +633,7 @@ where
 /// The perspective projection matrix `left` frustum parameter should be positive.
 ///
 /// Given a perspective projection `m`
+/// 
 /// ```text
 /// left(m) > 0
 /// ```
@@ -642,6 +649,7 @@ where
 /// The perspective projection matrix `right` frustum parameter should be positive.
 ///
 /// Given a perspective projection `m`
+/// 
 /// ```text
 /// right(m) > 0
 /// ```
@@ -657,6 +665,7 @@ where
 /// The perspective projection matrix `bottom` frustum parameter should be positive.
 ///
 /// Given a perspective projection `m`
+/// 
 /// ```text
 /// bottom(m) > 0
 /// ```
@@ -672,6 +681,7 @@ where
 /// The perspective projection matrix `top` frustum parameter should be positive.
 ///
 /// Given a perspective projection `m`
+/// 
 /// ```text
 /// top(m) > 0
 /// ```
@@ -687,6 +697,7 @@ where
 /// The perspective projection matrix `near` frustum parameter should be positive.
 ///
 /// Given a perspective projection `m`
+/// 
 /// ```text
 /// near(m) > 0
 /// ```
@@ -702,6 +713,7 @@ where
 /// The perspective projection matrix `far` frustum parameter should be positive.
 ///
 /// Given a perspective projection `m`
+/// 
 /// ```text
 /// far(m) > 0
 /// ```

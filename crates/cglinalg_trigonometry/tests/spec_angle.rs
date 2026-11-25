@@ -35,6 +35,7 @@ where
 /// Typed angles have an additive unit element.
 ///
 /// Given a typed angle `angle`
+///
 /// ```text
 /// angle + 0 == angle
 /// ```
@@ -53,6 +54,7 @@ where
 /// Typed angles have additive inverses.
 ///
 /// Given a typed angle `angle`, there is a typed angle `-angle` satisfying
+///
 /// ```text
 /// angle - angle == angle + (-angle) = (-angle) + angle == 0
 /// ```
@@ -73,6 +75,7 @@ where
 /// Typed angles are compatible with dimensionless multiplicative unit element.
 ///
 /// Given a typed angle `angle`, and the dimensionless constant `1`
+///
 /// ```text
 /// angle * 1 == angle
 /// ```
@@ -95,6 +98,7 @@ where
 /// should have matching sines.
 ///
 /// Given a typed angle `angle`
+///
 /// ```text
 /// recovered_angle := asin(sin(angle))
 /// sin(recovered_angle) == sin(angle)
@@ -125,6 +129,7 @@ where
 /// should have matching cosines.
 ///
 /// Given a typed angle `angle`
+///
 /// ```text
 /// recovered_angle := acos(cos(angle))
 /// cos(recovered_angle) == cos(angle)
@@ -157,6 +162,7 @@ where
 /// have the same tangent.
 ///
 /// Given a typed angle `angle`
+///
 /// ```text
 /// recovered_angle := atan(tan(angle))
 /// tan(recovered_angle) == tan(angle)
@@ -186,6 +192,7 @@ where
 /// give the same trigonometric outputs.
 ///
 /// Given a typed angle `angle` and an integer `k`
+///
 /// ```text
 /// sin(angle) == sin(angle + k * full_turn())
 /// cos(angle) == cos(angle + k * full_turn())
@@ -217,6 +224,7 @@ where
 /// Typed angle trigonometry satisfies the Pythagorean identity.
 ///
 /// Given a typed angle `angle`
+///
 /// ```text
 /// sin(angle)^2 + cos(angle)^2 == 1
 /// ```
@@ -237,6 +245,7 @@ where
 /// A normalized angle correctly falls into the range `[0, full_turn)`.
 ///
 /// Given an angle `angle`, the normalized angle satisfies
+///
 /// ```text
 /// 0 =< normalize(angle) < full_turn
 /// ```
@@ -262,6 +271,7 @@ where
 /// A signed normalized angle correctly falls into the range `[-full_turn / 2, full_turn / 2)`.
 ///
 /// Given an angle `angle`, the signed normalized angle satisfies
+///
 /// ```text
 /// -full_turn / 2 =< normalize_signed(angle) < full_turn / 2
 /// ```

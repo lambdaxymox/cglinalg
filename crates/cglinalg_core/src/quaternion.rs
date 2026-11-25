@@ -34,9 +34,11 @@ use core::ops;
 /// Analogous to the complex numbers, quaternions can be written in polar form.
 /// polar form reveals the fact that it encodes rotations. A quaternion `q` can
 /// be written in polar form as
+///
 /// ```text
 /// q = s + v := |q| * exp(-theta * v) := |q| * (cos(theta) + v * sin(theta))
 /// ```
+///
 /// where `v` is a unit vector in the direction of the axis of rotation, `theta`
 /// is the angle of rotation, and `|q|` denotes the length of the quaternion.
 ///
@@ -354,6 +356,7 @@ where
     ///
     /// A zero quaternion is a quaternion `zero` such that given another
     /// quaternion `q`
+    ///
     /// ```text
     /// q + zero == zero + q == q
     /// ```
@@ -574,11 +577,14 @@ where
     ///
     /// The modulus of a quaternion is the **L2** norm of the quaternion when
     /// considered as a vector. Given a quaternion `q`, the **modulus** of `q` is
+    ///
     /// ```text
     /// modulus(q) := sqrt(scalar(q) * scalar(q) + dot(vector(q), vector(q)))
     /// ```
+    ///
     /// where `scalar(q)` is the scalar part of `q`, and `vector(q)` is the vector
     /// part of `q`. The **squared modulus** of `q` is then defined to be
+    ///
     /// ```text
     /// modulus_squared(q) := scalar(q) * scalar(q) + dot(vector(q), vector(q))
     /// ```
@@ -713,9 +719,11 @@ where
     /// Given a quaternion `q := s + v` where `s` is a scalar and `v` is a vector,
     /// the **quaternionic conjugate** of `q` is the quaternion `q* := s - v`. Stated as a function,
     /// we have
+    ///
     /// ```text
     /// conjugate(s + v) := s - v
     /// ```
+    ///
     /// The quaternionic conjugate is also called the **conjugate**.
     ///
     /// # Examples
@@ -745,9 +753,11 @@ where
     /// Given a quaternion `q := s + v` where `s` is a scalar and `v` is a vector,
     /// the **quaternionic conjugate** of `q` is the quaternion `q* := s - v`. Stated as a function,
     /// we have
+    ///
     /// ```text
     /// conjugate(s + v) := s - v
     /// ```
+    ///
     /// The quaternionic conjugate is also called the **conjugate**.
     ///
     /// # Examples
@@ -780,6 +790,7 @@ where
     ///
     /// Given a quaternion `q`, the **square** of `q` is the product of
     /// `q` with itself. In particular, given a quaternion `q`
+    ///
     /// ```text
     /// squared(q) := q * q
     /// ```
@@ -830,6 +841,7 @@ where
     /// # Examples
     ///
     /// An example computing the **L1** norm of a quaternion of [`f64`] scalars.
+    ///
     /// ```
     /// # use cglinalg_core::Quaternion;
     /// #
@@ -841,6 +853,7 @@ where
     /// ```
     ///
     /// An example of computing the **L1** norm of a vector of [`i32`] scalars.
+    ///
     /// ```
     /// # use cglinalg_core::Quaternion;
     /// #
@@ -864,9 +877,11 @@ where
     ///
     /// The modulus of a quaternion is the **L2** norm of the quaternion when
     /// considered as a vector. Given a quaternion `q`, the **modulus** of `q` is
+    ///
     /// ```text
     /// modulus(q) := sqrt(scalar(q) * scalar(q) + dot(vector(q), vector(q)))
     /// ```
+    ///
     /// where `scalar(q)` is the scalar part of `q`, and `vector(q)` is the vector
     /// part of `q`.
     ///
@@ -1028,6 +1043,7 @@ where
     /// # Examples
     ///
     /// Construct a quaternion for performing a thirty-degree rotation about the **z-axis**.
+    ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
     /// # use cglinalg_core::{
@@ -1065,6 +1081,7 @@ where
     /// represented as a pure quaternion, and `q` be the quaternion that
     /// rotates the vector `p` by an angle `angle`. Then the vector rotated
     /// by the quaternion by an angle `angle` about the axis `axis` is given by
+    ///
     /// ```text
     /// q * p * q^-1
     /// ```
@@ -1113,7 +1130,9 @@ where
     /// from the components of the matrix.
     ///
     /// # Examples
+    ///
     /// Here we extract a quaternion from a 60-degree rotation about the **z-axis**.
+    ///
     /// ```
     /// # use cglinalg_core::{
     /// #     Matrix3x3,
@@ -1207,8 +1226,6 @@ where
     /// The following example shows the result of converting a unit
     /// quaternion to its matrix form using the Euler-Rodrigues formula.
     ///
-    /// # Examples
-    ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
     /// # use cglinalg_core::{
@@ -1292,10 +1309,9 @@ where
     ///
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
     /// ```
+    ///
     /// The following example shows the result of converting a unit
     /// quaternion to its matrix form using the Euler-Rodrigues formula.
-    ///
-    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1376,8 +1392,6 @@ where
     ///
     /// The following example shows the result of converting a unit
     /// quaternion to its affine matrix form using the Euler-Rodrigues formula.
-    ///
-    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1477,8 +1491,6 @@ where
     ///
     /// The following example shows the result of converting a unit
     /// quaternion to its affine matrix form using the Euler-Rodrigues formula.
-    ///
-    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1638,22 +1650,28 @@ where
     /// Every quaternion can be written in polar form. Let `q` be a quaternion
     /// and let `q := s + v` where `s` is the scalar part of `q` and `v` is
     /// the vector part of `q`. The polar form of q can be written as
+    ///
     /// ```text
     /// q := |q| * (cos(theta) + (v / |v|) * sin(theta))
     /// ```
+    ///
     /// The argument of `q` is the set of angles `theta` that satisfy the
     /// relation above which we denote `arg(q)`. The principal argument of `q`
     /// is the angle `theta` satisfying the polar decomposition of `q` above
     /// such that `theta` lies in the closed interval `[0, pi]`. For each
     /// element `theta` in `arg(q)`, there is an integer `n` such that
+    ///
     /// ```text
     /// theta == Arg(q) + 2 * pi * n
     /// ```
+    ///
     /// In the case of `theta == Arg(q)`, we have `n == 0`. Using the principal
     /// argument of the quaternion `q`, we can write `q` in polar form as
+    ///
     /// ```text
     /// q := |q| * exp(vector(q) * Arg(q))
     /// ```
+    ///
     /// where `vector(q)` denotes the vector part of `q`.
     ///
     /// # Examples
@@ -1697,14 +1715,17 @@ where
     ///
     /// The **natural exponential** of a quaternion `q := s + v` where s is the
     /// scalar part of `q` and `v` is the vector part of `q` is defined by
+    ///
     /// ```text
     /// exp(q) := exp(s) * (cos(|v|) + sgn(v) * sin(|v|))
     /// ```
+    ///
     /// where `|v|` is the norm of the vector part of `q`.
     ///
     /// # Examples
     ///
     /// Compute the exponential of a scalar quaternion.
+    ///
     /// ```
     /// # use cglinalg_core::{
     /// #     Quaternion,
@@ -1722,6 +1743,7 @@ where
     /// ```
     ///
     /// A computation involving the unit **x-axis** pure quaternion.
+    ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
     /// # use cglinalg_core::{
@@ -1740,6 +1762,7 @@ where
     /// ```
     ///
     /// A computation involving the unit **y-axis** pure quaternion.
+    ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
     /// # use cglinalg_core::{
@@ -1758,6 +1781,7 @@ where
     /// ```
     ///
     /// A computation involving the unit **z-axis** pure quaternion.
+    ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
     /// # use cglinalg_core::{
@@ -1776,6 +1800,7 @@ where
     /// ```
     ///
     /// A computation involving the unit **z-axis** pure quaternion again.
+    ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
     /// # use cglinalg_core::{
@@ -1817,13 +1842,17 @@ where
     /// logarithm of a quaternion has multiple possible values. We define the
     /// **principal value of the quaternionic natural logarithm** for a quaternion
     /// `q` by
+    ///
     /// ```text
     /// Ln(q) := ln(|q|) + sgn(vector(q)) * Arg(q)
     /// ```
+    ///
     /// when `|vector(q)| != 0` and
+    ///
     /// ```text
     /// Ln(q) := ln(|scalar(q)|)
     /// ```
+    ///
     /// when `|vector(q)| == 0`. Here `Arg(q)` is the principal argument of
     /// `q`, `|q|` is the norm of `q`, `vector(q)` is the vector part of
     /// `q`, `sgn(.)` is the signum function, and `ln(.)` denotes the natural
@@ -1838,6 +1867,8 @@ where
     /// `Ln(q) -> ln(|scalar(q)|)` as `|v| -> 0`.
     ///
     /// # Examples
+    ///
+    /// Computing the principal value of the natural logarithm of a quaternion.
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1931,9 +1962,11 @@ where
     ///
     /// If the input quaternion is a negative real quaternion, the function
     /// returns a pure quaternion with zero real-part
+    ///
     /// ```text
     /// sqrt(-|s|) == sqrt(|s|) * i
     /// ```
+    ///
     /// When `scalar(q) < 0` and `|vector(q)| == 0`, the square root does not have a
     /// unique value, so we return a canonically chosen value on the **x-axis** of
     /// the vector part, so that it is analogous to the square root of a complex
@@ -1943,9 +1976,11 @@ where
     /// follows. Let `q := s + v` where `s` is the scalar part of `q` and `v` is the
     /// vector part of `q`. The **principal value of the square root** of `q` is
     /// given by
+    ///
     /// ```text
     /// sqrt(q) := sqrt(|q|) * ( cos(|Arg(q) / 2|) + sgn(v) * sin(|Arg(q) / 2|) )
     /// ```
+    ///
     /// where `|q|` is the norm of `q`, and `Arg(q)` is the principal argument of `q`.
     ///
     /// # Derivation Of The Square Root Formula
@@ -1954,6 +1989,7 @@ where
     /// as follows. Given a quaternion `q`, the square root of `q` is a quaternion `p`
     /// such that `p * p == q`. The formula for `sqrt(q)` is given by the following
     /// formula.
+    ///
     /// ```text
     /// sqrt(q) := exp(Ln(q) / 2)
     ///         == exp( (1 / 2) * (ln(|q|) + sgn(v) * Arg(q)) )
@@ -1963,34 +1999,44 @@ where
     ///         == sqrt(|q|) * ( cos(|Arg(q) / 2|) + sgn(v) * sin(|Arg(q) / 2|) )
     ///         == sqrt(|q|) * ( cos(Arg(q) / 2) + sgn(v) * Sin(Arg(q) / 2) )
     /// ```
+    ///
     /// Any square root of the quaternion `q` satisfies
+    ///
     /// ```text
     ///                               t + 2 * pi * n      v         t + 2 * pi * n
     /// sqrt(q) == sqrt(|q|) * ( cos(----------------) + --- * sin(----------------) )
     ///                                     2            |v|               2
     /// ```
+    ///
     /// where `|q|` is the norm of `q`, `t` is the principal argument of `q`, and `n`
     /// is the nth angle satisfying the above equation. There are two solutions: `n == 0`
     /// and `n == 1`. The `n == 0` case corresponds to the principal value `p` returned
     /// by the function, and the `n == 1` case corresponds to the solution `-p`, which
     /// differs only by a sign. Indeed, let
+    ///
     /// ```text
     ///                               t      v         t
     /// p0 := p == sqrt(|q|) * ( cos(---) + --- * sin(---) )
     ///                               2     |v|        2
     /// ```
+    ///
     /// which is the `n == 0` solution. Let
+    ///
     /// ```text
     ///                          t + 2 * pi      v         t + 2 * pi
     /// p1 := sqrt(|q|) * ( cos(------------) + --- * sin(------------) )
     ///                              2          |v|             2
     /// ```
+    ///
     /// Observe that
+    ///
     /// ```text
     /// cos((t + 2 * pi) / 2) == cos((t / 2) + pi) = -cos(t / 2)
     /// sin((t + 2 * pi) / 2) == sin((t / 2) + pi) = -sin(t / 2)
     /// ```
+    ///
     /// so that
+    ///
     /// ```text
     ///                           t      v            t
     /// p1 == sqrt(|q|) * ( -cos(---) + --- * ( -sin(---) ) )
@@ -2002,6 +2048,7 @@ where
     ///
     ///    == -p
     /// ```
+    ///
     /// Thus, the quaternion square root is indeed a proper square root with two
     /// solutions given by `p` and `-p`. We illustrate this with an example.
     ///
@@ -2046,21 +2093,27 @@ where
     /// properties. Some quaternions can have more solutions than the degree of the
     /// corresponding polynomial equation. For example, consider the quaternion `q := -1`.
     /// The square roots of `q` are those quaternions `p` such that
+    ///
     /// ```text
     /// p * p + 1 == 0
     /// ```
+    ///
     /// This polynomial has an infinite number of pure quaternion solutions
+    ///
     /// ```text
     /// p == b * i + c * j + d * k
     /// ```
+    ///
     /// To see this, let `p := a + b * i + c * j + d * k`, this yields solutions
     /// of the form
+    ///
     /// ```text
     /// a * a - b * b  - c * c - d * d == -1
     /// 2 * a * b == 0
     /// 2 * a * c == 0
     /// 2 * a * d == 0
     /// ```
+    ///
     /// To satisfy this system of equations, either `a == 0`, or `b == c == d == 0`.
     /// If `a != 0` and `b == c == d == 0`, we have `a * a == -1` which is absurd,
     /// since `a` is a real number. This yields `a == 0` and
@@ -2087,6 +2140,7 @@ where
     /// assert_eq!(unit_z * unit_z, q);
     /// assert_ne!(unit_scalar * unit_scalar, q);
     /// ```
+    ///
     /// [1] _Joao Pedro Morais, Svetlin Georgiev, Wolfgang Sproessig. 2014.
     ///     Real Quaternionic Calculus Handbook. Birkhaueser.
     ///     DOI:10.1007/978-3-0348-0622-0. p. 9_
@@ -2134,9 +2188,11 @@ where
     ///
     /// Given quaternions `q := self` and `p := left`, the **left quotient** of
     /// `q` by `p` is given by
+    ///
     /// ```text
     /// div_left(q, p) := p_inv * q
     /// ```
+    ///
     /// where `p_inv` denotes the inverse of `p`. We have two definitions of
     /// quaternion division because in general quaternion multiplication is not
     /// commutative, i.e. in general `p_inv * q != q * p_inv`, so having exactly
@@ -2168,9 +2224,11 @@ where
     ///
     /// Given quaternions `q := self` and `p := right`, the **right quotient** of
     /// `q` by `p` is given by
+    ///
     /// ```text
     /// div_right(q, p) := q * p_inv
     /// ```
+    ///
     /// where `p_inv` denotes the inverse of `p`. We have two definitions of
     /// quaternion division because in general quaternion multiplication is not
     /// commutative, i.e. in general `p_inv * q != q * p_inv`, so having exactly
@@ -2202,7 +2260,6 @@ where
     ///
     /// Note that `inner` is distinct from `dot`; the inner product produces a
     /// scalar quaternion, whereas the dot product produces a scalar.
-    ///
     ///
     /// # Examples (Generic Quaternion)
     ///
@@ -2968,12 +3025,15 @@ where
     /// Given quaternions `q` and `p`, the **projection** of `q` onto `p` is the
     /// component of the quaternion `q` that is parallel to the quaternion `p`.
     /// We can decompose the quaternion `q` as follows
+    ///
     /// ```text
     /// q := q_parallel + q_perpendicular
     /// ```
+    ///
     /// The component `q_parallel` is the component of `q` parallel to `p`, or
     /// projected onto `p`. The component `q_perpendicular` is the component
     /// perpendicular to `p`, or  rejected by `p`. This leads to the decomposition
+    ///
     /// ```text
     /// q == q.project(p) + q.reject(p)
     /// ```
@@ -3005,13 +3065,15 @@ where
     ///
     /// Every quaternion `q` can be decomposed into a polar form. A
     /// quaternion `q`, can be written in polar form as
+    ///
     /// ```text
-    /// q := s + v := |q| * exp((-theta / 2) * vhat)
-    ///            := |q| * (cos(theta / 2) + vhat * sin(theta / 2))
+    /// q := s + v := |q| * exp((-theta / 2) * v_hat)
+    ///            := |q| * (cos(theta / 2) + v_hat * sin(theta / 2))
     /// ```
+    ///
     /// where `s` is the scalar part, `v` is the vector part, |q| is the length
-    /// of the quaternion, `vhat` denotes the normalized part of the vector
-    /// part, and `theta` is the angle of rotation about the axis `vhat`
+    /// of the quaternion, `v_hat` denotes the normalized part of the vector
+    /// part, and `theta` is the angle of rotation about the axis `v_hat`
     /// encoded by the quaternion.
     ///
     /// The output of the function is a triple containing the norm of
@@ -3072,11 +3134,13 @@ where
     ///
     /// Every quaternion can be written in polar form. Let `q` be a quaternion.
     /// It can be written as
+    ///
     /// ```text
     /// q := |q| * (cos(angle / 2) + sin(angle / 2 * axis))
     ///   == |q| * cos(angle / 2) + |q| * sin(angle / 2) * axis
     ///   == s + v
     /// ```
+    ///
     /// where `s := |q| * cos(angle / 2)` is the scalar part of `q`, and
     /// `v := |q| * sin(angle / 2) * axis` is the vector part of `q`.
     ///
@@ -3116,13 +3180,17 @@ where
     /// The **quaternionic cosine** is defined as follows. Given a quaternion
     /// `q := s + v` where `s` is the scalar part of `q` and `v` is the vector
     /// part of `q`
+    ///
     /// ```text                               
     /// cos(q) := cos(s) * cosh(|v|) - sin(s) * sinh(|v|) * (v / |v|)
     /// ```
+    ///
     /// when `norm(v) := |v| != 0` and
+    ///
     /// ```text
     /// cos(q) := cos(s)
     /// ```
+    ///
     /// when `norm(v) == 0`. This function is well-defined for real quaternions because
     /// `sinh(|v|) / |v| -> 1` as `|v| -> 0`, so that the vector part of `cos(q)` goes to
     /// zero as `|v| -> 0`.
@@ -3198,13 +3266,17 @@ where
     /// The **quaternionic sine** is defined as follows. Given a quaternion
     /// `q := s + v` where `s` is the scalar part of `q` and `v` is the vector
     /// part of `q`
+    ///
     /// ```text                               
     /// sin(q) := sin(s) * cosh(|v|) + cos(s) * sinh(|v|) * (v / |v|)
     /// ```
+    ///
     /// when `norm(v) := |v| != 0` and
+    ///
     /// ```text
     /// sin(q) := sin(s)
     /// ```
+    ///
     /// when `norm(v) == 0`. This function is well-defined for real quaternions because
     /// `sinh(|v|) / |v| -> 1` as `|v| -> 0`, so that the vector part of `sin(q)` goes to
     /// zero as `|v| -> 0`.
@@ -3280,6 +3352,7 @@ where
     /// The **quaternionic tangent** is defined as follows. Given a quaternion
     /// `q := s + v` where `s` is the scalar part of `q` and `v` is the vector
     /// part of `q`, and `q != (n * (1 / 2)) * pi` where `n` is an integer, then
+    ///
     /// ```text
     /// tan(q) := sin(q) / cos(q)
     ///        := sin(q) * cos(q)^-1
@@ -3287,15 +3360,20 @@ where
     ///         + (cosh(|v|) * sinh(|v|) / (cos(s) * cos(s) + sinh(|v|) * sinh(|v|))) * (v / |v|)
     ///        =: scalar(tan(q)) + vector(tan(q))
     /// ```
+    ///
     /// where
+    ///
     /// ```text                         
     /// scalar(q) := cos(s) * sin(s) / (cos(s) * cos(s) + sinh(|v|) * sinh(|v|))
     /// vector(q) := (cosh(|v|) * sinh(|v|) / (cos(s) * cos(s) + sinh(|v|) * sinh(|v|))) * (v / |v|)
     /// ```
+    ///
     /// when `norm(v) != 0` and
+    ///
     /// ```text
     /// tan(q) := tan(s)
     /// ```
+    ///
     /// when `norm(v) == 0`. This function is well-defined for real quaternions
     /// because `sinh(|v|) / |v| -> 1` as `|v| -> 0`, so that the vector part of `tan(q)`
     /// goes to zero as `|v| -> 0`.
@@ -3379,13 +3457,17 @@ where
     /// The **quaternionic hyperbolic cosine** is defined as follows. Given a
     /// quaternion `q := s + v` where `s` is the scalar part of `q` and `v` is
     /// the vector part of `q`
+    ///
     /// ```text                               
     /// cosh(q) := cosh(s) * cos(|v|) + sinh(s) * sin(|v|) * (v / |v|)
     /// ```
+    ///
     /// when `norm(v) := |v| != 0` and
+    ///
     /// ```text
     /// cosh(q) := cosh(s)
     /// ```
+    ///
     /// when `norm(v) == 0`. This function is well-defined for real quaternions
     /// because `sin(|v|) / |v| -> 1` as `|v| -> 0`, so that the vector part of
     /// `cosh(q)` goes to zero as `|v| -> 0`.
@@ -3455,13 +3537,17 @@ where
     /// The **quaternionic hyperbolic sine** is defined as follows. Given a
     /// quaternion `q := s + v` where `s` is the scalar part of `q` and `v` is
     /// the vector part of `q`
+    ///
     /// ```text                               
     /// sinh(q) := sinh(s) * cos(|v|) + cosh(s) * sin(|v|) * (v / |v|)
     /// ```
+    ///
     /// when `norm(v) := |v| != 0` and
+    ///
     /// ```text
     /// sinh(q) := sinh(s)
     /// ```
+    ///
     /// when `norm(v) == 0`. This function is well-defined for real quaternions
     /// because `sin(|v|) / |v| -> 1` as `|v| -> 0`, so that the vector part of
     /// `sinh(q)` goes to zero as `|v| -> 0`.
@@ -3532,6 +3618,7 @@ where
     /// `q := s + v` where `s` is the scalar part of `q` and `v` is the vector
     /// part of `q`, and `q != ((n + (1 / 2)) * pi) * (v / |v|)` where `n` is an
     /// integer, then
+    ///
     /// ```text
     /// tan(q) := sinh(q) / cosh(q)
     ///        := sinh(q) * cosh(q)^-1
@@ -3539,15 +3626,20 @@ where
     ///         + (cos(|v|) * sin(|v|) / (sinh(s) * sinh(s) + cos(|v|) * cos(|v|))) * (v / |v|)
     ///        =: scalar(tanh(q)) + vector(tanh(q))
     /// ```
+    ///
     /// where
+    ///
     /// ```text                         
     /// scalar(tanh(q)) := cosh(s) * sinh(s) / (sinh(s) * sinh(s) + cos(|v|) * cos(|v|))
     /// vector(tanh(q)) := (cos(|v|) * sin(|v|) / (sinh(s) * sinh(s) + cos(|v|) * cos(|v|))) * (v / |v|)
     /// ```
+    ///
     /// when `norm(v) != 0` and
+    ///
     /// ```text
     /// tanh(q) := tanh(s)
     /// ```
+    /// 
     /// when `norm(v) == 0`. This function is well-defined for real quaternions because
     /// `sin(|v|) / |v| -> 1` as `|v| -> 0`, so that the vector part of `tanh(q)` goes
     /// to zero as `|v| -> 0`.

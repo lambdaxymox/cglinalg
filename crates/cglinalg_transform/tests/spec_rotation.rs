@@ -183,6 +183,7 @@ fn strategy_angle_f64_any() -> impl Strategy<Value = Radians<f64>> {
 /// Rotation matrices always have a determinant of one.
 ///
 /// Given a rotation matrix `R`
+/// 
 /// ```text
 /// det(matrix(R)) == 1
 /// ```
@@ -206,6 +207,7 @@ where
 /// Rotation matrices always have a determinant of one.
 ///
 /// Given a rotation matrix `R`
+/// 
 /// ```text
 /// det(matrix(R)) == 1
 /// ```
@@ -229,6 +231,7 @@ where
 /// Rotation matrices preserve vector norms.
 ///
 /// Given a rotation matrix `R` and a vector `v`
+/// 
 /// ```text
 /// norm(R * v) == norm(v)
 /// ```
@@ -252,6 +255,7 @@ where
 /// All Rotations are invertible. Rotations always commute with their inverses.
 ///
 /// Given a rotation `R` and the identity rotation `1`
+/// 
 /// ```text
 /// R * inverse(R) == inverse(R) * R == 1
 /// ```
@@ -290,6 +294,7 @@ where
 /// pointwise.
 ///
 /// Given a rotation `R` and a point `p`
+/// 
 /// ```text
 /// R * (inverse(R) * p) == p
 /// inverse(R) * (R * p) == p
@@ -321,6 +326,7 @@ where
 /// pointwise.
 ///
 /// Given a rotation `R` and a vector `v`
+/// 
 /// ```text
 /// R * (inverse(R) * v) == v
 /// inverse(R) * (R * v) == v
@@ -352,6 +358,7 @@ where
 /// one rotation with the angles added up.
 ///
 /// Given a rotation `R` that rotates the **xy-plane**, and angles `angle1` and `angle2`
+/// 
 /// ```text
 /// R(angle1) * R(angle2) == R(angle1 + angle2)
 /// ```
@@ -384,6 +391,7 @@ where
 ///
 /// Given a rotation `R` that rotates the plane perpendicular to the unit vector `axis`, and
 /// angles `angle1` and `angle2`
+/// 
 /// ```text
 /// R(axis, angle1) * R(axis, angle2) == R(axis, angle1 + angle2)
 /// ```
@@ -416,6 +424,7 @@ where
 /// radians.
 ///
 /// Given an angle `angle`, let `R` be the result of calling `from_angle`, then
+/// 
 /// ```text
 /// angle(R) == angle (mod (2 * pi))
 /// ```

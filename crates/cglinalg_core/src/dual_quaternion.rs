@@ -28,7 +28,7 @@ impl<S> DualQuaternion<S> {
         }
     }
 
-    /// The length of the underlying array storing the quaternion components.
+    /// The length of the underlying array storing the dual quaternion components.
     #[inline]
     pub const fn len(&self) -> usize {
         2 * self.real.len()
@@ -415,6 +415,7 @@ where
     ///
     /// A zero dual quaternion is a dual quaternion `zero` such that given another
     /// dual quaternion `qq`
+    /// 
     /// ```text
     /// qq + zero == zero + qq = qq
     /// ```

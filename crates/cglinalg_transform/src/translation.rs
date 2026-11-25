@@ -30,19 +30,24 @@ pub type Translation3<S> = Translation<S, 3>;
 /// and acts as the identity on vectors. That is, a translation `T` that acts as
 /// follows.
 /// Let `p` be a point in Euclidean space. Then
+/// 
 /// ```text
 /// T(p) := p + t
 /// ```
+/// 
 /// where `t` is the vector corresponding to the translation `T` displacing the
 /// point `p` by an amount `t`. Let `v` be a vector in Euclidean space. Then
+/// 
 /// ```text
 /// T(v) == v
 /// ```
+/// 
 /// Because `v` is a vector and not a point, `v` describes the **difference**
 /// between two points, rather than an arbitrary position in Euclidean space. Indeed,
 /// let `E^N` be `N`-dimensional Euclidean space with origin `O`. Let `p` and `q` be
 /// points in `E^N`, and `v := p - q` be the difference between them. Then in
 /// homogeneous coordinates, and by the linearity of `T`
+/// 
 /// ```text
 /// T(v) := T(p - q)
 ///      == T((p - O) - (q - O))
@@ -54,6 +59,7 @@ pub type Translation3<S> = Translation<S, 3>;
 ///      == p - q
 ///      == v
 /// ```
+/// 
 /// as desired.
 #[repr(C)]
 #[derive(Copy, Clone, Debug, PartialEq)]

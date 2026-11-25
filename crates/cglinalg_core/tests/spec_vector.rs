@@ -176,6 +176,7 @@ where
 /// A zero vector should act as the additive unit element of a vector space.
 ///
 /// Given a vector `v`
+///
 /// ```text
 /// v + 0 == v
 /// ```
@@ -193,6 +194,7 @@ where
 /// A zero vector should act as the additive unit element of a vector space.
 ///
 /// Given a vector `v`
+///
 /// ```text
 /// 0 + v == v
 /// ```
@@ -210,6 +212,7 @@ where
 /// Multiplying a vector by one should give the original vector.
 ///
 /// Given a vector `v`
+///
 /// ```text
 /// v * 1 == v
 /// ```
@@ -230,6 +233,7 @@ where
 ///
 /// Given vectors `v1` and `v2`, and their references `&v1` and
 /// `&v2`, they should satisfy
+///
 /// ```text
 ///  v1 +  v2 == &v1 +  v2
 ///  v1 +  v2 ==  v1 + &v2
@@ -258,6 +262,7 @@ where
 /// Vector addition over floating point scalars should be commutative.
 ///
 /// Given vectors `v1` and `v2`, we have
+///
 /// ```text
 /// v1 + v2 == v2 + v1
 /// ```
@@ -273,6 +278,7 @@ where
 /// Vector addition over integer scalars should be associative.
 ///
 /// Given three vectors `v1`, `v2`, and `v3`, we have
+///
 /// ```text
 /// (v1 + v2) + v3 == v1 + (v2 + v3)
 /// ```
@@ -289,6 +295,7 @@ where
 /// additive unit.
 ///
 /// Given a vector `v`, we have
+///
 /// ```text
 /// v - 0 == v
 /// ```
@@ -306,6 +313,7 @@ where
 /// Every vector of floating point scalars should have an additive inverse.
 ///
 /// Given a vector `v`, there is a vector `-v` such that
+///
 /// ```text
 /// v - v == v + (-v) == (-v) + v == 0
 /// ```
@@ -326,6 +334,7 @@ where
 ///
 /// Given vectors `v1` and `v2`, and their references `&v1` and `&v2`,
 /// they should satisfy
+///
 /// ```text
 ///  v1 -  v2 == &v1 -  v2
 ///  v1 -  v2 ==  v1 - &v2
@@ -354,6 +363,7 @@ where
 /// A scalar `1` acts like a multiplicative identity element.
 ///
 /// Given a vector `v`
+///
 /// ```text
 /// 1 * v == v * 1 == v
 /// ```
@@ -374,6 +384,7 @@ where
 /// multiplication of three scalars.
 ///
 /// Given scalars `a` and `b`, and a vector `v`, we have
+///
 /// ```text
 /// v * (a * b) == (v * a) * b
 /// ```
@@ -389,6 +400,7 @@ where
 /// Scalar multiplication should distribute over vector addition.
 ///
 /// Given a scalar `a` and vectors `v1` and `v2`
+///
 /// ```text
 /// (v1 + v2) * a == v1 * a + v2 * a
 /// ```
@@ -404,6 +416,7 @@ where
 /// Multiplication of a sum of scalars should distribute over a vector.
 ///
 /// Given scalars `a` and `b` and a vector `v`, we have
+///
 /// ```text
 /// v * (a + b) == v * a + v * b
 /// ```
@@ -420,9 +433,11 @@ where
 /// right distributive.
 ///
 /// Given vectors `v1` and `v2` and a scalar `a`
+///
 /// ```text
 /// (v1 + v2) * a == v1 * a + v2 * a
 /// ```
+///
 /// We deviate from the usual formalisms of vector algebra in that we
 /// allow the ability to multiply scalars from the left, or from the
 /// right of a vector.
@@ -439,9 +454,11 @@ where
 /// distribute over the two scalars.
 ///
 /// Given a vector `v` and scalars `a` and `b`
+///
 /// ```text
 /// v * (a + b) == v * a + v * b
 /// ```
+///
 /// We deviate from the usual formalisms of vector algebra in that we
 /// allow the ability to multiply scalars from the left, or from the
 /// right of a vector.
@@ -457,6 +474,7 @@ where
 /// The dot product of vectors over integer scalars is commutative.
 ///
 /// Given vectors `v1` and `v2`
+///
 /// ```text
 /// dot(v1, v2) == dot(v2, v1)
 /// ```
@@ -472,6 +490,7 @@ where
 /// The dot product of vectors over integer scalars is right distributive.
 ///
 /// Given vectors `v1`, `v2`, and `v3`
+///
 /// ```text
 /// dot(v1, v2 + v3) == dot(v1, v2) + dot(v1, v3)
 /// ```
@@ -494,6 +513,7 @@ where
 /// The dot product of vectors over integer scalars is left distributive.
 ///
 /// Given vectors `v1`, `v2`, and `v3`
+///
 /// ```text
 /// dot(v1 + v2, v3) == dot(v1, v3) + dot(v2, v3)
 /// ```
@@ -516,6 +536,7 @@ where
 /// The dot product of vectors over integer scalars is commutative with scalars.
 ///
 /// Given vectors `v1` and `v2`, and scalars `a` and `b`
+///
 /// ```text
 /// dot(v1 * a, v2 * b) == dot(v1, v2) * (a * b)
 /// ```
@@ -539,6 +560,7 @@ where
 /// The dot product of vectors over integer scalars is right bilinear.
 ///
 /// Given vectors `v1`, `v2` and `v3`, and scalars `a` and `b`
+///
 /// ```text
 /// dot(v1, v2 * a + v3 * b) == dot(v1, v2) * a + dot(v2, v3) * b
 /// ```
@@ -563,6 +585,7 @@ where
 /// The dot product of vectors over integer scalars is left bilinear.
 ///
 /// Given vectors `v1`, `v2` and `v3`, and scalars `a` and `b`
+///
 /// ```text
 /// dot(v1 * a + v2 * b, v3) == dot(v1, v3) * a + dot(v2, v3) * b
 /// ```
@@ -588,6 +611,7 @@ where
 /// itself is zero.
 ///
 /// Given a vector `v`
+///
 /// ```text
 /// v x v == 0
 /// ```
@@ -606,6 +630,7 @@ where
 /// multiplication by a scalar.
 ///
 /// Given vectors `v1` and `v2` and a scalar constant `c`
+///
 /// ```text
 /// (v1 * c) x v2 == (v1 x v2) * c == v2 x (v2 * c)
 /// ```
@@ -622,6 +647,7 @@ where
 /// The three-dimensional vector cross product is distributive.
 ///
 /// Given vectors `v1`, `v2`, and `v3`
+///
 /// ```text
 /// v1 x (v2 + v3) == v1 x v2 + v1 x v3
 /// ```
@@ -638,6 +664,7 @@ where
 /// triple product.
 ///
 /// Given vectors `v1`, `v2`, and `v3`
+///
 /// ```text
 /// v1 . (v2 x v3) == (v1 x v2) . v3
 /// ```
@@ -653,6 +680,7 @@ where
 /// The three-dimensional vector cross product is anti-commutative.
 ///
 /// Given vectors `v1` and `v2`
+///
 /// ```text
 /// v1 x v2 == - v2 x v1
 /// ```
@@ -669,6 +697,7 @@ where
 /// triple product.
 ///
 /// Given vectors `v1`, `v2`, and `v3`
+///
 /// ```text
 /// v1 x (v2 x v3) == (v1 . v3) x v2 - (v1 . v2) x v3
 /// ```
@@ -687,6 +716,7 @@ where
 /// The squared **L2** norm of a vector is nonnegative.
 ///
 /// Given a vector `v`
+///
 /// ```text
 /// norm_squared(v) >= 0
 /// ```
@@ -705,13 +735,17 @@ where
 /// if the squared distance between two vectors `v1` and `v2` is zero, then `v1 == v2`.
 ///
 /// Given vectors `v1` and `v2`
+///
 /// ```text
 /// norm_squared(v1 - v2) == 0 ==> v1 == v2
 /// ```
+///
 /// Equivalently, if `v1` is not equal to `v2`, then their squared distance is nonzero
+///
 /// ```text
 /// v1 != v2 ==> norm_squared(v1 - v2) != 0
 /// ```
+///
 /// For the sake of testability, we test point separation from zero.
 fn prop_approx_norm_squared_point_separating<S, const N: usize>(
     v: Vector<S, N>,
@@ -736,9 +770,11 @@ where
 
 /// The [`Vector::magnitude_squared`] function and the [`Vector::norm_squared`]
 /// function are synonyms. In particular, given a vector `v`
+///
 /// ```text
 /// magnitude_squared(v) == norm_squared(v)
 /// ```
+///
 /// where equality is exact.
 fn prop_magnitude_squared_norm_squared_synonyms<S, const N: usize>(v: Vector<S, N>) -> Result<(), TestCaseError>
 where
@@ -753,13 +789,17 @@ where
 /// if the squared distance between two vectors `v1` and `v2` is zero, then `v1 == v2`.
 ///
 /// Given vectors `v1` and `v2`
+///
 /// ```text
 /// norm_squared(v1 - v2) == 0 ==> v1 == v2
 /// ```
+///
 /// Equivalently, if `v1` is not equal to `v2`, then their squared distance is nonzero
+///
 /// ```text
 /// v1 != v2 ==> norm_squared(v1 - v2) != 0
 /// ```
+///
 /// For the sake of testability, we test point separation from zero.
 fn prop_norm_squared_point_separating<S, const N: usize>(v: Vector<S, N>) -> Result<(), TestCaseError>
 where
@@ -777,10 +817,13 @@ where
 /// The squared **L2** norm function is squared homogeneous.
 ///
 /// Given a vector `v` and a scalar `c`, the **L2** norm satisfies
+///
 /// ```text
 /// norm(v * c) == norm(v) * abs(c)
 /// ```
+///
 /// and the squared **L2** norm function satisfies
+///
 /// ```text
 /// norm(v * c)^2 == norm(v)^2 * abs(c)^2
 /// ```
@@ -799,6 +842,7 @@ where
 /// The **L2** norm of a vector is nonnegative.
 ///
 /// Given a vector `v`
+///
 /// ```text
 /// norm(v) >= 0
 /// ```
@@ -817,13 +861,17 @@ where
 /// distance between two vectors `v1` and `v2` is zero, then `v1 == v2`.
 ///
 /// Given vectors `v1` and `v2`
+///
 /// ```text
 /// norm(v1 - v2) == 0 ==> v1 == v2
 /// ```
+///
 /// Equivalently, if `v1` is not equal to `v2`, then their distance is nonzero
+///
 /// ```text
 /// v1 != v2 ==> norm(v1 - v2) != 0
 /// ```
+///
 /// For the sake of testability, we test point separation from zero.
 fn prop_approx_norm_point_separating<S, const N: usize>(v: Vector<S, N>, tolerance: S) -> Result<(), TestCaseError>
 where
@@ -845,6 +893,7 @@ where
 /// The **L1** norm of a vector is nonnegative.
 ///
 /// Given a vector `v`
+///
 /// ```text
 /// l1_norm(v) >= 0
 /// ```
@@ -863,13 +912,17 @@ where
 /// distance between two vectors `v1` and `v2` is zero, then `v1 == v2`.
 ///
 /// Given vectors `v1` and `v2`
+///
 /// ```text
 /// l1_norm(v1 - v2) == 0 ==> v1 == v2
 /// ```
+///
 /// Equivalently, if `v1` is not equal to `v2`, then their distance is nonzero
+///
 /// ```text
 /// v1 != v2 ==> l1_norm(v1 - v2) != 0
 /// ```
+///
 /// For the sake of testability, we test point separation from zero.
 fn prop_approx_l1_norm_point_separating<S, const N: usize>(v: Vector<S, N>, tolerance: S) -> Result<(), TestCaseError>
 where
@@ -892,13 +945,17 @@ where
 /// distance between two vectors `v1` and `v2` is zero, then `v1 == v2`.
 ///
 /// Given vectors `v1` and `v2`
+///
 /// ```text
 /// l1_norm(v1 - v2) = 0 ==> v1 == v2
 /// ```
+///
 /// Equivalently, if `v1` is not equal to `v2`, then their distance is nonzero
+///
 /// ```text
 /// v1 != v2 ==> l1_norm(v1 - v2) != 0
 /// ```
+///
 /// For the sake of testability, we test point separation from zero.
 fn prop_l1_norm_point_separating<S, const N: usize>(v: Vector<S, N>) -> Result<(), TestCaseError>
 where
@@ -916,6 +973,7 @@ where
 /// The **L1** norm function is homogeneous.
 ///
 /// Given a vector `v` and a scalar `c`
+///
 /// ```text
 /// l1_norm(v * c) == l1_norm(v) * abs(c)
 /// ```
@@ -934,6 +992,7 @@ where
 /// The **L1** norm satisfies the triangle inequality.
 ///
 /// Given vectors `v1` and `v2`
+///
 /// ```text
 /// l1_norm(v1 + v2) <= l1_norm(v1) + l1_norm(v2)
 /// ```
@@ -952,6 +1011,7 @@ where
 /// The **Lp** norm of a vector is nonnegative.
 ///
 /// Given a vector `v`
+///
 /// ```text
 /// lp_norm(v) >= 0
 /// ```
@@ -970,13 +1030,17 @@ where
 /// distance between two vectors `v1` and `v2` is zero, then `v1 == v2`.
 ///
 /// Given vectors `v1` and `v2`
+///
 /// ```text
 /// lp_norm(v1 - v2) == 0 ==> v1 == v2
 /// ```
+///
 /// Equivalently, if `v1` is not equal to `v2`, then their distance is nonzero
+///
 /// ```text
 /// v1 != v2 ==> lp_norm(v1 - v2) != 0
 /// ```
+///
 /// For the sake of testability, we test point separation from zero.
 fn prop_approx_lp_norm_point_separating<S, const N: usize>(v: Vector<S, N>, p: u32, tolerance: S) -> Result<(), TestCaseError>
 where
@@ -998,6 +1062,7 @@ where
 /// The **L-infinity** norm of a vector is nonnegative.
 ///
 /// Given a vector `v`
+///
 /// ```text
 /// linf_norm(v) >= 0
 /// ```
@@ -1016,13 +1081,17 @@ where
 /// distance between two vectors `v1` and `v2` is zero, then `v1 == v2`.
 ///
 /// Given vectors `v1` and `v2`
+///
 /// ```text
 /// linf_norm(v1 - v2) == 0 ==> v1 == v2
 /// ```
+///
 /// Equivalently, if `v1` is not equal to `v2`, then their distance is nonzero
+///
 /// ```text
 /// v1 != v2 ==> linf_norm(v1 - v2) != 0
 /// ```
+///
 /// For the sake of testability, we test point separation from zero.
 fn prop_approx_linf_norm_point_separating<S, const N: usize>(v: Vector<S, N>, tolerance: S) -> Result<(), TestCaseError>
 where
@@ -1045,13 +1114,17 @@ where
 /// distance between two vectors `v1` and `v2` is zero, then `v1 == v2`.
 ///
 /// Given vectors `v1` and `v2`
+///
 /// ```text
 /// linf_norm(v1 - v2) == 0 ==> v1 == v2
 /// ```
+///
 /// Equivalently, if `v1` is not equal to `v2`, then their distance is nonzero
+///
 /// ```text
 /// v1 != v2 ==> linf_norm(v1 - v2) != 0
 /// ```
+///
 /// For the sake of testability, we test point separation from zero.
 fn prop_linf_norm_point_separating<S, const N: usize>(v: Vector<S, N>) -> Result<(), TestCaseError>
 where
@@ -1069,6 +1142,7 @@ where
 /// The **L-infinity** norm function is homogeneous.
 ///
 /// Given a vector `v` and a scalar `c`
+///
 /// ```text
 /// linf_norm(v * c) == linf_norm(v) * abs(c)
 /// ```
@@ -1087,6 +1161,7 @@ where
 /// The **L-infinity** norm satisfies the triangle inequality.
 ///
 /// Given vectors `v1` and `v2`
+///
 /// ```text
 /// linf_norm(v1 + v2) <= linf_norm(v1) + linf_norm(v2)
 /// ```
@@ -1104,9 +1179,11 @@ where
 
 /// The [`Vector::magnitude`] function and the [`Vector::norm`] function
 /// are synonyms. In particular, given a vector `v`
+///
 /// ```text
 /// magnitude(v) == norm(v)
 /// ```
+///
 /// where equality is exact.
 fn prop_magnitude_norm_synonyms<S, const N: usize>(v: Vector<S, N>) -> Result<(), TestCaseError>
 where
@@ -1119,9 +1196,11 @@ where
 
 /// The [`Vector::l2_norm`] function and the [`Vector::norm`] function
 /// are synonyms. In particular, given a vector `v`
+///
 /// ```text
 /// l2_norm(v) == norm(v)
 /// ```
+/// 
 /// where equality is exact.
 fn prop_l2_norm_norm_synonyms<S, const N: usize>(v: Vector<S, N>) -> Result<(), TestCaseError>
 where

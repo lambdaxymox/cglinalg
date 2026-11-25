@@ -60,6 +60,7 @@ fn strategy_complex_f64_any() -> impl Strategy<Value = Complex<f64>> {
 /// The unit data type normalizes the input value `value`.
 ///
 /// Given a value `value` of type [`T`] which has a notion of vector length
+///
 /// ```text
 /// norm(into_inner(from_value(value))) == 1
 /// ```
@@ -79,7 +80,8 @@ where
 
 /// The unit data type normalizes the input value `value`.
 ///
-/// Given a value `value` of type [`T`] which has a notion of vector length
+/// Given a value `value` of type `T` which has a notion of vector length
+///
 /// ```text
 /// norm(into_inner(fst(from_value_with_norm(value)))) == 1
 /// ```
@@ -99,7 +101,8 @@ where
 
 /// The unit data type normalizes an input value to a specified norm.
 ///
-/// Given a value `value` of type [`T`] which has norm `norm`
+/// Given a value `value` of type `T` which has norm `norm`
+///
 /// ```text
 /// norm(from_value_with_norm(value)) == norm
 /// ```
@@ -119,7 +122,8 @@ where
 /// The unit data type when constructed unchecked does not change the
 /// inner value.
 ///
-/// Given a value `value` of type [`T`]
+/// Given a value `value` of type `T`
+///
 /// ```text
 /// into_inner(from_value_unchecked(value)) == value
 /// ```

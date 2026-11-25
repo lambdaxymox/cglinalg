@@ -38,7 +38,7 @@ use core::ops;
 /// * The **positive z-axis** is the depth direction and points away from the
 ///   viewing frustum.
 /// * The **negative z-axis** is the viewing direction and points into the viewing
-/// frustum away from the viewer.
+///   frustum away from the viewer.
 ///
 /// The **clip space** is a vector space with a left-handed orthonormal frame defined
 /// as follows.
@@ -55,6 +55,7 @@ use core::ops;
 /// ## A Mathematically Precise Description Of The Vector Spaces.
 ///
 /// The **view space** is the vector space `V_v := (R^3, O_v, B_v)` where
+///
 /// * The underlying vector space is `R^3`.
 /// * The **origin** is `O_v := [0, 0, 0]^T`.
 /// * The **basis** is `B_v := { [1, 0, 0]^T, [0, 1, 0]^T, [0, 0, 1]^T }` where
@@ -62,6 +63,7 @@ use core::ops;
 /// * The orthonormal frame `(O_v, B_v)` has a right-handed orientation.
 ///
 /// The **clip space** is the vector space `V_c := (R^3, O_c, B_c)` where
+///
 /// * The underlying vector space is `R^3`.
 /// * The **origin** is `O_c := [0, 0, 0]^T`.
 /// * The **basis** is `B_c := { [1, 0, 0]^T, [0, 1, 0]^T, [0, 0, 1]^T }` where
@@ -70,6 +72,7 @@ use core::ops;
 /// * The **view volume** is parametrized by `[-left, right] x [-bottom, top] x [near, far]`.
 ///
 /// The **canonical view volume** is the vector space `V_cvv := (R^3, O_cvv, B_cvv)` where
+///
 /// * The underlying vector space is `R^3`.
 /// * The **origin** is `O_cvv := [0, 0, 0]^T`.
 /// * The **basis** is `B_cvv := { [1, 0, 0]^T, [0, 1, 0]^T, [0, 0, 1]^T }` where
@@ -177,7 +180,7 @@ where
     /// * The **positive z-axis** is the depth direction and points away from the
     ///   viewing frustum.
     /// * The **negative z-axis** is the viewing direction and points into the viewing
-    /// frustum away from the viewer.
+    ///   frustum away from the viewer.
     ///
     /// The **clip space** is a vector space with a left-handed orthonormal frame defined
     /// as follows.
@@ -194,6 +197,7 @@ where
     /// ## A Mathematically Precise Description Of The Vector Spaces.
     ///
     /// The **view space** is the vector space `V_v := (R^3, O_v, B_v)` where
+    ///
     /// * The underlying vector space is `R^3`.
     /// * The **origin** is `O_v := [0, 0, 0]^T`.
     /// * The **basis** is `B_v := { [1, 0, 0]^T, [0, 1, 0]^T, [0, 0, 1]^T }` where
@@ -201,6 +205,7 @@ where
     /// * The orthonormal frame `(O_v, B_v)` has a right-handed orientation.
     ///
     /// The **clip space** is the vector space `V_c := (R^3, O_c, B_c)` where
+    ///
     /// * The underlying vector space is `R^3`.
     /// * The **origin** is `O_c := [0, 0, 0]^T`.
     /// * The **basis** is `B_c := { [1, 0, 0]^T, [0, 1, 0]^T, [0, 0, 1]^T }` where
@@ -209,6 +214,7 @@ where
     /// * The **view volume** is parametrized by `[-left, right] x [-bottom, top] x [near, far]`.
     ///
     /// The **canonical view volume** is the vector space `V_cvv := (R^3, O_cvv, B_cvv)` where
+    ///
     /// * The underlying vector space is `R^3`.
     /// * The **origin** is `O_cvv := [0, 0, 0]^T`.
     /// * The **basis** is `B_cvv := { [1, 0, 0]^T, [0, 1, 0]^T, [0, 0, 1]^T }` where
@@ -343,7 +349,7 @@ where
     /// * The **positive z-axis** is the depth direction and points away from the
     ///   viewing frustum.
     /// * The **negative z-axis** is the viewing direction and points into the viewing
-    /// frustum away from the viewer.
+    ///   frustum away from the viewer.
     ///
     /// The **clip space** is a vector space with a left-handed orthonormal frame defined
     /// as follows.
@@ -360,6 +366,7 @@ where
     /// ## A Mathematically Precise Description Of The Vector Spaces.
     ///
     /// The **view space** is the vector space `V_v := (R^3, O_v, B_v)` where
+    ///
     /// * The underlying vector space is `R^3`.
     /// * The **origin** is `O_v := [0, 0, 0]^T`.
     /// * The **basis** is `B_v := { [1, 0, 0]^T, [0, 1, 0]^T, [0, 0, 1]^T }` where
@@ -367,6 +374,7 @@ where
     /// * The orthonormal frame `(O_v, B_v)` has a right-handed orientation.
     ///
     /// The **clip space** is the vector space `V_c := (R^3, O_c, B_c)` where
+    ///
     /// * The underlying vector space is `R^3`.
     /// * The **origin** is `O_c := [0, 0, 0]^T`.
     /// * The **basis** is `B_c := { [1, 0, 0]^T, [0, 1, 0]^T, [0, 0, 1]^T }` where
@@ -375,6 +383,7 @@ where
     /// * The **view volume** is parametrized by `[-left, right] x [-bottom, top] x [near, far]`.
     ///
     /// The **canonical view volume** is the vector space `V_cvv := (R^3, O_cvv, B_cvv)` where
+    ///
     /// * The underlying vector space is `R^3`.
     /// * The **origin** is `O_cvv := [0, 0, 0]^T`.
     /// * The **basis** is `B_cvv := { [1, 0, 0]^T, [0, 1, 0]^T, [0, 0, 1]^T }` where
@@ -631,13 +640,16 @@ where
     #[inline]
     pub fn aspect_ratio(&self) -> S {
         // The perspective projection matrix has the form
+        //
         // ```text
         // [ m[0, 0]  0         m[2, 0]  0       ]
         // [ 0        m[1, 1]   m[2, 1]  0       ]
         // [ 0        0         m[2, 2]  m[3, 2] ]
         // [ 0        0        -1        0       ]
         // ```
+        //
         // where
+        //
         // ```text
         // m[0, 0] :=  (2 * near) / (right - (-left))
         // m[2, 0] :=  (right + (-left)) / (right - (-left))
@@ -646,20 +658,25 @@ where
         // m[2, 2] := -(far + near) / (far - near)
         // m[3, 2] := -(2 * far * near) / (far - near)
         // ```
+        //
         // Recall that `aspect_ratio` is defined as
+        //
         // ```text
         // aspect_ratio := width / height
         //              == (right - (-left)) / (top - (-bottom))
         //              == (right + left) / (top + bottom)
         // ```
+        //
         // We can reconstruct the `aspect_ratio` parameter from the `m[0, 0]` and `m[1, 1]`
         // components as follows. Observe that
+        //
         // ```text
         // aspect_ratio == (right + left) / (top + bottom)
         //              == (1 / (top + bottom)) / (1 / (right + left))
         //              == ((2 * near) / (top + bottom)) / ((2 * near) / (right + left))
         //              == m[1, 1] / m[0, 0]
         // ```
+        //
         // which is the desired formula.
         //
         self.matrix[1][1] / self.matrix[0][0]
@@ -687,13 +704,16 @@ where
     #[inline]
     pub fn vfov(&self) -> Radians<S> {
         // The perspective projection matrix has the form
+        //
         // ```text
         // [ m[0, 0]  0         m[2, 0]  0       ]
         // [ 0        m[1, 1]   m[2, 1]  0       ]
         // [ 0        0         m[2, 2]  m[3, 2] ]
         // [ 0        0        -1        0       ]
         // ```
+        //
         // where
+        //
         // ```text
         // m[0, 0] :=  (2 * near) / (right - (-left))
         // m[2, 0] :=  (right + (-left)) / (right - (-left))
@@ -702,14 +722,17 @@ where
         // m[2, 2] := -(far + near) / (far - near)
         // m[3, 2] := -(2 * far * near) / (far - near)
         // ```
+        //
         // To reconstruct the vertical field of view angle, we proceed as follows.
         // First, define the vectors `top_v` and `bottom_v`
+        //
         // ```text
         // top_v := top * y_hat + near * (-z_hat)
         //       == top * y_hat + (-near) * z_hat
         // bottom_v := bottom * (-y_hat) + near * (-z_hat)
         //          == (-bottom) * y_hat + (-near) * z_hat
         // ```
+        //
         // where `y_hat` is the view space up direction, and `z_hat` is the
         // direction of the viewer in view space. In particular, the direction
         // of the gaze direction `-z_hat` is the opposite the direction of the
@@ -720,88 +743,117 @@ where
         // Next, we derive the formulae for the tangents of the angles `angle_vfov_t`
         // and `angle_vfov_b` in terms of frustum parameters. The cosine and sine
         // of `angle_vfov_t` are defined by
+        //
         // ```text
         // cos(angle_vfov_t) := dot(top_v, -z_hat) / |top_v| == near / |top_v|
         // sin(angle_vfov_t) := dot(top_v, y_hat) / |top_v| == top / |top_v|
         // ```
+        //
         // The cosine and since of `angle_vfov_b` are defined by
+        //
         // ```text
         // cos(angle_vfov_b) := dot(bottom_v, -z_hat) / |bottom_v| == near / |bottom_v|
         // sin(angle_vfov_b) := dot(bottom_v, -y_hat) / |bottom_v| == bottom / |bottom_v|
         // ```
+        //
         // The tangent of the angle `angle_vfov_t` is given by
+        //
         // ```text
         // tan(angle_vfov_t) := sin(angle_vfov_t) / cos(angle_vfov_t)
         //                   == (top / | top_v |) / (near / |top_v|)
         //                   == top / near
         // ```
+        //
         // The tangent of the angle `angle_vfov_b` is given by
+        //
         // ```text
         // tan(angle_vfov_b) := sin(angle_vfov_b) / cos(angle_vfov_b)
         //                   == (bottom / | bottom_v |) / (near / |bottom_v|)
         //                   == bottom / near
         // ```
+        //
         // Therefore
+        //
         // ```text
         // tan(angle_vfov_t) == top / near
         // tan(angle_vfov_b) == bottom / near
         // ```
+        //
         // The vertical field of view angle of the viewport is given by
+        //
         // ```text
         // angle_vfov == angle_vfov_b + angle_vfov_t
         // ```
+        //
         // Using the summation formula for tangents of angles
+        //
         // ```text
         // tan(angle_vfov) == tan(angle_vfov_b + angle_vfov_t)
         //                 == [tan(angle_vfov_b) + tan(angle_vfov_t)] / [1 - tan(angle_vfov_b) * tan(angle_vfov_t)]
         // ```
+        //
         // This completes the derivation of the tangent of the vertical field of
         // view in terms of frustum parameters.
         //
         // Next, we derive the tangent formulae in terms of elements of the projection
         // matrix. Consider the relation for `angle_vfov_t`
+        //
         // ```text
         // (top - bottom) / (top + bottom) == m[2, 1]
         // (top - bottom) / (top + bottom) + 1 == [(top - bottom) + (top + bottom)] / (top + bottom)
         //                                     == (2 * top) / (top + bottom)
         //                                     == m[2, 1] + 1
         // ```
+        //
         // so that
+        //
         // ```text
         // (2 * top) / (top + bottom) == m[2, 1] + 1
         // ```
+        //
         // Now consider the relation for `angle_vfov_b`
+        //
         // ```text
         // (top - bottom) / (top + bottom) == m[2, 1]
         // (top - bottom) / (top + bottom) - 1 == [(top - bottom) - (top + bottom)] / (top + bottom)
         //                                     == -(2 * bottom) / (top + bottom)
         //                                     == m[2, 1] - 1
         // ```
+        //
         // or equivalently
+        //
         // ```text
         // (2 * bottom) / (top + bottom) == -m[2, 1] + 1
         // ```
+        //
         // From the perspective projection matrix
+        //
         // ```text
         // (2 * near) / (top + bottom) == m[1, 1]
         // ```
+        //
         // Consider the tangent formula for `angle_vfov_t`
+        //
         // ```text
         // tan(angle_vfov_t) == top / near
         //                   == (2 * top) / (2 * near)
         //                   == [(2 * top) / (top + bottom)] / [(2 * near) / (top + bottom)]
         //                   == (m[2, 1] + 1) / m[1, 1]
         // ```
+        //
         // and now consider the tangent formula for `angle_vfov_b`
+        //
         // ```text
         // tan(angle_vfov_b) == bottom / near
         //                   == (2 * bottom) / (2 * near)
         //                   == [(2 * bottom) / (top + bottom)] / [(2 * near) / (top + bottom)]
         //                   == (-m[2, 1] + 1) / m[1, 1]
         // ```
+        //
         // This gives us the component angles in terms of matrix elements.
         //
         // Finally, we substitute the tangent formulas into the tangent summation formula
+        //
         // ```text
         // tan(angle_vfov_t) + tan(angle_vfov_b)
         //     == [(m[2, 1] + 1) / m[1, 1]] + [(-m[2, 1] + 1) / m[1, 1]]
@@ -812,13 +864,16 @@ where
         //     == (m[1, 1] * m[1, 1] - (1 + m[2, 1] * m[2, 1])) / (m[1, 1] * m[1, 1])
         //     == (m[2, 1] * m[2, 1] + m[1, 1] * m[1, 1] - 1) / (m[1, 1] * m[1, 1])
         // ```
+        //
         // Finally, substituting the above into the tangent formula
+        //
         // ```text
         // tan(angle_vfov)
         //     == [tan(angle_vfov_t + angle_vfov_b)] / [1 - tan(angle_vfov_t) * tan(angle_vfov_b)]
         //     == (2 * m[1, 1]) / (m[2, 1] * m[2, 1] + m[1, 1] * m[1, 1] - 1)
         //     == numerator / denominator
         // ```
+        //
         // which is the desired formula.
         //
         let one = S::one();
@@ -875,13 +930,16 @@ where
     #[inline]
     pub fn near(&self) -> S {
         // The perspective projection matrix has the form
+        //
         // ```text
         // [ m[0, 0]  0         m[2, 0]  0       ]
         // [ 0        m[1, 1]   m[2, 1]  0       ]
         // [ 0        0         m[2, 2]  m[3, 2] ]
         // [ 0        0        -1        0       ]
         // ```
+        //
         // where
+        //
         // ```text
         // m[0, 0] :=  (2 * near) / (right - (-left))
         // m[2, 0] :=  (right + (-left)) / (right - (-left))
@@ -890,56 +948,77 @@ where
         // m[2, 2] := -(far + near) / (far - near)
         // m[3, 2] := -(2 * far * near) / (far - near)
         // ```
+        //
         // Observe that
+        //
         // ```text
         // m[2, 2] + 1 == -[(far + near) / (far - near)] + 1
         //             == (-far - near + far - near) / (far - near)
         //             == -(2 * near) / (far - near)
         // ```
+        //
         // or equivalently
+        //
         // ```text
         // (2 * near) / (far - near) == -m[2, 2] - 1
         // ```
+        //
         // and also
+        //
         // ```text
         // m[2, 2] - 1 == -[(far + near) / (far - near)] - 1
         //             == [-far - near - (far - near)] / (far - near)
         //             == -(2 * far) / (far - near)
         // ```
+        //
         // or equivalently
+        //
         // ```text
         // (2 * far) / (far - near) == -m[2, 2] + 1
         // ```
+        //
         // Define
+        //
         // ```text
         // ratio := far / near
         // ```
+        //
         // the ratio of `far` to `near` so that
+        //
         // ```text
         // ratio == far / near
         //       == (2 * far) / (2 * near)
         //       == [(2 * far) / (far - near)] / [(2 * near) / (far - near)]
         //       == (-m[2, 2] + 1) / (-m[2, 2] - 1)
         // ```
+        //
         // so that
+        //
         // ```text
         // far == ratio * near
         // ```
+        //
         // Using the matrix element `m[3, 2]`
+        //
         // ```text
         // -(2 * far * near) / (far - near) == m[3, 2]
         // ```
+        //
         // or equivalently
+        //
         // ```text
         // -m[3, 2] == (2 * far * near) / (far - near)
         //          == (2 * (ratio * near) * near) / (ratio * near - near)
         //          == (2 * ratio * near * near) / ((ratio - 1) * near)
         //          == ((2 * ratio) / (ratio - 1)) * near
         // ```
+        //
         // we obtain
+        //
         // ```text
         // near == [(1 - ratio) / (2 * ratio)] * m[3, 2]
         // ```
+        //
         // which is the desired formula.
         //
         let one = S::one();
@@ -993,13 +1072,16 @@ where
     #[inline]
     pub fn far(&self) -> S {
         // The perspective projection matrix has the form
+        //
         // ```text
         // [ m[0, 0]  0         m[2, 0]  0       ]
         // [ 0        m[1, 1]   m[2, 1]  0       ]
         // [ 0        0         m[2, 2]  m[3, 2] ]
         // [ 0        0        -1        0       ]
         // ```
+        //
         // where
+        //
         // ```text
         // m[0, 0] :=  (2 * near) / (right - (-left))
         // m[2, 0] :=  (right + (-left)) / (right - (-left))
@@ -1008,46 +1090,64 @@ where
         // m[2, 2] := -(far + near) / (far - near)
         // m[3, 2] := -(2 * far * near) / (far - near)
         // ```
+        //
         // Observe that
+        //
         // ```text
         // m[2, 2] + 1 == -[(far + near) / (far - near)] + 1
         //             == (-far - near + far - near) / (far - near)
         //             == -(2 * near) / (far - near)
         // ```
+        //
         // or equivalently
+        //
         // ```text
         // (2 * near) / (far - near) == -m[2, 2] - 1
         // ```
+        //
         // and also
+        //
         // ```text
         // m[2, 2] - 1 == -[(far + near) / (far - near)] - 1
         //             == [-far - near - (far - near)] / (far - near)
         //             == -(2 * far) / (far - near)
         // ```
+        //
         // or equivalently
+        //
         // ```text
         // (2 * far) / (far - near) == -m[2, 2] + 1
         // ```
+        //
         // Define
+        //
         // ```text
         // ratio := far / near
         // ```
+        //
         // the ratio of `far` to `near` so that
+        //
         // ```text
         // ratio == far / near
         //       == (2 * far) / (2 * near)
         //       == [(2 * far) / (far - near)] / [(2 * near) / (far - near)]
         //       == (-m[2, 2] + 1) / (-m[2, 2] - 1)
         // ```
+        //
         // so that
+        //
         // ```text
         // near == far / ratio
         // ```
+        //
         // Using the matrix element `m[3, 2]`
+        //
         // ```text
         // -(2 * far * near) / (far - near) == m[3, 2]
         // ```
+        //
         // or equivalently
+        //
         // ```text
         // -m[3, 2] == (2 * far * near) / (far - near)
         //          == (2 * far * (far / ratio)) / (far - (far / ratio))
@@ -1056,10 +1156,13 @@ where
         //          == 2 * far / (ratio - 1)
         //          == [2 / (ratio - 1)] * far
         // ```
+        //
         // we obtain
+        //
         // ```text
         // far == [(1 - ratio) / 2] * m[3, 2]
         // ```
+        //
         // which is the desired formula.
         //
         let one = S::one();
@@ -1114,13 +1217,16 @@ where
     #[inline]
     pub fn right(&self) -> S {
         // The perspective projection matrix has the form
+        //
         // ```text
         // [ m[0, 0]  0         m[2, 0]  0       ]
         // [ 0        m[1, 1]   m[2, 1]  0       ]
         // [ 0        0         m[2, 2]  m[3, 2] ]
         // [ 0        0        -1        0       ]
         // ```
+        //
         // where
+        //
         // ```text
         // m[0, 0] :=  (2 * near) / (right - (-left))
         // m[2, 0] :=  (right + (-left)) / (right - (-left))
@@ -1129,43 +1235,59 @@ where
         // m[2, 2] := -(far + near) / (far - near)
         // m[3, 2] := -(2 * far * near) / (far - near)
         // ```
+        //
         // Observe that
+        //
         // ```text
         // m[2, 0] + 1 == [(right - left) / (right + left)] + 1
         //             == [(right - left) + (right + left)] / (right + left)
         //             == (2 * right) / (right + left)
         // ```
+        //
         // and
+        //
         // ```text
         // m[2, 0] - 1 == [(right - left) / (right + left)] - 1
         //             == [(right - left) - (right + left))] / (right + left)
         //             == -(2 * left) / (right + left)
         // ```
+        //
         // so that
+        //
         // ```text
         // (2 * right) / (right + left) == m[2, 0] + 1
         // (2 * left) / (right + left) == -m[2, 0] + 1
         // ```
+        //
         // Define
+        //
         // ```text
         // ratio := right / left
         // ```
+        //
         // so that
+        //
         // ```text
         // ratio == right / left
         //       == (2 * right) / (2 * left)
         //       == [(2 * right) / (right + left)] / [(2 * left) / (right + left)]
         //       == (m[2, 0] + 1) / (-m[2, 0] + 1)
         // ```
+        //
         // and
+        //
         // ```text
         // left == right / ratio
         // ```
+        //
         // Using matrix element `m[0, 0]`
+        //
         // ```text
         // m[0, 0] == (2 * near) / (right + left)
         // ```
+        //
         // or equivalently
+        //
         // ```text
         // 2 * near / m[0, 0] == (2 * near) * (1 / m[0, 0])
         //                    == right + left
@@ -1173,10 +1295,13 @@ where
         //                    == (1 + (1 / ratio)) * right
         //                    == ((ratio + 1) / ratio) * right
         // ```
+        //
         // We obtain
+        //
         // ```text
         // right == [(2 * near) * (ratio / (ratio + 1))] * (1 / m[0, 0])
         // ```
+        //
         // which is the desired formula.
         //
         let one = S::one();
@@ -1232,13 +1357,16 @@ where
     #[inline]
     pub fn left(&self) -> S {
         // The perspective projection matrix has the form
+        //
         // ```text
         // [ m[0, 0]  0         m[2, 0]  0       ]
         // [ 0        m[1, 1]   m[2, 1]  0       ]
         // [ 0        0         m[2, 2]  m[3, 2] ]
         // [ 0        0        -1        0       ]
         // ```
+        //
         // where
+        //
         // ```text
         // m[0, 0] :=  (2 * near) / (right - (-left))
         // m[2, 0] :=  (right + (-left)) / (right - (-left))
@@ -1247,53 +1375,72 @@ where
         // m[2, 2] := -(far + near) / (far - near)
         // m[3, 2] := -(2 * far * near) / (far - near)
         // ```
+        //
         // Observe that
+        //
         // ```text
         // m[2, 0] + 1 == [(right - left) / (right + left)] + 1
         //             == [(right - left) + (right + left)] / (right + left)
         //             == (2 * right) / (right + left)
         // ```
+        //
         // and
+        //
         // ```text
         // m[2, 0] - 1 == [(right - left) / (right + left)] - 1
         //             == [(right - left) - (right + left))] / (right + left)
         //             == -(2 * left) / (right + left)
         // ```
+        //
         // so that
+        //
         // ```text
         // (2 * right) / (right + left) == m[2, 0] + 1
         // (2 * left) / (right + left) == -m[2, 0] + 1
         // ```
+        //
         // Define
+        //
         // ```text
         // ratio := right / left
         // ```
+        //
         // so that
+        //
         // ```text
         // ratio == right / left
         //       == (2 * right) / (2 * left)
         //       == [(2 * right) / (right + left)] / [(2 * left) / (right + left)]
         //       == (m[2, 0] + 1) / (-m[2, 0] + 1)
         // ```
+        //
         // and
+        //
         // ```text
         // right == ratio * left
         // ```
+        //
         // Using matrix element `m[0, 0]`
+        //
         // ```text
         // m[0, 0] == (2 * near) / (right + left)
         // ```
+        //
         // or equivalently
+        //
         // ```text
         // 2 * near / m[0, 0] == (2 * near) * (1 / m[0, 0])
         //                    == right + left
         //                    == ratio * left + left
         //                    == (ratio + 1) * left
         // ```
+        //
         // We obtain
+        //
         // ```text
         // left == [(2 * near) * (1 / (ratio + 1))] * (1 / m[0, 0])
         // ```
+        //
         // which is the desired formula.
         //
         let one = S::one();
@@ -1349,13 +1496,16 @@ where
     #[inline]
     pub fn top(&self) -> S {
         // The perspective projection matrix has the form
+        //
         // ```text
         // [ m[0, 0]  0         m[2, 0]  0       ]
         // [ 0        m[1, 1]   m[2, 1]  0       ]
         // [ 0        0         m[2, 2]  m[3, 2] ]
         // [ 0        0        -1        0       ]
         // ```
+        //
         // where
+        //
         // ```text
         // m[0, 0] :=  (2 * near) / (right - (-left))
         // m[2, 0] :=  (right + (-left)) / (right - (-left))
@@ -1364,43 +1514,59 @@ where
         // m[2, 2] := -(far + near) / (far - near)
         // m[3, 2] := -(2 * far * near) / (far - near)
         // ```
+        //
         // Observe that
+        //
         // ```text
         // m[2, 1] + 1 == [(top - bottom) / (top + bottom)] + 1
         //             == [(top - bottom) + (top + bottom)] / (top + bottom)
         //             == (2 * top) / (top + bottom)
         // ```
+        //
         // and
+        //
         // ```text
         // m[2, 1] - 1 == [(top - bottom) / (top + bottom)] - 1
         //             == [(top - bottom) - (top + bottom)] / (top + bottom)
         //             == -(2 * bottom) / (top + bottom)
         // ```
+        //
         // so that
+        //
         // ```text
         // (2 * top) / (top + bottom) == m[2, 1] + 1
         // (2 * bottom) / (top + bottom) == -m[2, 1] + 1
         // ```
+        //
         // Define
+        //
         // ```text
         // ratio := top / bottom
         // ```
+        //
         // so that
+        //
         // ```text
         // ratio == top / bottom
         //       == (2 * top) / (2 * bottom)
         //       == [(2 * top) / (top + bottom)] / [(2 * bottom) / (top + bottom)]
         //       == (m[2, 1] + 1) / (-m[2, 1] + 1)
         // ```
+        //
         // and
+        //
         // ```text
         // bottom = top / ratio
         // ```
+        //
         // Using the matrix element `m[1, 1]`
+        //
         // ```text
         // m[1, 1] == (2 * near) / (top + bottom)
         // ```
+        //
         // or equivalently
+        //
         // ```text
         // (2 * near) / m[1, 1] == (2 * near) * (1 / m[1, 1])
         //                      == top + bottom
@@ -1408,10 +1574,13 @@ where
         //                      == (1 + (1 / ratio)) * top
         //                      == ((ratio + 1) / ratio) * top
         // ```
+        //
         // We obtain
+        //
         // ```text
         // top == [(2 * near) * (ratio / (ratio + 1))] * (1 / m[1, 1])
         // ```
+        //
         // which is the desired formula.
         //
         let one = S::one();
@@ -1467,13 +1636,16 @@ where
     #[inline]
     pub fn bottom(&self) -> S {
         // The perspective projection matrix has the form
+        //
         // ```text
         // [ m[0, 0]  0         m[2, 0]  0       ]
         // [ 0        m[1, 1]   m[2, 1]  0       ]
         // [ 0        0         m[2, 2]  m[3, 2] ]
         // [ 0        0        -1        0       ]
         // ```
+        //
         // where
+        //
         // ```text
         // m[0, 0] :=  (2 * near) / (right - (-left))
         // m[2, 0] :=  (right + (-left)) / (right - (-left))
@@ -1482,53 +1654,72 @@ where
         // m[2, 2] := -(far + near) / (far - near)
         // m[3, 2] := -(2 * far * near) / (far - near)
         // ```
+        //
         // Observe that
+        //
         // ```text
         // m[2, 1] + 1 == [(top - bottom) / (top + bottom)] + 1
         //             == [(top - bottom) + (top + bottom)] / (top + bottom)
         //             == (2 * top) / (top + bottom)
         // ```
+        //
         // and
+        //
         // ```text
         // m[2, 1] - 1 == [(top - bottom) / (top + bottom)] - 1
         //             == [(top - bottom) - (top + bottom)] / (top + bottom)
         //             == -(2 * bottom) / (top + bottom)
         // ```
+        //
         // so that
+        //
         // ```text
         // (2 * top) / (top + bottom) == m[2, 1] + 1
         // (2 * bottom) / (top + bottom) == -m[2, 1] + 1
         // ```
+        //
         // Define
+        //
         // ```text
         // ratio := top / bottom
         // ```
+        //
         // so that
+        //
         // ```text
         // ratio == top / bottom
         //       == (2 * top) / (2 * bottom)
         //       == [(2 * top) / (top + bottom)] / [(2 * bottom) / (top + bottom)]
         //       == (m[2, 1] + 1) / (-m[2, 1] + 1)
         // ```
+        //
         // and
+        //
         // ```text
         // top = ratio * bottom
         // ```
+        //
         // Using the matrix element `m[1, 1]`
+        //
         // ```text
         // m[1, 1] == (2 * near) / (top + bottom)
         // ```
+        //
         // or equivalently
+        //
         // ```text
         // (2 * near) / m[1, 1] == (2 * near) * (1 / m[1, 1])
         //                      == top + bottom
         //                      == ratio * bottom + bottom
         //                      == (ratio + 1) * bottom
         // ```
+        //
         // We obtain
+        //
         // ```text
         // bottom == [(2 * near) * (1 / (ratio + 1))] * (1 / m[1, 1])
         // ```
+        //
         // which is the desired formula.
         //
         let one = S::one();
@@ -2039,6 +2230,7 @@ where
     #[inline]
     pub fn unproject_point(&self, point: &Point3<S>) -> Point3<S> {
         // The perspective projection matrix has the form
+        //
         // ```text
         // [ c0r0 c1r0 c2r0 c3r0 ]    [ (2*n)/(r + l)   0              (r - l)/(r + l)    0               ]
         // [ c0r1 c1r1 c2r1 c3r1 ] == [ 0              (2*n)/(t + b)   (t - b)/(t + b)    0               ]
@@ -2047,6 +2239,7 @@ where
         // ```
         //
         // The inverse matrix of the perspective projection matrix has the form
+        //
         // ```text
         // [ c0r0 c1r0 c2r0 c3r0 ]    [ (r + l)/(2*n)   0               0                   (r - l)/(2*n)   ]
         // [ c0r1 c1r1 c2r1 c3r1 ] == [ 0               (t + b)/(2*n)   0                   (t - b)/(2*n)   ]
@@ -2134,6 +2327,7 @@ where
     #[inline]
     pub fn unproject_vector(&self, vector: &Vector3<S>) -> Vector3<S> {
         // The perspective projection matrix has the form
+        //
         // ```text
         // [ c0r0 c1r0 c2r0 c3r0 ]    [ (2*n)/(r + l)   0              (r - l)/(r + l)    0               ]
         // [ c0r1 c1r1 c2r1 c3r1 ] == [ 0              (2*n)/(t + b)   (t - b)/(t + b)    0               ]
@@ -2142,6 +2336,7 @@ where
         // ```
         //
         // The inverse matrix of the perspective projection matrix has the form
+        //
         // ```text
         // [ c0r0 c1r0 c2r0 c3r0 ]    [ (r + l)/(2*n)   0               0                   (r - l)/(2*n)   ]
         // [ c0r1 c1r1 c2r1 c3r1 ] == [ 0               (t + b)/(2*n)   0                   (t - b)/(2*n)   ]
@@ -2711,7 +2906,7 @@ where
 /// * The **positive z-axis** is the depth direction and points away from the
 ///   viewing frustum.
 /// * The **negative z-axis** is the viewing direction and points into the viewing
-/// frustum away from the viewer.
+///   frustum away from the viewer.
 ///
 /// The **clip space** is a vector space with a left-handed orthonormal frame defined
 /// as follows.
@@ -2728,6 +2923,7 @@ where
 /// ## A Mathematically Precise Description Of The Vector Spaces.
 ///
 /// The **view space** is the vector space `V_v := (R^3, O_v, B_v)` where
+///
 /// * The underlying vector space is `R^3`.
 /// * The **origin** is `O_v := [0, 0, 0]^T`.
 /// * The **basis** is `B_v := { [1, 0, 0]^T, [0, 1, 0]^T, [0, 0, 1]^T }` where
@@ -2735,6 +2931,7 @@ where
 /// * The orthonormal frame `(O_v, B_v)` has a right-handed orientation.
 ///
 /// The **clip space** is the vector space `V_c := (R^3, O_c, B_c)` where
+///
 /// * The underlying vector space is `R^3`.
 /// * The **origin** is `O_c := [0, 0, 0]^T`.
 /// * The **basis** is `B_c := { [1, 0, 0]^T, [0, 1, 0]^T, [0, 0, 1]^T }` where
@@ -2743,6 +2940,7 @@ where
 /// * The **view volume** is parametrized by `[-left, right] x [-bottom, top] x [near, far]`.
 ///
 /// The **canonical view volume** is the vector space `V_cvv := (R^3, O_cvv, B_cvv)` where
+///
 /// * The underlying vector space is `R^3`.
 /// * The **origin** is `O_cvv := [0, 0, 0]^T`.
 /// * The **basis** is `B_cvv := { [1, 0, 0]^T, [0, 1, 0]^T, [0, 0, 1]^T }` where
@@ -2810,6 +3008,7 @@ where
 /// m[2, 2] == -2 / (far - near)
 /// m[3, 2] == -(far + near) / (far - near)
 /// ```
+///
 /// where the matrix entries are indexed in column-major order.
 #[derive(Copy, Clone, Debug, PartialEq)]
 pub struct Orthographic3<S> {
@@ -2847,7 +3046,7 @@ where
     /// * The **positive z-axis** is the depth direction and points away from the
     ///   viewing frustum.
     /// * The **negative z-axis** is the viewing direction and points into the viewing
-    /// frustum away from the viewer.
+    ///   frustum away from the viewer.
     ///
     /// The **clip space** is a vector space with a left-handed orthonormal frame defined
     /// as follows.
@@ -2864,6 +3063,7 @@ where
     /// ## A Mathematically Precise Description Of The Vector Spaces.
     ///
     /// The **view space** is the vector space `V_v := (R^3, O_v, B_v)` where
+    ///
     /// * The underlying vector space is `R^3`.
     /// * The **origin** is `O_v := [0, 0, 0]^T`.
     /// * The **basis** is `B_v := { [1, 0, 0]^T, [0, 1, 0]^T, [0, 0, 1]^T }` where
@@ -2871,6 +3071,7 @@ where
     /// * The orthonormal frame `(O_v, B_v)` has a right-handed orientation.
     ///
     /// The **clip space** is the vector space `V_c := (R^3, O_c, B_c)` where
+    ///
     /// * The underlying vector space is `R^3`.
     /// * The **origin** is `O_c := [0, 0, 0]^T`.
     /// * The **basis** is `B_c := { [1, 0, 0]^T, [0, 1, 0]^T, [0, 0, 1]^T }` where
@@ -2879,6 +3080,7 @@ where
     /// * The **view volume** is parametrized by `[-left, right] x [-bottom, top] x [near, far]`.
     ///
     /// The **canonical view volume** is the vector space `V_cvv := (R^3, O_cvv, B_cvv)` where
+    ///
     /// * The underlying vector space is `R^3`.
     /// * The **origin** is `O_cvv := [0, 0, 0]^T`.
     /// * The **basis** is `B_cvv := { [1, 0, 0]^T, [0, 1, 0]^T, [0, 0, 1]^T }` where
@@ -3005,13 +3207,16 @@ where
     #[inline]
     pub fn near(&self) -> S {
         // The orthographic projection matrix has the form
+        //
         // ```text
         // [ m[0, 0]  0         0        m[3, 0] ]
         // [ 0        m[1, 1]   0        m[3, 1] ]
         // [ 0        0         m[2, 2]  m[3, 2] ]
         // [ 0        0         0        1       ]
         // ```
+        //
         // where
+        //
         // ```text
         // m[0, 0] :=  2 / (right - (-left))
         // m[3, 0] := -(right + (-left)) / (right - (-left))
@@ -3020,55 +3225,76 @@ where
         // m[2, 2] := -2 / (far - near)
         // m[3, 2] := -(far + near) / (far - near)
         // ```
+        //
         // Observe that
+        //
         // ```text
         // m[3, 2] + 1 == -[(far + near) / (far - near)] + 1
         //             == (-(far + near) + (far - near)) / (far - near)
         //             == -(2 * near) / (far - near)
         // ```
+        //
         // or equivalently
+        //
         // ```text
         // (2 * near) / (far - near) == -m[3, 2] - 1
         // ```
+        //
         // and also
+        //
         // ```text
         // m[3, 2] - 1 == -[(far + near) / (far - near)] - 1
         //             == [-(far + near) - (far - near)] / (far - near)
         //             == -(2 * far) / (far - near)
         // ```
+        //
         // or equivalently
+        //
         // ```text
         // (2 * far) / (far - near) == -m[3, 2] + 1
         // ```
+        //
         // Define
+        //
         // ```text
         // ratio := far / near
         // ```
+        //
         // the ratio of `far` to `near` so that
+        //
         // ```text
         // ratio == far / near
         //       == (2 * far) / (2 * near)
         //       == [(2 * far) / (far - near)] / [(2 * near) / (far - near)]
         //       == (-m[3, 2] + 1) / (-m[3, 2] - 1)
         // ```
+        //
         // so that
+        //
         // ```text
         // far == ratio * near
         // ```
+        //
         // Using the matrix element `m[2, 2]`
+        //
         // ```text
         // m[2, 2] == -2 / (far - near)
         // ```
+        //
         // or equivalently
+        //
         // ```text
         // -2 / m[2, 2] == far - near
         //              == ratio * near - near
         //              == (ratio - 1) * near
         // ```
+        //
         // we obtain
+        //
         // ```text
         // near == -2 * (1 / (ratio - 1)) * (1 / m[2, 2])
         // ```
+        //
         // which is the desired formula.
         //
         let one = S::one();
@@ -3105,13 +3331,16 @@ where
     #[inline]
     pub fn far(&self) -> S {
         // The orthographic projection matrix has the form
+        //
         // ```text
         // [ m[0, 0]  0         0        m[3, 0] ]
         // [ 0        m[1, 1]   0        m[3, 1] ]
         // [ 0        0         m[2, 2]  m[3, 2] ]
         // [ 0        0         0        1       ]
         // ```
+        //
         // where
+        //
         // ```text
         // m[0, 0] :=  2 / (right - (-left))
         // m[3, 0] := -(right + (-left)) / (right - (-left))
@@ -3120,56 +3349,77 @@ where
         // m[2, 2] := -2 / (far - near)
         // m[3, 2] := -(far + near) / (far - near)
         // ```
+        //
         // Observe that
+        //
         // ```text
         // m[3, 2] + 1 == -[(far + near) / (far - near)] + 1
         //             == (-(far + near) + (far - near)) / (far - near)
         //             == -(2 * near) / (far - near)
         // ```
+        //
         // or equivalently
+        //
         // ```text
         // (2 * near) / (far - near) == -m[3, 2] - 1
         // ```
+        //
         // and also
+        //
         // ```text
         // m[3, 2] - 1 == -[(far + near) / (far - near)] - 1
         //             == [-(far + near) - (far - near)] / (far - near)
         //             == -(2 * far) / (far - near)
         // ```
+        //
         // or equivalently
+        //
         // ```text
         // (2 * far) / (far - near) == -m[3, 2] + 1
         // ```
+        //
         // Define
+        //
         // ```text
         // ratio := far / near
         // ```
+        //
         // the ratio of `far` to `near` so that
+        //
         // ```text
         // ratio == far / near
         //       == (2 * far) / (2 * near)
         //       == [(2 * far) / (far - near)] / [(2 * near) / (far - near)]
         //       == (-m[3, 2] + 1) / (-m[3, 2] - 1)
         // ```
+        //
         // so that
+        //
         // ```text
         // near == far / ratio
         // ```
+        //
         // Using the matrix element `m[2, 2]`
+        //
         // ```text
         // m[2, 2] == -2 / (far - near)
         // ```
+        //
         // or equivalently
+        //
         // ```text
         // -2 / m[2, 2] == far - near
         //              == far - far / ratio
         //              == (1 - (1 / ratio)) * far
         //              == ((ratio - 1) / ratio) * far
         // ```
+        //
         // we obtain
+        //
         // ```text
         // far == -2 * (ratio / (ratio - 1)) * (1 / m[2, 2])
         // ```
+        //
         // which is the desired formula.
         //
         let one = S::one();
@@ -3206,13 +3456,16 @@ where
     #[inline]
     pub fn right(&self) -> S {
         // The orthographic projection matrix has the form
+        //
         // ```text
         // [ m[0, 0]  0         0        m[3, 0] ]
         // [ 0        m[1, 1]   0        m[3, 1] ]
         // [ 0        0         m[2, 2]  m[3, 2] ]
         // [ 0        0         0        1       ]
         // ```
+        //
         // where
+        //
         // ```text
         // m[0, 0] :=  2 / (right - (-left))
         // m[3, 0] := -(right + (-left)) / (right - (-left))
@@ -3221,55 +3474,74 @@ where
         // m[2, 2] := -2 / (far - near)
         // m[3, 2] := -(far + near) / (far - near)
         // ```
+        //
         // Observe that
+        //
         // ```text
         // m[3, 0] - 1 == -[(right - left) / (right + left)] - 1
         //             == [-(right - left) - (right + left)] / (right + left)
         //             == [-right + left - right - left] / (right + left)
         //             == -(2 * right) / (right + left)
         // ```
+        //
         // and
+        //
         // ```text
         // m[3, 0] + 1 == -[(right - left) / (right + left)] + 1
         //             == [-(right - left) + (right + left)] / (right + left)
         //             == [-right + left + right + left] / (right + left)
         //             == (2 * left) / (right + left)
         // ```
+        //
         // so that
+        //
         // ```text
         // (2 * right) / (right + left) == -m[3, 0] + 1
         // (2 * left) / (right + left) == m[3, 0] + 1
         // ```
+        //
         // Define
+        //
         // ```text
         // ratio := right / left
         // ```
+        //
         // so that
+        //
         // ```text
         // ratio == right / left
         //       == (2 * right) / (2 * left)
         //       == [(2 * right) / (right + left)] / [(2 * left) / (right + left)]
         //       == (-m[3, 0] + 1) / (m[3, 0] + 1)
         // ```
+        //
         // and
+        //
         // ```text
         // left == right / ratio
         // ```
+        //
         // Using the matrix element `m[0, 0]`
+        //
         // ```text
         // m[0, 0] == 2 / (right + left)
         // ```
+        //
         // or equivalently
+        //
         // ```text
         // 2 * (1 / m[0, 0]) == right + left
         //                   == right + right / ratio
         //                   == (1 + (1 / ratio)) * right
         //                   == ((ratio + 1) / ratio) * right
         // ```
+        //
         // We obtain
+        //
         // ```text
         // right == 2 * (ratio / (ratio + 1)) * (1 / m[0, 0])
         // ```
+        //
         // which is the desired formula.
         //
         let one = S::one();
@@ -3306,13 +3578,16 @@ where
     #[inline]
     pub fn left(&self) -> S {
         // The orthographic projection matrix has the form
+        //
         // ```text
         // [ m[0, 0]  0         0        m[3, 0] ]
         // [ 0        m[1, 1]   0        m[3, 1] ]
         // [ 0        0         m[2, 2]  m[3, 2] ]
         // [ 0        0         0        1       ]
         // ```
+        //
         // where
+        //
         // ```text
         // m[0, 0] :=  2 / (right - (-left))
         // m[3, 0] := -(right + (-left)) / (right - (-left))
@@ -3321,54 +3596,73 @@ where
         // m[2, 2] := -2 / (far - near)
         // m[3, 2] := -(far + near) / (far - near)
         // ```
+        //
         // Observe that
+        //
         // ```text
         // m[3, 0] - 1 == -[(right - left) / (right + left)] - 1
         //             == [-(right - left) - (right + left)] / (right + left)
         //             == [-right + left - right - left] / (right + left)
         //             == -(2 * right) / (right + left)
         // ```
+        //
         // and
+        //
         // ```text
         // m[3, 0] + 1 == -[(right - left) / (right + left)] + 1
         //             == [-(right - left) + (right + left)] / (right + left)
         //             == [-right + left + right + left] / (right + left)
         //             == (2 * left) / (right + left)
         // ```
+        //
         // so that
+        //
         // ```text
         // (2 * right) / (right + left) == -m[3, 0] + 1
         // (2 * left) / (right + left) == m[3, 0] + 1
         // ```
+        //
         // Define
+        //
         // ```text
         // ratio := right / left
         // ```
+        //
         // so that
+        //
         // ```text
         // ratio == right / left
         //       == (2 * right) / (2 * left)
         //       == [(2 * right) / (right + left)] / [(2 * left) / (right + left)]
         //       == (-m[3, 0] + 1) / (m[3, 0] + 1)
         // ```
+        //
         // and
+        //
         // ```text
         // right == ratio * left
         // ```
+        //
         // Using the matrix element `m[0, 0]`
+        //
         // ```text
         // m[0, 0] == 2 / (right + left)
         // ```
+        //
         // or equivalently
+        //
         // ```text
         // 2 * (1 / m[0, 0]) == right + left
         //                   == ratio * left + left
         //                   == (ratio + 1) * left
         // ```
+        //
         // We obtain
+        //
         // ```text
         // left == 2 * (1 / (ratio + 1)) * (1 / m[0, 0])
         // ```
+        //
         // which is the desired formula.
         //
         let one = S::one();
@@ -3405,13 +3699,16 @@ where
     #[inline]
     pub fn top(&self) -> S {
         // The orthographic projection matrix has the form
+        //
         // ```text
         // [ m[0, 0]  0         0        m[3, 0] ]
         // [ 0        m[1, 1]   0        m[3, 1] ]
         // [ 0        0         m[2, 2]  m[3, 2] ]
         // [ 0        0         0        1       ]
         // ```
+        //
         // where
+        //
         // ```text
         // m[0, 0] :=  2 / (right - (-left))
         // m[3, 0] := -(right + (-left)) / (right - (-left))
@@ -3420,54 +3717,73 @@ where
         // m[2, 2] := -2 / (far - near)
         // m[3, 2] := -(far + near) / (far - near)
         // ```
+        //
         // Observe that
+        //
         // ```text
         // m[3, 1] - 1 == -[(top - bottom) / (top + bottom)] - 1
         //             == [-(top - bottom) - (top + bottom)] / (top + bottom)
         //             == [-top + bottom - top - bottom] / (top + bottom)
         //             == -(2 * top) / (top + bottom)
         // ```
+        //
         // and
+        //
         // ```text
         // m[3, 1] + 1 == -[(top - bottom) / (top + bottom)] + 1
         //             == [-(top - bottom) + (top + bottom)] / (top + bottom)
         //             == [-top + bottom + top + bottom] / (top + bottom)
         //             == (2 * bottom) / (top + bottom)
         // ```
+        //
         // so that
+        //
         // ```text
         // (2 * top) / (top + bottom) == -m[3, 1] + 1
         // (2 * bottom) / (top + bottom) == m[3, 1] + 1
         // ```
+        //
         // Define
+        //
         // ```text
         // ratio := top / bottom
         // ```
+        //
         // so that
+        //
         // ```text
         // ratio == top / bottom
         //       == (2 * top) / (2 * bottom)
         //       == [(2 * top) / (top + bottom)] / [(2 * bottom) / (top + bottom)]
         //       == (-m[3, 1] + 1) / (m[3, 1] + 1)
         // ```
+        //
         // and
+        //
         // ```text
         // bottom == top / ratio
         // ```
+        //
         // Using the matrix element `m[1, 1]`
+        //
         // ```text
         // m[1, 1] == 2 / (top + bottom)
         // ```
+        //
         // or equivalently
+        //
         // ```text
         // 2 * (1 / m[1, 1]) == top + bottom
         //                   == top + top / ratio
         //                   == ((ratio + 1) / ratio) * top
         // ```
+        //
         // We obtain
+        //
         // ```text
         // top == 2 * (ratio / (ratio + 1)) * (1 / m[1, 1])
         // ```
+        //
         // which is the desired formula.
         //
         let one = S::one();
@@ -3504,13 +3820,16 @@ where
     #[inline]
     pub fn bottom(&self) -> S {
         // The orthographic projection matrix has the form
+        //
         // ```text
         // [ m[0, 0]  0         0        m[3, 0] ]
         // [ 0        m[1, 1]   0        m[3, 1] ]
         // [ 0        0         m[2, 2]  m[3, 2] ]
         // [ 0        0         0        1       ]
         // ```
+        //
         // where
+        //
         // ```text
         // m[0, 0] :=  2 / (right - (-left))
         // m[3, 0] := -(right + (-left)) / (right - (-left))
@@ -3519,54 +3838,74 @@ where
         // m[2, 2] := -2 / (far - near)
         // m[3, 2] := -(far + near) / (far - near)
         // ```
+        //
         // Observe that
+        //
         // ```text
         // m[3, 1] - 1 == -[(top - bottom) / (top + bottom)] - 1
         //             == [-(top - bottom) - (top + bottom)] / (top + bottom)
         //             == [-top + bottom - top - bottom] / (top + bottom)
         //             == -(2 * top) / (top + bottom)
         // ```
+        //
         // and
+        //
         // ```text
         // m[3, 1] + 1 == -[(top - bottom) / (top + bottom)] + 1
         //             == [-(top - bottom) + (top + bottom)] / (top + bottom)
         //             == [-top + bottom + top + bottom] / (top + bottom)
         //             == (2 * bottom) / (top + bottom)
         // ```
+        //
         // so that
+        //
         // ```text
+        //
         // (2 * top) / (top + bottom) == -m[3, 1] + 1
         // (2 * bottom) / (top + bottom) == m[3, 1] + 1
         // ```
+        //
         // Define
+        //
         // ```text
         // ratio := top / bottom
         // ```
+        //
         // so that
+        //
         // ```text
         // ratio == top / bottom
         //       == (2 * top) / (2 * bottom)
         //       == [(2 * top) / (top + bottom)] / [(2 * bottom) / (top + bottom)]
         //       == (-m[3, 1] + 1) / (m[3, 1] + 1)
         // ```
+        //
         // and
+        //
         // ```text
         // top == ratio * bottom
         // ```
+        //
         // Using the matrix element `m[1, 1]`
+        //
         // ```text
         // m[1, 1] == 2 / (top + bottom)
         // ```
+        //
         // or equivalently
+        //
         // ```text
         // 2 * (1 / m[1, 1]) == top + bottom
         //                   == ratio * bottom + bottom
         //                   == (ratio + 1) * bottom
         // ```
+        //
         // We obtain
+        //
         // ```text
         // bottom == 2 * (1 / (ratio + 1)) * (1 / m[1, 1])
         // ```
+        //
         // which is the desired formula.
         //
         let one = S::one();
@@ -3966,6 +4305,7 @@ where
     #[inline]
     pub fn unproject_point(&self, point: &Point3<S>) -> Point3<S> {
         // The perspective projection matrix has the form
+        //
         // ```text
         // [ c0r0 c1r0 c2r0 c3r0 ]    [ 2/(r + l)   0           0          -(r - l)/(r + l) ]
         // [ c0r1 c1r1 c2r1 c3r1 ] == [ 0           2/(t + b)   0          -(t - b)/(t + b) ]
@@ -3974,6 +4314,7 @@ where
         // ```
         //
         // The inverse matrix of the perspective projection matrix has the form
+        //
         // ```text
         // [ c0r0 c1r0 c2r0 c3r0 ]    [ (r + l)/2   0           0           (r - l)/2 ]
         // [ c0r1 c1r1 c2r1 c3r1 ] == [ 0           (t + b)/2   0           (t - b)/2 ]
@@ -4024,6 +4365,7 @@ where
     #[inline]
     pub fn unproject_vector(&self, vector: &Vector3<S>) -> Vector3<S> {
         // The perspective projection matrix has the form
+        //
         // ```text
         // [ c0r0 c1r0 c2r0 c3r0 ]    [ 2/(r + l)   0           0          -(r - l)/(r + l) ]
         // [ c0r1 c1r1 c2r1 c3r1 ] == [ 0           2/(t + b)   0          -(t - b)/(t + b) ]
@@ -4032,6 +4374,7 @@ where
         // ```
         //
         // The inverse matrix of the perspective projection matrix has the form
+        //
         // ```text
         // [ c0r0 c1r0 c2r0 c3r0 ]    [ (r + l)/2   0           0           (r - l)/2 ]
         // [ c0r1 c1r1 c2r1 c3r1 ] == [ 0           (t + b)/2   0           (t - b)/2 ]

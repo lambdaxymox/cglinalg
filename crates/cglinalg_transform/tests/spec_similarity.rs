@@ -236,6 +236,7 @@ fn strategy_angle_f64_any() -> impl Strategy<Value = Radians<f64>> {
 /// Similarity transformations scale vector norms.
 ///
 /// Given a similarity `M` and a vector `v`
+/// 
 /// ```text
 /// norm(M * v) == abs(scale(M)) * norm(v)
 /// ```
@@ -260,6 +261,7 @@ where
 /// commute with their inverses.
 ///
 /// Given a similarity `M`
+/// 
 /// ```text
 /// M * inverse(M) == inverse(M) * M == 1
 /// ```
@@ -301,6 +303,7 @@ where
 /// the identity pointwise.
 ///
 /// Given a similarity `M` and a point `p`
+/// 
 /// ```text
 /// M * (inverse(M) * p) == p
 /// inverse(M) * (M * p) == p
@@ -332,6 +335,7 @@ where
 /// the identity pointwise.
 ///
 /// Given a similarity `M` and a vector `v`
+/// 
 /// ```text
 /// M * (inverse(M) * v) == v
 /// inverse(M) * (M * v) == v
@@ -362,6 +366,7 @@ where
 /// one rotation with the angles added up.
 ///
 /// Given a similarity `M` that rotates the **xy-plane**, and angles `angle1` and `angle2`
+/// 
 /// ```text
 /// M(angle1) * M(angle2) == M(angle1 + angle2)
 /// ```
@@ -394,6 +399,7 @@ where
 ///
 /// Given a similarity `M` that rotates the plane perpendicular to the unit vector `axis`, and
 /// angles `angle1` and `angle2`
+/// 
 /// ```text
 /// M(axis, angle1) * M(axis, angle2) == M(axis, angle1 + angle2)
 /// ```

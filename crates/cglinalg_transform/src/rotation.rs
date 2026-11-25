@@ -1005,6 +1005,7 @@ where
     /// ```
     ///
     /// If the rotation angle is zero, the function returns `None`.
+    ///
     /// ```
     /// # use approx_cmp::relative_eq;
     /// # use cglinalg_core::{
@@ -1667,10 +1668,13 @@ where
     /// `R_y(yaw)`, and `R_z(pitch)` denote the rotations about the
     /// **x-axis**, **y-axis**, and **z-axis**, respectively. The Euler rotation
     /// is decomposed as follows
+    ///
     /// ```text
     /// R(roll, yaw, pitch) == R_x(roll) * R_y(yaw) * R_z(pitch)
     /// ```
+    ///
     /// The corresponding rotation matrices are
+    ///
     /// ```text
     ///               [ 1   0            0         ]
     /// R_x(roll)  := [ 0   cos(roll)   -sin(roll) ]
@@ -1684,7 +1688,9 @@ where
     /// R_z(pitch) := [ sin(pitch)    cos(pitch)   0 ]
     ///               [ 0             0            1 ]
     /// ```
+    ///
     /// Multiplying out the axial rotations yields the following rotation matrix.
+    ///
     /// ```text
     ///                        [ m[0, 0]   m[1, 0]   m[2, 0] ]
     /// R(roll, yaw, pitch) == [ m[0, 1]   m[1, 1]   m[2, 1] ]
@@ -1700,19 +1706,24 @@ where
     /// m[2, 1] := -cos(yaw) * sin(roll)
     /// m[2, 2] :=  cos(yaw) * cos(roll)
     /// ```
+    ///
     /// from which the angles can be extracted.
     ///
     /// ## The Method For Extracting Euler Angles
     ///
     /// We can now extract Euler angles from the matrix. From the entry `m[2, 0]` we
     /// immediately notice that
+    ///
     /// ```text
     /// sin(yaw) == m[2, 0]
     /// ```
+    ///
     /// which immediately implies that
+    ///
     /// ```text
     /// yaw == asin(m[2, 0])
     /// ```
+    ///
     /// There are two situations to consider: when `cos(yaw) != 0` and when
     /// `cos(yaw) == 0`.
     ///
@@ -1721,6 +1732,7 @@ where
     /// When `cos(yaw) != 0`, the entries `m[2, 1]` and `m[2, 2]` are positive multiples
     /// of `cos(yaw)`, so we can use them to compute the `roll` angle. If we negate
     /// the entry `m[2, 1]` and divide by the entry `m[2, 2]` we obtain
+    ///
     /// ```text
     ///   -m[2, 1]        -(-cos(yaw) * sin(roll))        cos(yaw) * sin(roll)  
     /// ------------ == ---------------------------- == ------------------------
@@ -1730,13 +1742,17 @@ where
     ///              == ------------- =: tan(roll)
     ///                   cos(roll)
     /// ```
+    ///
     /// We now derive the formula for the `roll` angle
+    ///
     /// ```text
     /// roll == atan2(-m[2, 1], m[2, 2])
     /// ```
+    ///
     /// To derive the formula for the `pitch` angle, we make use of the entries `m[1, 0]`
     /// and `m[0, 0]`. If we negate the entry `m[1, 0]` and divide by the entry
     /// `m[0, 0]`, we obtain
+    ///
     /// ```text
     ///   -m[1, 0]        -(-cos(yaw) * sin(pitch))        cos(yaw) * sin(pitch)
     /// ------------ == ----------------------------- == -------------------------
@@ -1746,7 +1762,9 @@ where
     ///              == -------------- =: tan(pitch)
     ///                   cos(pitch)
     /// ```
+    ///
     /// We now derive the formula for the `pitch` angle
+    ///
     /// ```text
     /// pitch == atan2(-m[1, 0], m[0, 0])
     /// ```
@@ -1757,26 +1775,34 @@ where
     /// they are both zero. In this case, the `pitch` and `roll` angles are not unique:
     /// multiple Euler rotations can produce the same axis and angle. By convention, we
     /// choose
+    ///
     /// ```text
     /// pitch == 0
     /// ```
+    ///
     /// and then we can make use of the remaining entries in the matrix to compute
     /// the `roll` angle. When `pitch == 0` and `cos(yaw) == 0`, the entries `m[1, 1]`
     /// and `m[1, 2]` take the form
+    ///
     /// ```text
     /// m[1, 1] == cos(roll)
     /// m[1, 2] == sin(roll)
     /// ```
+    ///
     /// so that
+    ///
     /// ```text
     ///   m[1, 2]        sin(roll)
     /// ----------- == ------------- =: tan(roll)
     ///   m[1, 1]        cos(roll)
     /// ```
+    ///
     /// and we obtain the formula for the `roll` angle
+    ///
     /// ```text
     /// roll = atan2(m[1, 2], m[1, 1])
     /// ```
+    ///
     /// This gives us the Euler angles for the rotation matrix.
     ///
     /// ### Note

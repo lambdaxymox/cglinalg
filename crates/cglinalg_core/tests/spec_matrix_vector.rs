@@ -93,6 +93,7 @@ fn strategy_vector_i32_any<const N: usize>() -> impl Strategy<Value = Vector<i32
 /// Matrix/vector multiplication is left distributive.
 ///
 /// Given matrices `m1` and `m2`, and a vector `v`
+///
 /// ```text
 /// (m1 + m2) * v == m1 * v + m2 * v
 /// ```
@@ -115,6 +116,7 @@ where
 /// Matrix/vector multiplication is right distributive.
 ///
 /// Given a matrix `m` and vectors `v1` and `v2`
+///
 /// ```text
 /// m * (v1 + v2) == m * v1 + m * v2
 /// ```
@@ -137,6 +139,7 @@ where
 /// A row vector times a column vector equals the dot product.
 ///
 /// Given a row vector `m` and a column vector `v`
+/// 
 /// ```text
 /// m * v == dot(transpose(m), v)
 /// ```

@@ -120,6 +120,7 @@ fn strategy_point_i32_max_safe_square_root<const N: usize>() -> impl Strategy<Va
 /// A scalar `1` acts like a multiplicative identity element.
 ///
 /// Given a vector `p`
+///
 /// ```text
 /// 1 * p == p * 1 == p
 /// ```
@@ -140,6 +141,7 @@ where
 /// multiplication of three scalars.
 ///
 /// Given scalars `a` and `b`, and a point `p`, we have
+///
 /// ```text
 /// (a * b) * p == a * (b * p)
 /// ```
@@ -158,6 +160,7 @@ where
 /// A point plus a zero vector equals the same point.
 ///
 /// Given a point `p` and a vector `0`
+///
 /// ```text
 /// p + 0 == p
 /// ```
@@ -178,6 +181,7 @@ where
 ///
 /// Given a point `p` and a vector `v`, and their references `&p` and
 /// `&v`, they should satisfy
+///
 /// ```text
 ///  p +  v == &p +  v
 ///  p +  v ==  p + &v
@@ -206,6 +210,7 @@ where
 /// Point and vector addition should be compatible.
 ///
 /// Given a point `p` and vectors `v1` and `v2`, we have
+///
 /// ```text
 /// (p + v1) + v2 == p + (v1 + v2)
 /// ```
@@ -224,6 +229,7 @@ where
 /// Point and vector addition should be compatible.
 ///
 /// Given a point `p` and vectors `v1` and `v2`, we have
+///
 /// ```text
 /// (p + v1) + v2 == p + (v1 + v2)
 /// ```
@@ -252,6 +258,7 @@ where
 /// A point minus a zero vector equals the same point.
 ///
 /// Given a point `p` and a vector `0`
+///
 /// ```text
 /// p - 0 == p
 /// ```
@@ -269,6 +276,7 @@ where
 /// A point minus itself equals the zero vector.
 ///
 /// Given a point `p` and a vector `0`
+///
 /// ```text
 /// p - p == 0
 /// ```
@@ -289,6 +297,7 @@ where
 ///
 /// Given a point `p` and a vector `v`, and their references `&p` and
 /// `&v`, they should satisfy
+///
 /// ```text
 ///  p -  v == &p -  v
 ///  p -  v ==  p - &v
@@ -317,6 +326,7 @@ where
 /// The squared **L2** norm of a point is nonnegative.
 ///
 /// Given a point `p`
+///
 /// ```text
 /// norm_squared(p) >= 0
 /// ```
@@ -335,13 +345,17 @@ where
 /// squared distance between two points `p1` and `p2` is zero, then `p1 == p2`.
 ///
 /// Given vectors `p1` and `p2`
+///
 /// ```text
 /// norm_squared(p1 - p2) == 0 ==> p1 == p2
 /// ```
+///
 /// Equivalently, if `p1` is not equal to `p2`, then their squared distance is nonzero
+///
 /// ```text
 /// p1 != p2 ==> norm_squared(p1 - p2) != 0
 /// ```
+///
 /// For the sake of testability, we test point separation from zero.
 fn prop_approx_norm_squared_point_separating<S, const N: usize>(
     p: Point<S, N>,
@@ -368,13 +382,17 @@ where
 /// squared distance between two points `p1` and `p2` is zero, then `p1 == p2`.
 ///
 /// Given vectors `p1` and `p2`
+///
 /// ```text
 /// norm_squared(p1 - p2) == 0 ==> p1 == p2
 /// ```
+///
 /// Equivalently, if `p1` is not equal to `p2`, then their squared distance is nonzero
+///
 /// ```text
 /// p1 != p2 ==> norm_squared(p1 - p2) != 0
 /// ```
+///
 /// For the sake of testability, we test point separation from zero.
 fn prop_norm_squared_point_separating<S, const N: usize>(p: Point<S, N>) -> Result<(), TestCaseError>
 where
@@ -392,10 +410,13 @@ where
 /// The squared **L2** norm function is squared homogeneous.
 ///
 /// Given a point `p` and a scalar `c`, the **L2** norm satisfies
+///
 /// ```text
 /// norm(p * c) == norm(p) * abs(c)
 /// ```
+///
 /// and the squared **L2** norm function satisfies
+///
 /// ```text
 /// norm(p * c)^2 == norm(p)^2 * abs(c)^2
 /// ```
@@ -413,9 +434,11 @@ where
 
 /// The [`Point::magnitude_squared`] function and the [`Point::norm_squared`]
 /// function are synonyms. In particular, given a point `p`
+///
 /// ```text
 /// magnitude_squared(p) == norm_squared(p)
 /// ```
+///
 /// where equality is exact.
 fn prop_magnitude_squared_norm_squared_synonyms<S, const N: usize>(v: Point<S, N>) -> Result<(), TestCaseError>
 where
@@ -429,6 +452,7 @@ where
 /// The **L2** norm of a point is nonnegative.
 ///
 /// Given a point `p`
+///
 /// ```text
 /// norm(p) >= 0
 /// ```
@@ -447,13 +471,17 @@ where
 /// distance between two points `p1` and `p2` is zero, then `p1 == p2`.
 ///
 /// Given vectors `p1` and `p2`
+///
 /// ```text
 /// norm(p1 - p2) == 0 ==> p1 == p2
 /// ```
+///
 /// Equivalently, if `p1` is not equal to `p2`, then their distance is nonzero
+///
 /// ```text
 /// p1 != p2 ==> norm(p1 - p2) != 0
 /// ```
+///
 /// For the sake of testability, we test point separation from zero.
 fn prop_approx_norm_point_separating<S, const N: usize>(
     p: Point<S, N>,
@@ -484,9 +512,11 @@ where
 
 /// The [`Point::magnitude`] function and the [`Point::norm`] function
 /// are synonyms. In particular, given a point `p`
+///
 /// ```text
 /// magnitude(p) == norm(p)
 /// ```
+///
 /// where equality is exact.
 fn prop_magnitude_norm_synonyms<S, const N: usize>(v: Point<S, N>) -> Result<(), TestCaseError>
 where
@@ -499,9 +529,11 @@ where
 
 /// The [`Point::l2_norm`] function and the [`Point::norm`] function
 /// are synonyms. In particular, given a point `p`
+///
 /// ```text
 /// l2_norm(p) == norm(p)
 /// ```
+///
 /// where equality is exact.
 fn prop_l2_norm_norm_synonyms<S, const N: usize>(v: Point<S, N>) -> Result<(), TestCaseError>
 where

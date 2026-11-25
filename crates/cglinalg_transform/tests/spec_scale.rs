@@ -121,6 +121,7 @@ fn strategy_scale_f64_any<const N: usize>() -> impl Strategy<Value = Scale<f64, 
 /// The composition of scaling transformations is commutative.
 ///
 /// Given scales `s1` and `s2`
+/// 
 /// ```text
 /// s1 * s2 == s2 * s1
 /// ```
@@ -136,6 +137,7 @@ where
 /// The composition of scaling transformations over exact scalars is associative.
 ///
 /// Given scales `s1`, `s2`, and `s3`
+/// 
 /// ```text
 /// (s1 * s2) * s3 == s1 * (s2 * s3)
 /// ```
@@ -154,6 +156,7 @@ where
 /// Every scaling transformation commutates with its inverse.
 ///
 /// Given a scale `s`
+/// 
 /// ```text
 /// s * inverse(s) == inverse(s) * s == 1
 /// ```
@@ -169,6 +172,7 @@ where
 /// The composition of a scaling transformation with its inverse is the identity.
 ///
 /// Given a scale `s`
+/// 
 /// ```text
 /// s * inverse(s) == inverse(s) * s == 1
 /// ```
@@ -197,6 +201,7 @@ where
 /// The composition of scaling transformations is commutative pointwise.
 ///
 /// Given scales `s1` and `s2`, and a point `p`
+/// 
 /// ```text
 /// (s1 * s2) * p == (s2 * s1) * p
 /// ```
@@ -219,6 +224,7 @@ where
 /// The composition of scaling transformations is commutative pointwise.
 ///
 /// Given scales `s1` and `s2`, and a vector `v`
+/// 
 /// ```text
 /// (s1 * s2) * v == (s2 * s1) * v
 /// ```
@@ -241,6 +247,7 @@ where
 /// The composition of scaling transformations is commutative pointwise.
 ///
 /// Given scales `s1` and `s2`, and a point `p`
+/// 
 /// ```text
 /// (s1 * s2) * p == (s2 * s1) * p
 /// ```
@@ -269,6 +276,7 @@ where
 /// The composition of scaling transformations is commutative pointwise.
 ///
 /// Given scales `s1` and `s2`, and a vector `v`
+/// 
 /// ```text
 /// (s1 * s2) * v == (s2 * s1) * v
 /// ```
@@ -298,6 +306,7 @@ where
 /// is the identity.
 ///
 /// Given a scale `s` and a point `p`
+/// 
 /// ```text
 /// (s * inverse(s)) * p == (inverse(s) * s) * p == p
 /// ```
@@ -326,6 +335,7 @@ where
 /// is the identity.
 ///
 /// Given a scale `s` and a vector `v`
+/// 
 /// ```text
 /// (s * inverse(s)) * v == (inverse(s) * s) * v == v
 /// ```
