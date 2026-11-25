@@ -10,7 +10,6 @@ use cglinalg_numeric::{
 
 use core::fmt;
 use core::ops;
-use crate::Vector3;
 
 #[repr(C)]
 #[derive(Copy, Clone, Debug, PartialEq, Eq, Hash)]
@@ -656,7 +655,12 @@ where
     pub fn from_dual(dual: Quaternion<S>) -> Self {
         Self::from_parts(Quaternion::zero(), dual)
     }
+}
 
+impl<S> DualQuaternion<S>
+where
+    S: SimdScalar,
+{
     /// Construct a new dual quaternion from a unit rotation quaternion.
     ///
     /// # Example
@@ -674,6 +678,28 @@ where
     S: SimdScalarSigned,
 {
     /// Compute the star conjugate of a dual quaternion.
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// #     Vector3,
+    /// # };
+    /// #
+    /// let dual_quaternion = DualQuaternion::from_parts(
+    ///     Quaternion::from_parts(1_f64, Vector3::new(1_f64, 1_f64, 1_f64)),
+    ///     Quaternion::from_parts(2_f64, Vector3::new(2_f64, 2_f64, 2_f64)),
+    /// );
+    /// let expected = DualQuaternion::from_parts(
+    ///     Quaternion::from_parts(1_f64, -Vector3::new(1_f64, 1_f64, 1_f64)),
+    ///     Quaternion::from_parts(2_f64, -Vector3::new(2_f64, 2_f64, 2_f64)),
+    /// );
+    /// let result = dual_quaternion.conjugate_star();
+    ///
+    /// assert_eq!(result, expected);
+    /// ```
     #[inline]
     pub fn conjugate_star(&self) -> Self {
         Self::from_parts(self.real.conjugate(), self.dual.conjugate())
@@ -681,6 +707,31 @@ where
 
     /// Compute the quat conjugate of a dual quaternion, replacing the original value
     /// with the quaternion conjugated one.
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// #     Vector3,
+    /// # };
+    /// #
+    /// let mut result = DualQuaternion::from_parts(
+    ///     Quaternion::from_parts(1_f64, Vector3::new(1_f64, 1_f64, 1_f64)),
+    ///     Quaternion::from_parts(2_f64, Vector3::new(2_f64, 2_f64, 2_f64)),
+    /// );
+    /// let expected = DualQuaternion::from_parts(
+    ///     Quaternion::from_parts(1_f64, -Vector3::new(1_f64, 1_f64, 1_f64)),
+    ///     Quaternion::from_parts(2_f64, -Vector3::new(2_f64, 2_f64, 2_f64)),
+    /// );
+    ///
+    /// assert_ne!(result, expected);
+    ///
+    /// result.conjugate_star_mut();
+    ///
+    /// assert_eq!(result, expected);
+    /// ```
     #[inline]
     pub fn conjugate_star_mut(&mut self) {
         self.real.conjugate_mut();
@@ -688,6 +739,28 @@ where
     }
 
     /// Compute the bar conjugate of a dual quaternion.
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// #     Vector3,
+    /// # };
+    /// #
+    /// let dual_quaternion = DualQuaternion::from_parts(
+    ///     Quaternion::from_parts(1_f64, Vector3::new(1_f64, 1_f64, 1_f64)),
+    ///     Quaternion::from_parts(2_f64, Vector3::new(2_f64, 2_f64, 2_f64)),
+    /// );
+    /// let expected = DualQuaternion::from_parts(
+    ///      Quaternion::from_parts(1_f64, Vector3::new(1_f64, 1_f64, 1_f64)),
+    ///     -Quaternion::from_parts(2_f64, Vector3::new(2_f64, 2_f64, 2_f64)),
+    /// );
+    /// let result = dual_quaternion.conjugate_bar();
+    ///
+    /// assert_eq!(result, expected);
+    /// ```
     #[inline]
     pub fn conjugate_bar(&self) -> Self {
         Self::from_parts(self.real, -self.dual)
@@ -695,12 +768,59 @@ where
 
     /// Compute the bar conjugate of a dual quaternion, replacing the original value
     /// with the bar conjugated one.
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// #     Vector3,
+    /// # };
+    /// #
+    /// let mut result = DualQuaternion::from_parts(
+    ///     Quaternion::from_parts(1_f64, Vector3::new(1_f64, 1_f64, 1_f64)),
+    ///     Quaternion::from_parts(2_f64, Vector3::new(2_f64, 2_f64, 2_f64)),
+    /// );
+    /// let expected = DualQuaternion::from_parts(
+    ///      Quaternion::from_parts(1_f64, Vector3::new(1_f64, 1_f64, 1_f64)),
+    ///     -Quaternion::from_parts(2_f64, Vector3::new(2_f64, 2_f64, 2_f64)),
+    /// );
+    ///
+    /// assert_ne!(result, expected);
+    ///
+    /// result.conjugate_bar_mut();
+    ///
+    /// assert_eq!(result, expected);
+    /// ```
     #[inline]
     pub fn conjugate_bar_mut(&mut self) {
         self.dual = -self.dual;
     }
 
     /// Compute the cross conjugate of a dual quaternion.
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// #     Vector3,
+    /// # };
+    /// #
+    /// let dual_quaternion = DualQuaternion::from_parts(
+    ///     Quaternion::from_parts(1_f64, Vector3::new(1_f64, 1_f64, 1_f64)),
+    ///     Quaternion::from_parts(2_f64, Vector3::new(2_f64, 2_f64, 2_f64)),
+    /// );
+    /// let expected = DualQuaternion::from_parts(
+    ///      Quaternion::from_parts(1_f64, -Vector3::new(1_f64, 1_f64, 1_f64)),
+    ///     -Quaternion::from_parts(2_f64, -Vector3::new(2_f64, 2_f64, 2_f64)),
+    /// );
+    /// let result = dual_quaternion.conjugate_cross();
+    ///
+    /// assert_eq!(result, expected);
+    /// ```
     #[inline]
     pub fn conjugate_cross(&self) -> Self {
         Self::from_parts(self.real.conjugate(), -self.dual.conjugate())
@@ -708,6 +828,31 @@ where
 
     /// Compute the cross conjugate of a dual quaternion, replacing the original value
     /// with the cross conjugated one.
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// #     Vector3,
+    /// # };
+    /// #
+    /// let mut result = DualQuaternion::from_parts(
+    ///     Quaternion::from_parts(1_f64, Vector3::new(1_f64, 1_f64, 1_f64)),
+    ///     Quaternion::from_parts(2_f64, Vector3::new(2_f64, 2_f64, 2_f64)),
+    /// );
+    /// let expected = DualQuaternion::from_parts(
+    ///      Quaternion::from_parts(1_f64, -Vector3::new(1_f64, 1_f64, 1_f64)),
+    ///     -Quaternion::from_parts(2_f64, -Vector3::new(2_f64, 2_f64, 2_f64)),
+    /// );
+    ///
+    /// assert_ne!(result, expected);
+    ///
+    /// result.conjugate_cross_mut();
+    ///
+    /// assert_eq!(result, expected);
+    /// ```
     #[inline]
     pub fn conjugate_cross_mut(&mut self) {
         self.real.conjugate_mut();
