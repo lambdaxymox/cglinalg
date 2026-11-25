@@ -2663,7 +2663,6 @@ fn test_dual_quaternion_normalize2() {
 
 #[test]
 fn test_dual_quaternion_normalize3() {
-    let c = f64::sqrt(1_f64 / 2_f64);
     let unit_rs: DualQuaternion<f64> = DualQuaternion::unit_rs();
     let unit_rx: DualQuaternion<f64> = DualQuaternion::unit_rx();
     let unit_ry: DualQuaternion<f64> = DualQuaternion::unit_ry();
@@ -2846,7 +2845,6 @@ fn test_dual_quaternion_try_normalize3() {
 
 #[test]
 fn test_dual_quaternion_try_normalize4() {
-    let c = f64::sqrt(1_f64 / 2_f64);
     let unit_rs: DualQuaternion<f64> = DualQuaternion::unit_rs();
     let unit_rx: DualQuaternion<f64> = DualQuaternion::unit_rx();
     let unit_ry: DualQuaternion<f64> = DualQuaternion::unit_ry();
