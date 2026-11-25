@@ -7,7 +7,7 @@ use core::ops;
 /// The main purpose of this function is to convert numeric constants inside
 /// numeric algorithms between numeric data types in generic code.
 ///
-/// # Example
+/// # Examples
 ///
 /// ```
 /// # use core::i16;
@@ -35,7 +35,7 @@ where
 
 /// Safely cast a value from one numeric type to another numeric type.
 ///
-/// # Example
+/// # Examples
 ///
 /// ```
 /// # use core::i16;
@@ -382,7 +382,7 @@ pub trait SimdScalarOrd: SimdScalar + PartialOrd {
 /// A trait representing numbers that have finite minimum values and finite
 /// maximum values that they can represent.
 ///
-/// # Example
+/// # Examples
 ///
 /// ```
 /// # use cglinalg_numeric::SimdScalarBounded;
@@ -517,7 +517,7 @@ pub trait SimdScalarCmp:
     /// The default epsilon for a floating point number type is typically
     /// the machine epsilon. See [`SimdScalarFloat::machine_epsilon`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_numeric::SimdScalarCmp;
@@ -535,7 +535,7 @@ pub trait SimdScalarCmp:
     /// The ulps tolerance is an upper bound on the ulps approximation error
     /// for two floating point numbers to be considered equal.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_numeric::SimdScalarCmp;
@@ -654,7 +654,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// Compute the length of the hypotenuse of a right triangle with legs of
     /// length `self` and `other`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_numeric::SimdScalarFloat;
@@ -671,7 +671,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
 
     /// Compute the reciprocal (inverse) of a number.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_numeric::SimdScalarFloat;
@@ -734,7 +734,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
 
     /// Simultaneously compute the sine and cosine of `self`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -752,7 +752,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
 
     /// Compute the sine of the number `self`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -769,7 +769,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
 
     /// Compute the cosine of the number `self`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -786,7 +786,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
 
     /// Compute the tangent of the number `self`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -803,7 +803,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
 
     /// Compute the arcsine of `self`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_numeric::SimdScalarFloat;
@@ -819,7 +819,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
 
     /// Compute the arccosine of `self`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_numeric::SimdScalarFloat;
@@ -835,7 +835,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
 
     /// Compute the arctangent of `self`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_numeric::SimdScalarFloat;
@@ -857,7 +857,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// sinh(x) := (1 / 2) * (exp(x) - exp(-x))
     /// ```
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -881,7 +881,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// cosh(x) := (1 / 2) * (exp(x) + exp(-x))
     /// ```
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -905,7 +905,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// tanh(x) := (exp(x) - exp(-x)) / (exp(x) + exp(-x))
     /// ```
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -923,7 +923,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
 
     /// Compute the inverse hyperbolic sine of `self`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -940,7 +940,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
 
     /// Compute the inverse hyperbolic cosine of `self`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -957,7 +957,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
 
     /// Compute the inverse hyperbolic tangent of `self`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -974,7 +974,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
 
     /// Simultaneously compute the hyperbolic sine and hyperbolic cosine of `self`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1045,7 +1045,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
 
     /// Compute the natural logarithm of the number `self`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1063,7 +1063,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// Compute the value `ln(1 + self)` more accurately than if the operations
     /// we performed separately.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1119,7 +1119,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// exp(x) = e^x
     /// ```
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1141,7 +1141,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// exp2(x) := 2^x
     /// ```
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1159,7 +1159,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// Compute the value `exp(self) - 1` in a way that remains accurate even
     /// when `self` is close to zero.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1176,7 +1176,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
 
     /// Compute the power of `self` with respect to an integer power `n`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1193,7 +1193,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
 
     /// Compute the power of `self` with respect to a floating point power `n`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1331,7 +1331,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
 
     /// Returns the smallest positive value that this type can represent.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// An example of using `min_positive` with floating point numbers.
     /// ```
@@ -1397,7 +1397,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
 
     /// Returns the `NaN` value for a floating point data type.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_numeric::SimdScalarFloat;
@@ -1418,7 +1418,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
 
     /// Returns the positive infinite value for a floating point data type.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_numeric::{
@@ -1438,7 +1438,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
 
     /// Returns the negative infinite value for a floating point data type.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_numeric::{
@@ -1458,7 +1458,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
 
     /// Returns a representation of `-0.0`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_numeric::SimdScalarFloat;
@@ -1479,7 +1479,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// The machine epsilon (or machine precision) is an upper bound on the
     /// relative approximation error due to rounding in floating point arithmetic.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_numeric::SimdScalarFloat;

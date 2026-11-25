@@ -329,7 +329,7 @@ impl<S, const R: usize, const C: usize> Matrix<S, R, C> {
     /// A matrix is said to be a **square matrix** if the number of rows
     /// equals the number of columns.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -360,7 +360,7 @@ where
     /// The resulting matrix is a matrix where each entry is the supplied fill
     /// value.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix3x3;
@@ -382,7 +382,7 @@ where
 
     /// Construct a matrix from a set of column vectors.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -408,7 +408,7 @@ where
 
     /// Construct a matrix from a set of row vectors.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -443,7 +443,7 @@ where
     /// Map an operation on the elements of a matrix, returning a matrix whose
     /// elements are elements of the new underlying type.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix4x4;
@@ -484,7 +484,7 @@ where
 
     /// Get the row of the matrix by value.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -520,7 +520,7 @@ where
 
     /// Get the column of the matrix by value.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -548,7 +548,7 @@ where
 
     /// Swap two rows of a matrix.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix3x3;
@@ -577,7 +577,7 @@ where
 
     /// Swap two columns of a matrix.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix3x4;
@@ -609,7 +609,7 @@ where
     ///
     /// The element order for each element to swap is **(column, row)**.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix4x4;
@@ -644,7 +644,7 @@ where
 {
     /// Cast a matrix from one type of scalars to another type of scalars.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix2x2;
@@ -690,7 +690,7 @@ where
     /// In other words, every column of `m_tr` is a row of `m`, and every row of
     /// `m_tr` is a column of `m`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -734,7 +734,7 @@ where
     /// forall c :: [0..C]. forall r :: [0..R]. zero[c][r] == 0
     /// ```
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix4x4;
@@ -752,7 +752,7 @@ where
     ///
     /// A zero matrix is a matrix in which all of its elements are zero.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix4x4;
@@ -783,7 +783,7 @@ where
     /// forall c :: [0..C]. forall r :: [0..R]. m3[c][r] := m1[c][r] * m2[c][r]
     /// ```
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix3x3;
@@ -822,7 +822,7 @@ where
 
     /// Compute the product of two matrices component-wise mutably in place.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix3x3;
@@ -863,7 +863,7 @@ where
 {
     /// Compute the dot product of two matrices.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// An example involving integer scalars.
     /// ```
@@ -911,7 +911,7 @@ where
     /// tr_mul(m1, m2) := transpose(m1) * m2
     /// ```
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -974,7 +974,7 @@ where
     /// where `transpose(m1)` has a shape of `C1` rows and `R1` columns, so that we can
     /// indeed compute the matrix dot product for `transpose(m1)` and `m2`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -1024,7 +1024,7 @@ where
 {
     /// Mutably negate the elements of a matrix in place.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix4x4;
@@ -1069,7 +1069,7 @@ where
     /// lerp(m1, m2, t) := m1 + t * (m2 - m1)
     /// ```
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1107,7 +1107,7 @@ where
     /// for vector and matrix types working with fixed precision floating point
     /// values.
     ///
-    /// # Example (Finite Matrix)
+    /// # Examples (Finite Matrix)
     ///
     /// ```
     /// # use cglinalg_core::Matrix4x4;
@@ -1122,7 +1122,7 @@ where
     /// assert!(matrix.is_finite());
     /// ```
     ///
-    /// # Example (Not A Finite Matrix)
+    /// # Examples (Not A Finite Matrix)
     ///
     /// ```
     /// # use cglinalg_core::Matrix4x4;
@@ -1156,7 +1156,7 @@ where
 {
     /// Mutably transpose a square matrix in place.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix4x4;
@@ -1200,7 +1200,7 @@ where
     ///
     /// In other words, every off-diagonal element is zero.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix3x3;
@@ -1238,7 +1238,7 @@ where
     /// In other words, every on-diagonal element is one and every off-diagonal element is
     /// zero.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix4x4;
@@ -1276,7 +1276,7 @@ where
     ///
     /// In other words, every off-diagonal element is zero.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix4x4;
@@ -1313,7 +1313,7 @@ where
     /// ```
     /// In other words, every off-diagonal element is zero.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -1352,7 +1352,7 @@ where
     /// forall i :: [0..N]. diagonal[i] == matrix[i][i]
     /// ```
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -1391,7 +1391,7 @@ where
     /// trace(m) := m[0][0] + m[1][1] + ... + m[i][i] + ... + m[N - 1][N - 1]
     /// ```
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix3x3;
@@ -1431,7 +1431,7 @@ where
     /// Every diagonal matrix is automatically symmetric. The zero matrix is also
     /// a diagonal matrix. That is, we only require that off-diagonal elements be zero.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix3x3;
@@ -1488,7 +1488,7 @@ where
     /// and `m` is asymmetric otherwise. In particular, every diagonal matrix is
     /// automatically symmetric.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix3x3;
@@ -1570,7 +1570,7 @@ where
 {
     /// Calculate the norm of a matrix with respect to the supplied [`Norm`] type.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1649,7 +1649,7 @@ where
     /// The squared **Frobenius** norm of a matrix is the sum of the squares of all
     /// the elements of the matrix.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix4x4;
@@ -1674,7 +1674,7 @@ where
     ///
     /// This is a synonym for [`Matrix::norm_squared`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix4x4;
@@ -1698,7 +1698,7 @@ where
     /// Compute the squared metric distance between two matrices with respect
     /// to the metric induced by the **Frobenius** norm.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix3x3;
@@ -1732,7 +1732,7 @@ where
     ///
     /// The matrix **L1** norm is also called the **maximum column sum norm**.
     ///
-    /// # Example
+    /// # Examples
     /// ```
     /// # use cglinalg_core::Matrix3x3;
     /// #
@@ -1760,7 +1760,7 @@ where
     ///
     /// The matrix **L-infinity** norm is also called the **maximum row sum norm**.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix4x4;
@@ -1801,7 +1801,7 @@ where
     /// The squared **Frobenius** norm of a matrix is the sum of the squares of all
     /// the elements of the matrix.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1850,7 +1850,7 @@ where
     /// Compute the metric distance between two matrices with respect to the
     /// metric induced by the **Frobenius** norm.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -2042,7 +2042,7 @@ where
     /// [`Matrix::from_nonuniform_scale`] with `scale` as each entry in the vector
     /// of scale factors.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -2059,7 +2059,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -2091,7 +2091,7 @@ where
     /// This is the most general case for scaling matrices: the scale factor
     /// in each dimension need not be identical.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -2110,7 +2110,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -2548,7 +2548,7 @@ where
 impl<S> Matrix1x1<S> {
     /// Construct a new matrix from its elements.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix1x1;
@@ -2573,7 +2573,7 @@ where
 {
     /// Convert this 1x1 matrix into a scalar.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix1x1;
@@ -2597,7 +2597,7 @@ where
     /// The determinant of a matrix is the signed volume of the parallelepiped
     /// swept out by the vectors represented by the matrix.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix1x1;
@@ -2625,7 +2625,7 @@ where
     /// ```
     /// provided that `m` exists. Not every square matrix has an inverse.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -2665,7 +2665,7 @@ where
     /// ```
     /// where `det(self)` is the determinant of `self`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix1x1;
@@ -2716,7 +2716,7 @@ where
 impl<S> Matrix2x2<S> {
     /// Construct a new matrix from its elements.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix2x2;
@@ -2760,7 +2760,7 @@ where
     /// For a more in depth exposition on the geometrical underpinnings of the shearing
     /// transformation in general, see [`Matrix2x2::from_shear`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -2816,7 +2816,7 @@ where
     /// For a more in depth exposition on the geometrical underpinnings of the shearing
     /// transformation in general, see [`Matrix2x2::from_shear`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -2952,7 +2952,7 @@ where
     /// with respect to the unit normal `n`.
     ///
     ///
-    /// # Example
+    /// # Examples
     ///
     /// Shearing a rotated square parallel to the line `y == (1 / 2) * x` along the
     /// line `y == (1 / 2) * x`.
@@ -3035,7 +3035,7 @@ where
     /// Construct a two-dimensional reflection matrix for reflecting through a
     /// line through the origin in the **xy-plane**.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// Here is an example of reflecting a vector across the **x-axis**.
     /// ```
@@ -3095,7 +3095,7 @@ where
     /// The determinant of a matrix is the signed volume of the parallelepiped
     /// swept out by the vectors represented by the matrix.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix2x2;
@@ -3120,7 +3120,7 @@ where
     /// Construct a rotation matrix in two dimensions that rotates a vector
     /// in the **xy-plane** by an angle `angle`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -3159,7 +3159,7 @@ where
     /// Construct a rotation matrix that rotates the shortest angular distance
     /// between two vectors.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -3205,7 +3205,7 @@ where
     /// Construct a rotation matrix that rotates the shortest angular distance
     /// between two unit vectors.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -3262,7 +3262,7 @@ where
     /// ```
     /// provided that `m` exists. Not every square matrix has an inverse.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -3312,7 +3312,7 @@ where
     /// ```
     /// where `det(self)` is the determinant of `self`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix2x2;
@@ -3347,7 +3347,7 @@ where
     ///
     /// Panics if the matrix is not invertible.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -3374,7 +3374,7 @@ where
 impl<S> Matrix3x3<S> {
     /// Construct a new matrix from its elements.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix3x3;
@@ -3430,7 +3430,7 @@ where
     /// For a more in depth exposition on the geometrical underpinnings of the shearing
     /// transformation in general, see [`Matrix3x3::from_shear`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -3500,7 +3500,7 @@ where
     /// For a more in depth exposition on the geometrical underpinnings of the shearing
     /// transformation in general, see [`Matrix3x3::from_shear`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -3570,7 +3570,7 @@ where
     /// For a more in depth exposition on the geometrical underpinnings of the shearing
     /// transformation in general, see [`Matrix3x3::from_shear`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -3640,7 +3640,7 @@ where
     /// For a more in depth exposition on the geometrical underpinnings of the shearing
     /// transformation in general, see [`Matrix3x3::from_shear`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -3710,7 +3710,7 @@ where
     /// For a more in depth exposition on the geometrical underpinnings of the shearing
     /// transformation in general, see [`Matrix3x3::from_shear`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -3780,7 +3780,7 @@ where
     /// For a more in depth exposition on the geometrical underpinnings of the shearing
     /// transformation in general, see [`Matrix3x3::from_shear`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -3933,7 +3933,7 @@ where
     /// so the shearing factor `m` represents the tangent of the shearing angle `phi`
     /// with respect to the unit normal `n`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -4028,7 +4028,7 @@ where
     /// For a more in depth exposition on the geometrical underpinnings of the affine
     /// shearing transformation in general, see [`Matrix3x3::from_affine_shear`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -4084,7 +4084,7 @@ where
     /// For a more in depth exposition on the geometrical underpinnings of the affine
     /// shearing transformation in general, see [`Matrix3x3::from_affine_shear`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -4448,7 +4448,7 @@ where
     /// ```
     /// which correspond exactly to how the respective matrices are implemented.
     ///
-    /// # Example (Line Through The Origin)
+    /// # Examples (Line Through The Origin)
     ///
     /// Here is an example of reflecting a vector across the **x-axis** with
     /// the line of reflection passing through the origin.
@@ -4493,7 +4493,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Line That Does Not Cross The Origin)
+    /// # Examples (Line That Does Not Cross The Origin)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -4545,7 +4545,7 @@ where
     /// Construct a three-dimensional reflection matrix for a plane that
     /// crosses the origin.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -4594,7 +4594,7 @@ where
     /// The determinant of a matrix is the signed volume of the parallelepiped
     /// swept out by the vectors represented by the matrix.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix3x3;
@@ -4635,7 +4635,7 @@ where
     /// where `a.*` denote the components of the vector `a` in the standard Euclidean
     /// basis.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -4670,7 +4670,7 @@ where
     /// This is the affine matrix counterpart to the 2x2 matrix function
     /// [`Matrix2x2::from_angle`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -4710,7 +4710,7 @@ where
 
     /// Construct a rotation matrix about the **x-axis** by an angle `angle`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// In this example the rotation is in the **yz-plane**.
     /// ```
@@ -4749,7 +4749,7 @@ where
 
     /// Construct a rotation matrix about the **y-axis** by an angle `angle`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// In this example the rotation is in the **zx-plane**.
     /// ```
@@ -4788,7 +4788,7 @@ where
 
     /// Construct a rotation matrix about the **z-axis** by an angle `angle`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// In this example the rotation is in the **xy-plane**.
     /// ```
@@ -4828,7 +4828,7 @@ where
     /// Construct a rotation matrix about an arbitrary axis by an angle
     /// `angle`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -4886,7 +4886,7 @@ where
     /// This transformation is a **left-handed** coordinate transformation.
     ///
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -4938,7 +4938,7 @@ where
     /// in the new coordinate system. This corresponds to a rotation matrix.
     /// This transformation is a **right-handed** coordinate transformation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -4990,7 +4990,7 @@ where
     /// in the new coordinate system. This corresponds to a rotation matrix.
     /// This transformation is a **left-handed** coordinate transformation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -5036,7 +5036,7 @@ where
     /// in the new coordinate system. This corresponds to a rotation matrix.
     /// This transformation is a **right-handed** coordinate transformation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -5082,7 +5082,7 @@ where
     /// The function maps the **positive z-axis** to the direction `direction`.
     /// This function is the inverse of [`Matrix3x3::look_to_lh`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -5125,7 +5125,7 @@ where
     /// The function maps the **negative z-axis** to the direction `direction`.
     /// This function is the inverse of [`Matrix3x3::look_to_rh`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -5169,7 +5169,7 @@ where
     /// This transformation is a **left-handed** coordinate transformation.
     /// This function is the inverse of [`Matrix3x3::look_at_lh`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -5216,7 +5216,7 @@ where
     /// This transformation is a **right-handed** coordinate transformation.
     /// This function is the inverse of [`Matrix3x3::look_at_rh`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -5256,7 +5256,7 @@ where
     /// Construct a rotation matrix that rotates the shortest angular distance
     /// between two vectors.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -5302,7 +5302,7 @@ where
     /// Construct a rotation matrix that rotates the shortest angular distance
     /// between two vectors.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -5355,7 +5355,7 @@ where
     /// ```
     /// provided that `m` exists. Not every square matrix has an inverse.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -5416,7 +5416,7 @@ where
     /// ```
     /// where `det(self)` is the determinant of `self`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix3x3;
@@ -5452,7 +5452,7 @@ where
     ///
     /// Panics if the matrix is not invertible.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -5521,7 +5521,7 @@ where
 impl<S> Matrix4x4<S> {
     /// Construct a new matrix from its elements.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix4x4;
@@ -5584,7 +5584,7 @@ where
     /// For a more in depth exposition on the geometrical underpinnings of the affine
     /// shearing transformation in general, see [`Matrix4x4::from_affine_shear`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -5651,7 +5651,7 @@ where
     /// For a more in depth exposition on the geometrical underpinnings of the affine
     /// shearing transformation in general, see [`Matrix4x4::from_affine_shear`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -5718,7 +5718,7 @@ where
     /// For a more in depth exposition on the geometrical underpinnings of the affine
     /// shearing transformation in general, see [`Matrix4x4::from_affine_shear`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -5785,7 +5785,7 @@ where
     /// For a more in depth exposition on the geometrical underpinnings of the affine
     /// shearing transformation in general, see [`Matrix4x4::from_affine_shear`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -5852,7 +5852,7 @@ where
     /// For a more in depth exposition on the geometrical underpinnings of the affine
     /// shearing transformation in general, see [`Matrix4x4::from_affine_shear`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -5920,7 +5920,7 @@ where
     /// For a more in depth exposition on the geometrical underpinnings of the affine
     /// shearing transformation in general, see [`Matrix4x4::from_affine_shear`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -6080,7 +6080,7 @@ where
     /// so the shearing factor `m` represents the tangent of the shearing angle `phi`
     /// with respect to the unit normal `n`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -6254,7 +6254,7 @@ where
     /// ```
     /// which correspond exactly to how the respective matrices are implemented.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -6317,7 +6317,7 @@ where
     /// The determinant of a matrix is the signed volume of the parallelepiped
     /// swept out by the vectors represented by the matrix.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix4x4;
@@ -6368,7 +6368,7 @@ where
     /// Construct a three-dimensional affine rotation matrix rotating a vector
     /// around the **x-axis** by an angle `angle` radians/degrees.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -6410,7 +6410,7 @@ where
     /// Construct a three-dimensional affine rotation matrix rotating a vector
     /// around the **y-axis** by an angle `angle` radians/degrees.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// In this example the rotation is in the **zx-plane**.
     /// ```
@@ -6453,7 +6453,7 @@ where
     /// Construct a three-dimensional affine rotation matrix rotating a vector
     /// around the **z-axis** by an angle `angle` radians/degrees.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// In this example the rotation is in the **xy-plane**.
     /// ```
@@ -6496,7 +6496,7 @@ where
     /// Construct a three-dimensional affine rotation matrix rotating a vector
     /// around the axis `axis` by an angle `angle` radians/degrees.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -6681,7 +6681,7 @@ where
     /// ```
     /// where the matrix entries are indexed in column-major order.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix4x4;
@@ -6868,7 +6868,7 @@ where
     ///
     /// where the matrix entries are indexed in column-major order.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix4x4;
@@ -7186,7 +7186,7 @@ where
     ///
     /// where the matrix entries are indexed in column-major order.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -7256,7 +7256,7 @@ where
     /// new the coordinate system. This transformation is a **left-handed**
     /// coordinate transformation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -7322,7 +7322,7 @@ where
     /// new the coordinate system. This transformation is a **right-handed**
     /// coordinate transformation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -7388,7 +7388,7 @@ where
     /// new the coordinate system. This transformation is a **left-handed**
     /// coordinate transformation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -7437,7 +7437,7 @@ where
     /// new the coordinate system. This transformation is a **right-handed**
     /// coordinate transformation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -7487,7 +7487,7 @@ where
     /// and locates the origin of the coordinate system to the `eye` position.
     /// This function is the inverse of `look_to_lh`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -7549,7 +7549,7 @@ where
     /// and locates the origin of the coordinate system to the `eye` position.
     /// This function is the inverse of `look_to_rh`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -7612,7 +7612,7 @@ where
     /// and locates the origin of the coordinate system to the `eye` position.
     /// This function is the inverse of `look_at_lh`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -7658,7 +7658,7 @@ where
     /// and locates the origin of the coordinate system to the `eye` position.
     /// This function is the inverse of `look_at_rh`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -7702,7 +7702,7 @@ where
     /// ```
     /// provided that `m` exists. Not every square matrix has an inverse.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -7810,7 +7810,7 @@ where
     /// ```
     /// where `det(self)` is the determinant of `self`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix4x4;
@@ -7847,7 +7847,7 @@ where
     ///
     /// Panics if the matrix is not invertible.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -7878,7 +7878,7 @@ where
 impl<S> Matrix1x2<S> {
     /// Construct a new matrix from its elements.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix1x2;
@@ -7908,7 +7908,7 @@ impl<S> Matrix1x2<S> {
 impl<S> Matrix1x3<S> {
     /// Construct a new matrix from its elements.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix1x3;
@@ -7942,7 +7942,7 @@ impl<S> Matrix1x3<S> {
 impl<S> Matrix1x4<S> {
     /// Construct a new matrix from its elements.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix1x4;
@@ -7980,7 +7980,7 @@ impl<S> Matrix1x4<S> {
 impl<S> Matrix2x3<S> {
     /// Construct a new matrix from its elements.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix2x3;
@@ -8021,7 +8021,7 @@ impl<S> Matrix2x3<S> {
 impl<S> Matrix3x2<S> {
     /// Construct a new matrix from its elements.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix3x2;
@@ -8058,7 +8058,7 @@ impl<S> Matrix3x2<S> {
 impl<S> Matrix2x4<S> {
     /// Construct a new matrix from its elements.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix2x4;
@@ -8105,7 +8105,7 @@ impl<S> Matrix2x4<S> {
 impl<S> Matrix4x2<S> {
     /// Construct a new matrix from its elements.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix4x2;
@@ -8150,7 +8150,7 @@ impl<S> Matrix4x2<S> {
 impl<S> Matrix3x4<S> {
     /// Construct a new matrix from its elements.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix3x4;
@@ -8197,7 +8197,7 @@ impl<S> Matrix3x4<S> {
 impl<S> Matrix4x3<S> {
     /// Construct a new matrix from its elements.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix4x3;

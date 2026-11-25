@@ -15,7 +15,7 @@ where
 {
     /// Construct a rotation matrix from a set of Euler angles.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -78,7 +78,7 @@ where
 {
     /// Construct an affine rotation matrix from a set of Euler angles.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;

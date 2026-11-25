@@ -107,7 +107,7 @@ where
 {
     /// Cast a quaternion from one type of scalars to another type of scalars.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Quaternion;
@@ -133,7 +133,7 @@ where
 {
     /// Construct a new quaternion from its scalar and vector parts.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -161,7 +161,7 @@ where
     /// of the quaternion. The `(vector[1], vector[2], vector[3])` components
     /// correspond to the vector component.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -188,7 +188,7 @@ where
     /// Every component of the resulting vector will have the same value
     /// supplied by the `value` argument.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Quaternion;
@@ -206,7 +206,7 @@ where
     /// Map an operation on that acts on the components of a quaternion, returning
     /// a quaternion whose coordinates are of the new scalar type.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Quaternion;
@@ -229,7 +229,7 @@ where
 
     /// Get the scalar part of a quaternion.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -250,7 +250,7 @@ where
 
     /// Get the vector part of a quaternion.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -278,7 +278,7 @@ where
     ///
     /// A real quaternion is a quaternion with zero vector part.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Quaternion;
@@ -297,7 +297,7 @@ where
     ///
     /// A pure quaternion is a quaternion with zero scalar part.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Quaternion;
@@ -316,7 +316,7 @@ where
     ///
     /// A pure quaternion is a quaternion with zero scalar part.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Quaternion;
@@ -335,7 +335,7 @@ where
     ///
     /// A pure quaternion is a quaternion with zero scalar part.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Quaternion;
@@ -358,7 +358,7 @@ where
     /// q + zero == zero + q == q
     /// ```
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Quaternion;
@@ -376,7 +376,7 @@ where
 
     /// Determine whether a quaternion is the zero quaternion.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -403,7 +403,7 @@ where
 
     /// Construct the multiplicative identity quaternion.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Quaternion;
@@ -423,7 +423,7 @@ where
     ///
     /// This is a synonym for [`Quaternion::identity`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Quaternion;
@@ -441,7 +441,7 @@ where
 
     /// Determine whether a quaternion is equal to the identity quaternion.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Quaternion;
@@ -467,7 +467,7 @@ where
     ///
     /// A pure quaternion is a quaternion with zero scalar part.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -492,7 +492,7 @@ where
     ///
     /// A real quaternion is a quaternion with zero vector part.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -515,7 +515,7 @@ where
 
     /// Construct a real quaternion from a scalar value.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Quaternion;
@@ -532,7 +532,7 @@ where
 
     /// Construct a pure quaternion from a vector value.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -553,7 +553,7 @@ where
 
     /// Compute the dot product of two quaternions.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Quaternion;
@@ -583,7 +583,7 @@ where
     /// modulus_squared(q) := scalar(q) * scalar(q) + dot(vector(q), vector(q))
     /// ```
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -612,7 +612,7 @@ where
 
     /// Calculate the squared norm of a quaternion with respect to the **L2** norm.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -643,7 +643,7 @@ where
     ///
     /// This is a synonym for [`Quaternion::modulus_squared`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -673,7 +673,7 @@ where
     /// Calculate the squared metric distance between two quaternions with respect
     /// to the metric induced by the **L2** norm.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -718,7 +718,7 @@ where
     /// ```
     /// The quaternionic conjugate is also called the **conjugate**.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -750,7 +750,7 @@ where
     /// ```
     /// The quaternionic conjugate is also called the **conjugate**.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -784,7 +784,7 @@ where
     /// squared(q) := q * q
     /// ```
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Quaternion;
@@ -801,7 +801,7 @@ where
 
     /// Divide a quaternion by scalar value two.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Quaternion;
@@ -870,7 +870,7 @@ where
     /// where `scalar(q)` is the scalar part of `q`, and `vector(q)` is the vector
     /// part of `q`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -901,7 +901,7 @@ where
     ///
     /// This is a synonym for [`Quaternion::modulus`].
     ///  
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -931,7 +931,7 @@ where
     /// Calculate the metric distance between two quaternions with respect
     /// to the metric induced by the **L2** norm.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -965,7 +965,7 @@ where
     ///
     /// This is a synonym for [`Quaternion::modulus`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -993,7 +993,7 @@ where
     ///
     /// This is a synonym for [`Quaternion::modulus`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -1025,7 +1025,7 @@ where
     /// Construct a quaternion corresponding to rotating about an axis `axis`
     /// by an angle `angle` in radians from its unit polar decomposition.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// Construct a quaternion for performing a thirty-degree rotation about the **z-axis**.
     /// ```
@@ -1069,7 +1069,7 @@ where
     /// q * p * q^-1
     /// ```
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1112,7 +1112,7 @@ where
     /// formula and working backwards to extract the components of the quaternion
     /// from the components of the matrix.
     ///
-    /// # Example
+    /// # Examples
     /// Here we extract a quaternion from a 60-degree rotation about the **z-axis**.
     /// ```
     /// # use cglinalg_core::{
@@ -1182,7 +1182,7 @@ where
     /// The following example shows the result of converting an arbitrary
     /// quaternion to its matrix form using the Euler-Rodrigues formula.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1207,7 +1207,7 @@ where
     /// The following example shows the result of converting a unit
     /// quaternion to its matrix form using the Euler-Rodrigues formula.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1267,7 +1267,7 @@ where
     /// The following example shows the result of converting an arbitrary
     /// quaternion to its matrix form using the Euler-Rodrigues formula.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1295,7 +1295,7 @@ where
     /// The following example shows the result of converting a unit
     /// quaternion to its matrix form using the Euler-Rodrigues formula.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1351,7 +1351,7 @@ where
     /// The following example shows the result of converting an arbitrary
     /// quaternion to its affine matrix form using the Euler-Rodrigues formula.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1377,7 +1377,7 @@ where
     /// The following example shows the result of converting a unit
     /// quaternion to its affine matrix form using the Euler-Rodrigues formula.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1448,7 +1448,7 @@ where
     /// The following example shows the result of converting an arbitrary
     /// quaternion to its affine matrix form using the Euler-Rodrigues formula.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1478,7 +1478,7 @@ where
     /// The following example shows the result of converting a unit
     /// quaternion to its affine matrix form using the Euler-Rodrigues formula.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1545,7 +1545,7 @@ where
     /// inverse. In this case the function return `None`. Otherwise, it returns
     /// the inverse of `self`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Quaternion;
@@ -1582,7 +1582,7 @@ where
     /// inverse. In this case the function return `None`. Otherwise, it returns
     /// the inverse of `self`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Quaternion;
@@ -1612,7 +1612,7 @@ where
     ///
     /// Panics if the quaternion is not invertible.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Quaternion;
@@ -1656,7 +1656,7 @@ where
     /// ```
     /// where `vector(q)` denotes the vector part of `q`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1837,7 +1837,7 @@ where
     /// That is, `Arg(q) / |vector(q)| -> 0` as `|vector(q)| -> 0` so that
     /// `Ln(q) -> ln(|scalar(q)|)` as `|v| -> 0`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1856,7 +1856,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1904,7 +1904,7 @@ where
     /// Calculate the power of a quaternion where the exponent is a floating
     /// point number.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -2005,7 +2005,7 @@ where
     /// Thus, the quaternion square root is indeed a proper square root with two
     /// solutions given by `p` and `-p`. We illustrate this with an example.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -2071,7 +2071,7 @@ where
     /// In conclusion, not only can a quaternion have multiple square roots,
     /// it can have infinitely many square roots.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Quaternion;
@@ -2142,7 +2142,7 @@ where
     /// commutative, i.e. in general `p_inv * q != q * p_inv`, so having exactly
     /// one notion of the quotient of two quaternions does not make sense.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -2176,7 +2176,7 @@ where
     /// commutative, i.e. in general `p_inv * q != q * p_inv`, so having exactly
     /// one notion of the quotient of two quaternions does not make sense.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -2204,7 +2204,7 @@ where
     /// scalar quaternion, whereas the dot product produces a scalar.
     ///
     ///
-    /// # Example (Generic Quaternion)
+    /// # Examples (Generic Quaternion)
     ///
     /// ```
     /// # use cglinalg_core::Quaternion;
@@ -2217,7 +2217,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Pure Quaternion)
+    /// # Examples (Pure Quaternion)
     ///
     /// ```
     /// # use cglinalg_core::Quaternion;
@@ -2230,7 +2230,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Real Quaternion)
+    /// # Examples (Real Quaternion)
     ///
     /// ```
     /// # use cglinalg_core::Quaternion;
@@ -2252,7 +2252,7 @@ where
 
     /// Calculate the outer product of two quaternions.
     ///
-    /// # Example (Generic Quaternion)
+    /// # Examples (Generic Quaternion)
     ///
     /// ```
     /// # use cglinalg_core::Quaternion;
@@ -2263,7 +2263,7 @@ where
     /// let result = q.outer(&p);
     /// ```
     ///
-    /// # Example (Pure Quaternion)
+    /// # Examples (Pure Quaternion)
     ///
     /// ```
     /// # use cglinalg_core::Quaternion;
@@ -2276,7 +2276,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Real Quaternion)
+    /// # Examples (Real Quaternion)
     ///
     /// ```
     /// # use cglinalg_core::Quaternion;
@@ -2299,7 +2299,7 @@ where
     /// Construct a quaternion that rotates the shortest angular distance
     /// between two vectors.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -2336,7 +2336,7 @@ where
     /// Construct a quaternion that rotates the shortest angular distance
     /// between two unit vectors.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -2406,7 +2406,7 @@ where
     ///
     /// This rotation maps the direction `direction` to the **positive z-axis**.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -2444,7 +2444,7 @@ where
     ///
     /// The function maps the direction `direction` to the **negative z-axis**.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -2491,7 +2491,7 @@ where
     /// This transformation maps the viewing direction `target - eye` to the
     /// **positive z-axis**.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -2536,7 +2536,7 @@ where
     /// This transformation maps the viewing direction `target - eye` to the
     /// **negative z-axis**.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -2583,7 +2583,7 @@ where
     /// This rotation maps the **positive z-axis** to the direction `direction`.
     /// This function is the inverse of [`Quaternion::look_to_lh`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -2622,7 +2622,7 @@ where
     /// The function maps the **negative z-axis** to the direction `direction`.
     /// This function is the inverse of [`Quaternion::look_to_rh`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -2670,7 +2670,7 @@ where
     /// This rotation maps the **positive z-axis** to the direction `target - eye`.
     /// This function is the inverse of [`Quaternion::look_at_lh`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -2717,7 +2717,7 @@ where
     /// The function maps the **negative z-axis** to the direction `target - eye`.
     /// This function is the inverse of [`Quaternion::look_at_rh`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -2757,7 +2757,7 @@ where
 
     /// Linearly interpolate between two quaternions.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Quaternion;
@@ -2777,7 +2777,7 @@ where
 
     /// Compute the normalized linear interpolation between two quaternions.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -2805,7 +2805,7 @@ where
     /// normal to the plane swept out by the quaternions to get from one to the
     /// other. The vector normal to the quaternions is not unique in this case.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -2907,7 +2907,7 @@ where
     ///
     /// A quaternion is finite when all of its elements are finite.
     ///
-    /// # Example (Finite Quaternion)
+    /// # Examples (Finite Quaternion)
     ///
     /// ```
     /// # use cglinalg_core::Quaternion;
@@ -2917,7 +2917,7 @@ where
     /// assert!(quaternion.is_finite());
     /// ```
     ///
-    /// # Example (Not A Finite Quaternion)
+    /// # Examples (Not A Finite Quaternion)
     ///
     /// ```
     /// # use cglinalg_core::Quaternion;
@@ -2934,7 +2934,7 @@ where
     /// Compute the projection of the quaternion `self` onto the quaternion
     /// `other`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -2978,7 +2978,7 @@ where
     /// q == q.project(p) + q.reject(p)
     /// ```
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::{
@@ -3019,7 +3019,7 @@ where
     /// by the axis of rotation, if there is one. There may not be one in the
     /// case where the quaternion is a real quaternion.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -3080,7 +3080,7 @@ where
     /// where `s := |q| * cos(angle / 2)` is the scalar part of `q`, and
     /// `v := |q| * sin(angle / 2) * axis` is the vector part of `q`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -3127,7 +3127,7 @@ where
     /// `sinh(|v|) / |v| -> 1` as `|v| -> 0`, so that the vector part of `cos(q)` goes to
     /// zero as `|v| -> 0`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -3162,7 +3162,7 @@ where
 
     /// Compute the quaternionic arccosine of `self`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -3209,7 +3209,7 @@ where
     /// `sinh(|v|) / |v| -> 1` as `|v| -> 0`, so that the vector part of `sin(q)` goes to
     /// zero as `|v| -> 0`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -3244,7 +3244,7 @@ where
 
     /// Compute the quaternionic arcsine of `self`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -3303,7 +3303,7 @@ where
     /// The function is not well-defined when `q == (n + (1 / 2)) * pi` where `n` is an
     /// integer.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -3342,7 +3342,7 @@ where
 
     /// Compute the quaternionic arctangent of `self`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -3390,7 +3390,7 @@ where
     /// because `sin(|v|) / |v| -> 1` as `|v| -> 0`, so that the vector part of
     /// `cosh(q)` goes to zero as `|v| -> 0`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -3427,7 +3427,7 @@ where
 
     /// Compute the quaternionic hyperbolic arccosine of `self`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -3466,7 +3466,7 @@ where
     /// because `sin(|v|) / |v| -> 1` as `|v| -> 0`, so that the vector part of
     /// `sinh(q)` goes to zero as `|v| -> 0`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -3503,7 +3503,7 @@ where
 
     /// Compute the quaternionic hyperbolic arcsine of `self`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -3555,7 +3555,7 @@ where
     /// The function is not well-defined when `q == ((n + (1 / 2)) * pi) * (v / |v|)`, where
     /// `n` is an integer.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -3596,7 +3596,7 @@ where
 
     /// Compute the quaternionic hyperbolic arctangent of `self`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;

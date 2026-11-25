@@ -79,7 +79,7 @@ where
 {
     /// Cast a complex number from one type of scalars to another type of scalars.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -114,7 +114,7 @@ where
 {
     /// Get the real part of a complex number.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -130,7 +130,7 @@ where
 
     /// Get the imaginary part of a complex number.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -147,7 +147,7 @@ where
     /// Map an operation on that acts on the components of a complex number, returning
     /// a complex number whose coordinates are of the new scalar type.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -175,7 +175,7 @@ where
     ///
     /// The resulting complex number has a zero imaginary part.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -194,7 +194,7 @@ where
     ///
     /// The resulting complex number has a zero real part.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -211,7 +211,7 @@ where
 
     /// Construct a new additive unit (zero) complex number.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -231,7 +231,7 @@ where
 
     /// Determine whether a complex number is equal to the zero complex number.
     ///  
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -251,7 +251,7 @@ where
     ///
     /// This is the unit real complex number `1`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -272,7 +272,7 @@ where
     ///
     /// This is a synonym for [`Complex::identity`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -291,7 +291,7 @@ where
 
     /// Determine whether a complex number is the identity complex number.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -313,7 +313,7 @@ where
     ///
     /// This is a synonym for [`Complex::is_identity`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -335,7 +335,7 @@ where
     ///
     /// This is a synonym for the identity complex number.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -352,7 +352,7 @@ where
 
     /// Get the unit imaginary complex number.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -372,7 +372,7 @@ where
     /// A complex number is real if its imaginary part is zero, i.e.
     /// it lies on the real line in the complex plane.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -392,7 +392,7 @@ where
     /// A complex number is imaginary if its real part is zero, i.e.
     /// it lies on the imaginary line in the complex plane.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -422,7 +422,7 @@ where
     ///                    == re(z) * re(z) + im(z) * im(z)
     /// ```
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -440,7 +440,7 @@ where
     ///
     /// This is a synonym for [`Complex::modulus_squared`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -458,7 +458,7 @@ where
     ///
     /// This is a synonym for [`Complex::modulus_squared`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -474,7 +474,7 @@ where
 
     /// Scale a complex number `self` by multiplying `self` by the scalar `scale`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -492,7 +492,7 @@ where
 
     /// Unscale a complex number `self` by dividing `self` by the scalar `scale`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -515,7 +515,7 @@ where
     /// squared(z) := z * z
     /// ```
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -538,7 +538,7 @@ where
     /// cubed(z) := z * z * z
     /// ```
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -568,7 +568,7 @@ where
     /// conjugate(a + ib) := a - ib
     /// ```
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -623,7 +623,7 @@ where
     /// Returns `true` if every element of a complex number is finite.
     /// Otherwise, it returns `false`.
     ///
-    /// # Example (Finite Complex Number)
+    /// # Examples (Finite Complex Number)
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -633,7 +633,7 @@ where
     /// assert!(z.is_finite());
     /// ```
     ///
-    /// # Example (Not A Finite Complex Number)
+    /// # Examples (Not A Finite Complex Number)
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -650,7 +650,7 @@ where
     /// Returns `true` if at least one of the elements of a complex number is `NaN`.
     /// Otherwise, it returns `false`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -670,7 +670,7 @@ where
     /// Returns `true` is at least one of the elements of a complex number is infinite.
     /// Otherwise, it returns false.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -696,7 +696,7 @@ where
     /// where `re(z)` is the real part of `z`, and `im(z)` is the imaginary part
     /// of `z`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -714,7 +714,7 @@ where
     ///
     /// This is a synonym for [`Complex::modulus`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -732,7 +732,7 @@ where
     ///
     /// This is a synonym for [`Complex::modulus`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -750,7 +750,7 @@ where
     ///
     /// This is a synonym for [`Complex::norm`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -802,7 +802,7 @@ where
     /// ```
     /// and reading off the resulting components.
     ///  
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -825,7 +825,7 @@ where
 
     /// Construct a complex number from its polar form.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -850,7 +850,7 @@ where
 
     /// Construct a unit complex number from its polar form.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -874,7 +874,7 @@ where
 
     /// Convert a complex number to its polar form.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -901,7 +901,7 @@ where
     ///        == exp(a) * cos(b) + i * exp(a) * sin(b)
     /// ```
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -939,7 +939,7 @@ where
     /// ```
     /// where `Arg(z)` is the principal argument of `z`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -991,7 +991,7 @@ where
     /// Calculate the principal value of the logarithm of a complex number `self`
     /// with respect to base `base`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1017,7 +1017,7 @@ where
     /// Calculate the principal value of the logarithm of a complex number `self`
     /// with respect to base `2`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1040,7 +1040,7 @@ where
     /// Calculate the principal value of the logarithm of a complex number `self`
     /// with respect to base `10`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1107,7 +1107,7 @@ where
     /// Thus, the complex number square root is indeed a proper square root with two
     /// solutions given by `p` and `-p`. We illustrate this with an example.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1134,7 +1134,7 @@ where
 
     /// Compute the principal value of the cubed root of a complex number.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1168,7 +1168,7 @@ where
     /// The multiplicative inverse of a complex number `z` is a complex
     /// number `w` such that `w * z == z * w == 1`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -1194,7 +1194,7 @@ where
     /// Returns `false` if the modulus of the complex number is sufficiently
     /// close to zero.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -1219,7 +1219,7 @@ where
     ///
     /// Panics if the complex number is not invertible.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Complex;
@@ -1237,7 +1237,7 @@ where
 
     /// Compute the power of a complex number to an unsigned integer power.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1284,7 +1284,7 @@ where
 
     /// Compute the power of a complex number to a signed integer power.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1345,7 +1345,7 @@ where
     /// Calculate the power of a complex number where the exponent is a floating
     /// point number.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1421,7 +1421,7 @@ where
 
     /// Compute the complex cosine of a complex number.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1443,7 +1443,7 @@ where
 
     /// Compute the complex arccosine of a complex number.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1510,7 +1510,7 @@ where
 
     /// Compute the complex sine of a complex number.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1534,7 +1534,7 @@ where
 
     /// Compute the complex arcsine of a complex number.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1562,7 +1562,7 @@ where
 
     /// Compute the complex tangent of a complex number.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1586,7 +1586,7 @@ where
 
     /// Compute the complex arctangent of a complex number.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1614,7 +1614,7 @@ where
 
     /// Compute the complex hyperbolic cosine of a complex number.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1652,7 +1652,7 @@ where
 
     /// Compute the complex hyperbolic arccosine of a complex number.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1708,7 +1708,7 @@ where
 
     /// Compute the complex hyperbolic sine of a complex number.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1742,7 +1742,7 @@ where
 
     /// Compute the complex hyperbolic arcsine of a complex number.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1792,7 +1792,7 @@ where
 
     /// Compute the complex hyperbolic tangent of a complex number.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1831,7 +1831,7 @@ where
 
     /// Compute the principal value complex hyperbolic arctangent of a complex number.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1889,7 +1889,7 @@ where
     /// cis(phase) := exp(i * phase) := cos(phase) + i * sin(phase).
     /// ```
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;

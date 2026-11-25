@@ -77,7 +77,7 @@ where
 {
     /// Cast a dual quaternion from one type of scalars to another type of scalars.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -115,7 +115,7 @@ where
 {
     /// Construct a new dual quaternion from its real and dual parts.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -148,7 +148,7 @@ where
     /// Every component of the resulting vector will have the same value
     /// supplied by the `value` argument.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::DualQuaternion;
@@ -166,7 +166,7 @@ where
     /// Map an operation on that acts on the components of a quaternion, returning
     /// a dual quaternion whose coordinates are of the new scalar type.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -205,7 +205,7 @@ where
 
     /// Get the real part of a dual quaternion.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -227,7 +227,7 @@ where
 
     /// Get the dual part of a dual quaternion.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -263,7 +263,7 @@ where
     ///
     /// A real-only dual quaternion is a dual quaternion with zero dual part.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::DualQuaternion;
@@ -282,7 +282,7 @@ where
     ///
     /// A real-only dual quaternion is a dual quaternion with zero dual part.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::DualQuaternion;
@@ -301,7 +301,7 @@ where
     ///
     /// A real-only dual quaternion is a dual quaternion with zero dual part.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::DualQuaternion;
@@ -320,7 +320,7 @@ where
     ///
     /// A real-only dual quaternion is a dual quaternion with zero dual part.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::DualQuaternion;
@@ -339,7 +339,7 @@ where
     ///
     /// A dual-only dual quaternion is a dual quaternion with zero real part.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::DualQuaternion;
@@ -358,7 +358,7 @@ where
     ///
     /// A dual-only dual quaternion is a dual quaternion with zero real part.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::DualQuaternion;
@@ -377,7 +377,7 @@ where
     ///
     /// A dual-only dual quaternion is a dual quaternion with zero real part.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::DualQuaternion;
@@ -396,7 +396,7 @@ where
     ///
     /// A dual-only dual quaternion is a dual quaternion with zero real part.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::DualQuaternion;
@@ -419,7 +419,7 @@ where
     /// qq + zero == zero + qq = qq
     /// ```
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::DualQuaternion;
@@ -440,7 +440,7 @@ where
 
     /// Determine whether a dual quaternion is the zero dual quaternion.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -468,7 +468,7 @@ where
 
     /// Construct the multiplicative identity dual quaternion.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -494,7 +494,7 @@ where
     ///
     /// This is a synonym for [`DualQuaternion::identity`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -515,7 +515,7 @@ where
 
     /// Determine whether a dual quaternion is equal to the identity dual quaternion.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -556,7 +556,7 @@ where
     ///
     /// A dual quaternion is a purely dual quaternion if it has zero real part.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -588,7 +588,7 @@ where
     ///
     /// A real-only dual quaternion is a dual quaternion with zero dual part.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -618,7 +618,7 @@ where
 
     /// Construct a real-only dual quaternion from a quaternion.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -638,7 +638,7 @@ where
 
     /// Construct a purely dual quaternion from a quaternion.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -663,7 +663,7 @@ where
 {
     /// Construct a new dual quaternion from a unit rotation quaternion.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// ```
@@ -679,7 +679,7 @@ where
 {
     /// Compute the star conjugate of a dual quaternion.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -708,7 +708,7 @@ where
     /// Compute the quat conjugate of a dual quaternion, replacing the original value
     /// with the quaternion conjugated one.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -740,7 +740,7 @@ where
 
     /// Compute the bar conjugate of a dual quaternion.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -769,7 +769,7 @@ where
     /// Compute the bar conjugate of a dual quaternion, replacing the original value
     /// with the bar conjugated one.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -800,7 +800,7 @@ where
 
     /// Compute the cross conjugate of a dual quaternion.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -829,7 +829,7 @@ where
     /// Compute the cross conjugate of a dual quaternion, replacing the original value
     /// with the cross conjugated one.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -925,7 +925,7 @@ where
     /// If the real semi-norm of the dual quaternion is smaller than the threshold `threshold`, the
     /// function returns `None`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// ```
@@ -941,7 +941,7 @@ where
     /// If the real semi-norm of the dual quaternion is smaller than the threshold `threshold`, the
     /// function does not mutate `self` and returns `None`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// ```
@@ -956,7 +956,7 @@ where
     ///
     /// A dual quaternion is finite when all of its elements are finite.
     ///
-    /// # Example (Finite Dual Quaternion)
+    /// # Examples (Finite Dual Quaternion)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -972,7 +972,7 @@ where
     /// assert!(dual_quaternion.is_finite());
     /// ```
     ///
-    /// # Example (Not A Finite Dual Quaternion)
+    /// # Examples (Not A Finite Dual Quaternion)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -998,7 +998,7 @@ where
     /// inverse. In this case the function return `None`. Otherwise, it returns
     /// the inverse of `self`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// ```
@@ -1018,7 +1018,7 @@ where
     ///
     /// Panics if the dual quaternion is not invertible.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// ```
@@ -1033,7 +1033,7 @@ where
     /// inverse. In this case the function return `None`. Otherwise, it returns
     /// the inverse of `self`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// ```
@@ -1047,7 +1047,7 @@ where
 
     /// Linearly interpolate between two dual quaternions.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// ```
@@ -1058,7 +1058,7 @@ where
 
     /// Compute the normalized linear interpolation between two dual quaternions.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// ```

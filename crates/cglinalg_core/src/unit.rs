@@ -21,7 +21,7 @@ pub struct Unit<T> {
 impl<T> Unit<T> {
     /// Unwraps the underlying value.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -53,7 +53,7 @@ impl<T> Unit<T> {
     /// should only be used situationally, such as for performance reasons
     /// when one can guarantee that the input vector is a unit vector.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -103,7 +103,7 @@ where
 {
     /// Construct a new unit value, normalizing the input value.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -124,7 +124,7 @@ where
 
     /// Construct a new normalized unit value and return its original norm.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -156,7 +156,7 @@ where
     /// The argument `threshold` argument exists to check for vectors that may be
     /// very close to zero length.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// Here is an example where the function returns `None` because the vector
     /// norm is too small.
@@ -197,7 +197,7 @@ where
     /// The argument `threshold` argument exists to check for vectors that may be
     /// very close to zero length.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{

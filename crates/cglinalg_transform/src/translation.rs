@@ -67,7 +67,7 @@ where
 {
     /// Construct a translation operator from a vector of displacements.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -85,7 +85,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -109,7 +109,7 @@ where
 
     /// Construct a translation between two vectors.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -128,7 +128,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -155,7 +155,7 @@ where
 
     /// Construct a translation between two points.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Point2;
@@ -171,7 +171,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Point3;
@@ -199,7 +199,7 @@ where
     /// If `self` is a translation of a vector by a displacement `distance`, then its
     /// inverse will be a translation by a displacement `-distance`.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Vector2;
@@ -213,7 +213,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Vector3;
@@ -233,7 +233,7 @@ where
 
     /// Mutably invert a translation in place.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Vector2;
@@ -246,7 +246,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Vector3;
@@ -265,7 +265,7 @@ where
 
     /// Apply the translation transformation to a point.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -283,7 +283,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -307,7 +307,7 @@ where
 
     /// Apply the translation transformation to a vector.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Vector2;
@@ -322,7 +322,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Vector3;
@@ -343,7 +343,7 @@ where
 
     /// Apply the inverse of the translation to a point.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -362,7 +362,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -387,7 +387,7 @@ where
 
     /// Apply the inverse of the translation to a vector.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Vector2;
@@ -400,7 +400,7 @@ where
     /// assert_eq!(translation.inverse_apply_vector(&vector), vector);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Vector3;
@@ -422,7 +422,7 @@ where
     /// The identity transformation for translations, which displaces
     /// a vector or point zero distance.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Point2;
@@ -434,7 +434,7 @@ where
     /// assert_eq!(translation.apply_point(&point), point);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Point3;
@@ -452,7 +452,7 @@ where
 
     /// Get the underlying shift vector for a translation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Vector2;
@@ -472,7 +472,7 @@ where
 
     /// Convert a translation into its equivalent shift vector.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Point2;
@@ -487,7 +487,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Point3;
@@ -515,7 +515,7 @@ where
 {
     /// Convert a translation to an affine matrix.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Matrix3x3;
@@ -532,7 +532,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Matrix4x4;
@@ -562,7 +562,7 @@ where
 
     /// Convert a translation to a generic transformation.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Matrix3x3;
@@ -582,7 +582,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Matrix4x4;
@@ -802,7 +802,7 @@ where
 {
     /// Construct a translation from the components of the translation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix3x3;
@@ -832,7 +832,7 @@ where
 {
     /// Construct a translation from the components of the translation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix4x4;

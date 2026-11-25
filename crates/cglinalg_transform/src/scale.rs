@@ -52,7 +52,7 @@ where
 {
     /// Construct a scale transformation from a nonuniform scale across coordinates.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Vector2;
@@ -67,7 +67,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Vector3;
@@ -88,7 +88,7 @@ where
 
     /// Construct a scale transformation from a uniform scale factor.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Vector2;
@@ -103,7 +103,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Vector3;
@@ -126,7 +126,7 @@ where
 
     /// Apply a scale transformation to a vector.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Vector2;
@@ -143,7 +143,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Vector3;
@@ -173,7 +173,7 @@ where
 
     /// Apply a scale transformation operation to a point.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -193,7 +193,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -229,7 +229,7 @@ where
     /// The identity is the scale transform with a scale factor of `1` for
     /// each component.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Point2;
@@ -241,7 +241,7 @@ where
     /// assert_eq!(scale * point, point);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Point3;
@@ -260,7 +260,7 @@ where
     /// Convert a scaling transformation into a vector with the scaling factors
     /// in each component.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Vector2;
@@ -273,7 +273,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Vector3;
@@ -295,7 +295,7 @@ where
     /// The resulting matrix is not an affine. For an affine matrix,
     /// use [`Scale::to_affine_matrix`].
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -315,7 +315,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -348,7 +348,7 @@ where
     /// Construct a scale transformation that scales each coordinate by the
     /// reciprocal of the scaling factors of the scale operator `self`.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Vector2;
@@ -367,7 +367,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Vector3;
@@ -402,7 +402,7 @@ where
     /// Construct a scale transformation that scales each coordinate by the
     /// reciprocal of the scaling factors of the scale operator `self`.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Vector2;
@@ -419,7 +419,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Vector3;
@@ -452,7 +452,7 @@ where
     /// Construct a scale transformation that scales each coordinate by the
     /// reciprocal of the scaling factors of the scale operator `self`.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -472,7 +472,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -513,7 +513,7 @@ where
 {
     /// Convert a scale transformation to an affine matrix.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -534,7 +534,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -562,7 +562,7 @@ where
 
     /// Convert a scale transformation into a generic transformation.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -586,7 +586,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{

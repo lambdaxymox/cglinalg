@@ -49,7 +49,7 @@ where
     /// function does not check that the input matrix is a valid homogeneous
     /// matrix.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -70,7 +70,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -97,7 +97,7 @@ where
 
     /// Get a reference to the underlying matrix that represents the transformation.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Matrix3x3;
@@ -112,7 +112,7 @@ where
     /// assert_eq!(transform.matrix(), &matrix);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Matrix4x4;
@@ -134,7 +134,7 @@ where
     /// Get a mutable reference to the underlying matrix that represents the
     /// transformation.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -155,7 +155,7 @@ where
     /// assert_eq!(result, &expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -184,7 +184,7 @@ where
     /// The identity transformation for a generic transformation in homogeneous
     /// coordinates.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Point2;
@@ -196,7 +196,7 @@ where
     /// assert_eq!(transform * point, point);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Point3;
@@ -216,7 +216,7 @@ where
 
     /// Convert a transform to its equivalent matrix representation.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Matrix3x3;
@@ -231,7 +231,7 @@ where
     /// assert_eq!(transform.to_matrix(), matrix);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Matrix4x4;
@@ -260,7 +260,7 @@ where
 {
     /// Apply the transformation to a vector.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -282,7 +282,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -311,7 +311,7 @@ where
 
     /// Apply the inverse of the transformation to a point.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -333,7 +333,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -618,7 +618,7 @@ where
 {
     /// Compute the inverse of the transformation if it exists.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -648,7 +648,7 @@ where
     ///
     /// Panics if the transformation is not invertible.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -674,7 +674,7 @@ where
 
     /// Apply the inverse of the transformation to a vector.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -703,7 +703,7 @@ where
 
     /// Apply the inverse of the transformation to a point.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -737,7 +737,7 @@ where
 {
     /// Compute the inverse of the transformation if it exists.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -768,7 +768,7 @@ where
     ///
     /// Panics if the transformation is not invertible.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -795,7 +795,7 @@ where
 
     /// Apply the inverse of the transformation to a vector.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -826,7 +826,7 @@ where
 
     /// Apply the inverse of the transformation to a point.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;

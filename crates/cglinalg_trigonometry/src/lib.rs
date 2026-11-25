@@ -44,7 +44,7 @@ where
 
     /// The additive unit of a typed angle.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_trigonometry::{
@@ -60,7 +60,7 @@ where
 
     /// Determine whether a typed angle is zero.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_trigonometry::{
@@ -76,7 +76,7 @@ where
 
     /// The value of a full rotation around the unit circle.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_trigonometry::{
@@ -93,7 +93,7 @@ where
 
     /// Compute the sine of a typed angle.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -113,7 +113,7 @@ where
 
     /// Compute the cosine of a typed angle.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -133,7 +133,7 @@ where
 
     /// Compute the tangent of a typed angle.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -153,7 +153,7 @@ where
 
     /// Compute the arcsine of a scalar value, returning a typed angle.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -173,7 +173,7 @@ where
 
     /// Compute the arccosine of a scalar value, returning a typed angle.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -193,7 +193,7 @@ where
 
     /// Compute the arctangent of a scalar value, returning a typed angle.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -260,7 +260,7 @@ where
 
     /// Simultaneously compute the sine and cosine of a typed angle.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -284,7 +284,7 @@ where
 
     /// The value of half of a full turn around the unit circle.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -311,7 +311,7 @@ where
 
     /// The value of a one fourth of a full turn around the unit circle.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -338,7 +338,7 @@ where
 
     /// The value of one sixth of a full turn around the unit circle.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -365,7 +365,7 @@ where
 
     /// The value of one eighth of a full turn around the unit circle.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -392,7 +392,7 @@ where
 
     /// Map an angle to its smallest congruent angle in the range `[0, full_turn)`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -420,7 +420,7 @@ where
 
     /// Map an angle to its smallest congruent angle in the range `[-full_turn / 2, full_turn / 2)`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -448,7 +448,7 @@ where
 
     /// Compute the angle rotated by half of a turn.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -480,7 +480,7 @@ where
     /// That is, the interior bisector between two angles is the angle that is
     /// interpolated half-way between `angle1` and `angle2`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -505,7 +505,7 @@ where
 
     /// Compute the cosecant of a typed angle.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -528,7 +528,7 @@ where
 
     /// Compute the cotangent of a typed angle.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -550,7 +550,7 @@ where
 
     /// Compute the secant of a typed angle.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -582,7 +582,7 @@ where
 {
     /// Construct a typed angle of zero radians.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_trigonometry::{
@@ -602,7 +602,7 @@ where
 
     /// Determine whether a typed angle is zero radians.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_trigonometry::{
@@ -632,7 +632,7 @@ where
     /// Returns `true` if the underlying floating point number of the typed
     /// angle is finite.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_trigonometry::{
@@ -662,7 +662,7 @@ where
 {
     /// Construct a typed angle of zero degrees.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_trigonometry::{
@@ -682,7 +682,7 @@ where
 
     /// Determine whether a typed angle is zero degrees.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_trigonometry::{
@@ -712,7 +712,7 @@ where
     /// Returns `true` if the underlying floating point number of the typed
     /// angle is finite.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_trigonometry::{

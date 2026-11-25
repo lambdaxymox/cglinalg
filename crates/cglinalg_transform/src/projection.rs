@@ -279,7 +279,7 @@ where
     ///
     /// where the matrix entries are indexed in column-major order.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -569,7 +569,7 @@ where
     ///
     /// where the matrix entries are indexed in column-major order.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -612,7 +612,7 @@ where
     ///
     /// where `top > 0`, `bottom > 0`, `right > 0`, and `left > 0`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_transform::Perspective3;
@@ -667,7 +667,7 @@ where
 
     /// Get the vertical field of view angle.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -835,7 +835,7 @@ where
     /// frustum described by the perspective projection of the plane
     /// parallel to the **xy-plane** positioned along the **negative z-axis**.
     ///
-    /// # Example (Frustum Parametrization)
+    /// # Examples (Frustum Parametrization)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -855,7 +855,7 @@ where
     /// assert_relative_eq!(result, &expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Field Of View Parametrization)
+    /// # Examples (Field Of View Parametrization)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -953,7 +953,7 @@ where
     /// frustum described by the perspective projection of the plane
     /// parallel to the **xy-plane** positioned along the **negative z-axis**.
     ///
-    /// # Example (Frustum Parametrization)
+    /// # Examples (Frustum Parametrization)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -973,7 +973,7 @@ where
     /// assert_relative_eq!(result, &expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Field Of View Parametrization)
+    /// # Examples (Field Of View Parametrization)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1073,7 +1073,7 @@ where
     /// frustum described by the perspective projection of the plane
     /// parallel to the **yz-plane** positioned along the **positive x-axis**.
     ///
-    /// # Example (Frustum Parametrization)
+    /// # Examples (Frustum Parametrization)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1093,7 +1093,7 @@ where
     /// assert_relative_eq!(result, &expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Field Of View Parametrization)
+    /// # Examples (Field Of View Parametrization)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1191,7 +1191,7 @@ where
     /// frustum described by the perspective projection of the plane
     /// parallel to the **yz-plane** positioned along the **positive x-axis**.
     ///
-    /// # Example (Frustum Parametrization)
+    /// # Examples (Frustum Parametrization)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1211,7 +1211,7 @@ where
     /// assert_relative_eq!(result, &expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Field Of View Parametrization)
+    /// # Examples (Field Of View Parametrization)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1308,7 +1308,7 @@ where
     /// frustum described by the perspective projection of the plane
     /// parallel to the **zx-plane** positioned along the **positive y-axis**.
     ///
-    /// # Example (Frustum Parametrization)
+    /// # Examples (Frustum Parametrization)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1328,7 +1328,7 @@ where
     /// assert_relative_eq!(result, &expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1426,7 +1426,7 @@ where
     /// frustum described by the perspective projection of the plane
     /// parallel to the **zx-plane** positioned along the **positive y-axis**.
     ///
-    /// # Example (Frustum Parametrization)
+    /// # Examples (Frustum Parametrization)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1446,7 +1446,7 @@ where
     /// assert_relative_eq!(result, &expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Field Of View Parametrization)
+    /// # Examples (Field Of View Parametrization)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1541,7 +1541,7 @@ where
 
     /// Get the matrix that implements the perspective projection transformation.
     ///
-    /// # Example (Frustum Parametrization)
+    /// # Examples (Frustum Parametrization)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1566,7 +1566,7 @@ where
     /// assert_relative_eq!(result, &expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Field Of View Parametrization)
+    /// # Examples (Field Of View Parametrization)
     ///
     /// ```
     /// # use cglinalg_core::Matrix4x4;
@@ -1604,7 +1604,7 @@ where
     /// Get the unit horizontal (right) direction for the view space orthonormal frame of the
     /// perspective projection transformation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -1633,7 +1633,7 @@ where
     /// Get the unit vertical (up) direction for the view space orthonormal frame of the
     /// perspective projection transformation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -1662,7 +1662,7 @@ where
     /// Get the unit depth direction for the view space orthonormal frame of the
     /// perspective projection transformation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -1694,7 +1694,7 @@ where
     /// The gaze direction is the direction along the depth axis that faces into
     /// the viewing volume.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -1723,7 +1723,7 @@ where
     /// Get the unit horizontal (right) direction for the clip space orthonormal frame of the
     /// perspective projection transformation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -1752,7 +1752,7 @@ where
     /// Get the unit vertical (up) direction for the clip space orthonormal frame of the
     /// perspective projection transformation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -1781,7 +1781,7 @@ where
     /// Get the unit depth direction for the clip space orthonormal frame of the
     /// perspective projection transformation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -1813,7 +1813,7 @@ where
     /// The gaze direction is the direction along the depth axis that faces into
     /// the viewing volume.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -1842,7 +1842,7 @@ where
     /// Get the clip space normalized device coordinates bounds of the
     /// perspective projection transformation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Vector3;
@@ -1867,7 +1867,7 @@ where
 
     /// Apply the projective projection transformation to a point.
     ///
-    /// # Example (Frustum Parametrization)
+    /// # Examples (Frustum Parametrization)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1888,7 +1888,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Field Of View Parametrization)
+    /// # Examples (Field Of View Parametrization)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1927,7 +1927,7 @@ where
 
     /// Apply the perspective projection transformation to a vector.
     ///
-    /// # Example (Frustum Parametrization)
+    /// # Examples (Frustum Parametrization)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1948,7 +1948,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Field Of View Parametrization)
+    /// # Examples (Field Of View Parametrization)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1987,7 +1987,7 @@ where
     ///
     /// This is the inverse operation of [`Perspective3::project_point`].
     ///
-    /// # Example (Frustum Parametrization)
+    /// # Examples (Frustum Parametrization)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -2009,7 +2009,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Field Of View Parametrization)
+    /// # Examples (Field Of View Parametrization)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -2082,7 +2082,7 @@ where
     ///
     /// This is the inverse operation of [`Perspective3::project_vector`].
     ///
-    /// # Example (Frustum Parametrization)
+    /// # Examples (Frustum Parametrization)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -2104,7 +2104,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Field Of View Parametrization)
+    /// # Examples (Field Of View Parametrization)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -2174,7 +2174,7 @@ where
 
     /// Convert a perspective projection to a projective matrix.
     ///
-    /// # Example (Frustum Parametrization)
+    /// # Examples (Frustum Parametrization)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -2200,7 +2200,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Field Of View Parametrization)
+    /// # Examples (Field Of View Parametrization)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -2238,7 +2238,7 @@ where
 
     /// Convert a perspective projection to a generic transformation.
     ///
-    /// # Example (Frustum Parametrization)
+    /// # Examples (Frustum Parametrization)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -2267,7 +2267,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Field Of View Parametrization)
+    /// # Examples (Field Of View Parametrization)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -2949,7 +2949,7 @@ where
     ///
     /// where the matrix entries are indexed in column-major order.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -2982,7 +2982,7 @@ where
     /// volume described by the orthographic projection of the plane
     /// parallel to the **xy-plane** positioned along the **negative z-axis**.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -3082,7 +3082,7 @@ where
     /// volume described by the orthographic projection of the plane
     /// parallel to the **xy-plane** positioned along the **negative z-axis**.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -3183,7 +3183,7 @@ where
     /// volume described by the orthographic projection of the plane
     /// parallel to the **yz-plane** positioned along the **positive x-axis**.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -3283,7 +3283,7 @@ where
     /// volume described by the orthographic projection of the plane
     /// parallel to the **yz-plane** positioned along the **positive x-axis**.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -3382,7 +3382,7 @@ where
     /// volume described by the orthographic projection of the plane
     /// parallel to the **zx-plane** positioned along the **positive y-axis**.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -3481,7 +3481,7 @@ where
     /// volume described by the orthographic projection of the plane
     /// parallel to the **zx-plane** positioned along the **positive y-axis**.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -3578,7 +3578,7 @@ where
 
     /// Get the underlying matrix implementing the orthographic transformation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Matrix4x4;
@@ -3609,7 +3609,7 @@ where
     /// Get the unit horizontal (right) direction for the view space orthonormal frame of the
     /// orthographic projection transformation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -3639,7 +3639,7 @@ where
     /// Get the unit vertical (up) direction for the view space orthonormal frame of the
     /// orthographic projection transformation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -3669,7 +3669,7 @@ where
     /// Get the unit depth direction for the view space orthonormal frame of the
     /// orthographic projection transformation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -3702,7 +3702,7 @@ where
     /// The gaze direction is the direction along the depth axis that faces into
     /// the viewing volume.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -3732,7 +3732,7 @@ where
     /// Get the unit horizontal (right) direction for the clip space orthonormal frame of the
     /// orthographic projection transformation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -3762,7 +3762,7 @@ where
     /// Get the unit vertical (up) direction for the clip space orthonormal frame of the
     /// orthographic projection transformation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -3792,7 +3792,7 @@ where
     /// Get the unit depth direction for the view space orthonormal frame of the
     /// orthographic projection transformation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -3825,7 +3825,7 @@ where
     /// The gaze direction is the direction along the depth axis that faces into
     /// the viewing volume.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -3855,7 +3855,7 @@ where
     /// Get the clip space normalized device coordinates bounds of the
     /// orthographic projection transformation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Vector3;
@@ -3880,7 +3880,7 @@ where
 
     /// Apply the orthographic projection transformation to a point.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Point3;
@@ -3910,7 +3910,7 @@ where
 
     /// Apply the orthographic projection transformation to a vector.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Vector3;
@@ -3943,7 +3943,7 @@ where
     ///
     /// This is the inverse operation of [`Orthographic3::project_point`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Point3;
@@ -4001,7 +4001,7 @@ where
     ///
     /// This is the inverse operation of [`Orthographic3::project_vector`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Vector3;
@@ -4053,7 +4053,7 @@ where
 
     /// Convert an orthographic projection to a projective matrix.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -4084,7 +4084,7 @@ where
 
     /// Convert an orthographic projection to a generic transformation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;

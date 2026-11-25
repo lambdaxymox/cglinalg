@@ -78,7 +78,7 @@ use core::fmt;
 /// effect: it rotates an object about the **z-axis**. We have lost the ability
 /// to roll about the **x-axis**.
 ///
-/// # Example (No Gimbal Lock)
+/// # Examples (No Gimbal Lock)
 ///
 /// The following example is a rotation without gimbal lock.
 /// ```
@@ -113,7 +113,7 @@ use core::fmt;
 /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
 /// ```
 ///
-/// # Example (Gimbal Lock)
+/// # Examples (Gimbal Lock)
 ///
 /// ```
 /// # use approx_cmp::assert_ulps_eq;
@@ -166,7 +166,7 @@ pub struct Euler<A> {
 impl<A> Euler<A> {
     /// Construct a new set of Euler angles.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Euler;
@@ -197,7 +197,7 @@ where
     ///
     /// The zero element is the element where each Euler angle is zero.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Euler;
@@ -219,7 +219,7 @@ where
     ///
     /// A set of Euler angles is zero if and only if each Euler angle is zero.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Euler;
@@ -286,7 +286,7 @@ where
     /// ```
     /// This yields the entries in the rotation matrix.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -405,7 +405,7 @@ where
     /// ```
     /// as desired.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;

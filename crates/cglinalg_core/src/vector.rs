@@ -95,7 +95,7 @@ where
 {
     /// Cast a vector from one type of scalars to another type of scalars.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Vector4;
@@ -135,7 +135,7 @@ where
     /// Every component of the resulting vector will have the same value
     /// supplied by the `value` argument.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Vector3;
@@ -154,7 +154,7 @@ where
     /// Map an operation on that acts on the components of a vector, returning
     /// a vector whose components are of the new scalar type.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Vector4;
@@ -183,7 +183,7 @@ where
     ///
     /// The zero vector is the vector in which all of its elements are zero.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Vector3;
@@ -201,7 +201,7 @@ where
 
     /// Determine whether a vector is the zero vector.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Vector4;
@@ -225,7 +225,7 @@ where
 
     /// Compute the Euclidean dot product (inner product) of two vectors.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Vector3;
@@ -254,7 +254,7 @@ where
     /// forall i :: [0..N]. v3[i] := v1[i] * v2[i]
     /// ```
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Vector3;
@@ -279,7 +279,7 @@ where
 
     /// Compute the component-wise product of two vectors mutably in place.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Vector3;
@@ -306,7 +306,7 @@ where
 {
     /// Compute the negation of a vector mutably in place.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Vector4;
@@ -332,7 +332,7 @@ where
 {
     /// Calculate the squared norm of a vector with respect to the **L2** (Euclidean) norm.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -353,7 +353,7 @@ where
     /// Calculate the squared metric distance between two vectors with respect
     /// to the metric induced by the **L2** norm.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Vector3;
@@ -374,7 +374,7 @@ where
     ///
     /// This is a synonym for [`Vector::norm_squared`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -399,7 +399,7 @@ where
 {
     /// Calculate the norm of a vector with respect to the supplied [`Norm`] type.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -435,7 +435,7 @@ where
     /// Calculate the metric distance between two vectors with respect to the
     /// supplied [`Norm`] type.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -553,7 +553,7 @@ where
 {
     /// Calculate the norm of a vector with respect to the **L2** (Euclidean) norm.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -574,7 +574,7 @@ where
     /// Calculate the metric distance between two vectors with respect
     /// to the metric induced by the **L2** norm.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Vector3;
@@ -595,7 +595,7 @@ where
     ///
     /// This is a synonym for [`Vector::norm`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -617,7 +617,7 @@ where
     ///
     /// This is a synonym for [`Vector::norm`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -638,7 +638,7 @@ where
     /// Calculate the norm of a vector with respect to the **Lp** norm, where
     /// `p` is an integer.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -787,7 +787,7 @@ where
     /// for vector and matrix types working with fixed precision floating point
     /// values.
     ///
-    /// # Example (Finite Vector)
+    /// # Examples (Finite Vector)
     ///
     /// ```
     /// # use cglinalg_core::Vector4;
@@ -797,7 +797,7 @@ where
     /// assert!(v.is_finite());
     /// ```
     ///
-    /// # Example (Not A Finite Vector)
+    /// # Examples (Not A Finite Vector)
     ///
     /// ```
     /// # use cglinalg_core::Vector4;
@@ -819,7 +819,7 @@ where
 
     /// Linearly interpolate between the two vectors `self` and `other`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -842,7 +842,7 @@ where
     /// Compute the projection of the vector `self` onto the vector
     /// `other`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -869,7 +869,7 @@ where
 
     /// Reflect a vector about a normal vector.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -902,7 +902,7 @@ where
     /// forall i :: [0..N]. v3[i] := min(v1[i], v2[i])
     /// ```
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Vector3;
@@ -933,7 +933,7 @@ where
     /// forall i :: [0..N]. v3[i] := max(v1[i], v2[i])
     /// ```
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Vector3;
@@ -967,7 +967,7 @@ where
     /// Extend a vector into a vector one dimension higher using the supplied
     /// last element `last_element`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -999,7 +999,7 @@ where
     ///
     /// The function appends a `0` to the vector.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -1028,7 +1028,7 @@ where
 {
     /// Contract a vector to a vector one dimension smaller the last component.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -1058,7 +1058,7 @@ where
     /// The function removes a `0` from the end of the vector, otherwise it
     /// returns `None`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -1928,7 +1928,7 @@ where
 impl<S> Vector1<S> {
     /// Construct a new vector.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Vector1;
@@ -1951,7 +1951,7 @@ where
     /// Returns the **x-axis** unit vector, a unit vector with the **x-component**
     /// component as a `1` and the rest of the components are zero.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Vector1;
@@ -1972,7 +1972,7 @@ where
 {
     /// Convert this vector into a scalar.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Vector1;
@@ -1990,7 +1990,7 @@ where
 impl<S> Vector2<S> {
     /// Construct a new vector.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Vector2;
@@ -2015,7 +2015,7 @@ where
     /// Returns the **x-axis** unit vector, a unit vector with the **x-component**
     /// component as a `1` and the rest of the components are zero.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Vector2;
@@ -2033,7 +2033,7 @@ where
     /// Returns the **y-axis** unit vector, a unit vector with the **y-component**
     /// component as a `1` and the rest of the components are zero.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Vector2;
@@ -2052,7 +2052,7 @@ where
 impl<S> Vector3<S> {
     /// Construct a new vector.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Vector3;
@@ -2079,7 +2079,7 @@ where
     /// Returns the **x-axis** unit vector, a unit vector with the **x-component**
     /// component as a `1` and the rest of the components are zero.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Vector3;
@@ -2098,7 +2098,7 @@ where
     /// Returns the **y-axis** unit vector, a unit vector with the **y-component**
     /// component as a `1` and the rest of the components are zero.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Vector3;
@@ -2117,7 +2117,7 @@ where
     /// Returns the **z-axis** unit vector, a unit vector with the **z-component**
     /// component as a `1` and the rest of the components are zero.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Vector3;
@@ -2142,7 +2142,7 @@ where
     /// the two vectors. The norm of this vector is the area of the
     /// parallelogram swept out by the two vectors.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Vector3;
@@ -2198,7 +2198,7 @@ where
     /// triple(u, v, w) = -triple(u, w, v) = -triple(v, u, w) = -triple(w, v, u)
     /// ```
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Vector3;
@@ -2226,7 +2226,7 @@ where
 impl<S> Vector4<S> {
     /// Construct a new vector.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Vector4;
@@ -2255,7 +2255,7 @@ where
     /// Returns the **x-axis** unit vector, a unit vector with the **x-component**
     /// component as a `1` and the rest of the components are zero.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Vector4;
@@ -2275,7 +2275,7 @@ where
     /// Returns the **y-axis** unit vector, a unit vector with the **y-component**
     /// component as a `1` and the rest of the components are zero.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Vector4;
@@ -2295,7 +2295,7 @@ where
     /// Returns the **z-axis** unit vector, a unit vector with the **z-component**
     /// component as a `1` and the rest of the components are zero.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Vector4;
@@ -2315,7 +2315,7 @@ where
     /// Returns the **w-axis** unit vector, a unit vector with the **w-component**
     /// component as a `1` and the rest of the components are zero.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Vector4;

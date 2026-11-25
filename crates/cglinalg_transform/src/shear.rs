@@ -46,7 +46,7 @@ where
 {
     /// Get the shear factor of the shearing transformation.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -65,7 +65,7 @@ where
     /// assert_eq!(shear.shear_factor(), shear_factor);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -95,7 +95,7 @@ where
 
     /// Get the origin of the affine frame of the shearing transformation.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -114,7 +114,7 @@ where
     /// assert_eq!(shear.origin(), origin);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -145,7 +145,7 @@ where
     /// Get the direction vector of shearing in the shearing plane of the
     /// shearing transformation.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -164,7 +164,7 @@ where
     /// assert_eq!(shear.direction(), direction.into_inner());
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -194,7 +194,7 @@ where
 
     /// Get the normal vector to the shearing plane of the shearing transformation.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -213,7 +213,7 @@ where
     /// assert_eq!(shear.normal(), normal.into_inner());
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -248,7 +248,7 @@ where
 {
     /// Apply a shear transformation to a vector.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -279,7 +279,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -328,7 +328,7 @@ where
 
     /// Apply a shear transformation to a vector.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -360,7 +360,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -414,7 +414,7 @@ where
     /// by this function is not unique. With a shearing factor of zero, any
     /// combination of direction and normal can act as an identity.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Point2;
@@ -433,7 +433,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Point3;
@@ -517,7 +517,7 @@ where
     /// from the fact that the set {`v`, `n`, and `v x n`} together with `Q` define an
     /// affine coordinate frame, so that `dot(v, n) == 0`.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -563,7 +563,7 @@ where
     /// assert_ne!(other_shear_inv3, shear_inv);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -621,7 +621,7 @@ where
     /// For further discussion on the geometric character of the inverse of the
     /// shearing transformation, see [`Shear::inverse`].
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -652,7 +652,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -704,7 +704,7 @@ where
     /// For further discussion on the geometric character of the inverse of the
     /// shearing transformation, see [`Shear::inverse`].
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -736,7 +736,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -799,7 +799,7 @@ where
     /// * `direction`: The direction along which the shearing happens.
     /// * `normal`: The normal vector to the shearing plane.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// Shearing a rotated square parallel to the line `y == (1 / 2) * x` along the
     /// line `y == (1 / 2) * x`.
@@ -861,7 +861,7 @@ where
     /// assert_relative_eq!(result_in_line, expected_in_line, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -1042,7 +1042,7 @@ where
     /// assert_relative_eq!(result_in_plane, expected_in_plane, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1227,7 +1227,7 @@ where
     /// a line passing through the origin `[0, 0]`, using the **x-axis**
     /// as the shearing direction, and the **y-axis** as the normal vector.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Point2;
@@ -1275,7 +1275,7 @@ where
     /// a line passing through the origin `[0, 0]`, using the **y-axis**
     /// as the shearing direction, and the **x-axis** as the normal vector.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Point2;
@@ -1326,7 +1326,7 @@ where
 {
     /// Convert a shear transformation to an affine matrix.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1375,7 +1375,7 @@ where
 
     /// Convert a shear transformation into a generic affine transformation.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1498,7 +1498,7 @@ where
     /// a plane passing through the origin `[0, 0, 0]`, using the **x-axis**
     /// as the shearing direction, and the **y-axis** as the normal vector.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Point3;
@@ -1556,7 +1556,7 @@ where
     /// a plane passing through the origin `[0, 0, 0]`, using the **x-axis**
     /// as the shearing direction, and the **y-axis** as the normal vector.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Point3;
@@ -1614,7 +1614,7 @@ where
     /// a plane passing through the origin `[0, 0, 0]`, using the **y-axis**
     /// as the shearing direction, and the **x-axis** as the normal vector.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Point3;
@@ -1672,7 +1672,7 @@ where
     /// a plane passing through the origin `[0, 0, 0]`, using the **y-axis**
     /// as the shearing direction, and the **z-axis** as the normal vector.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Point3;
@@ -1730,7 +1730,7 @@ where
     /// a plane passing through the origin `[0, 0, 0]`, using the **z-axis**
     /// as the shearing direction, and the **x-axis** as the normal vector.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Point3;
@@ -1788,7 +1788,7 @@ where
     /// a plane passing through the origin `[0, 0, 0]`, using the **z-axis**
     /// as the shearing direction, and the **y-axis** as the normal vector.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Point3;
@@ -1849,7 +1849,7 @@ where
 {
     /// Convert a shear transformation to an affine matrix.
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1889,7 +1889,7 @@ where
 
     /// Convert a shear transformation into a generic affine transformation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;

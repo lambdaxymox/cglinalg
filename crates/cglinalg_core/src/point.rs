@@ -94,7 +94,7 @@ where
 {
     /// Cast a point from one type of scalars to another type of scalars.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Point3;
@@ -120,7 +120,7 @@ where
 {
     /// Construct a new point from a fill value.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Point3;
@@ -141,7 +141,7 @@ where
     /// Map an operation on that acts on the coordinates of a point, returning
     /// a point whose coordinates are of the new scalar type.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Point3;
@@ -173,7 +173,7 @@ where
     /// practice, it is useful to have a reference point in which to express the others
     /// as translations of it. By default, we define the origin as `[0, 0, 0]`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -199,7 +199,7 @@ where
     /// Points are locations in Euclidean space, whereas vectors
     /// are displacements relative to the origin in Euclidean space.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -223,7 +223,7 @@ where
     /// Points are locations in Euclidean space, whereas vectors
     /// are displacements relative to the origin in Euclidean space.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -244,7 +244,7 @@ where
 
     /// Compute the dot product (inner product) of two points.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Point3;
@@ -261,7 +261,7 @@ where
 
     /// Calculate the squared norm of a point with respect to the **L2** (Euclidean) norm.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Point3;
@@ -280,7 +280,7 @@ where
     /// Calculate the squared metric distance between two points with respect
     /// to the metric induced by the **L2** norm.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Point3;
@@ -301,7 +301,7 @@ where
     ///
     /// This is a synonym for [`Point::norm_squared`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Point3;
@@ -324,7 +324,7 @@ where
 {
     /// Calculate the norm of a point with respect to the **L2** (Euclidean) norm.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Point3;
@@ -343,7 +343,7 @@ where
     /// Calculate the metric distance between two points with respect
     /// to the metric induced by the **L2** norm.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Point3;
@@ -364,7 +364,7 @@ where
     ///
     /// This is a synonym for [`Point::norm`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Point3;
@@ -384,7 +384,7 @@ where
     ///
     /// This is a synonym for [`Point::norm`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Point3;
@@ -411,7 +411,7 @@ where
     /// Expand a point to a point one dimension higher using
     /// the supplied last element `last_element`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -441,7 +441,7 @@ where
 
     /// Convert a point to a vector in homogeneous coordinates.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -470,7 +470,7 @@ where
 {
     /// Contract a point to a point one dimension smaller the last component.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -505,7 +505,7 @@ where
 {
     /// Convert a homogeneous vector into a point.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -1293,7 +1293,7 @@ where
 impl<S> Point1<S> {
     /// Construct a new point in Euclidean space.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Point1;
@@ -1312,7 +1312,7 @@ impl<S> Point1<S> {
 impl<S> Point2<S> {
     /// Construct a new point in Euclidean space.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Point2;
@@ -1335,7 +1335,7 @@ impl<S> Point2<S> {
 impl<S> Point3<S> {
     /// Construct a new point in Euclidean space.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Point3;

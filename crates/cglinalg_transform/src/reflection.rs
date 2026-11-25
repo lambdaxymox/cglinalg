@@ -43,7 +43,7 @@ where
     /// Construct a new reflection transformation from the vector normal to the
     /// plane of reflection.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// A reflection about the **y-axis** using the origin as the bias.
     /// ```
@@ -72,7 +72,7 @@ where
     /// assert_eq!(opposite_result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// A reflection about the plane `x + y == -z`.
     /// ```
@@ -106,7 +106,7 @@ where
     /// The `bias` is the coordinates of a known point in the plane of
     /// reflection.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// A reflection about the **y-axis** using the origin as the bias.
     /// ```
@@ -125,7 +125,7 @@ where
     /// assert_eq!(reflection.bias(), bias);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// A reflection about the plane `x + y == -z`.
     /// ```
@@ -153,7 +153,7 @@ where
     /// two dimensions. One can choose either a normal vector or its negation
     /// to construct the reflection and get the same reflection transformation.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// A reflection about the **y-axis** using the origin as the bias.
     /// ```
@@ -173,7 +173,7 @@ where
     /// assert_eq!(reflection.normal(), normal);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// A reflection about the plane `x + y == -z`.
     /// ```
@@ -264,7 +264,7 @@ where
     /// ```
     /// which correspond exactly to how the respective matrices are implemented.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -288,7 +288,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -377,7 +377,7 @@ where
     /// ```
     /// which correspond exactly to how the respective matrices are implemented.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -401,7 +401,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -432,7 +432,7 @@ where
     /// Reflect a vector across the plane described by the reflection
     /// transformation.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -456,7 +456,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -483,7 +483,7 @@ where
     /// Reflect a point across the plane described by the reflection
     /// transformation.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -507,7 +507,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -552,7 +552,7 @@ where
     /// r * (r * v) == (r * r) * v == v
     /// ```
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -575,7 +575,7 @@ where
     /// assert_eq!(result2, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -714,7 +714,7 @@ where
 {
     /// Convert a reflection to an affine matrix.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// A reflection about the plane `y == 2 * x`.
     /// ```
@@ -748,7 +748,7 @@ where
 
     /// Convert a reflection to a generic transformation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// A reflection about the plane `y == 2 * x`.
     /// ```
@@ -808,7 +808,7 @@ where
 {
     /// Convert a reflection to an affine matrix.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// A reflection about the plane `x + y == -z`.
     /// ```
@@ -843,7 +843,7 @@ where
 
     /// Convert a reflection to a generic transformation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// A reflection about the plane `x + y == -z`.
     /// ```

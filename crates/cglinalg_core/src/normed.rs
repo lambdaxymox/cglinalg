@@ -360,7 +360,7 @@ where
     /// Normalize a vector to a unit vector mutably in place and return its norm
     /// prior to normalization.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// Mutably normalizing a vector.
     /// ```
@@ -419,7 +419,7 @@ where
     /// If the norm of the vector is smaller than the threshold
     /// `threshold`, the function returns `None`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -442,7 +442,7 @@ where
     /// If the norm of the vector is smaller than the threshold
     /// `threshold`, the function does not mutate `self` and returns `None`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -475,7 +475,7 @@ where
 
     /// Compute the squared Euclidean distance between two vectors.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -494,7 +494,7 @@ where
 
     /// Compute the Euclidean distance between two vectors.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -528,7 +528,7 @@ pub trait Norm<V> {
 
     /// Compute the norm of a normed vector type with respect to the norm `self`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -550,7 +550,7 @@ pub trait Norm<V> {
     /// Compute the distance between two instances of a normed vector type
     /// with respect to the metric induced by the norm `self`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{

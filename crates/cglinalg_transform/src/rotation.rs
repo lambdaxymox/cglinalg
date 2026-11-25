@@ -59,7 +59,7 @@ where
 {
     /// Get a reference to the underlying matrix that represents the rotation.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -82,7 +82,7 @@ where
     /// assert_relative_eq!(result, &expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -117,7 +117,7 @@ where
     /// `axis` by an angle `theta`, construct a rotation that rotates a
     /// vector about the same axis by an angle `-theta`.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_transform::Rotation2;
@@ -133,7 +133,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -163,7 +163,7 @@ where
 
     /// Mutably invert a rotation in place.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -182,7 +182,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -208,7 +208,7 @@ where
 
     /// Apply the rotation operation to a vector.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -226,7 +226,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -254,7 +254,7 @@ where
 
     /// Apply the rotation operation to a point.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -272,7 +272,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -304,7 +304,7 @@ where
 
     /// Apply the inverse of the rotation to a vector.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -327,7 +327,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -358,7 +358,7 @@ where
 
     /// Apply the inverse of the rotation to a point.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -381,7 +381,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -419,7 +419,7 @@ where
     /// a vector or point by and angle of zero radians. The inverse operation
     /// will also rotate by zero radians.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Point2;
@@ -432,7 +432,7 @@ where
     /// assert_eq!(rotation.inverse(), rotation);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Point3;
@@ -456,7 +456,7 @@ where
     /// The resulting matrix is not an affine. For an affine matrix,
     /// use [`Rotation::to_affine_matrix`].
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -476,7 +476,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -511,7 +511,7 @@ where
 {
     /// Convert a rotation to a generic affine matrix.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -535,7 +535,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -569,7 +569,7 @@ where
 
     /// Convert a rotation to a generic transformation.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -596,7 +596,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -836,7 +836,7 @@ where
 {
     /// Get the rotation angle of the rotation transformation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -858,7 +858,7 @@ where
 
     /// Rotate a two-dimensional vector in the **xy-plane** by an angle `angle`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -891,7 +891,7 @@ where
     /// Construct a rotation that rotates the shortest angular distance
     /// between two unit vectors.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -923,7 +923,7 @@ where
     /// Construct a rotation that rotates the shortest angular distance
     /// between vectors.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -957,7 +957,7 @@ where
 {
     /// Get the rotation angle of the rotation transformation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::relative_eq;
@@ -1038,7 +1038,7 @@ where
     ///
     /// Returns `None` if the rotation angle is `0` or `pi`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::relative_eq;
@@ -1065,7 +1065,7 @@ where
 
     /// Construct a three-dimensional rotation matrix from a quaternion.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1096,7 +1096,7 @@ where
     /// Construct a new three-dimensional rotation about an axis `axis` by
     /// an angle `angle`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1235,7 +1235,7 @@ where
     ///
     /// The resulting transformation maps `direction` to the **positive z-axis**.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1273,7 +1273,7 @@ where
     ///
     /// The resulting transformation maps `direction` to the **negative z-axis**.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1312,7 +1312,7 @@ where
     /// locates the `eye` position to the origin in the new the coordinate system.
     /// This transformation is a **left-handed** coordinate transformation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1349,7 +1349,7 @@ where
     /// locates the `eye` position to the origin in the new the coordinate system.
     /// This transformation is a **right-handed** coordinate transformation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1386,7 +1386,7 @@ where
     /// The resulting transformation maps the **positive z-axis** to `direction`.
     /// This function is the inverse of [`Rotation3::look_to_lh`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1425,7 +1425,7 @@ where
     /// The resulting transformation maps the **negative z-axis** to `direction`.
     /// This function is the inverse of [`Rotation3::look_to_rh`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1464,7 +1464,7 @@ where
     /// The resulting transformation maps the **positive z-axis** to `target - eye`.
     /// This function is the inverse of [`Rotation3::look_at_lh`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1506,7 +1506,7 @@ where
     /// The resulting transformation maps the **negative z-axis** to `target - eye`.
     /// This function is the inverse of [`Rotation3::look_at_rh`].
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1544,7 +1544,7 @@ where
     ///
     /// The rotation uses the unit directional vectors of the input vectors.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1568,7 +1568,7 @@ where
     /// Construct a rotation that rotates the shortest angular distance
     /// between two unit vectors.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1594,7 +1594,7 @@ where
 
     /// Construct a rotation matrix from a set of Euler angles.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1784,7 +1784,7 @@ where
     /// The method here is just one method of extracting Euler angles. More than one
     /// set of Euler angles can generate the same axis and rotation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;

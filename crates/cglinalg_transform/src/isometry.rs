@@ -63,7 +63,7 @@ where
 {
     /// Construct a new isometry directly from a translation and a rotation.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Point2;
@@ -89,7 +89,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Point3;
@@ -125,7 +125,7 @@ where
 
     /// Construct a new isometry from a translation.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Point2;
@@ -143,7 +143,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Point3;
@@ -167,7 +167,7 @@ where
 
     /// Construct a new isometry from a rotation.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -188,7 +188,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -220,7 +220,7 @@ where
 {
     /// Get the rotation component of an isometry.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_transform::{
@@ -241,7 +241,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_transform::{
@@ -268,7 +268,7 @@ where
 
     /// Get the translation part of an isometry.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_transform::{
@@ -289,7 +289,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_transform::{
@@ -316,7 +316,7 @@ where
 
     /// Construct the inverse isometry of an isometry.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -338,7 +338,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -373,7 +373,7 @@ where
 
     /// Mutably invert an isometry in place.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -396,7 +396,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -431,7 +431,7 @@ where
     ///
     /// The isometry applies the rotation followed by the translation.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -453,7 +453,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -487,7 +487,7 @@ where
     ///
     /// The isometry applies the rotation to the vector.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -506,7 +506,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -538,7 +538,7 @@ where
     /// The inverse isometry applies the inverse translation followed by the
     /// rotation. This is the reverse of the isometry.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -561,7 +561,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -594,7 +594,7 @@ where
     ///
     /// The inverse isometry applies the inverse rotation to vectors.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -614,7 +614,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -644,7 +644,7 @@ where
 
     /// Construct the identity isometry.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -661,7 +661,7 @@ where
     /// assert_eq!(isometry * point, point);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -695,7 +695,7 @@ where
 {
     /// Convert an isometry to an affine matrix.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -719,7 +719,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -759,7 +759,7 @@ where
 
     /// Convert an isometry into a generic transformation.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -787,7 +787,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1036,7 +1036,7 @@ where
 {
     /// Construct a new isometry from a rotation angle and a displacement vector.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::Vector2;
@@ -1072,7 +1072,7 @@ where
 
     /// Construct an isometry that is a pure rotation by an angle `angle`.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1101,7 +1101,7 @@ where
     /// Construct a rotation that rotates the shortest angular distance
     /// between two unit vectors.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -1133,7 +1133,7 @@ where
     /// Construct a rotation that rotates the shortest angular distance
     /// between vectors.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -1168,7 +1168,7 @@ where
     /// Construct a new isometry from a rotation axis, rotation angle, and a
     /// displacement vector.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -1205,7 +1205,7 @@ where
 
     /// Construct a new isometry from a rotation axis and a rotation angle.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -1241,7 +1241,7 @@ where
     /// Construct an isometry from a rotation angle in the **yz-plane** about
     /// the **x-axis**.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_transform::{
@@ -1271,7 +1271,7 @@ where
     /// Construct an isometry from a rotation angle in the **zx-plane** about
     /// the **y-axis**.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_transform::{
@@ -1301,7 +1301,7 @@ where
     /// Construct an isometry from a rotation angle in the **xy-plane** about
     /// the **z-axis**.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use cglinalg_transform::{
@@ -1333,7 +1333,7 @@ where
     ///
     /// The rotation uses the unit directional vectors of the input vectors.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1364,7 +1364,7 @@ where
     /// Construct a rotation that rotates the shortest angular distance
     /// between two unit vectors.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1400,7 +1400,7 @@ where
     /// The resulting isometry maps the direction `direction` to the
     /// **positive z-axis** and locates position `eye` to the origin.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1451,7 +1451,7 @@ where
     /// The resulting isometry maps the direction `direction` to the
     /// **negative z-axis** and locates the position `eye` to the origin.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1503,7 +1503,7 @@ where
     /// locates the `eye` position to the origin in the new the coordinate system.
     /// This transformation is a **left-handed** coordinate transformation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1554,7 +1554,7 @@ where
     /// locates the `eye` position to the origin in the new the coordinate system.
     /// This transformation is a **right-handed** coordinate transformation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1605,7 +1605,7 @@ where
     /// `direction` and locates the origin of the coordinate system to the `eye`
     /// position.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1651,7 +1651,7 @@ where
     /// `direction` and locates the origin of the coordinate system to the `eye`
     /// position.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1696,7 +1696,7 @@ where
     /// `direction` and locates the origin of the coordinate system to the `eye`
     /// position.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1741,7 +1741,7 @@ where
     /// `direction` and locates the origin of the coordinate system to the `eye`
     /// position.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;

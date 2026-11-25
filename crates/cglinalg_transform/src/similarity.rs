@@ -49,7 +49,7 @@ where
     /// Construct a similarity transformation directly from the scale, rotation,
     /// and translation parts.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -78,7 +78,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -116,7 +116,7 @@ where
 
     /// Construct a similarity transformation from a rotation only.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -138,7 +138,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -172,7 +172,7 @@ where
 
     /// Construct a similarity transformation from a scale factor only.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Vector2;
@@ -187,7 +187,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Vector3;
@@ -210,7 +210,7 @@ where
 
     /// Construct a similarity transformation from a translation only.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Point2;
@@ -228,7 +228,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -256,7 +256,7 @@ where
 
     /// Construct a similarity transformation from an isometry.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -282,7 +282,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -319,7 +319,7 @@ where
 
     /// Get the uniform scale factor of the similarity transformation.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_transform::{
@@ -342,7 +342,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_transform::{
@@ -371,7 +371,7 @@ where
 
     /// Get the rotation part of the similarity transformation.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_transform::{
@@ -394,7 +394,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_transform::{
@@ -423,7 +423,7 @@ where
 
     /// Get the translation part of the similarity transformation.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_transform::{
@@ -446,7 +446,7 @@ where
     /// assert_eq!(result, expected);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_transform::{
@@ -475,7 +475,7 @@ where
 
     /// Construct an identity transformation.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Point2;
@@ -487,7 +487,7 @@ where
     /// assert_eq!(similarity * point, point);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use cglinalg_core::Point3;
@@ -513,7 +513,7 @@ where
 {
     /// Calculate the inverse of the similarity transformation.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -543,7 +543,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -584,7 +584,7 @@ where
 
     /// Calculate the inverse of the similarity transformation.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -615,7 +615,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -656,7 +656,7 @@ where
 
     /// Apply the inverse of a similarity transformation to a point.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -686,7 +686,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -724,7 +724,7 @@ where
 
     /// Apply the inverse of a similarity transformation to a vector.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -754,7 +754,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -794,7 +794,7 @@ where
     /// The transformation applies the scaling, followed by the rotation,
     /// and finally the translation.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -823,7 +823,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -865,7 +865,7 @@ where
     /// The transformation applies the scaling, followed by the rotation,
     /// and finally the translation.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -894,7 +894,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -940,7 +940,7 @@ where
 {
     /// Convert a similarity transformation to an affine matrix.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -973,7 +973,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-15, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1026,7 +1026,7 @@ where
 
     /// Convert a similarity transformation to a generic transformation.
     ///
-    /// # Example (Two Dimensions)
+    /// # Examples (Two Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1057,7 +1057,7 @@ where
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-14, relative_all <= f64::EPSILON);
     /// ```
     ///
-    /// # Example (Three Dimensions)
+    /// # Examples (Three Dimensions)
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1370,7 +1370,7 @@ where
     /// Construct a two-dimensional similarity transformation from a rotation
     /// angle.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1406,7 +1406,7 @@ where
     /// Construct a similarity transformation from the axis and angle
     /// of a rotation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1448,7 +1448,7 @@ where
     /// **positive z-axis** to the direction, and locates the position `eye` to
     /// the origin.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1498,7 +1498,7 @@ where
     /// **negative z-axis** to the direction, and locates the position `eye` to
     /// the origin.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1549,7 +1549,7 @@ where
     /// in the new the coordinate system. This transformation is a
     /// **left-handed** coordinate transformation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1600,7 +1600,7 @@ where
     /// locates the `eye` position to the origin in the new the coordinate system.
     /// This transformation is a **right-handed** coordinate transformation.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1649,7 +1649,7 @@ where
     /// **positive z-axis** to the direction, and locates the position `eye` to
     /// the origin.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1692,7 +1692,7 @@ where
     /// of `target - eye`, and locates the origin of the coordinate system to
     /// the `eye` position.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1735,7 +1735,7 @@ where
     /// **positive z-axis** to the direction, and locates the position `eye` to
     /// the origin.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -1778,7 +1778,7 @@ where
     /// of `target - eye`, and locates the origin of the coordinate system to
     /// the `eye` position.
     ///
-    /// # Example
+    /// # Examples
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
