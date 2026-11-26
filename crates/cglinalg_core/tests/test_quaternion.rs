@@ -21,6 +21,50 @@ mod storage_tests {
     }
 
     #[test]
+    fn test_all_indices_and_ranges() {
+        let q = Quaternion::new(1_i32, 2_i32, 3_i32, 4_i32);
+
+        assert_eq!(q[0], 1_i32);
+        assert_eq!(q[1], 2_i32);
+        assert_eq!(q[2], 3_i32);
+        assert_eq!(q[3], 4_i32);
+
+        assert_eq!(&q[0..0], &[]);
+        assert_eq!(&q[1..1], &[]);
+        assert_eq!(&q[2..2], &[]);
+        assert_eq!(&q[3..3], &[]);
+        assert_eq!(&q[4..4], &[]);
+
+        assert_eq!(&q[0..1], &[1_i32]);
+        assert_eq!(&q[0..2], &[1_i32, 2_i32]);
+        assert_eq!(&q[0..3], &[1_i32, 2_i32, 3_i32]);
+        assert_eq!(&q[0..4], &[1_i32, 2_i32, 3_i32, 4_i32]);
+
+        assert_eq!(&q[1..2], &[2_i32]);
+        assert_eq!(&q[1..3], &[2_i32, 3_i32]);
+        assert_eq!(&q[1..4], &[2_i32, 3_i32, 4_i32]);
+
+        assert_eq!(&q[2..3], &[3_i32]);
+        assert_eq!(&q[2..4], &[3_i32, 4_i32]);
+
+        assert_eq!(&q[3..4], &[4_i32]);
+
+        assert_eq!(&q[0..], &[1_i32, 2_i32, 3_i32, 4_i32]);
+        assert_eq!(&q[1..], &[2_i32, 3_i32, 4_i32]);
+        assert_eq!(&q[2..], &[3_i32, 4_i32]);
+        assert_eq!(&q[3..], &[4_i32]);
+        assert_eq!(&q[4..], &[]);
+
+        assert_eq!(&q[..0], &[]);
+        assert_eq!(&q[..1], &[1_i32]);
+        assert_eq!(&q[..2], &[1_i32, 2_i32]);
+        assert_eq!(&q[..3], &[1_i32, 2_i32, 3_i32]);
+        assert_eq!(&q[..4], &[1_i32, 2_i32, 3_i32, 4_i32]);
+
+        assert_eq!(&q[..], &[1_i32, 2_i32, 3_i32, 4_i32]);
+    }
+
+    #[test]
     #[should_panic]
     fn test_quaternion_components_out_of_bounds1() {
         let q = Quaternion::new(1_i32, 2_i32, 3_i32, 4_i32);

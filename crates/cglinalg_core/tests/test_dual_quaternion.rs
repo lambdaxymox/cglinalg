@@ -21,6 +21,16 @@ fn test_dual_quaternion_index() {
     assert_eq!(qq[6], 7_i32);
     assert_eq!(qq[7], 8_i32);
 
+    assert_eq!(&qq[0..0], &[]);
+    assert_eq!(&qq[1..1], &[]);
+    assert_eq!(&qq[2..2], &[]);
+    assert_eq!(&qq[3..3], &[]);
+
+    assert_eq!(&qq[0..1], &[1_i32]);
+    assert_eq!(&qq[1..2], &[2_i32]);
+    assert_eq!(&qq[2..3], &[3_i32]);
+    assert_eq!(&qq[3..4], &[4_i32]);
+
     assert_eq!(&qq[0..2], &[1_i32, 2_i32]);
     assert_eq!(&qq[1..3], &[2_i32, 3_i32]);
     assert_eq!(&qq[2..4], &[3_i32, 4_i32]);
