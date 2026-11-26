@@ -1,12 +1,14 @@
+use crate::point::Point3;
 use crate::quaternion::Quaternion;
 use crate::unit::Unit;
-use crate::vector::Vector;
+use crate::vector::{Vector, Vector3};
 use cglinalg_numeric::{
     SimdCast,
     SimdScalar,
     SimdScalarFloat,
     SimdScalarSigned,
 };
+use cglinalg_trigonometry::Radians;
 
 use core::fmt;
 use core::ops;
@@ -553,38 +555,6 @@ where
         self.real.is_identity() && self.dual.is_zero()
     }
 
-    /// Check whether a dual quaternion is a purely dual quaternion.
-    ///
-    /// A dual quaternion is a purely dual quaternion if it has zero real part.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// # use cglinalg_core::{
-    /// #     DualQuaternion,
-    /// #     Quaternion,
-    /// #     Vector3,
-    /// # };
-    /// #
-    /// let pure_dual = DualQuaternion::from_parts(
-    ///     Quaternion::from_real(0_f64),
-    ///     Quaternion::from_parts(0_f64, Vector3::unit_z()),
-    /// );
-    ///
-    /// assert!(pure_dual.is_dual());
-    ///
-    /// let not_pure_dual = DualQuaternion::from_parts(
-    ///     Quaternion::from_real(1_f64),
-    ///     Quaternion::from_parts(0_f64, Vector3::unit_z()),
-    /// );
-    ///
-    /// assert!(!not_pure_dual.is_dual());
-    /// ```
-    #[inline]
-    pub fn is_dual(&self) -> bool {
-        self.real.is_zero()
-    }
-
     /// Check whether a dual quaternion is a real-only dual quaternion.
     ///
     /// A real-only dual quaternion is a dual quaternion with zero dual part.
@@ -612,12 +582,145 @@ where
     ///
     /// assert!(!not_real_dual_quat.is_real());
     /// ```
+    ///
+    /// Rotating about the origin with a real-only dual quaternion.
+    ///
+    /// ```
+    /// # use approx_cmp::assert_relative_eq;
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// #     Unit,
+    /// #     Vector3,
+    /// # };
+    /// # use cglinalg_trigonometry::{Angle, Radians};
+    /// #
+    /// let quaternion: Quaternion<f64> = Quaternion::from_axis_angle(
+    ///     &Unit::from_value(Vector3::unit_z()),
+    ///     Radians::full_turn_div_4(),
+    /// );
+    /// #
+    /// # assert_eq!(quaternion.norm(), 1_f64);
+    /// #
+    /// let dual_quaternion = DualQuaternion::from_real(quaternion);
+    /// #
+    /// # assert!(dual_quaternion.is_real());
+    /// # assert!(!dual_quaternion.is_dual());
+    /// # assert_eq!(dual_quaternion.real_norm(), 1_f64);
+    /// # assert_eq!(dual_quaternion.real.dot(&dual_quaternion.dual), 0_f64);
+    /// #
+    /// let point: Vector3<f64> = Vector3::unit_x();
+    /// // p1_hat = 1 + p * eps
+    /// let dual_point = DualQuaternion::from_parts(Quaternion::identity(), Quaternion::from_pure(point));
+    /// #
+    /// # assert!(!dual_point.is_real());
+    /// # assert!(!dual_point.is_dual());
+    /// # assert_eq!(dual_point.real_norm(), 1_f64);
+    /// #
+    /// // p2_hat = qq * p1 * conjugate_star(qq)
+    /// let new_dual_point = dual_quaternion * dual_point * dual_quaternion.conjugate_star();
+    /// #
+    /// # assert!(!new_dual_point.is_real());
+    /// # assert!(!new_dual_point.is_real());
+    /// # assert_eq!(new_dual_point.real_norm(), 1_f64);
+    /// #
+    ///
+    /// let expected = Vector3::unit_y();
+    /// let result = new_dual_point.dual.vector();
+    ///
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// ```
     #[inline]
     pub fn is_real(&self) -> bool {
         self.dual.is_zero()
     }
 
+    /// Check whether a dual quaternion is a dual-only dual quaternion.
+    ///
+    /// A dual quaternion is a dual-only dual quaternion if it has zero real part.
+    /// More formally, a **dual-only** dual quaternion is a dual quaternion `qq` of the form
+    ///
+    /// ```text
+    /// qq := 0 + qd * eps
+    /// ```
+    ///
+    /// where `qd` is a quaternion, `eps` is the unit dual-only dual quaternion that squares to
+    /// zero, i.e. `eps * eps == 0`. Every dual-only dual quaternion has real semi-norm zero.
+    ///
+    /// # Examples
+    ///
+    /// Distinguishing a dual-only dual quaternion from another kind of dual quaternion.
+    ///
+    /// ```
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// #     Vector3,
+    /// # };
+    /// #
+    /// let pure_dual = DualQuaternion::from_parts(
+    ///     Quaternion::from_real(0_f64),
+    ///     Quaternion::from_parts(0_f64, Vector3::unit_z()),
+    /// );
+    ///
+    /// assert!(pure_dual.is_dual());
+    ///
+    /// let not_pure_dual = DualQuaternion::from_parts(
+    ///     Quaternion::from_real(1_f64),
+    ///     Quaternion::from_parts(0_f64, Vector3::unit_z()),
+    /// );
+    ///
+    /// assert!(!not_pure_dual.is_dual());
+    /// ```
+    ///
+    /// Dual-only dual quaternions have real semi-norm zero, and square to zero.
+    ///
+    /// ```
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// #     Unit,
+    /// #     Vector3,
+    /// # };
+    /// # use cglinalg_trigonometry::{Angle, Radians};
+    /// #
+    /// let quaternion = Quaternion::from_polar_decomposition(
+    ///     2_f64,
+    ///     Radians::full_turn_div_4(),
+    ///     &Unit::from_value(Vector3::unit_z()),
+    /// );
+    /// #
+    /// # assert_eq!(quaternion.norm(), 2_f64);
+    /// #
+    /// let real_only_dual_quaternion = DualQuaternion::from_real(quaternion);
+    /// let dual_only_dual_quaternion = DualQuaternion::from_dual(quaternion);
+    /// let zero_dual_quaternion = DualQuaternion::zero();
+    ///
+    /// assert!(dual_only_dual_quaternion.is_dual());
+    /// assert!(!dual_only_dual_quaternion.is_real());
+    /// assert!(!real_only_dual_quaternion.is_dual());
+    /// assert!(real_only_dual_quaternion.is_real());
+    ///
+    /// assert_eq!(real_only_dual_quaternion.real_norm(), 2_f64);
+    /// assert_eq!(dual_only_dual_quaternion.real_norm(), 0_f64);
+    /// assert_eq!(dual_only_dual_quaternion * dual_only_dual_quaternion, zero_dual_quaternion);
+    /// ```
+    #[inline]
+    pub fn is_dual(&self) -> bool {
+        self.real.is_zero()
+    }
+
     /// Construct a real-only dual quaternion from a quaternion.
+    ///
+    /// A real-only dual quaternion is a dual quaternion with zero dual part.
+    /// More formally, a **real-only** dual quaternion is a dual quaternion `qq` of the form
+    ///
+    /// ```text
+    /// qq := qr + 0 * eps
+    /// ```
+    ///
+    /// where `qd` is a quaternion, `eps` is the unit dual-only dual quaternion that squares to
+    /// zero, i.e. `eps * eps == 0`. Every dual-only dual quaternion has real semi-norm zero.
     ///
     /// # Examples
     ///
@@ -632,12 +735,70 @@ where
     /// assert!(dual_quaternion.is_real());
     /// assert!(!dual_quaternion.is_dual());
     /// ```
+    ///
+    /// Rotating about the origin with a real-only dual quaternion.
+    ///
+    /// ```
+    /// # use approx_cmp::assert_relative_eq;
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// #     Unit,
+    /// #     Vector3,
+    /// # };
+    /// # use cglinalg_trigonometry::{Angle, Radians};
+    /// #
+    /// let quaternion: Quaternion<f64> = Quaternion::from_axis_angle(
+    ///     &Unit::from_value(Vector3::unit_z()),
+    ///     Radians::full_turn_div_4(),
+    /// );
+    /// #
+    /// # assert_eq!(quaternion.norm(), 1_f64);
+    /// #
+    /// let dual_quaternion = DualQuaternion::from_real(quaternion);
+    /// #
+    /// # assert!(dual_quaternion.is_real());
+    /// # assert!(!dual_quaternion.is_dual());
+    /// # assert_eq!(dual_quaternion.real_norm(), 1_f64);
+    /// # assert_eq!(dual_quaternion.real.dot(&dual_quaternion.dual), 0_f64);
+    /// #
+    /// let point: Vector3<f64> = Vector3::unit_x();
+    /// // p1_hat = 1 + p * eps
+    /// let dual_point = DualQuaternion::from_parts(Quaternion::identity(), Quaternion::from_pure(point));
+    /// #
+    /// # assert!(!dual_point.is_real());
+    /// # assert!(!dual_point.is_dual());
+    /// # assert_eq!(dual_point.real_norm(), 1_f64);
+    /// #
+    /// // p2_hat = qq * p1 * conjugate_star(qq)
+    /// let new_dual_point = dual_quaternion * dual_point * dual_quaternion.conjugate_star();
+    /// #
+    /// # assert!(!new_dual_point.is_real());
+    /// # assert!(!new_dual_point.is_real());
+    /// # assert_eq!(new_dual_point.real_norm(), 1_f64);
+    /// #
+    ///
+    /// let expected = Vector3::unit_y();
+    /// let result = new_dual_point.dual.vector();
+    ///
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// ```
     #[inline]
     pub fn from_real(real: Quaternion<S>) -> Self {
         Self::from_parts(real, Quaternion::zero())
     }
 
-    /// Construct a purely dual quaternion from a quaternion.
+    /// Construct a dual-only dual quaternion from a quaternion.
+    ///
+    /// A dual quaternion is a dual-only dual quaternion if it has zero real part.
+    /// More formally, a **dual-only** dual quaternion is a dual quaternion `qq` of the form
+    ///
+    /// ```text
+    /// qq := 0 + qd * eps
+    /// ```
+    ///
+    /// where `qd` is a quaternion, `eps` is the unit dual-only dual quaternion that squares to
+    /// zero, i.e. `eps * eps == 0`. Every dual-only dual quaternion has real semi-norm zero.
     ///
     /// # Examples
     ///
@@ -652,6 +813,39 @@ where
     /// assert!(dual_quaternion.is_dual());
     /// assert!(!dual_quaternion.is_real());
     /// ```
+    ///
+    /// Dual-only dual quaternions have real semi-norm zero, and square to zero.
+    ///
+    /// ```
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// #     Unit,
+    /// #     Vector3,
+    /// # };
+    /// # use cglinalg_trigonometry::{Angle, Radians};
+    /// #
+    /// let quaternion = Quaternion::from_polar_decomposition(
+    ///     2_f64,
+    ///     Radians::full_turn_div_4(),
+    ///     &Unit::from_value(Vector3::unit_z()),
+    /// );
+    /// #
+    /// # assert_eq!(quaternion.norm(), 2_f64);
+    /// #
+    /// let real_only_dual_quaternion = DualQuaternion::from_real(quaternion);
+    /// let dual_only_dual_quaternion = DualQuaternion::from_dual(quaternion);
+    /// let zero_dual_quaternion = DualQuaternion::zero();
+    ///
+    /// assert!(dual_only_dual_quaternion.is_dual());
+    /// assert!(!dual_only_dual_quaternion.is_real());
+    /// assert!(!real_only_dual_quaternion.is_dual());
+    /// assert!(real_only_dual_quaternion.is_real());
+    ///
+    /// assert_eq!(real_only_dual_quaternion.real_norm(), 2_f64);
+    /// assert_eq!(dual_only_dual_quaternion.real_norm(), 0_f64);
+    /// assert_eq!(dual_only_dual_quaternion * dual_only_dual_quaternion, zero_dual_quaternion);
+    /// ```
     #[inline]
     pub fn from_dual(dual: Quaternion<S>) -> Self {
         Self::from_parts(Quaternion::zero(), dual)
@@ -662,15 +856,295 @@ impl<S> DualQuaternion<S>
 where
     S: SimdScalar,
 {
-    /// Construct a new dual quaternion from a unit rotation quaternion.
+    /// Construct a new dual quaternion from a vector.
+    ///
+    /// The method returns a dual quaternion whose real component is the zero quaternion, and whose
+    /// dual component is a pure quaternion. In particular, a vector `v` lifted into a dual
+    /// quaternion has the form `qq := 0 + (0 + v) * eps`, where `0 + v` is the vector `v` lifted
+    /// into a pure quaternion.
     ///
     /// # Examples
     ///
     /// ```
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// #     Vector3,
+    /// # };
+    /// #
+    /// let vector = Vector3::new(1_i32, 2_i32, 3_i32);
+    /// let dual_vector = DualQuaternion::new_dual_vector(vector);
+    /// #
+    /// # assert!(!dual_vector.is_real());
+    /// # assert!(dual_vector.is_dual());
+    /// # assert_eq!(dual_vector.real_norm_squared(), 0_i32);
+    /// #
+    /// assert_eq!(dual_vector.real, Quaternion::zero());
+    /// assert_eq!(dual_vector.dual, Quaternion::from_pure(vector));
     /// ```
     #[inline]
-    pub fn from_rotation(rotation: Unit<Quaternion<S>>) -> Self {
-        Self::from_real(rotation.into_inner())
+    pub fn new_dual_vector(vector: Vector3<S>) -> Self {
+        Self::from_parts(Quaternion::zero(), Quaternion::from_pure(vector))
+    }
+
+    /// Construct a new dual quaternion from a vector.
+    ///
+    /// The method returns a dual quaternion whose real component is the identity quaternion, and
+    /// whose dual component is a pure quaternion. In particular, a point `p` lifted into a dual
+    /// quaternion has the form `qq := 1 + (0 + p) * eps`, where `0 + p` is the point `p` lifted
+    /// into a pure quaternion.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// #     Point3,
+    /// #     Vector3,
+    /// # };
+    /// #
+    /// let point = Point3::new(1_i32, 2_i32, 3_i32);
+    /// let dual_point = DualQuaternion::new_dual_point(point);
+    /// #
+    /// # assert!(!dual_point.is_real());
+    /// # assert!(!dual_point.is_dual());
+    /// # assert_eq!(dual_point.real_norm_squared(), 1_i32);
+    /// #
+    /// assert_eq!(dual_point.real, Quaternion::identity());
+    /// assert_eq!(dual_point.dual, Quaternion::new(0_i32, point[0], point[1], point[2]));
+    /// ```
+    #[inline]
+    pub fn new_dual_point(point: Point3<S>) -> Self {
+        Self::from_parts(
+            Quaternion::identity(),
+            Quaternion::new(S::zero(), point[0], point[1], point[2]),
+        )
+    }
+}
+
+impl<S> DualQuaternion<S>
+where
+    S: SimdScalarSigned,
+{
+    /// Construct a dual quaternion corresponding to a translation operation.
+    ///
+    /// The resulting dual quaternion is equivalent to an operation that displaces a point `p`
+    /// to a point `p + v` by a translation vector `v`.
+    ///
+    /// # Examples
+    ///
+    /// Translating a point moves the point by the displacement vector amount.
+    ///
+    /// ```
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// #     Point3,
+    /// #     Vector3,
+    /// # };
+    /// #
+    /// let vector = 7_f64 * Vector3::unit_z();
+    /// let translation = DualQuaternion::from_translation(&vector);
+    /// #
+    /// # assert!(!translation.is_real());
+    /// # assert!(!translation.is_dual());
+    /// # assert_eq!(translation.real_norm(), 1_f64);
+    /// # assert_eq!(translation.real.dot(&translation.dual), 0_f64);
+    /// # assert_eq!(translation.conjugate_cross(), translation);
+    /// #
+    /// let point = Point3::new(1_f64, -1_f64, -1_f64);
+    /// let dual_point = DualQuaternion::new_dual_point(point);
+    /// let expected = Point3::from_vector(&Vector3::new(1_f64, -1_f64, 6_f64));
+    /// #
+    /// # assert!(!dual_point.is_real());
+    /// # assert!(!dual_point.is_dual());
+    /// # assert_eq!(dual_point.real_norm(), 1_f64);
+    /// #
+    /// let dual_result = translation * dual_point * translation;
+    /// #
+    /// # assert!(!dual_result.is_dual());
+    /// # assert_eq!(dual_result.real_norm(), 1_f64);
+    /// # assert_eq!(dual_result.real, Quaternion::identity());
+    /// # assert_eq!(dual_result.dual, Quaternion::from_pure(Vector3::new(expected[0], expected[1], expected[2])));
+    /// #
+    /// let result = Point3::from_vector(&dual_result.dual.vector());
+    ///
+    /// assert_eq!(result, expected);
+    /// assert_eq!(result, point + vector);
+    /// ```
+    ///
+    /// Translating a vector does not move the vector.
+    ///
+    /// ```
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// #     Vector3,
+    /// # };
+    /// #
+    /// let vector = 7_f64 * Vector3::unit_z();
+    /// let translation = DualQuaternion::from_translation(&vector);
+    /// #
+    /// # assert!(!translation.is_real());
+    /// # assert!(!translation.is_dual());
+    /// # assert_eq!(translation.real_norm(), 1_f64);
+    /// # assert_eq!(translation.real.dot(&translation.dual), 0_f64);
+    /// # assert_eq!(translation.conjugate_cross(), translation);
+    /// #
+    /// let vector = Vector3::new(1_f64, -1_f64, -1_f64);
+    /// let dual_vector = DualQuaternion::new_dual_vector(vector);
+    /// let expected = vector;
+    /// #
+    /// # assert!(!dual_vector.is_real());
+    /// # assert!(dual_vector.is_dual());
+    /// # assert_eq!(dual_vector.real_norm(), 0_f64);
+    /// #
+    /// let dual_result = translation * dual_vector * translation;
+    /// #
+    /// # assert!(dual_result.is_dual());
+    /// # assert_eq!(dual_result.real_norm(), 0_f64);
+    /// # assert_eq!(dual_result.real, Quaternion::zero());
+    /// # assert_eq!(dual_result.dual, Quaternion::from_pure(vector));
+    /// #
+    /// let result = dual_result.dual.vector();
+    ///
+    /// assert_eq!(result, expected);
+    /// ```
+    #[inline]
+    pub fn from_translation(translation: &Vector3<S>) -> Self {
+        let one = S::one();
+        let two = one + one;
+        let one_half = one / two;
+        Self::from_parts(Quaternion::identity(), Quaternion::from_pure(translation * one_half))
+    }
+}
+
+impl<S> DualQuaternion<S>
+where
+    S: SimdScalarFloat,
+{
+    /// Construct a dual quaternion corresponding to rotating about an axis `axis`
+    /// by an angle `angle` in radians.
+    ///
+    /// # Examples
+    ///
+    /// Construct a dual quaternion for performing a thirty-degree rotation about the **z-axis**.
+    ///
+    /// ```
+    /// # use approx_cmp::assert_relative_eq;
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// #     Unit,
+    /// #     Vector3,
+    /// # };
+    /// # use cglinalg_trigonometry::{
+    /// #     Angle,
+    /// #     Radians,
+    /// # };
+    /// #
+    /// let axis: Unit<Vector3<f64>> = Unit::from_value(Vector3::unit_z());
+    /// let pi_over_6: Radians<f64> = Radians::full_turn() / 12_f64;
+    /// let rotation = DualQuaternion::from_axis_angle(&axis, pi_over_6);
+    /// #
+    /// # assert!(rotation.is_real());
+    /// # assert!(!rotation.is_dual());
+    /// # assert_eq!(rotation.real_norm(), 1_f64);
+    /// # assert_eq!(rotation.real.dot(&rotation.dual), 0_f64);
+    /// # assert_eq!(rotation.conjugate_cross(), rotation.conjugate_star());
+    /// #
+    /// let dual_vector = DualQuaternion::new_dual_vector(Vector3::unit_x());
+    /// #
+    /// # assert!(!dual_vector.is_real());
+    /// # assert!(dual_vector.is_dual());
+    /// # assert_eq!(dual_vector.real_norm(), 0_f64);
+    /// #
+    /// let dual_result = rotation * dual_vector * rotation.conjugate_star();
+    /// #
+    /// # assert!(!dual_result.is_real());
+    /// # assert!(dual_result.is_dual());
+    /// # assert_eq!(dual_result.real_norm(), 0_f64);
+    /// #
+    ///
+    /// let expected = Vector3::new(f64::sqrt(3_f64) / 2_f64, 1_f64 / 2_f64, 0_f64);
+    /// let result = dual_result.dual.vector();
+    ///
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// ```
+    #[inline]
+    pub fn from_axis_angle<A>(axis: &Unit<Vector3<S>>, angle: A) -> Self
+    where
+        A: Into<Radians<S>>,
+    {
+        Self::from_real(Quaternion::from_axis_angle(axis, angle))
+    }
+
+    /// Construct a dual quaternion corresponding to rotating about an axis `axis`
+    /// by an angle `angle` in radians, and then displacing by an amount along a direction
+    /// defined by `translation`.
+    ///
+    /// # Examples
+    ///
+    /// Constructing a dual quaternion for rotating about the **z-axis**, then translating along
+    /// the **x-axis**.
+    ///
+    /// ```
+    /// # use approx_cmp::assert_relative_eq;
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// #     Unit,
+    /// #     Vector3,
+    /// # };
+    /// # use cglinalg_trigonometry::{
+    /// #     Angle,
+    /// #     Radians,
+    /// # };
+    /// #
+    /// let axis: Unit<Vector3<f64>> = Unit::from_value(Vector3::unit_z());
+    /// let pi_over_2: Radians<f64> = Radians::full_turn_div_4();
+    /// let translation = 2_f64 * Vector3::unit_x();
+    /// let dual_quaternion = DualQuaternion::from_axis_angle_translation(&axis, pi_over_2, &translation);
+    /// #
+    /// # assert!(!dual_quaternion.is_real());
+    /// # assert!(!dual_quaternion.is_dual());
+    /// # assert_eq!(dual_quaternion.real_norm(), 1_f64);
+    /// # assert_eq!(dual_quaternion.real.dot(&dual_quaternion.dual), 0_f64);
+    /// #
+    /// let dual_point = DualQuaternion::from_parts(
+    ///     Quaternion::from_parts(1_f64, Vector3::zero()),
+    ///     Quaternion::from_parts(0_f64, Vector3::unit_x()),
+    /// );
+    /// #
+    /// # assert!(!dual_point.is_real());
+    /// # assert!(!dual_point.is_dual());
+    /// # assert_eq!(dual_point.real_norm(), 1_f64);
+    /// #
+    /// let dual_result = dual_quaternion * dual_point * dual_quaternion.conjugate_cross();
+    /// #
+    /// # assert!(!dual_result.is_real());
+    /// # assert!(!dual_result.is_dual());
+    /// # assert_eq!(dual_result.real_norm(), 1_f64);
+    /// #
+    ///
+    /// let expected = Vector3::new(2_f64, 1_f64, 0_f64);
+    /// let result = dual_result.dual.vector();
+    ///
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// ```
+    #[inline]
+    pub fn from_axis_angle_translation<A>(axis: &Unit<Vector3<S>>, angle: A, translation: &Vector3<S>) -> Self
+    where
+        A: Into<Radians<S>>,
+    {
+        let one = S::one();
+        let two = one + one;
+        let one_half = one / two;
+        let translation = Quaternion::from_pure(*translation);
+        let rotation = Quaternion::from_axis_angle(axis, angle);
+
+        Self::from_parts(rotation, translation * rotation * one_half)
     }
 }
 
@@ -679,6 +1153,17 @@ where
     S: SimdScalarSigned,
 {
     /// Compute the star conjugate of a dual quaternion.
+    ///
+    /// Given a dual quaternion `qq := qr + qd * eps`, where `eps` is the unit dual-only dual
+    /// number, `qr` is a quaternion, and `qd` is a quaternion, the **star conjugate** (or
+    /// **quaternion conjugate**) of `qq` is defined by
+    ///
+    /// ```text
+    /// conjugate_star(qr + qd * eps) := conjugate(qr) + conjugate(qd) * eps
+    /// ```
+    ///
+    /// where `conjugate` on the right-hand side denotes the conjugate of the respective
+    /// quaternions `qr` and `qd`. See [`Quaternion::conjugate`] for details.
     ///
     /// # Examples
     ///
@@ -708,6 +1193,17 @@ where
 
     /// Compute the quat conjugate of a dual quaternion, replacing the original value
     /// with the quaternion conjugated one.
+    ///
+    /// Given a dual quaternion `qq := qr + qd * eps`, where `eps` is the unit dual-only dual
+    /// number, `qr` is a quaternion, and `qd` is a quaternion, the **star conjugate** (or
+    /// **quaternion conjugate**) of `qq` is defined by
+    ///
+    /// ```text
+    /// conjugate_star(qr + qd * eps) := conjugate(qr) + conjugate(qd) * eps
+    /// ```
+    ///
+    /// where `conjugate` on the right-hand side denotes the conjugate of the respective
+    /// quaternions `qr` and `qd`. See [`Quaternion::conjugate`] for details.
     ///
     /// # Examples
     ///
@@ -741,6 +1237,16 @@ where
 
     /// Compute the bar conjugate of a dual quaternion.
     ///
+    /// Given a dual quaternion `qq := qr + qd * eps`, where `eps` is the unit dual-only dual
+    /// number, `qr` is a quaternion, and `qd` is a quaternion, the **bar conjugate** (or
+    /// **dual conjugate**) of `qq` is defined by
+    ///
+    /// ```text
+    /// conjugate_bar(qr + qd * eps) := qr - qd * eps
+    /// ```
+    ///
+    /// This is the dual quaternion analogue of the complex conjugate of a complex number.
+    ///
     /// # Examples
     ///
     /// ```
@@ -769,6 +1275,16 @@ where
 
     /// Compute the bar conjugate of a dual quaternion, replacing the original value
     /// with the bar conjugated one.
+    ///
+    /// Given a dual quaternion `qq := qr + qd * eps`, where `eps` is the unit dual-only dual
+    /// number, `qr` is a quaternion, and `qd` is a quaternion, the **bar conjugate** (or
+    /// **dual conjugate**) of `qq` is defined by
+    ///
+    /// ```text
+    /// conjugate_bar(qr + qd * eps) := qr - qd * eps
+    /// ```
+    ///
+    /// This is the dual quaternion analogue of the complex conjugate of a complex number.
     ///
     /// # Examples
     ///
@@ -801,6 +1317,34 @@ where
 
     /// Compute the cross conjugate of a dual quaternion.
     ///
+    /// Given a dual quaternion `qq := qr + qd * eps`, where `eps` is the unit dual-only dual
+    /// number, `qr` is a quaternion, and `qd` is a quaternion, the *cross conjugate** of `qq` is
+    /// defined by
+    ///
+    /// ```text
+    /// conjugate_cross(qr + qd * eps) := conjugate(qr) - conjugate(qd) * eps
+    /// ```
+    ///
+    /// where `conjugate` on the right-hand side denotes the conjugate of the respective
+    /// quaternions `qr` and `qd`. See [`Quaternion::conjugate`] for details. We can relate the
+    /// three forms of conjugation by
+    ///
+    /// ```text
+    /// conjugate_cross(qq) == conjugate_bar(conjugate_star(qq)).
+    /// ```
+    ///
+    /// To derive this, we simply unpack the definitions
+    ///
+    /// ```text
+    /// conjugate_cross(qq) == conjugate_cross(qr + qd * eps)
+    ///                     == conjugate(qr) - conjugate(qd) * eps
+    ///                     == conjugate_bar(conjugate(qr) + conjugate(qd) * eps)
+    ///                     == conjugate_bar(conjugate_star(qr + qd * eps))
+    ///                     == conjugate_bar(conjugate_star(qq))
+    /// ```
+    ///
+    /// so we can always get one form of conjugation from the other two.
+    ///
     /// # Examples
     ///
     /// ```
@@ -829,6 +1373,34 @@ where
 
     /// Compute the cross conjugate of a dual quaternion, replacing the original value
     /// with the cross conjugated one.
+    ///
+    /// Given a dual quaternion `qq := qr + qd * eps`, where `eps` is the unit dual-only dual
+    /// number, `qr` is a quaternion, and `qd` is a quaternion, the **cross conjugate** of `qq` is
+    /// defined by
+    ///
+    /// ```text
+    /// conjugate_cross(qr + qd * eps) := conjugate(qr) - conjugate(qd) * eps
+    /// ```
+    ///
+    /// where `conjugate` on the right-hand side denotes the conjugate of the respective
+    /// quaternions `qr` and `qd`. See [`Quaternion::conjugate`] for details. We can relate the
+    /// three forms of conjugation by
+    ///
+    /// ```text
+    /// conjugate_cross(qq) == conjugate_bar(conjugate_star(qq)).
+    /// ```
+    ///
+    /// To derive this, we simply unpack the definitions
+    ///
+    /// ```text
+    /// conjugate_cross(qq) == conjugate_cross(qr + qd * eps)
+    ///                     == conjugate(qr) - conjugate(qd) * eps
+    ///                     == conjugate_bar(conjugate(qr) + conjugate(qd) * eps)
+    ///                     == conjugate_bar(conjugate_star(qr + qd * eps))
+    ///                     == conjugate_bar(conjugate_star(qq))
+    /// ```
+    ///
+    /// so we can always get one form of conjugation from the other two.
     ///
     /// # Examples
     ///
@@ -870,6 +1442,31 @@ where
     /// # Examples
     ///
     /// ```
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// #     Unit,
+    /// #     Vector3,
+    /// # };
+    /// # use cglinalg_trigonometry::{
+    /// #     Angle,
+    /// #     Radians,
+    /// # };
+    /// #
+    /// let axis = Unit::from_value(Vector3::unit_y());
+    /// let angle = Radians::full_turn_div_6();
+    /// let real_part = Quaternion::from_axis_angle(&axis, angle);
+    /// let dual_part = Quaternion::from_fill(1_f64);
+    /// let dual_quaternion = DualQuaternion::from_parts(real_part, dual_part);
+    /// #
+    /// # assert_eq!(dual_quaternion.real.norm_squared(), 1_f64);
+    /// # assert_eq!(dual_quaternion.dual.norm_squared(), 4_f64);
+    /// #
+    ///
+    /// let expected = 1_f64;
+    /// let result = dual_quaternion.real_norm_squared();
+    ///
+    /// assert_eq!(result, expected);
     /// ```
     #[inline]
     pub fn real_norm_squared(&self) -> S {
@@ -886,6 +1483,31 @@ where
     /// # Examples
     ///
     /// ```
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// #     Unit,
+    /// #     Vector3,
+    /// # };
+    /// # use cglinalg_trigonometry::{
+    /// #     Angle,
+    /// #     Radians,
+    /// # };
+    /// #
+    /// let axis = Unit::from_value(Vector3::unit_y());
+    /// let angle = Radians::full_turn_div_6();
+    /// let real_part = Quaternion::from_axis_angle(&axis, angle);
+    /// let dual_part = Quaternion::from_fill(1_f64);
+    /// let dual_quaternion = DualQuaternion::from_parts(real_part, dual_part);
+    /// #
+    /// # assert_eq!(dual_quaternion.real.norm(), 1_f64);
+    /// # assert_eq!(dual_quaternion.dual.norm(), 2_f64);
+    /// #
+    ///
+    /// let expected = 1_f64;
+    /// let result = dual_quaternion.real_norm();
+    ///
+    /// assert_eq!(result, expected);
     /// ```
     #[inline]
     pub fn real_norm(&self) -> S {
@@ -897,6 +1519,48 @@ where
     /// # Examples
     ///
     /// ```
+    /// # use approx_cmp::assert_relative_eq;
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// #     Unit,
+    /// #     Vector3,
+    /// # };
+    /// # use cglinalg_trigonometry::{
+    /// #     Angle,
+    /// #     Radians,
+    /// # };
+    /// #
+    /// let real_axis: Unit<Vector3<f64>> = Unit::from_value(Vector3::unit_z());
+    /// let real_angle: Radians<f64> = Radians::full_turn_div_4();
+    /// let dual_axis: Unit<Vector3<f64>> = Unit::from_value(Vector3::unit_y());
+    /// let dual_angle: Radians<f64> = Radians::full_turn_div_4();
+    /// let dual_quaternion = DualQuaternion::from_parts(
+    ///     Quaternion::from_polar_decomposition(2_f64, real_angle, &real_axis),
+    ///     Quaternion::from_polar_decomposition(3000_f64, dual_angle, &dual_axis),
+    /// );
+    /// #
+    /// # assert_eq!(dual_quaternion.real.norm(), 2_f64);
+    /// # assert_eq!(dual_quaternion.dual.norm(), 3000_f64);
+    /// #
+    ///
+    /// let expected = DualQuaternion::from_parts(
+    ///     Quaternion::from_parts(
+    ///         f64::sqrt(2_f64) / 2_f64,
+    ///         Vector3::new(0_f64, 0_f64, f64::sqrt(2_f64) / 2_f64)
+    ///     ),
+    ///     Quaternion::from_parts(
+    ///         f64::sqrt(2_f64) * 750_f64,
+    ///         Vector3::new(0_f64, f64::sqrt(2_f64) * 750_f64, 0_f64)
+    ///     ),
+    /// );
+    ///
+    /// assert_eq!(dual_quaternion.real_norm(), 2_f64);
+    ///
+    /// let result = dual_quaternion.normalize();
+    ///
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_eq!(result.real_norm(), 1_f64);
     /// ```
     #[inline]
     pub fn normalize(&self) -> Self {
@@ -910,7 +1574,48 @@ where
     /// # Examples
     ///
     /// ```
-    /// ```
+    /// # use approx_cmp::assert_relative_eq;
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// #     Unit,
+    /// #     Vector3,
+    /// # };
+    /// # use cglinalg_trigonometry::{
+    /// #     Angle,
+    /// #     Radians,
+    /// # };
+    /// #
+    /// let real_axis: Unit<Vector3<f64>> = Unit::from_value(Vector3::unit_z());
+    /// let real_angle: Radians<f64> = Radians::full_turn_div_4();
+    /// let dual_axis: Unit<Vector3<f64>> = Unit::from_value(Vector3::unit_y());
+    /// let dual_angle: Radians<f64> = Radians::full_turn_div_4();
+    /// let mut result = DualQuaternion::from_parts(
+    ///     Quaternion::from_polar_decomposition(2_f64, real_angle, &real_axis),
+    ///     Quaternion::from_polar_decomposition(3000_f64, dual_angle, &dual_axis),
+    /// );
+    /// #
+    /// # assert_eq!(result.real.norm(), 2_f64);
+    /// # assert_eq!(result.dual.norm(), 3000_f64);
+    /// #
+    ///
+    /// let expected = DualQuaternion::from_parts(
+    ///     Quaternion::from_parts(
+    ///         f64::sqrt(2_f64) / 2_f64,
+    ///         Vector3::new(0_f64, 0_f64, f64::sqrt(2_f64) / 2_f64)
+    ///     ),
+    ///     Quaternion::from_parts(
+    ///         f64::sqrt(2_f64) * 750_f64,
+    ///         Vector3::new(0_f64, f64::sqrt(2_f64) * 750_f64, 0_f64)
+    ///     ),
+    /// );
+    ///
+    /// assert_eq!(result.real_norm(), 2_f64);
+    ///
+    /// result.normalize_mut();
+    ///
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_eq!(result.real_norm(), 1_f64);
     #[inline]
     pub fn normalize_mut(&mut self) -> S {
         let norm_real = self.real.norm();
@@ -928,7 +1633,72 @@ where
     ///
     /// # Examples
     ///
+    /// Normalizing a real-only dual quaternion.
+    ///
     /// ```
+    /// # use approx_cmp::assert_relative_eq;
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// # };
+    /// #
+    /// let dual_quaternion = DualQuaternion::from_parts(
+    ///     Quaternion::new(1_f64, 2_f64, 3_f64, 4_f64),
+    ///     Quaternion::zero(),
+    /// );
+    /// let expected = DualQuaternion::from_parts(
+    ///     Quaternion::new(1_f64, 2_f64, 3_f64, 4_f64) / f64::sqrt(30_f64),
+    ///     Quaternion::zero(),
+    /// );
+    /// let result = dual_quaternion.try_normalize(<f64>::EPSILON);
+    ///
+    /// assert_eq!(result, Some(expected));
+    /// assert_eq!(dual_quaternion.real_norm(), f64::sqrt(30_f64));
+    /// assert_relative_eq!(result.unwrap().real_norm(), 1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// ```
+    ///
+    /// Normalizing a dual-only dual quaternion.
+    ///
+    /// ```
+    /// # use approx_cmp::assert_relative_eq;
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// # };
+    /// #
+    /// let dual_quaternion = DualQuaternion::from_parts(
+    ///     Quaternion::zero(),
+    ///     Quaternion::new(1_f64, 2_f64, 3_f64, 4_f64),
+    /// );
+    /// let expected = None;
+    /// let result = dual_quaternion.try_normalize(<f64>::EPSILON);
+    ///
+    /// assert_eq!(result, expected);
+    /// assert_eq!(dual_quaternion.real_norm(), 0_f64);
+    /// ```
+    ///
+    /// Normalizing a mixed dual quaternion.
+    ///
+    /// ```
+    /// # use approx_cmp::assert_relative_eq;
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// # };
+    /// #
+    /// let dual_quaternion = DualQuaternion::from_parts(
+    ///     Quaternion::new(f64::sqrt(3_f64), 0_f64, 0_f64, f64::sqrt(3_f64)),
+    ///     Quaternion::new(f64::sqrt(5_f64), 0_f64, f64::sqrt(5_f64), 0_f64),
+    /// );
+    /// let expected = DualQuaternion::from_parts(
+    ///     Quaternion::new(f64::sqrt(3_f64) / f64::sqrt(6_f64), 0_f64, 0_f64, f64::sqrt(3_f64) / f64::sqrt(6_f64)),
+    ///     Quaternion::new(f64::sqrt(5_f64) / f64::sqrt(6_f64), 0_f64, f64::sqrt(5_f64) / f64::sqrt(6_f64), 0_f64),
+    /// );
+    /// let result = dual_quaternion.try_normalize(<f64>::EPSILON);
+    ///
+    /// assert_eq!(result, Some(expected));
+    /// assert_eq!(dual_quaternion.real_norm(), f64::sqrt(6_f64));
+    /// assert_relative_eq!(result.unwrap().real_norm(), 1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn try_normalize(&self, threshold: S) -> Option<Self> {
@@ -944,7 +1714,86 @@ where
     ///
     /// # Examples
     ///
+    /// Normalizing a real-only dual quaternion.
+    ///
     /// ```
+    /// # use approx_cmp::assert_relative_eq;
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// # };
+    /// #
+    /// let mut result = DualQuaternion::from_parts(
+    ///     Quaternion::new(1_f64, 2_f64, 3_f64, 4_f64),
+    ///     Quaternion::zero(),
+    /// );
+    /// let expected = DualQuaternion::from_parts(
+    ///     Quaternion::new(1_f64, 2_f64, 3_f64, 4_f64) / f64::sqrt(30_f64),
+    ///     Quaternion::zero(),
+    /// );
+    /// let expected_norm = f64::sqrt(30_f64);
+    ///
+    /// assert_ne!(result, expected);
+    /// assert_eq!(result.real_norm(), expected_norm);
+    ///
+    /// let result_norm = result.try_normalize_mut(<f64>::EPSILON);
+    ///
+    /// assert_eq!(result, expected);
+    /// assert_eq!(result_norm, Some(expected_norm));
+    /// assert_relative_eq!(result.real_norm(), 1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// ```
+    ///
+    /// Normalizing a dual-only dual quaternion.
+    ///
+    /// ```
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// # };
+    /// #
+    /// let mut result = DualQuaternion::from_parts(
+    ///     Quaternion::zero(),
+    ///     Quaternion::new(1_f64, 2_f64, 3_f64, 4_f64),
+    /// );
+    /// let expected_norm = None;
+    /// let expected_before_try_normalize = result.clone();
+    ///
+    /// assert_eq!(result.real_norm(), 0_f64);
+    ///
+    /// let result_norm = result.try_normalize_mut(<f64>::EPSILON);
+    ///
+    /// assert_eq!(result, expected_before_try_normalize);
+    /// assert_eq!(result_norm, expected_norm);
+    /// assert_eq!(result.real_norm(), 0_f64);
+    /// ```
+    ///
+    /// Normalizing a mixed dual quaternion.
+    ///
+    /// ```
+    /// # use approx_cmp::assert_relative_eq;
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// # };
+    /// #
+    /// let mut result = DualQuaternion::from_parts(
+    ///     Quaternion::new(f64::sqrt(3_f64), 0_f64, 0_f64, f64::sqrt(3_f64)),
+    ///     Quaternion::new(f64::sqrt(5_f64), 0_f64, f64::sqrt(5_f64), 0_f64),
+    /// );
+    /// let expected = DualQuaternion::from_parts(
+    ///     Quaternion::new(f64::sqrt(3_f64) / f64::sqrt(6_f64), 0_f64, 0_f64, f64::sqrt(3_f64) / f64::sqrt(6_f64)),
+    ///     Quaternion::new(f64::sqrt(5_f64) / f64::sqrt(6_f64), 0_f64, f64::sqrt(5_f64) / f64::sqrt(6_f64), 0_f64),
+    /// );
+    /// let expected_norm = f64::sqrt(6_f64);
+    ///
+    /// assert_ne!(result, expected);
+    /// assert_eq!(result.real_norm(), expected_norm);
+    ///
+    /// let result_norm = result.try_normalize_mut(<f64>::EPSILON);
+    ///
+    /// assert_eq!(result, expected);
+    /// assert_eq!(result_norm, Some(expected_norm));
+    /// assert_relative_eq!(result.real_norm(), 1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn try_normalize_mut(&mut self, threshold: S) -> Option<S> {
@@ -995,13 +1844,94 @@ where
 
     /// Determine whether a dual quaternion is invertible.
     ///
-    /// If the dual quaternion `self` has zero real semi-norm, it does not have an
-    /// inverse. In this case the function return `None`. Otherwise, it returns
-    /// the inverse of `self`.
+    /// This function returns `false` if the real semi-norm of the dual quaternion is sufficiently
+    /// close to zero, and returns `true` otherwise.
     ///
     /// # Examples
     ///
+    /// Testing the invertibility of real-only dual quaternions.
+    ///
     /// ```
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// # };
+    /// #
+    /// let qq1 = DualQuaternion::from_parts(
+    ///     Quaternion::from_fill(<f64>::MIN_POSITIVE),
+    ///     Quaternion::zero(),
+    /// );
+    /// let qq2 = DualQuaternion::from_parts(
+    ///    Quaternion::from_fill(1_f64),
+    ///    Quaternion::zero(),
+    /// );
+    /// #
+    /// # assert!(qq1.is_real());
+    /// # assert!(!qq1.is_dual());
+    /// # assert!(qq2.is_real());
+    /// # assert!(!qq2.is_dual());
+    /// #
+    ///
+    /// assert!(!qq1.is_invertible());
+    /// assert!(qq2.is_invertible());
+    /// ```
+    ///
+    /// Testing the invertibility of dual-only dual quaternions.
+    ///
+    /// ```
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// # };
+    /// #
+    /// let qq1 = DualQuaternion::from_parts(
+    ///     Quaternion::zero(),
+    ///     Quaternion::from_fill(<f64>::MIN_POSITIVE),
+    /// );
+    /// let qq2 = DualQuaternion::from_parts(
+    ///     Quaternion::zero(),
+    ///     Quaternion::from_fill(1_f64),
+    /// );
+    /// #
+    /// # assert!(!qq1.is_real());
+    /// # assert!(qq1.is_dual());
+    /// # assert!(!qq2.is_real());
+    /// # assert!(qq2.is_dual());
+    /// #
+    ///
+    /// // Every dual-only dual quaternion has zero real semi-norm.
+    /// assert!(!qq1.is_invertible());
+    /// assert!(!qq2.is_invertible());
+    /// ```
+    ///
+    /// Testing the invertibility of mixed dual quaternions.
+    ///
+    /// ```
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// # };
+    /// #
+    /// // A dual quaternion that is not dual-only, but still not invertible numerically.
+    /// let qq1 = DualQuaternion::from_parts(
+    ///     Quaternion::new(<f64>::MIN_POSITIVE, 0_f64, 0_f64, <f64>::MIN_POSITIVE),
+    ///     Quaternion::new(1_f64,               2_f64, 3_f64, 4_f64),
+    /// );
+    /// let qq2 = DualQuaternion::from_parts(
+    ///     Quaternion::new(3_f64,   2_f64,  -1_f64, 67_f64),
+    ///     Quaternion::new(10_f64, -13_f64,  5_f64, 34_f64),
+    /// );
+    ///
+    /// assert!(!DualQuaternion::<f64>::zero().is_invertible());
+    ///
+    /// assert!(!qq1.real.is_zero());
+    /// assert!(!qq1.is_real());
+    /// assert!(!qq1.is_dual());
+    /// assert!(!qq1.is_invertible());
+    ///
+    /// assert!(!qq2.is_real());
+    /// assert!(!qq2.is_dual());
+    /// assert!(qq2.is_invertible());
     /// ```
     #[inline]
     pub fn is_invertible(&self) -> bool {
@@ -1021,7 +1951,85 @@ where
     ///
     /// # Examples
     ///
+    /// Inverting a dual quaternion representing a rotation.
+    ///
     /// ```
+    /// # use approx_cmp::assert_relative_eq;
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// #     Unit,
+    /// #     Vector3,
+    /// # };
+    /// # use cglinalg_trigonometry::{
+    /// #     Angle,
+    /// #     Radians,
+    /// # };
+    /// #
+    /// let axis: Unit<Vector3<f64>> = Unit::from_value(Vector3::unit_z());
+    /// let angle: Radians<f64> = Radians::full_turn_div_4();
+    /// let rotation = DualQuaternion::from_axis_angle(&axis, angle);
+    /// #
+    /// # assert!(rotation.is_real());
+    /// # assert!(!rotation.is_dual());
+    /// # assert_eq!(rotation.real_norm(), 1_f64);
+    /// #
+    /// let expected = DualQuaternion::from_parts(
+    ///     Quaternion::from_parts(f64::sqrt(2_f64) / 2_f64, -Vector3::new(0_f64, 0_f64, f64::sqrt(2_f64) / 2_f64)),
+    ///     Quaternion::zero(),
+    /// );
+    /// let result = rotation.inverse();
+    /// #
+    /// # assert!(result.is_real());
+    /// # assert!(!result.is_dual());
+    /// # assert_eq!(result.real_norm(), 1_f64);
+    /// #
+    ///
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(
+    ///     result * expected,
+    ///     expected * result,
+    ///     abs_diff_all <= 1e-10,
+    ///     relative_all <= <f64>::EPSILON,
+    /// );
+    /// ```
+    ///
+    /// Inverting a dual quaternion representing a translation.
+    ///
+    /// ```
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Normed,
+    /// #     Quaternion,
+    /// #     Vector3,
+    /// # };
+    /// # use cglinalg_trigonometry::{
+    /// #     Angle,
+    /// #     Radians,
+    /// # };
+    /// #
+    /// let distance = 3_f64;
+    /// let direction = Vector3::new(1_f64, 1_f64, 0_f64).normalize();
+    /// let translation = DualQuaternion::from_translation(&(direction * distance));
+    /// #
+    /// # assert!(!translation.is_real());
+    /// # assert!(!translation.is_dual());
+    /// # assert_eq!(translation.real_norm(), 1_f64);
+    /// #
+    /// let expected = DualQuaternion::from_translation(&((-direction) * distance));
+    /// #
+    /// # assert!(!expected.is_real());
+    /// # assert!(!expected.is_dual());
+    /// # assert_eq!(expected.real_norm(), 1_f64);
+    /// #
+    /// let result = translation.inverse();
+    /// #
+    /// # assert!(!result.is_real());
+    /// # assert!(!result.is_dual());
+    /// # assert_eq!(result.real_norm(), 1_f64);
+    /// #
+    ///
+    /// assert_eq!(result, expected);
     /// ```
     #[inline]
     pub fn inverse(&self) -> Self {
@@ -1036,7 +2044,85 @@ where
     ///
     /// # Examples
     ///
+    /// Inverting a dual quaternion representing a rotation.
+    ///
     /// ```
+    /// # use approx_cmp::assert_relative_eq;
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// #     Unit,
+    /// #     Vector3,
+    /// # };
+    /// # use cglinalg_trigonometry::{
+    /// #     Angle,
+    /// #     Radians,
+    /// # };
+    /// #
+    /// let axis: Unit<Vector3<f64>> = Unit::from_value(Vector3::unit_z());
+    /// let angle: Radians<f64> = Radians::full_turn_div_4();
+    /// let rotation = DualQuaternion::from_axis_angle(&axis, angle);
+    /// #
+    /// # assert!(rotation.is_real());
+    /// # assert!(!rotation.is_dual());
+    /// # assert_eq!(rotation.real_norm(), 1_f64);
+    /// #
+    /// let expected = DualQuaternion::from_parts(
+    ///     Quaternion::from_parts(f64::sqrt(2_f64) / 2_f64, -Vector3::new(0_f64, 0_f64, f64::sqrt(2_f64) / 2_f64)),
+    ///     Quaternion::zero(),
+    /// );
+    /// let result = rotation.try_inverse().unwrap();
+    /// #
+    /// # assert!(result.is_real());
+    /// # assert!(!result.is_dual());
+    /// # assert_eq!(result.real_norm(), 1_f64);
+    /// #
+    ///
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(
+    ///     result * expected,
+    ///     expected * result,
+    ///     abs_diff_all <= 1e-10,
+    ///     relative_all <= <f64>::EPSILON,
+    /// );
+    /// ```
+    ///
+    /// Inverting a dual quaternion representing a translation.
+    ///
+    /// ```
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Normed,
+    /// #     Quaternion,
+    /// #     Vector3,
+    /// # };
+    /// # use cglinalg_trigonometry::{
+    /// #     Angle,
+    /// #     Radians,
+    /// # };
+    /// #
+    /// let distance = 3_f64;
+    /// let direction = Vector3::new(1_f64, 1_f64, 0_f64).normalize();
+    /// let translation = DualQuaternion::from_translation(&(direction * distance));
+    /// #
+    /// # assert!(!translation.is_real());
+    /// # assert!(!translation.is_dual());
+    /// # assert_eq!(translation.real_norm(), 1_f64);
+    /// #
+    /// let expected = DualQuaternion::from_translation(&((-direction) * distance));
+    /// #
+    /// # assert!(!expected.is_real());
+    /// # assert!(!expected.is_dual());
+    /// # assert_eq!(expected.real_norm(), 1_f64);
+    /// #
+    /// let result = translation.try_inverse().unwrap();
+    /// #
+    /// # assert!(!result.is_real());
+    /// # assert!(!result.is_dual());
+    /// # assert_eq!(result.real_norm(), 1_f64);
+    /// #
+    ///
+    /// assert_eq!(result, expected);
     /// ```
     #[inline]
     pub fn try_inverse(&self) -> Option<Self> {
@@ -1048,9 +2134,43 @@ where
 
     /// Linearly interpolate between two dual quaternions.
     ///
+    /// The result is not normalized.
+    ///
     /// # Examples
     ///
     /// ```
+    /// # use approx_cmp::assert_relative_eq;
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// # };
+    /// #
+    /// let qq1 = DualQuaternion::from_parts(
+    ///     Quaternion::new( 0.0_f64, -1.0_f64, -1.0_f64, -1.0_f64),
+    ///     Quaternion::new(-1.0_f64,  0.0_f64,  0.0_f64, -0.5_f64),
+    /// );
+    /// let qq2 = DualQuaternion::from_parts(
+    ///     Quaternion::new(0.0_f64, 1.0_f64, 1.0_f64, 1.0_f64),
+    ///     Quaternion::new(1.0_f64, 0.0_f64, 0.0_f64, 0.5_f64),
+    /// );
+    /// let expected1 = DualQuaternion::from_parts(
+    ///     Quaternion::new( 0.0_f64, -0.5_f64, -0.5_f64, -0.5_f64),
+    ///     Quaternion::new(-0.5_f64,  0.0_f64,  0.0_f64, -0.25_f64),
+    /// );
+    /// let expected2 = DualQuaternion::from_parts(
+    ///     Quaternion::new(0.0_f64, 0.0_f64, 0.0_f64, 0.0_f64),
+    ///     Quaternion::new(0.0_f64, 0.0_f64, 0.0_f64, 0.0_f64),
+    /// );
+    /// let expected3 = DualQuaternion::from_parts(
+    ///     Quaternion::new(0.0_f64, 0.5_f64, 0.5_f64, 0.5_f64),
+    ///     Quaternion::new(0.5_f64, 0.0_f64, 0.0_f64, 0.25_f64),
+    /// );
+    ///
+    /// assert_relative_eq!(qq1.lerp(&qq2, 0.0_f64),  qq1,       abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(qq1.lerp(&qq2, 0.25_f64), expected1, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(qq1.lerp(&qq2, 0.5_f64),  expected2, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(qq1.lerp(&qq2, 0.75_f64), expected3, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(qq1.lerp(&qq2, 1.0_f64),  qq2,       abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn lerp(&self, other: &Self, amount: S) -> Self {

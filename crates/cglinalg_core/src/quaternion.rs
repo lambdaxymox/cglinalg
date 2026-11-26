@@ -1590,9 +1590,8 @@ where
 
     /// Determine whether a quaternion is invertible.
     ///
-    /// If the quaternion `self` has zero norm, it does not have an
-    /// inverse. In this case the function return `None`. Otherwise, it returns
-    /// the inverse of `self`.
+    /// This function returns `false` if the norm of the quaternion is sufficiently close to zero,
+    /// and returns `true` otherwise.
     ///
     /// # Examples
     ///
