@@ -22,7 +22,6 @@ use cglinalg_trigonometry::{
 
 use core::fmt;
 use core::ops;
-use crate::DualQuaternion;
 
 /// A stack-allocated quaternion.
 ///

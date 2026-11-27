@@ -10,6 +10,19 @@ mod vector1_tests {
         let vector = Vector1::new(1_i32);
 
         assert_eq!(vector[0], 1_i32);
+
+        assert_eq!(&vector[0..0], &[]);
+        assert_eq!(&vector[1..1], &[]);
+
+        assert_eq!(&vector[0..1], &[1_i32]);
+
+        assert_eq!(&vector[0..], &[1_i32]);
+        assert_eq!(&vector[1..], &[]);
+
+        assert_eq!(&vector[..0], &[]);
+        assert_eq!(&vector[..1], &[1_i32]);
+
+        assert_eq!(&vector[..], &[1_i32]);
     }
 
     #[test]
@@ -328,6 +341,25 @@ mod vector2_tests {
 
         assert_eq!(vector[0], 1_i32);
         assert_eq!(vector[1], 2_i32);
+
+        assert_eq!(&vector[0..0], &[]);
+        assert_eq!(&vector[1..1], &[]);
+        assert_eq!(&vector[2..2], &[]);
+
+        assert_eq!(&vector[0..1], &[1_i32]);
+        assert_eq!(&vector[1..2], &[2_i32]);
+
+        assert_eq!(&vector[0..2], &[1_i32, 2_i32]);
+
+        assert_eq!(&vector[0..], &[1_i32, 2_i32]);
+        assert_eq!(&vector[1..], &[2_i32]);
+        assert_eq!(&vector[2..], &[]);
+
+        assert_eq!(&vector[..0], &[]);
+        assert_eq!(&vector[..1], &[1_i32]);
+        assert_eq!(&vector[..2], &[1_i32, 2_i32]);
+
+        assert_eq!(&vector[..], &[1_i32, 2_i32]);
     }
 
     #[test]
@@ -688,6 +720,32 @@ mod vector3_tests {
         assert_eq!(vector[0], 1_i32);
         assert_eq!(vector[1], 2_i32);
         assert_eq!(vector[2], 3_i32);
+
+        assert_eq!(&vector[0..0], &[]);
+        assert_eq!(&vector[1..1], &[]);
+        assert_eq!(&vector[2..2], &[]);
+        assert_eq!(&vector[3..3], &[]);
+
+        assert_eq!(&vector[0..1], &[1_i32]);
+        assert_eq!(&vector[1..2], &[2_i32]);
+        assert_eq!(&vector[2..3], &[3_i32]);
+
+        assert_eq!(&vector[0..2], &[1_i32, 2_i32]);
+        assert_eq!(&vector[1..3], &[2_i32, 3_i32]);
+
+        assert_eq!(&vector[0..3], &[1_i32, 2_i32, 3_i32]);
+
+        assert_eq!(&vector[0..], &[1_i32, 2_i32, 3_i32]);
+        assert_eq!(&vector[1..], &[2_i32, 3_i32]);
+        assert_eq!(&vector[2..], &[3_i32]);
+        assert_eq!(&vector[3..], &[]);
+
+        assert_eq!(&vector[..0], &[]);
+        assert_eq!(&vector[..1], &[1_i32]);
+        assert_eq!(&vector[..2], &[1_i32, 2_i32]);
+        assert_eq!(&vector[..3], &[1_i32, 2_i32, 3_i32]);
+
+        assert_eq!(&vector[..], &[1_i32, 2_i32, 3_i32]);
     }
 
     #[test]
@@ -1063,6 +1121,40 @@ mod vector4_tests {
         assert_eq!(vector[1], 2_i32);
         assert_eq!(vector[2], 3_i32);
         assert_eq!(vector[3], 4_i32);
+
+        assert_eq!(&vector[0..0], &[]);
+        assert_eq!(&vector[1..1], &[]);
+        assert_eq!(&vector[2..2], &[]);
+        assert_eq!(&vector[3..3], &[]);
+        assert_eq!(&vector[4..4], &[]);
+
+        assert_eq!(&vector[0..1], &[1_i32]);
+        assert_eq!(&vector[1..2], &[2_i32]);
+        assert_eq!(&vector[2..3], &[3_i32]);
+        assert_eq!(&vector[3..4], &[4_i32]);
+
+        assert_eq!(&vector[0..2], &[1_i32, 2_i32]);
+        assert_eq!(&vector[1..3], &[2_i32, 3_i32]);
+        assert_eq!(&vector[2..4], &[3_i32, 4_i32]);
+
+        assert_eq!(&vector[0..3], &[1_i32, 2_i32, 3_i32]);
+        assert_eq!(&vector[1..4], &[2_i32, 3_i32, 4_i32]);
+
+        assert_eq!(&vector[0..4], &[1_i32, 2_i32, 3_i32, 4_i32]);
+
+        assert_eq!(&vector[0..], &[1_i32, 2_i32, 3_i32, 4_i32]);
+        assert_eq!(&vector[1..], &[2_i32, 3_i32, 4_i32]);
+        assert_eq!(&vector[2..], &[3_i32, 4_i32]);
+        assert_eq!(&vector[3..], &[4_i32]);
+        assert_eq!(&vector[4..], &[]);
+
+        assert_eq!(&vector[..0], &[]);
+        assert_eq!(&vector[..1], &[1_i32]);
+        assert_eq!(&vector[..2], &[1_i32, 2_i32]);
+        assert_eq!(&vector[..3], &[1_i32, 2_i32, 3_i32]);
+        assert_eq!(&vector[..4], &[1_i32, 2_i32, 3_i32, 4_i32]);
+
+        assert_eq!(&vector[..], &[1_i32, 2_i32, 3_i32, 4_i32]);
     }
 
     #[test]
