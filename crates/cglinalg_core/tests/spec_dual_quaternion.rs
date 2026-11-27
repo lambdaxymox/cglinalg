@@ -1,13 +1,5 @@
-use approx_cmp::{
-    abs_diff_ne,
-    relative_eq,
-    relative_ne,
-};
-use cglinalg_core::{
-    DualQuaternion,
-    Quaternion,
-    Vector3,
-};
+use approx_cmp::relative_eq;
+use cglinalg_core::{DualQuaternion, Quaternion, Vector, Vector3};
 use cglinalg_numeric::{
     SimdScalar,
     SimdScalarFloat,
@@ -16,7 +8,53 @@ use cglinalg_numeric::{
 
 use proptest::prelude::*;
 
-fn strategy_quaternion_polar_from_range<S>(min_scale: S, max_scale: S, min_angle: S, max_angle: S) -> impl Strategy<Value = Quaternion<S>>
+fn strategy_dual_quaternion_rotation_translation<S>(min_value: S, max_value: S, min_angle: S, max_angle: S) -> impl Strategy<Value = DualQuaternion<S>>
+where
+    S: SimdScalarFloat + Arbitrary,
+{
+    use cglinalg_core::Unit;
+    use cglinalg_trigonometry::Radians;
+
+    fn rescale<S>(value: S, min_value: S, max_value: S) -> S
+    where
+        S: SimdScalarSigned,
+    {
+        min_value + (value % (max_value - min_value))
+    }
+
+    fn rescale_vector<S, const N: usize>(value: Vector<S, N>, min_value: S, max_value: S) -> Vector<S, N>
+    where
+        S: SimdScalarSigned,
+    {
+        value.map(|element| rescale(element, min_value, max_value))
+    }
+
+    let strategy_axis = any::<(S, S, S)>().prop_map(move |(_axis_x, _axis_y, _axis_z)| {
+        let unnormalized_axis = {
+            let axis_x = rescale(_axis_x, S::default_epsilon(), S::one());
+            let axis_y = rescale(_axis_y, S::default_epsilon(), S::one());
+            let axis_z = rescale(_axis_z, S::default_epsilon(), S::one());
+
+            Vector3::new(axis_x, axis_y, axis_z)
+        };
+
+        Unit::from_value(unnormalized_axis)
+    });
+    let strategy_angle = any::<S>().prop_map(move |_angle| {
+        Radians(SimdScalarSigned::abs(rescale(_angle, min_angle, max_angle)))
+    });
+    let strategy_translation = any::<[S; 3]>().prop_map(move |array| {
+        let vector = Vector::from(array);
+
+        rescale_vector(vector, min_value, max_value)
+    });
+
+    (strategy_axis, strategy_angle, strategy_translation).prop_map(move |(axis, angle, translation)| {
+        DualQuaternion::from_axis_angle_translation(&axis, angle, &translation)
+    })
+}
+
+fn strategy_quaternion_unit_polar_from_range<S>(min_angle: S, max_angle: S) -> impl Strategy<Value = Quaternion<S>>
 where
     S: SimdScalarFloat + Arbitrary,
 {
@@ -31,7 +69,6 @@ where
     }
 
     any::<(S, S, S, S, S)>().prop_map(move |(_scale, _angle, _axis_x, _axis_y, _axis_z)| {
-        let scale = SimdScalarSigned::abs(rescale(_scale, min_scale, max_scale));
         let angle = Radians(SimdScalarSigned::abs(rescale(_angle, min_angle, max_angle)));
         let unnormalized_axis = {
             let axis_x = rescale(_axis_x, S::default_epsilon(), S::one());
@@ -42,7 +79,7 @@ where
         };
         let axis = Unit::from_value(unnormalized_axis);
 
-        Quaternion::from_polar_decomposition(scale, angle, &axis)
+        Quaternion::from_axis_angle(&axis, angle)
     })
 }
 
@@ -173,27 +210,44 @@ fn strategy_dual_quaternion_f64_dual() -> impl Strategy<Value = DualQuaternion<f
     strategy_quaternion_f64_any().prop_map(move |q| DualQuaternion::from_dual(q))
 }
 
-fn strategy_scalar_f64_any_small() -> impl Strategy<Value = f64> {
-    let min_value = f64::sqrt(<f64>::EPSILON) / 2_f64;
-    let max_value = f64::powi(2_f64,  16_i32); // f64::sqrt(<f64>::MAX) / 2_f64;
+fn strategy_vector_any<S, const N: usize>() -> impl Strategy<Value = Vector<S, N>>
+where
+    S: SimdScalarSigned + Arbitrary,
+{
+    any::<[S; N]>().prop_map(|array| {
+        let mut result = Vector::zero();
+        for i in 0..N {
+            let sign_value = array[i].signum();
+            let abs_value = array[i].abs();
+            result[i] = sign_value * abs_value;
+        }
 
-    strategy_scalar_signed_from_abs_range(min_value, max_value)
-}
-
-fn strategy_quaternion_f64_any_small() -> impl Strategy<Value = Quaternion<f64>> {
-    let min_value = f64::sqrt(<f64>::EPSILON) / 2_f64;
-    let max_value = f64::powi(2_f64,  16_i32); // f64::sqrt(<f64>::MAX) / 2_f64;
-
-    strategy_quaternion_signed_from_abs_range(min_value, max_value)
-}
-
-fn strategy_dual_quaternion_f64_any_small() -> impl Strategy<Value = DualQuaternion<f64>> {
-    let strategy1 = strategy_quaternion_f64_any_small();
-    let strategy2 = strategy_quaternion_f64_any_small();
-
-    (strategy1, strategy2).prop_map(move |(real, dual)| {
-        DualQuaternion::from_parts(real, dual)
+        result
     })
+}
+
+fn strategy_dual_quaternion_f64_translation() -> impl Strategy<Value = DualQuaternion<f64>> {
+    strategy_vector_any::<f64, 3>().prop_map(|vector| {
+        DualQuaternion::from_translation(&vector)
+    })
+}
+
+fn strategy_dual_quaternion_f64_rotation() -> impl Strategy<Value = DualQuaternion<f64>> {
+    let min_angle = 0_f64;
+    let max_angle = f64::two_pi();
+
+    strategy_quaternion_unit_polar_from_range(min_angle, max_angle).prop_map(|quaternion| {
+        DualQuaternion::from_real(quaternion)
+    })
+}
+
+fn strategy_dual_quaternion_f64_rotation_translation() -> impl Strategy<Value = DualQuaternion<f64>> {
+    let min_value = 0_f64;
+    let max_value = 10000_f64;
+    let min_angle = 0_f64;
+    let max_angle = f64::two_pi();
+
+    strategy_dual_quaternion_rotation_translation(min_value, max_value, min_angle, max_angle)
 }
 
 /// A scalar `0` times a dual quaternion should be a zero dual quaternion.
@@ -1024,6 +1078,66 @@ where
     Ok(())
 }
 
+fn prop_dual_quaternion_rotation_conjugate_cross_conjugate_star<S>(qq: DualQuaternion<S>) -> Result<(), TestCaseError>
+where
+    S: SimdScalarFloat,
+{
+    prop_assert_eq!(qq.conjugate_cross(), qq.conjugate_star());
+
+    Ok(())
+}
+
+fn prop_dual_quaternion_rotation_study_condition<S>(qq: DualQuaternion<S>, tolerance: S) -> Result<(), TestCaseError>
+where
+    S: SimdScalarFloat,
+{
+    prop_assert!(relative_eq!(
+        qq.real.dot(&qq.dual),
+        S::zero(),
+        abs_diff_all <= tolerance,
+        relative_all <= S::default_epsilon(),
+    ));
+
+    Ok(())
+}
+
+fn prop_dual_quaternion_translation_conjugate_cross<S>(qq: DualQuaternion<S>) -> Result<(), TestCaseError>
+where
+    S: SimdScalarFloat,
+{
+    prop_assert_eq!(qq.conjugate_cross(), qq);
+
+    Ok(())
+}
+
+fn prop_dual_quaternion_translation_study_condition<S>(qq: DualQuaternion<S>, tolerance: S) -> Result<(), TestCaseError>
+where
+    S: SimdScalarFloat,
+{
+    prop_assert!(relative_eq!(
+        qq.real.dot(&qq.dual),
+        S::zero(),
+        abs_diff_all <= tolerance,
+        relative_all <= S::default_epsilon(),
+    ));
+
+    Ok(())
+}
+
+fn prop_dual_quaternion_rotation_translation_study_condition<S>(qq: DualQuaternion<S>, tolerance: S) -> Result<(), TestCaseError>
+where
+    S: SimdScalarFloat,
+{
+    prop_assert!(relative_eq!(
+        qq.real.dot(&qq.dual),
+        S::zero(),
+        abs_diff_all <= tolerance,
+        relative_all <= S::default_epsilon(),
+    ), "qq.real.dot(&qq.dual) = {}", qq.real.dot(&qq.dual));
+
+    Ok(())
+}
+
 #[cfg(test)]
 mod dual_quaternion_f64_arithmetic_props {
     use proptest::prelude::*;
@@ -1598,6 +1712,42 @@ mod dual_quaternion_i32_real_only_dual_only_props {
             let qq1: super::DualQuaternion<i32> = qq1;
             let qq2: super::DualQuaternion<i32> = qq2;
             super::prop_dual_quaternion_dual_times_dual_is_zero(qq1, qq2)?
+        }
+    }
+}
+
+#[cfg(test)]
+mod dual_quaternion_f64_rigid_motion_props {
+    use proptest::prelude::*;
+    proptest! {
+        #[test]
+        fn prop_dual_quaternion_rotation_conjugate_cross_conjugate_star(qq in super::strategy_dual_quaternion_f64_rotation()) {
+            let qq: super::DualQuaternion<f64> = qq;
+            super::prop_dual_quaternion_rotation_conjugate_cross_conjugate_star(qq)?
+        }
+
+        #[test]
+        fn prop_dual_quaternion_rotation_study_condition(qq in super::strategy_dual_quaternion_f64_rotation()) {
+            let qq: super::DualQuaternion<f64> = qq;
+            super::prop_dual_quaternion_rotation_study_condition(qq, 1e-10)?
+        }
+
+        #[test]
+        fn prop_dual_quaternion_translation_conjugate_cross(qq in super::strategy_dual_quaternion_f64_translation()) {
+            let qq: super::DualQuaternion<f64> = qq;
+            super::prop_dual_quaternion_translation_conjugate_cross(qq)?
+        }
+
+        #[test]
+        fn prop_dual_quaternion_translation_study_condition(qq in super::strategy_dual_quaternion_f64_translation()) {
+            let qq: super::DualQuaternion<f64> = qq;
+            super::prop_dual_quaternion_translation_study_condition(qq, 1e-10)?
+        }
+
+        #[test]
+        fn prop_dual_quaternion_rotation_translation_study_condition(qq in super::strategy_dual_quaternion_f64_rotation_translation()) {
+            let qq: super::DualQuaternion<f64> = qq;
+            super::prop_dual_quaternion_rotation_translation_study_condition(qq, 1e-10)?
         }
     }
 }

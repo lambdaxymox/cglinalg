@@ -2866,6 +2866,63 @@ fn test_dual_quaternion_try_normalize5() {
     assert_eq!((unit_dz + unit_dz).try_normalize(<f64>::EPSILON), None);
 }
 
+#[test]
+fn test_conjugate_star() {
+    let dual_quaternion = DualQuaternion::from_parts(
+        Quaternion::from_parts( 1_i32,  Vector3::new(-2_i32,  3_i32,  4_i32)),
+        Quaternion::from_parts(-5_i32,  Vector3::new( 6_i32, -7_i32, -8_i32)),
+    );
+    let expected = DualQuaternion::from_parts(
+        Quaternion::from_parts( 1_i32,  Vector3::new( 2_i32, -3_i32, -4_i32)),
+        Quaternion::from_parts(-5_i32,  Vector3::new(-6_i32,  7_i32,  8_i32)),
+    );
+    let result = dual_quaternion.conjugate_star();
+
+    assert_eq!(result, expected);
+}
+
+#[test]
+fn test_conjugate_bar() {
+    let dual_quaternion = DualQuaternion::from_parts(
+        Quaternion::from_parts( 1_i32,  Vector3::new(-2_i32,  3_i32,  4_i32)),
+        Quaternion::from_parts(-5_i32,  Vector3::new( 6_i32, -7_i32, -8_i32)),
+    );
+    let expected = DualQuaternion::from_parts(
+        Quaternion::from_parts( 1_i32,  Vector3::new(-2_i32,  3_i32,  4_i32)),
+        Quaternion::from_parts( 5_i32,  Vector3::new(-6_i32,  7_i32,  8_i32)),
+    );
+    let result = dual_quaternion.conjugate_bar();
+
+    assert_eq!(result, expected);
+}
+
+#[test]
+fn test_conjugate_cross() {
+    let dual_quaternion = DualQuaternion::from_parts(
+        Quaternion::from_parts( 1_i32,  Vector3::new(-2_i32,  3_i32,  4_i32)),
+        Quaternion::from_parts(-5_i32,  Vector3::new( 6_i32, -7_i32, -8_i32)),
+    );
+    let expected = DualQuaternion::from_parts(
+        Quaternion::from_parts( 1_i32,  Vector3::new( 2_i32, -3_i32, -4_i32)),
+        Quaternion::from_parts( 5_i32,  Vector3::new( 6_i32, -7_i32, -8_i32)),
+    );
+    let result = dual_quaternion.conjugate_cross();
+
+    assert_eq!(result, expected);
+}
+
+#[test]
+fn test_conjugate_cross_equals_conjugate_bar_conjugate_star() {
+    let dual_quaternion = DualQuaternion::from_parts(
+        Quaternion::from_parts( 1_i32,  Vector3::new(-2_i32,  3_i32,  4_i32)),
+        Quaternion::from_parts(-5_i32,  Vector3::new( 6_i32, -7_i32, -8_i32)),
+    );
+    let expected = dual_quaternion.conjugate_star().conjugate_bar();
+    let result = dual_quaternion.conjugate_cross();
+
+    assert_eq!(result, expected);
+}
+
 #[rustfmt::skip]
 #[test]
 fn test_rotation1() {
@@ -3494,8 +3551,8 @@ fn test_rotation_applied_to_points1() {
         Vector3::new( 1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64), -1_f64),
     );
     check_apply(rotation,
-        Vector3::new(1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64), -1_f64),
-        Vector3::new(1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64), -1_f64),
+        Vector3::new( 1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64), -1_f64),
+        Vector3::new( 1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64), -1_f64),
     );
 
     check_apply(rotation,
@@ -3905,8 +3962,8 @@ fn test_rotation_applied_to_points4() {
         Vector3::new( 1_f64 / f64::sqrt(2_f64), -1_f64, -1_f64 / f64::sqrt(2_f64)),
     );
     check_apply(rotation,
-        Vector3::new(1_f64 / f64::sqrt(2_f64), -1_f64, -1_f64 / f64::sqrt(2_f64)),
-        Vector3::new(1_f64 / f64::sqrt(2_f64), -1_f64,  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 1_f64 / f64::sqrt(2_f64), -1_f64, -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 1_f64 / f64::sqrt(2_f64), -1_f64,  1_f64 / f64::sqrt(2_f64)),
     );
 
     check_apply(rotation,
@@ -3991,37 +4048,37 @@ fn test_rotation_applied_to_points5() {
     check_apply(rotation, Vector3::new(0_f64,  0_f64, -1_f64), Vector3::new(0_f64,  1_f64,  0_f64));
 
     check_apply(rotation,
-        Vector3::new(0_f64,  1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
-        Vector3::new(0_f64, -1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 0_f64,  1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 0_f64, -1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
     );
     check_apply(rotation,
-        Vector3::new(0_f64, -1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
-        Vector3::new(0_f64, -1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 0_f64, -1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 0_f64, -1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
     );
     check_apply(rotation,
-        Vector3::new(0_f64, -1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
-        Vector3::new(0_f64,  1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 0_f64, -1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 0_f64,  1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
     );
     check_apply(rotation,
-        Vector3::new(0_f64,  1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
-        Vector3::new(0_f64,  1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 0_f64,  1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 0_f64,  1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
     );
 
     check_apply(rotation,
-        Vector3::new(0_f64,  f64::sqrt(3_f64) / 2_f64,  1_f64 / 2_f64           ),
-        Vector3::new(0_f64, -1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64),
+        Vector3::new( 0_f64,  f64::sqrt(3_f64) / 2_f64,  1_f64 / 2_f64           ),
+        Vector3::new( 0_f64, -1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64),
     );
     check_apply(rotation,
-        Vector3::new(0_f64, -1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64),
-        Vector3::new(0_f64, -f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64           ),
+        Vector3::new( 0_f64, -1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64),
+        Vector3::new( 0_f64, -f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64           ),
     );
     check_apply(rotation,
-        Vector3::new(0_f64, -f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64           ),
-        Vector3::new(0_f64,  1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64),
+        Vector3::new( 0_f64, -f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64           ),
+        Vector3::new( 0_f64,  1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64),
     );
     check_apply(rotation,
-        Vector3::new(0_f64,  1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64),
-        Vector3::new(0_f64,  f64::sqrt(3_f64) / 2_f64,  1_f64 / 2_f64           ),
+        Vector3::new( 0_f64,  1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64),
+        Vector3::new( 0_f64,  f64::sqrt(3_f64) / 2_f64,  1_f64 / 2_f64           ),
     );
 
     check_apply(rotation, Vector3::new(-1_f64,  1_f64,  0_f64), Vector3::new(-1_f64,  0_f64,  1_f64));
@@ -4042,8 +4099,8 @@ fn test_rotation_applied_to_points5() {
         Vector3::new(-1_f64,  1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
     );
     check_apply(rotation,
-        Vector3::new(-1_f64, 1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
-        Vector3::new(-1_f64, 1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(-1_f64,  1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(-1_f64,  1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
     );
 
     check_apply(rotation,
@@ -4069,37 +4126,37 @@ fn test_rotation_applied_to_points5() {
     check_apply(rotation, Vector3::new(1_f64,  0_f64, -1_f64), Vector3::new(1_f64,  1_f64,  0_f64));
 
     check_apply(rotation,
-        Vector3::new(1_f64,  1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
-        Vector3::new(1_f64, -1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 1_f64,  1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 1_f64, -1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
     );
     check_apply(rotation,
-        Vector3::new(1_f64, -1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
-        Vector3::new(1_f64, -1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 1_f64, -1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 1_f64, -1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
     );
     check_apply(rotation,
-        Vector3::new(1_f64, -1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
-        Vector3::new(1_f64,  1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 1_f64, -1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 1_f64,  1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
     );
     check_apply(rotation,
-        Vector3::new(1_f64,  1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
-        Vector3::new(1_f64,  1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 1_f64,  1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 1_f64,  1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
     );
 
     check_apply(rotation,
-        Vector3::new(1_f64,  f64::sqrt(3_f64) / 2_f64,  1_f64 / 2_f64           ),
-        Vector3::new(1_f64, -1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64),
+        Vector3::new( 1_f64,  f64::sqrt(3_f64) / 2_f64,  1_f64 / 2_f64           ),
+        Vector3::new( 1_f64, -1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64),
     );
     check_apply(rotation,
-        Vector3::new(1_f64, -1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64),
-        Vector3::new(1_f64, -f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64           ),
+        Vector3::new( 1_f64, -1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64),
+        Vector3::new( 1_f64, -f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64           ),
     );
     check_apply(rotation,
-        Vector3::new(1_f64, -f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64           ),
-        Vector3::new(1_f64,  1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64),
+        Vector3::new( 1_f64, -f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64           ),
+        Vector3::new( 1_f64,  1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64),
     );
     check_apply(rotation,
-        Vector3::new(1_f64,  1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64),
-        Vector3::new(1_f64,  f64::sqrt(3_f64) / 2_f64,  1_f64 / 2_f64           ),
+        Vector3::new( 1_f64,  1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64),
+        Vector3::new( 1_f64,  f64::sqrt(3_f64) / 2_f64,  1_f64 / 2_f64           ),
     );
 }
 
@@ -4128,37 +4185,37 @@ fn test_rotation_applied_to_points6() {
     check_apply(rotation, Vector3::new(0_f64,  0_f64,  1_f64), Vector3::new(0_f64,  1_f64,  0_f64));
 
     check_apply(rotation,
-        Vector3::new(0_f64,  1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
-        Vector3::new(0_f64,  1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 0_f64,  1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 0_f64,  1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
     );
     check_apply(rotation,
-        Vector3::new(0_f64,  1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
-        Vector3::new(0_f64, -1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 0_f64,  1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 0_f64, -1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
     );
     check_apply(rotation,
-        Vector3::new(0_f64, -1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
-        Vector3::new(0_f64, -1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 0_f64, -1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 0_f64, -1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
     );
     check_apply(rotation,
-        Vector3::new(0_f64, -1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
-        Vector3::new(0_f64,  1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 0_f64, -1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 0_f64,  1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
     );
 
     check_apply(rotation,
-        Vector3::new(0_f64,  f64::sqrt(3_f64) / 2_f64,   1_f64 / 2_f64           ),
-        Vector3::new(0_f64,  1_f64 / 2_f64,             -f64::sqrt(3_f64) / 2_f64),
+        Vector3::new( 0_f64,  f64::sqrt(3_f64) / 2_f64,   1_f64 / 2_f64           ),
+        Vector3::new( 0_f64,  1_f64 / 2_f64,             -f64::sqrt(3_f64) / 2_f64),
     );
     check_apply(rotation,
-        Vector3::new(0_f64,  1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64),
-        Vector3::new(0_f64, -f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64           ),
+        Vector3::new( 0_f64,  1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64),
+        Vector3::new( 0_f64, -f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64           ),
     );
     check_apply(rotation,
-        Vector3::new(0_f64, -f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64           ),
-        Vector3::new(0_f64, -1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64),
+        Vector3::new( 0_f64, -f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64           ),
+        Vector3::new( 0_f64, -1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64),
     );
     check_apply(rotation,
-        Vector3::new(0_f64, -1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64),
-        Vector3::new(0_f64,  f64::sqrt(3_f64) / 2_f64,  1_f64 / 2_f64           ),
+        Vector3::new( 0_f64, -1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64),
+        Vector3::new( 0_f64,  f64::sqrt(3_f64) / 2_f64,  1_f64 / 2_f64           ),
     );
 
     check_apply(rotation, Vector3::new(-1_f64,  1_f64,  0_f64), Vector3::new(-1_f64,  0_f64, -1_f64));
@@ -4184,8 +4241,8 @@ fn test_rotation_applied_to_points6() {
     );
 
     check_apply(rotation,
-        Vector3::new(-1_f64,  f64::sqrt(3_f64) / 2_f64,   1_f64 / 2_f64           ),
-        Vector3::new(-1_f64,  1_f64 / 2_f64,             -f64::sqrt(3_f64) / 2_f64),
+        Vector3::new(-1_f64,  f64::sqrt(3_f64) / 2_f64,  1_f64 / 2_f64           ),
+        Vector3::new(-1_f64,  1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64),
     );
     check_apply(rotation,
         Vector3::new(-1_f64,  1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64),
@@ -4206,36 +4263,864 @@ fn test_rotation_applied_to_points6() {
     check_apply(rotation, Vector3::new(1_f64,  0_f64,  1_f64), Vector3::new(1_f64,  1_f64,  0_f64));
 
     check_apply(rotation,
-        Vector3::new(1_f64,  1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
-        Vector3::new(1_f64,  1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 1_f64,  1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 1_f64,  1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
     );
     check_apply(rotation,
-        Vector3::new(1_f64,  1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
-        Vector3::new(1_f64, -1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 1_f64,  1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 1_f64, -1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
     );
     check_apply(rotation,
-        Vector3::new(1_f64, -1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
-        Vector3::new(1_f64, -1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 1_f64, -1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 1_f64, -1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
     );
     check_apply(rotation,
-        Vector3::new(1_f64, -1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
-        Vector3::new(1_f64,  1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 1_f64, -1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 1_f64,  1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
     );
 
     check_apply(rotation,
-        Vector3::new(1_f64,  f64::sqrt(3_f64) / 2_f64,   1_f64 / 2_f64           ),
-        Vector3::new(1_f64,  1_f64 / 2_f64,             -f64::sqrt(3_f64) / 2_f64),
+        Vector3::new( 1_f64,  f64::sqrt(3_f64) / 2_f64,  1_f64 / 2_f64           ),
+        Vector3::new( 1_f64,  1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64),
     );
     check_apply(rotation,
-        Vector3::new(1_f64,  1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64),
-        Vector3::new(1_f64, -f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64           ),
+        Vector3::new( 1_f64,  1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64),
+        Vector3::new( 1_f64, -f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64           ),
     );
     check_apply(rotation,
-        Vector3::new(1_f64, -f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64           ),
-        Vector3::new(1_f64, -1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64),
+        Vector3::new( 1_f64, -f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64           ),
+        Vector3::new( 1_f64, -1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64),
     );
     check_apply(rotation,
-        Vector3::new(1_f64, -1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64),
-        Vector3::new(1_f64,  f64::sqrt(3_f64) / 2_f64,  1_f64 / 2_f64           ),
+        Vector3::new( 1_f64, -1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64),
+        Vector3::new( 1_f64,  f64::sqrt(3_f64) / 2_f64,  1_f64 / 2_f64           ),
+    );
+}
+
+#[rustfmt::skip]
+#[test]
+fn test_rotation_translation_applied_to_points1() {
+    #[track_caller]
+    fn check_apply(rotation: DualQuaternion<f64>, vector: Vector3<f64>, expected: Vector3<f64>) {
+        let dual_point = DualQuaternion::from_parts(
+            Quaternion::unit_s(),
+            Quaternion::from_pure(vector),
+        );
+        let rotated_dual_point = rotation * dual_point * rotation.conjugate_cross();
+        let result = rotated_dual_point.dual.vector();
+
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    }
+
+    let axis: Unit<Vector3<f64>> = Unit::from_value(Vector3::unit_z());
+    let angle: Radians<f64> = Radians::full_turn_div_4();
+    let translation = 4_f64 * axis.into_inner();
+    let screw = DualQuaternion::from_axis_angle_translation(&axis, angle, &translation);
+
+    check_apply(screw, Vector3::new( 1_f64,  0_f64, 0_f64), Vector3::new( 0_f64,  1_f64, 4_f64));
+    check_apply(screw, Vector3::new( 0_f64,  1_f64, 0_f64), Vector3::new(-1_f64,  0_f64, 4_f64));
+    check_apply(screw, Vector3::new(-1_f64,  0_f64, 0_f64), Vector3::new( 0_f64, -1_f64, 4_f64));
+    check_apply(screw, Vector3::new( 0_f64, -1_f64, 0_f64), Vector3::new( 1_f64,  0_f64, 4_f64));
+
+    check_apply(screw,
+        Vector3::new( 1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64), 0_f64),
+        Vector3::new(-1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64), 4_f64),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64), 0_f64),
+        Vector3::new(-1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64), 4_f64),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64), 0_f64),
+        Vector3::new( 1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64), 4_f64),
+    );
+    check_apply(screw,
+        Vector3::new( 1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64), 0_f64),
+        Vector3::new( 1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64), 4_f64),
+    );
+
+    check_apply(screw,
+        Vector3::new( f64::sqrt(3_f64) / 2_f64,  1_f64 / 2_f64,            0_f64),
+        Vector3::new(-1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64, 4_f64),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64, 0_f64),
+        Vector3::new(-f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64,            4_f64),
+    );
+    check_apply(screw,
+        Vector3::new(-f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64,            0_f64),
+        Vector3::new( 1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64, 4_f64),
+    );
+    check_apply(screw,
+        Vector3::new( 1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64, 0_f64),
+        Vector3::new( f64::sqrt(3_f64) / 2_f64,  1_f64 / 2_f64,            4_f64),
+    );
+
+    check_apply(screw, Vector3::new( 1_f64,  0_f64, -1_f64), Vector3::new( 0_f64,  1_f64, 3_f64));
+    check_apply(screw, Vector3::new( 0_f64,  1_f64, -1_f64), Vector3::new(-1_f64,  0_f64, 3_f64));
+    check_apply(screw, Vector3::new(-1_f64,  0_f64, -1_f64), Vector3::new( 0_f64, -1_f64, 3_f64));
+    check_apply(screw, Vector3::new( 0_f64, -1_f64, -1_f64), Vector3::new( 1_f64,  0_f64, 3_f64));
+
+    check_apply(screw,
+        Vector3::new( 1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64), -1_f64),
+        Vector3::new(-1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64),  3_f64),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64), -1_f64),
+        Vector3::new(-1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64),  3_f64),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64), -1_f64),
+        Vector3::new( 1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64),  3_f64),
+    );
+    check_apply(screw,
+        Vector3::new( 1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64), -1_f64),
+        Vector3::new( 1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64),  3_f64),
+    );
+
+    check_apply(screw,
+        Vector3::new( f64::sqrt(3_f64) / 2_f64,  1_f64 / 2_f64,            -1_f64),
+        Vector3::new(-1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64,  3_f64),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64, -1_f64),
+        Vector3::new(-f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64,             3_f64),
+    );
+    check_apply(screw,
+        Vector3::new(-f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64,            -1_f64),
+        Vector3::new( 1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64,  3_f64),
+    );
+    check_apply(screw,
+        Vector3::new( 1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64, -1_f64),
+        Vector3::new( f64::sqrt(3_f64) / 2_f64,  1_f64 / 2_f64,             3_f64),
+    );
+
+    check_apply(screw, Vector3::new( 1_f64,  0_f64, 1_f64), Vector3::new( 0_f64,  1_f64, 5_f64));
+    check_apply(screw, Vector3::new( 0_f64,  1_f64, 1_f64), Vector3::new(-1_f64,  0_f64, 5_f64));
+    check_apply(screw, Vector3::new(-1_f64,  0_f64, 1_f64), Vector3::new( 0_f64, -1_f64, 5_f64));
+    check_apply(screw, Vector3::new( 0_f64, -1_f64, 1_f64), Vector3::new( 1_f64,  0_f64, 5_f64));
+
+    check_apply(screw,
+        Vector3::new( 1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64), 1_f64),
+        Vector3::new(-1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64), 5_f64),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64), 1_f64),
+        Vector3::new(-1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64), 5_f64),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64), 1_f64),
+        Vector3::new( 1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64), 5_f64),
+    );
+    check_apply(screw,
+        Vector3::new( 1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64), 1_f64),
+        Vector3::new( 1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64), 5_f64),
+    );
+
+    check_apply(screw,
+        Vector3::new( f64::sqrt(3_f64) / 2_f64,  1_f64 / 2_f64,            1_f64),
+        Vector3::new(-1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64, 5_f64),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64, 1_f64),
+        Vector3::new(-f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64,            5_f64),
+    );
+    check_apply(screw,
+        Vector3::new(-f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64,            1_f64),
+        Vector3::new( 1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64, 5_f64),
+    );
+    check_apply(screw,
+        Vector3::new( 1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64, 1_f64),
+        Vector3::new( f64::sqrt(3_f64) / 2_f64,  1_f64 / 2_f64,            5_f64),
+    );
+}
+
+#[rustfmt::skip]
+#[test]
+fn test_rotation_translation_applied_to_points2() {
+    #[track_caller]
+    fn check_apply(rotation: DualQuaternion<f64>, vector: Vector3<f64>, expected: Vector3<f64>) {
+        let dual_point = DualQuaternion::from_parts(
+            Quaternion::unit_s(),
+            Quaternion::from_pure(vector),
+        );
+        let rotated_dual_point = rotation * dual_point * rotation.conjugate_cross();
+        let result = rotated_dual_point.dual.vector();
+
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    }
+
+    let axis: Unit<Vector3<f64>> = -Unit::from_value(Vector3::unit_z());
+    let angle: Radians<f64> = Radians::full_turn_div_4();
+    let translation = 4_f64 * axis.into_inner();
+    let screw = DualQuaternion::from_axis_angle_translation(&axis, angle, &translation);
+
+    check_apply(screw, Vector3::new( 1_f64,  0_f64, 0_f64), Vector3::new( 0_f64, -1_f64, -4_f64));
+    check_apply(screw, Vector3::new( 0_f64, -1_f64, 0_f64), Vector3::new(-1_f64,  0_f64, -4_f64));
+    check_apply(screw, Vector3::new(-1_f64,  0_f64, 0_f64), Vector3::new( 0_f64,  1_f64, -4_f64));
+    check_apply(screw, Vector3::new( 0_f64,  1_f64, 0_f64), Vector3::new( 1_f64,  0_f64, -4_f64));
+
+    check_apply(screw,
+        Vector3::new( 1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64),  0_f64),
+        Vector3::new( 1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64), -4_f64),
+    );
+    check_apply(screw,
+        Vector3::new( 1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64),  0_f64),
+        Vector3::new(-1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64), -4_f64),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64),  0_f64),
+        Vector3::new(-1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64), -4_f64),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64),  0_f64),
+        Vector3::new( 1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64), -4_f64),
+    );
+
+    check_apply(screw,
+        Vector3::new( f64::sqrt(3_f64) / 2_f64,  1_f64 / 2_f64,             0_f64),
+        Vector3::new( 1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64, -4_f64),
+    );
+    check_apply(screw,
+        Vector3::new( 1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64,  0_f64),
+        Vector3::new(-f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64,            -4_f64),
+    );
+    check_apply(screw,
+        Vector3::new(-f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64,             0_f64),
+        Vector3::new(-1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64, -4_f64),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64,  0_f64),
+        Vector3::new( f64::sqrt(3_f64) / 2_f64,  1_f64 / 2_f64,            -4_f64),
+    );
+
+    check_apply(screw, Vector3::new( 1_f64,  0_f64, -1_f64), Vector3::new( 0_f64, -1_f64, -5_f64));
+    check_apply(screw, Vector3::new( 0_f64, -1_f64, -1_f64), Vector3::new(-1_f64,  0_f64, -5_f64));
+    check_apply(screw, Vector3::new(-1_f64,  0_f64, -1_f64), Vector3::new( 0_f64,  1_f64, -5_f64));
+    check_apply(screw, Vector3::new( 0_f64,  1_f64, -1_f64), Vector3::new( 1_f64,  0_f64, -5_f64));
+
+    check_apply(screw,
+        Vector3::new( 1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64), -1_f64),
+        Vector3::new( 1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64), -5_f64),
+    );
+    check_apply(screw,
+        Vector3::new( 1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64), -1_f64),
+        Vector3::new(-1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64), -5_f64),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64), -1_f64),
+        Vector3::new(-1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64), -5_f64),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64), -1_f64),
+        Vector3::new( 1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64), -5_f64),
+    );
+
+    check_apply(screw,
+        Vector3::new( f64::sqrt(3_f64) / 2_f64,  1_f64 / 2_f64,            -1_f64),
+        Vector3::new( 1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64, -5_f64),
+    );
+    check_apply(screw,
+        Vector3::new( 1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64, -1_f64),
+        Vector3::new(-f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64,            -5_f64),
+    );
+    check_apply(screw,
+        Vector3::new(-f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64,            -1_f64),
+        Vector3::new(-1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64, -5_f64),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64, -1_f64),
+        Vector3::new( f64::sqrt(3_f64) / 2_f64,  1_f64 / 2_f64,            -5_f64),
+    );
+
+    check_apply(screw, Vector3::new( 1_f64,  0_f64, 1_f64), Vector3::new( 0_f64, -1_f64, -3_f64));
+    check_apply(screw, Vector3::new( 0_f64, -1_f64, 1_f64), Vector3::new(-1_f64,  0_f64, -3_f64));
+    check_apply(screw, Vector3::new(-1_f64,  0_f64, 1_f64), Vector3::new( 0_f64,  1_f64, -3_f64));
+    check_apply(screw, Vector3::new( 0_f64,  1_f64, 1_f64), Vector3::new( 1_f64,  0_f64, -3_f64));
+
+    check_apply(screw,
+        Vector3::new( 1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64),  1_f64),
+        Vector3::new( 1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64), -3_f64),
+    );
+    check_apply(screw,
+        Vector3::new( 1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64),  1_f64),
+        Vector3::new(-1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64), -3_f64),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64),  1_f64),
+        Vector3::new(-1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64), -3_f64),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64),  1_f64),
+        Vector3::new( 1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64), -3_f64),
+    );
+
+    check_apply(screw,
+        Vector3::new( f64::sqrt(3_f64) / 2_f64,  1_f64 / 2_f64,             1_f64),
+        Vector3::new( 1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64, -3_f64),
+    );
+    check_apply(screw,
+        Vector3::new( 1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64,  1_f64),
+        Vector3::new(-f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64,            -3_f64),
+    );
+    check_apply(screw,
+        Vector3::new(-f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64,             1_f64),
+        Vector3::new(-1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64, -3_f64),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64,  1_f64),
+        Vector3::new( f64::sqrt(3_f64) / 2_f64,  1_f64 / 2_f64,            -3_f64),
+    );
+}
+
+#[rustfmt::skip]
+#[test]
+fn test_rotation_translation_applied_to_points3() {
+    #[track_caller]
+    fn check_apply(rotation: DualQuaternion<f64>, vector: Vector3<f64>, expected: Vector3<f64>) {
+        let dual_point = DualQuaternion::from_parts(
+            Quaternion::unit_s(),
+            Quaternion::from_pure(vector),
+        );
+        let rotated_dual_point = rotation * dual_point * rotation.conjugate_cross();
+        let result = rotated_dual_point.dual.vector();
+
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    }
+
+    let axis: Unit<Vector3<f64>> = Unit::from_value(Vector3::unit_y());
+    let angle: Radians<f64> = Radians::full_turn_div_4();
+    let translation = 4_f64 * axis.into_inner();
+    let screw = DualQuaternion::from_axis_angle_translation(&axis, angle, &translation);
+
+    check_apply(screw, Vector3::new( 1_f64, 0_f64,  0_f64), Vector3::new( 0_f64, 4_f64, -1_f64));
+    check_apply(screw, Vector3::new( 0_f64, 0_f64, -1_f64), Vector3::new(-1_f64, 4_f64,  0_f64));
+    check_apply(screw, Vector3::new(-1_f64, 0_f64,  0_f64), Vector3::new( 0_f64, 4_f64,  1_f64));
+    check_apply(screw, Vector3::new( 0_f64, 0_f64,  1_f64), Vector3::new( 1_f64, 4_f64,  0_f64));
+
+    check_apply(screw,
+        Vector3::new( 1_f64 / f64::sqrt(2_f64), 0_f64,  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 1_f64 / f64::sqrt(2_f64), 4_f64, -1_f64 / f64::sqrt(2_f64)),
+    );
+    check_apply(screw,
+        Vector3::new( 1_f64 / f64::sqrt(2_f64), 0_f64, -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(-1_f64 / f64::sqrt(2_f64), 4_f64, -1_f64 / f64::sqrt(2_f64)),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64 / f64::sqrt(2_f64), 0_f64, -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(-1_f64 / f64::sqrt(2_f64), 4_f64,  1_f64 / f64::sqrt(2_f64)),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64 / f64::sqrt(2_f64), 0_f64,  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 1_f64 / f64::sqrt(2_f64), 4_f64,  1_f64 / f64::sqrt(2_f64)),
+    );
+
+    check_apply(screw,
+        Vector3::new( f64::sqrt(3_f64) / 2_f64, 0_f64,  1_f64 / 2_f64           ),
+        Vector3::new( 1_f64 / 2_f64,            4_f64, -f64::sqrt(3_f64) / 2_f64),
+    );
+    check_apply(screw,
+        Vector3::new( 1_f64 / 2_f64,            0_f64, -f64::sqrt(3_f64) / 2_f64),
+        Vector3::new(-f64::sqrt(3_f64) / 2_f64, 4_f64, -1_f64 / 2_f64           ),
+    );
+    check_apply(screw,
+        Vector3::new(-f64::sqrt(3_f64) / 2_f64, 0_f64, -1_f64 / 2_f64           ),
+        Vector3::new(-1_f64 / 2_f64,            4_f64,  f64::sqrt(3_f64) / 2_f64),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64 / 2_f64,            0_f64,  f64::sqrt(3_f64) / 2_f64),
+        Vector3::new( f64::sqrt(3_f64) / 2_f64, 4_f64,  1_f64 / 2_f64           ),
+    );
+
+    check_apply(screw, Vector3::new( 1_f64, -1_f64,  0_f64), Vector3::new( 0_f64, 3_f64, -1_f64));
+    check_apply(screw, Vector3::new( 0_f64, -1_f64, -1_f64), Vector3::new(-1_f64, 3_f64,  0_f64));
+    check_apply(screw, Vector3::new(-1_f64, -1_f64,  0_f64), Vector3::new( 0_f64, 3_f64,  1_f64));
+    check_apply(screw, Vector3::new( 0_f64, -1_f64,  1_f64), Vector3::new( 1_f64, 3_f64,  0_f64));
+
+    check_apply(screw,
+        Vector3::new( 1_f64 / f64::sqrt(2_f64), -1_f64,  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 1_f64 / f64::sqrt(2_f64),  3_f64, -1_f64 / f64::sqrt(2_f64)),
+    );
+    check_apply(screw,
+        Vector3::new( 1_f64 / f64::sqrt(2_f64), -1_f64, -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(-1_f64 / f64::sqrt(2_f64),  3_f64, -1_f64 / f64::sqrt(2_f64)),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64 / f64::sqrt(2_f64), -1_f64, -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(-1_f64 / f64::sqrt(2_f64),  3_f64,  1_f64 / f64::sqrt(2_f64)),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64 / f64::sqrt(2_f64), -1_f64,  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 1_f64 / f64::sqrt(2_f64),  3_f64,  1_f64 / f64::sqrt(2_f64)),
+    );
+
+    check_apply(screw,
+        Vector3::new( f64::sqrt(3_f64) / 2_f64, -1_f64,  1_f64 / 2_f64           ),
+        Vector3::new( 1_f64 / 2_f64,             3_f64, -f64::sqrt(3_f64) / 2_f64),
+    );
+    check_apply(screw,
+        Vector3::new( 1_f64 / 2_f64,            -1_f64, -f64::sqrt(3_f64) / 2_f64),
+        Vector3::new(-f64::sqrt(3_f64) / 2_f64,  3_f64, -1_f64 / 2_f64           ),
+    );
+    check_apply(screw,
+        Vector3::new(-f64::sqrt(3_f64) / 2_f64, -1_f64, -1_f64 / 2_f64           ),
+        Vector3::new(-1_f64 / 2_f64,             3_f64,  f64::sqrt(3_f64) / 2_f64),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64 / 2_f64,            -1_f64,  f64::sqrt(3_f64) / 2_f64),
+        Vector3::new( f64::sqrt(3_f64) / 2_f64,  3_f64,  1_f64 / 2_f64           ),
+    );
+
+    check_apply(screw, Vector3::new( 1_f64, 1_f64,  0_f64), Vector3::new( 0_f64, 5_f64, -1_f64));
+    check_apply(screw, Vector3::new( 0_f64, 1_f64, -1_f64), Vector3::new(-1_f64, 5_f64,  0_f64));
+    check_apply(screw, Vector3::new(-1_f64, 1_f64,  0_f64), Vector3::new( 0_f64, 5_f64,  1_f64));
+    check_apply(screw, Vector3::new( 0_f64, 1_f64,  1_f64), Vector3::new( 1_f64, 5_f64,  0_f64));
+
+    check_apply(screw,
+        Vector3::new( 1_f64 / f64::sqrt(2_f64), 1_f64,  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 1_f64 / f64::sqrt(2_f64), 5_f64, -1_f64 / f64::sqrt(2_f64)),
+    );
+    check_apply(screw,
+        Vector3::new( 1_f64 / f64::sqrt(2_f64), 1_f64, -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(-1_f64 / f64::sqrt(2_f64), 5_f64, -1_f64 / f64::sqrt(2_f64)),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64 / f64::sqrt(2_f64), 1_f64, -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(-1_f64 / f64::sqrt(2_f64), 5_f64,  1_f64 / f64::sqrt(2_f64)),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64 / f64::sqrt(2_f64), 1_f64,  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 1_f64 / f64::sqrt(2_f64), 5_f64,  1_f64 / f64::sqrt(2_f64)),
+    );
+
+    check_apply(screw,
+        Vector3::new( f64::sqrt(3_f64) / 2_f64, 1_f64,  1_f64 / 2_f64           ),
+        Vector3::new( 1_f64 / 2_f64,            5_f64, -f64::sqrt(3_f64) / 2_f64),
+    );
+    check_apply(screw,
+        Vector3::new( 1_f64 / 2_f64,            1_f64, -f64::sqrt(3_f64) / 2_f64),
+        Vector3::new(-f64::sqrt(3_f64) / 2_f64, 5_f64, -1_f64 / 2_f64           ),
+    );
+    check_apply(screw,
+        Vector3::new(-f64::sqrt(3_f64) / 2_f64, 1_f64, -1_f64 / 2_f64           ),
+        Vector3::new(-1_f64 / 2_f64,            5_f64,  f64::sqrt(3_f64) / 2_f64),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64 / 2_f64,            1_f64,  f64::sqrt(3_f64) / 2_f64),
+        Vector3::new( f64::sqrt(3_f64) / 2_f64, 5_f64,  1_f64 / 2_f64           ),
+    );
+}
+
+#[rustfmt::skip]
+#[test]
+fn test_rotation_translation_applied_to_points4() {
+    #[track_caller]
+    fn check_apply(rotation: DualQuaternion<f64>, vector: Vector3<f64>, expected: Vector3<f64>) {
+        let dual_point = DualQuaternion::from_parts(
+            Quaternion::unit_s(),
+            Quaternion::from_pure(vector),
+        );
+        let rotated_dual_point = rotation * dual_point * rotation.conjugate_cross();
+        let result = rotated_dual_point.dual.vector();
+
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    }
+
+    let axis: Unit<Vector3<f64>> = -Unit::from_value(Vector3::unit_y());
+    let angle: Radians<f64> = Radians::full_turn_div_4();
+    let translation = 4_f64 * axis.into_inner();
+    let screw = DualQuaternion::from_axis_angle_translation(&axis, angle, &translation);
+
+    check_apply(screw, Vector3::new( 1_f64, 0_f64,  0_f64), Vector3::new( 0_f64, -4_f64,  1_f64));
+    check_apply(screw, Vector3::new( 0_f64, 0_f64,  1_f64), Vector3::new(-1_f64, -4_f64,  0_f64));
+    check_apply(screw, Vector3::new(-1_f64, 0_f64,  0_f64), Vector3::new( 0_f64, -4_f64, -1_f64));
+    check_apply(screw, Vector3::new( 0_f64, 0_f64, -1_f64), Vector3::new( 1_f64, -4_f64,  0_f64));
+
+    check_apply(screw,
+        Vector3::new( 1_f64 / f64::sqrt(2_f64),  0_f64, 1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(-1_f64 / f64::sqrt(2_f64), -4_f64, 1_f64 / f64::sqrt(2_f64)),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64 / f64::sqrt(2_f64),  0_f64,  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(-1_f64 / f64::sqrt(2_f64), -4_f64, -1_f64 / f64::sqrt(2_f64)),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64 / f64::sqrt(2_f64),  0_f64, -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 1_f64 / f64::sqrt(2_f64), -4_f64, -1_f64 / f64::sqrt(2_f64)),
+    );
+    check_apply(screw,
+        Vector3::new( 1_f64 / f64::sqrt(2_f64),  0_f64, -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 1_f64 / f64::sqrt(2_f64), -4_f64,  1_f64 / f64::sqrt(2_f64)),
+    );
+
+    check_apply(screw,
+        Vector3::new( f64::sqrt(3_f64) / 2_f64,  0_f64,  1_f64 / 2_f64           ),
+        Vector3::new(-1_f64 / 2_f64,            -4_f64,  f64::sqrt(3_f64) / 2_f64),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64 / 2_f64,             0_f64,  f64::sqrt(3_f64) / 2_f64),
+        Vector3::new(-f64::sqrt(3_f64) / 2_f64, -4_f64, -1_f64 / 2_f64           ),
+    );
+    check_apply(screw,
+        Vector3::new(-f64::sqrt(3_f64) / 2_f64,  0_f64, -1_f64 / 2_f64           ),
+        Vector3::new( 1_f64 / 2_f64,            -4_f64, -f64::sqrt(3_f64) / 2_f64),
+    );
+    check_apply(screw,
+        Vector3::new( 1_f64 / 2_f64,             0_f64, -f64::sqrt(3_f64) / 2_f64),
+        Vector3::new( f64::sqrt(3_f64) / 2_f64, -4_f64,  1_f64 / 2_f64           ),
+    );
+
+    check_apply(screw, Vector3::new( 1_f64, -1_f64,  0_f64), Vector3::new( 0_f64, -5_f64,  1_f64));
+    check_apply(screw, Vector3::new( 0_f64, -1_f64,  1_f64), Vector3::new(-1_f64, -5_f64,  0_f64));
+    check_apply(screw, Vector3::new(-1_f64, -1_f64,  0_f64), Vector3::new( 0_f64, -5_f64, -1_f64));
+    check_apply(screw, Vector3::new( 0_f64, -1_f64, -1_f64), Vector3::new( 1_f64, -5_f64,  0_f64));
+
+    check_apply(screw,
+        Vector3::new( 1_f64 / f64::sqrt(2_f64), -1_f64, 1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(-1_f64 / f64::sqrt(2_f64), -5_f64, 1_f64 / f64::sqrt(2_f64)),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64 / f64::sqrt(2_f64), -1_f64,  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(-1_f64 / f64::sqrt(2_f64), -5_f64, -1_f64 / f64::sqrt(2_f64)),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64 / f64::sqrt(2_f64), -1_f64, -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 1_f64 / f64::sqrt(2_f64), -5_f64, -1_f64 / f64::sqrt(2_f64)),
+    );
+    check_apply(screw,
+        Vector3::new( 1_f64 / f64::sqrt(2_f64), -1_f64, -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 1_f64 / f64::sqrt(2_f64), -5_f64,  1_f64 / f64::sqrt(2_f64)),
+    );
+
+    check_apply(screw,
+        Vector3::new( f64::sqrt(3_f64) / 2_f64, -1_f64,  1_f64 / 2_f64           ),
+        Vector3::new(-1_f64 / 2_f64,            -5_f64,  f64::sqrt(3_f64) / 2_f64),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64 / 2_f64,            -1_f64,  f64::sqrt(3_f64) / 2_f64),
+        Vector3::new(-f64::sqrt(3_f64) / 2_f64, -5_f64, -1_f64 / 2_f64           ),
+    );
+    check_apply(screw,
+        Vector3::new(-f64::sqrt(3_f64) / 2_f64, -1_f64, -1_f64 / 2_f64           ),
+        Vector3::new( 1_f64 / 2_f64,            -5_f64, -f64::sqrt(3_f64) / 2_f64),
+    );
+    check_apply(screw,
+        Vector3::new( 1_f64 / 2_f64,            -1_f64, -f64::sqrt(3_f64) / 2_f64),
+        Vector3::new( f64::sqrt(3_f64) / 2_f64, -5_f64,  1_f64 / 2_f64           ),
+    );
+
+    check_apply(screw, Vector3::new( 1_f64, 1_f64,  0_f64), Vector3::new( 0_f64, -3_f64,  1_f64));
+    check_apply(screw, Vector3::new( 0_f64, 1_f64,  1_f64), Vector3::new(-1_f64, -3_f64,  0_f64));
+    check_apply(screw, Vector3::new(-1_f64, 1_f64,  0_f64), Vector3::new( 0_f64, -3_f64, -1_f64));
+    check_apply(screw, Vector3::new( 0_f64, 1_f64, -1_f64), Vector3::new( 1_f64, -3_f64,  0_f64));
+
+    check_apply(screw,
+        Vector3::new( 1_f64 / f64::sqrt(2_f64),  1_f64,  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(-1_f64 / f64::sqrt(2_f64), -3_f64,  1_f64 / f64::sqrt(2_f64)),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64 / f64::sqrt(2_f64),  1_f64,  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(-1_f64 / f64::sqrt(2_f64), -3_f64, -1_f64 / f64::sqrt(2_f64)),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64 / f64::sqrt(2_f64),  1_f64, -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 1_f64 / f64::sqrt(2_f64), -3_f64, -1_f64 / f64::sqrt(2_f64)),
+    );
+    check_apply(screw,
+        Vector3::new( 1_f64 / f64::sqrt(2_f64),  1_f64, -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 1_f64 / f64::sqrt(2_f64), -3_f64,  1_f64 / f64::sqrt(2_f64)),
+    );
+
+    check_apply(screw,
+        Vector3::new( f64::sqrt(3_f64) / 2_f64,  1_f64,  1_f64 / 2_f64           ),
+        Vector3::new(-1_f64 / 2_f64,            -3_f64,  f64::sqrt(3_f64) / 2_f64),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64 / 2_f64,             1_f64,  f64::sqrt(3_f64) / 2_f64),
+        Vector3::new(-f64::sqrt(3_f64) / 2_f64, -3_f64, -1_f64 / 2_f64           ),
+    );
+    check_apply(screw,
+        Vector3::new(-f64::sqrt(3_f64) / 2_f64,  1_f64, -1_f64 / 2_f64           ),
+        Vector3::new( 1_f64 / 2_f64,            -3_f64, -f64::sqrt(3_f64) / 2_f64),
+    );
+    check_apply(screw,
+        Vector3::new( 1_f64 / 2_f64,             1_f64, -f64::sqrt(3_f64) / 2_f64),
+        Vector3::new( f64::sqrt(3_f64) / 2_f64, -3_f64,  1_f64 / 2_f64           ),
+    );
+}
+
+#[rustfmt::skip]
+#[test]
+fn test_rotation_translation_applied_to_points5() {
+    #[track_caller]
+    fn check_apply(rotation: DualQuaternion<f64>, vector: Vector3<f64>, expected: Vector3<f64>) {
+        let dual_point = DualQuaternion::from_parts(
+            Quaternion::unit_s(),
+            Quaternion::from_pure(vector),
+        );
+        let rotated_dual_point = rotation * dual_point * rotation.conjugate_cross();
+        let result = rotated_dual_point.dual.vector();
+
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    }
+
+    let axis: Unit<Vector3<f64>> = Unit::from_value(Vector3::unit_x());
+    let angle: Radians<f64> = Radians::full_turn_div_4();
+    let translation = 4_f64 * axis.into_inner();
+    let screw = DualQuaternion::from_axis_angle_translation(&axis, angle, &translation);
+
+    check_apply(screw, Vector3::new(0_f64,  1_f64,  0_f64), Vector3::new(4_f64,  0_f64,  1_f64));
+    check_apply(screw, Vector3::new(0_f64,  0_f64,  1_f64), Vector3::new(4_f64, -1_f64,  0_f64));
+    check_apply(screw, Vector3::new(0_f64, -1_f64,  0_f64), Vector3::new(4_f64,  0_f64, -1_f64));
+    check_apply(screw, Vector3::new(0_f64,  0_f64, -1_f64), Vector3::new(4_f64,  1_f64,  0_f64));
+
+    check_apply(screw,
+        Vector3::new( 0_f64,  1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 4_f64, -1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+    );
+    check_apply(screw,
+        Vector3::new( 0_f64, -1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 4_f64, -1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+    );
+    check_apply(screw,
+        Vector3::new( 0_f64, -1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 4_f64,  1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+    );
+    check_apply(screw,
+        Vector3::new( 0_f64,  1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 4_f64,  1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+    );
+
+    check_apply(screw,
+        Vector3::new( 0_f64,  f64::sqrt(3_f64) / 2_f64,  1_f64 / 2_f64           ),
+        Vector3::new( 4_f64, -1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64),
+    );
+    check_apply(screw,
+        Vector3::new( 0_f64, -1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64),
+        Vector3::new( 4_f64, -f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64           ),
+    );
+    check_apply(screw,
+        Vector3::new( 0_f64, -f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64           ),
+        Vector3::new( 4_f64,  1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64),
+    );
+    check_apply(screw,
+        Vector3::new( 0_f64,  1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64),
+        Vector3::new( 4_f64,  f64::sqrt(3_f64) / 2_f64,  1_f64 / 2_f64           ),
+    );
+
+    check_apply(screw, Vector3::new(-1_f64,  1_f64,  0_f64), Vector3::new(3_f64,  0_f64,  1_f64));
+    check_apply(screw, Vector3::new(-1_f64,  0_f64,  1_f64), Vector3::new(3_f64, -1_f64,  0_f64));
+    check_apply(screw, Vector3::new(-1_f64, -1_f64,  0_f64), Vector3::new(3_f64,  0_f64, -1_f64));
+    check_apply(screw, Vector3::new(-1_f64,  0_f64, -1_f64), Vector3::new(3_f64,  1_f64,  0_f64));
+
+    check_apply(screw,
+        Vector3::new(-1_f64,  1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 3_f64, -1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64, -1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 3_f64, -1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64, -1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 3_f64,  1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64,  1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 3_f64,  1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+    );
+
+    check_apply(screw,
+        Vector3::new(-1_f64,  f64::sqrt(3_f64) / 2_f64,  1_f64 / 2_f64           ),
+        Vector3::new( 3_f64, -1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64, -1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64),
+        Vector3::new( 3_f64, -f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64           ),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64, -f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64           ),
+        Vector3::new( 3_f64,  1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64,  1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64),
+        Vector3::new( 3_f64,  f64::sqrt(3_f64) / 2_f64,  1_f64 / 2_f64           ),
+    );
+
+    check_apply(screw, Vector3::new(1_f64,  1_f64,  0_f64), Vector3::new(5_f64,  0_f64,  1_f64));
+    check_apply(screw, Vector3::new(1_f64,  0_f64,  1_f64), Vector3::new(5_f64, -1_f64,  0_f64));
+    check_apply(screw, Vector3::new(1_f64, -1_f64,  0_f64), Vector3::new(5_f64,  0_f64, -1_f64));
+    check_apply(screw, Vector3::new(1_f64,  0_f64, -1_f64), Vector3::new(5_f64,  1_f64,  0_f64));
+
+    check_apply(screw,
+        Vector3::new( 1_f64,  1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 5_f64, -1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+    );
+    check_apply(screw,
+        Vector3::new( 1_f64, -1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 5_f64, -1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+    );
+    check_apply(screw,
+        Vector3::new( 1_f64, -1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 5_f64,  1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+    );
+    check_apply(screw,
+        Vector3::new( 1_f64,  1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new( 5_f64,  1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+    );
+
+    check_apply(screw,
+        Vector3::new( 1_f64,  f64::sqrt(3_f64) / 2_f64,  1_f64 / 2_f64           ),
+        Vector3::new( 5_f64, -1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64),
+    );
+    check_apply(screw,
+        Vector3::new( 1_f64, -1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64),
+        Vector3::new( 5_f64, -f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64           ),
+    );
+    check_apply(screw,
+        Vector3::new( 1_f64, -f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64           ),
+        Vector3::new( 5_f64,  1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64),
+    );
+    check_apply(screw,
+        Vector3::new( 1_f64,  1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64),
+        Vector3::new( 5_f64,  f64::sqrt(3_f64) / 2_f64,  1_f64 / 2_f64           ),
+    );
+}
+
+#[rustfmt::skip]
+#[test]
+fn test_rotation_translation_applied_to_points6() {
+    #[track_caller]
+    fn check_apply(rotation: DualQuaternion<f64>, vector: Vector3<f64>, expected: Vector3<f64>) {
+        let dual_point = DualQuaternion::from_parts(
+            Quaternion::unit_s(),
+            Quaternion::from_pure(vector),
+        );
+        let rotated_dual_point = rotation * dual_point * rotation.conjugate_cross();
+        let result = rotated_dual_point.dual.vector();
+
+        assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    }
+
+    let axis: Unit<Vector3<f64>> = -Unit::from_value(Vector3::unit_x());
+    let angle: Radians<f64> = Radians::full_turn_div_4();
+    let translation = 4_f64 * axis.into_inner();
+    let screw = DualQuaternion::from_axis_angle_translation(&axis, angle, &translation);
+
+    check_apply(screw, Vector3::new(0_f64,  1_f64,  0_f64), Vector3::new(-4_f64,  0_f64, -1_f64));
+    check_apply(screw, Vector3::new(0_f64,  0_f64, -1_f64), Vector3::new(-4_f64, -1_f64,  0_f64));
+    check_apply(screw, Vector3::new(0_f64, -1_f64,  0_f64), Vector3::new(-4_f64,  0_f64,  1_f64));
+    check_apply(screw, Vector3::new(0_f64,  0_f64,  1_f64), Vector3::new(-4_f64,  1_f64,  0_f64));
+
+    check_apply(screw,
+        Vector3::new( 0_f64,  1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(-4_f64,  1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+    );
+    check_apply(screw,
+        Vector3::new( 0_f64,  1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(-4_f64, -1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+    );
+    check_apply(screw,
+        Vector3::new( 0_f64, -1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(-4_f64, -1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+    );
+    check_apply(screw,
+        Vector3::new( 0_f64, -1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(-4_f64,  1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+    );
+
+    check_apply(screw,
+        Vector3::new( 0_f64,  f64::sqrt(3_f64) / 2_f64,   1_f64 / 2_f64           ),
+        Vector3::new(-4_f64,  1_f64 / 2_f64,             -f64::sqrt(3_f64) / 2_f64),
+    );
+    check_apply(screw,
+        Vector3::new( 0_f64,  1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64),
+        Vector3::new(-4_f64, -f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64           ),
+    );
+    check_apply(screw,
+        Vector3::new( 0_f64, -f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64           ),
+        Vector3::new(-4_f64, -1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64),
+    );
+    check_apply(screw,
+        Vector3::new( 0_f64, -1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64),
+        Vector3::new(-4_f64,  f64::sqrt(3_f64) / 2_f64,  1_f64 / 2_f64           ),
+    );
+
+    check_apply(screw, Vector3::new(-1_f64,  1_f64,  0_f64), Vector3::new(-5_f64,  0_f64, -1_f64));
+    check_apply(screw, Vector3::new(-1_f64,  0_f64, -1_f64), Vector3::new(-5_f64, -1_f64,  0_f64));
+    check_apply(screw, Vector3::new(-1_f64, -1_f64,  0_f64), Vector3::new(-5_f64,  0_f64,  1_f64));
+    check_apply(screw, Vector3::new(-1_f64,  0_f64,  1_f64), Vector3::new(-5_f64,  1_f64,  0_f64));
+
+    check_apply(screw,
+        Vector3::new(-1_f64,  1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(-5_f64,  1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64,  1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(-5_f64, -1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64, -1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(-5_f64, -1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64, -1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(-5_f64,  1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+    );
+
+    check_apply(screw,
+        Vector3::new(-1_f64,  f64::sqrt(3_f64) / 2_f64,   1_f64 / 2_f64           ),
+        Vector3::new(-5_f64,  1_f64 / 2_f64,             -f64::sqrt(3_f64) / 2_f64),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64,  1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64),
+        Vector3::new(-5_f64, -f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64           ),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64, -f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64           ),
+        Vector3::new(-5_f64, -1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64),
+    );
+    check_apply(screw,
+        Vector3::new(-1_f64, -1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64),
+        Vector3::new(-5_f64,  f64::sqrt(3_f64) / 2_f64,  1_f64 / 2_f64           ),
+    );
+
+    check_apply(screw, Vector3::new(1_f64,  1_f64,  0_f64), Vector3::new(-3_f64,  0_f64, -1_f64));
+    check_apply(screw, Vector3::new(1_f64,  0_f64, -1_f64), Vector3::new(-3_f64, -1_f64,  0_f64));
+    check_apply(screw, Vector3::new(1_f64, -1_f64,  0_f64), Vector3::new(-3_f64,  0_f64,  1_f64));
+    check_apply(screw, Vector3::new(1_f64,  0_f64,  1_f64), Vector3::new(-3_f64,  1_f64,  0_f64));
+
+    check_apply(screw,
+        Vector3::new( 1_f64,  1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(-3_f64,  1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+    );
+    check_apply(screw,
+        Vector3::new( 1_f64,  1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(-3_f64, -1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+    );
+    check_apply(screw,
+        Vector3::new( 1_f64, -1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(-3_f64, -1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+    );
+    check_apply(screw,
+        Vector3::new( 1_f64, -1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(-3_f64,  1_f64 / f64::sqrt(2_f64),  1_f64 / f64::sqrt(2_f64)),
+    );
+
+    check_apply(screw,
+        Vector3::new( 1_f64,  f64::sqrt(3_f64) / 2_f64,  1_f64 / 2_f64           ),
+        Vector3::new(-3_f64,  1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64),
+    );
+    check_apply(screw,
+        Vector3::new( 1_f64,  1_f64 / 2_f64,            -f64::sqrt(3_f64) / 2_f64),
+        Vector3::new(-3_f64, -f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64           ),
+    );
+    check_apply(screw,
+        Vector3::new( 1_f64, -f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64           ),
+        Vector3::new(-3_f64, -1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64),
+    );
+    check_apply(screw,
+        Vector3::new( 1_f64, -1_f64 / 2_f64,             f64::sqrt(3_f64) / 2_f64),
+        Vector3::new(-3_f64,  f64::sqrt(3_f64) / 2_f64,  1_f64 / 2_f64           ),
     );
 }
