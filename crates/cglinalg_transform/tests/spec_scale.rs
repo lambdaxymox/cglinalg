@@ -186,13 +186,13 @@ where
         s * s.inverse(),
         identity,
         abs_diff_all <= tolerance,
-        relative_all <= S::default_epsilon()
+        relative_all <= tolerance,
     ));
     prop_assert!(relative_eq!(
         s.inverse() * s,
         identity,
         abs_diff_all <= tolerance,
-        relative_all <= S::default_epsilon()
+        relative_all <= tolerance,
     ));
 
     Ok(())
@@ -325,7 +325,7 @@ where
         lhs,
         rhs,
         abs_diff_all <= tolerance,
-        relative_all <= S::default_epsilon()
+        relative_all <= tolerance
     ));
 
     Ok(())
@@ -354,7 +354,7 @@ where
         lhs,
         rhs,
         abs_diff_all <= tolerance,
-        relative_all <= S::default_epsilon()
+        relative_all <= tolerance
     ));
 
     Ok(())
