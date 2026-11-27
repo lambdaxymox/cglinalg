@@ -2754,106 +2754,36 @@ fn test_dual_quaternion_try_normalize2() {
 
 #[test]
 fn test_dual_quaternion_try_normalize3() {
+    #[track_caller]
+    fn check_apply(lhs: DualQuaternion<f64>, rhs: DualQuaternion<f64>) {
+        assert_relative_eq!(lhs, rhs, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    }
+
     let c = f64::sqrt(1_f64 / 2_f64);
     let unit_rs: DualQuaternion<f64> = DualQuaternion::unit_rs();
     let unit_rx: DualQuaternion<f64> = DualQuaternion::unit_rx();
     let unit_ry: DualQuaternion<f64> = DualQuaternion::unit_ry();
     let unit_rz: DualQuaternion<f64> = DualQuaternion::unit_rz();
 
-    assert_relative_eq!(
-        (unit_rs + unit_rs).try_normalize(<f64>::EPSILON).unwrap(),
-        unit_rs,
-        abs_diff_all <= 1e-10,
-        relative_all <= 1e-10
-    );
-    assert_relative_eq!(
-        (unit_rs + unit_rx).try_normalize(<f64>::EPSILON).unwrap(),
-        unit_rs * c + unit_rx * c,
-        abs_diff_all <= 1e-10,
-        relative_all <= 1e-10
-    );
-    assert_relative_eq!(
-        (unit_rs + unit_ry).try_normalize(<f64>::EPSILON).unwrap(),
-        unit_rs * c + unit_ry * c,
-        abs_diff_all <= 1e-10,
-        relative_all <= 1e-10
-    );
-    assert_relative_eq!(
-        (unit_rs + unit_rz).try_normalize(<f64>::EPSILON).unwrap(),
-        unit_rs * c + unit_rz * c,
-        abs_diff_all <= 1e-10,
-        relative_all <= 1e-10
-    );
+    check_apply((unit_rs + unit_rs).try_normalize(<f64>::EPSILON).unwrap(), unit_rs);
+    check_apply((unit_rs + unit_rx).try_normalize(<f64>::EPSILON).unwrap(), unit_rs * c + unit_rx * c);
+    check_apply((unit_rs + unit_ry).try_normalize(<f64>::EPSILON).unwrap(), unit_rs * c + unit_ry * c);
+    check_apply((unit_rs + unit_rz).try_normalize(<f64>::EPSILON).unwrap(), unit_rs * c + unit_rz * c);
 
-    assert_relative_eq!(
-        (unit_rx + unit_rs).try_normalize(<f64>::EPSILON).unwrap(),
-        unit_rx * c + unit_rs * c,
-        abs_diff_all <= 1e-10,
-        relative_all <= 1e-10
-    );
-    assert_relative_eq!(
-        (unit_rx + unit_rx).try_normalize(<f64>::EPSILON).unwrap(),
-        unit_rx,
-        abs_diff_all <= 1e-10,
-        relative_all <= 1e-10
-    );
-    assert_relative_eq!(
-        (unit_rx + unit_ry).try_normalize(<f64>::EPSILON).unwrap(),
-        unit_rx * c + unit_ry * c,
-        abs_diff_all <= 1e-10,
-        relative_all <= 1e-10
-    );
-    assert_relative_eq!(
-        (unit_rx + unit_rz).try_normalize(<f64>::EPSILON).unwrap(),
-        unit_rx * c + unit_rz * c,
-        abs_diff_all <= 1e-10,
-        relative_all <= 1e-10
-    );
+    check_apply((unit_rx + unit_rs).try_normalize(<f64>::EPSILON).unwrap(), unit_rx * c + unit_rs * c);
+    check_apply((unit_rx + unit_rx).try_normalize(<f64>::EPSILON).unwrap(), unit_rx);
+    check_apply((unit_rx + unit_ry).try_normalize(<f64>::EPSILON).unwrap(), unit_rx * c + unit_ry * c);
+    check_apply((unit_rx + unit_rz).try_normalize(<f64>::EPSILON).unwrap(), unit_rx * c + unit_rz * c);
 
-    assert_relative_eq!(
-        (unit_ry + unit_rs).try_normalize(<f64>::EPSILON).unwrap(),
-        unit_ry * c + unit_rs * c,
-        abs_diff_all <= 1e-10,
-        relative_all <= 1e-10
-    );
-    assert_relative_eq!(
-        (unit_ry + unit_rx).try_normalize(<f64>::EPSILON).unwrap(),
-        unit_ry * c + unit_rx * c,
-        abs_diff_all <= 1e-10,
-        relative_all <= 1e-10
-    );
-    assert_relative_eq!(
-        (unit_ry + unit_ry).try_normalize(<f64>::EPSILON).unwrap(),
-        unit_ry,
-        abs_diff_all <= 1e-10,
-        relative_all <= 1e-10);
-    assert_relative_eq!((
-        unit_ry + unit_rz).try_normalize(<f64>::EPSILON).unwrap(),
-        unit_ry * c + unit_rz * c,
-        abs_diff_all <= 1e-10,
-        relative_all <= 1e-10
-    );
+    check_apply((unit_ry + unit_rs).try_normalize(<f64>::EPSILON).unwrap(), unit_ry * c + unit_rs * c);
+    check_apply((unit_ry + unit_rx).try_normalize(<f64>::EPSILON).unwrap(), unit_ry * c + unit_rx * c);
+    check_apply((unit_ry + unit_ry).try_normalize(<f64>::EPSILON).unwrap(), unit_ry);
+    check_apply((unit_ry + unit_rz).try_normalize(<f64>::EPSILON).unwrap(), unit_ry * c + unit_rz * c);
 
-    assert_relative_eq!(
-        (unit_rz + unit_rs).try_normalize(<f64>::EPSILON).unwrap(),
-        unit_rz * c + unit_rs * c,
-        abs_diff_all <= 1e-10, relative_all <= 1e-10
-    );
-    assert_relative_eq!(
-        (unit_rz + unit_rx).try_normalize(<f64>::EPSILON).unwrap(),
-        unit_rz * c + unit_rx * c,
-        abs_diff_all <= 1e-10, relative_all <= 1e-10
-    );
-    assert_relative_eq!(
-        (unit_rz + unit_ry).try_normalize(<f64>::EPSILON).unwrap(),
-        unit_rz * c + unit_ry * c,
-        abs_diff_all <= 1e-10, relative_all <= 1e-10
-    );
-    assert_relative_eq!(
-        (unit_rz + unit_rz).try_normalize(<f64>::EPSILON).unwrap(),
-        unit_rz,
-        abs_diff_all <= 1e-10, relative_all <= 1e-10
-    );
+    check_apply((unit_rz + unit_rs).try_normalize(<f64>::EPSILON).unwrap(), unit_rz * c + unit_rs * c);
+    check_apply((unit_rz + unit_rx).try_normalize(<f64>::EPSILON).unwrap(), unit_rz * c + unit_rx * c);
+    check_apply((unit_rz + unit_ry).try_normalize(<f64>::EPSILON).unwrap(), unit_rz * c + unit_ry * c);
+    check_apply((unit_rz + unit_rz).try_normalize(<f64>::EPSILON).unwrap(), unit_rz);
 }
 
 #[test]
