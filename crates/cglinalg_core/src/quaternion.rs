@@ -22,6 +22,7 @@ use cglinalg_trigonometry::{
 
 use core::fmt;
 use core::ops;
+use crate::DualQuaternion;
 
 /// A stack-allocated quaternion.
 ///
@@ -2812,6 +2813,9 @@ where
     }
 
     /// Linearly interpolate between two quaternions.
+    ///
+    /// This function does not normalize the result. For normalized linear interpolations, see
+    /// [`Quaternion::nlerp`].
     ///
     /// # Examples
     ///

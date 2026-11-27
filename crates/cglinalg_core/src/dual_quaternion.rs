@@ -2300,7 +2300,8 @@ where
 
     /// Linearly interpolate between two dual quaternions.
     ///
-    /// The result is not normalized.
+    /// This function does not normalize the result. For normalized linear interpolations, see
+    /// [`DualQuaternion::nlerp`].
     ///
     /// # Examples
     ///
