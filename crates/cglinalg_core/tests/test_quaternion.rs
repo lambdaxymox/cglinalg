@@ -3682,7 +3682,7 @@ mod slerp_tests {
     }
 
     #[test]
-    fn test_slerp_interpolation4_01() {
+    fn test_slerp_quaternion4_01() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new( f64::sqrt(3_f64) / 2_f64, 1_f64 / 2_f64, 0_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(-f64::sqrt(3_f64) / 2_f64, 1_f64 / 2_f64, 0_f64));
 
@@ -3698,7 +3698,7 @@ mod slerp_tests {
     }
 
     #[test]
-    fn test_slerp_interpolation4_02() {
+    fn test_slerp_quaternion4_02() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(-f64::sqrt(3_f64) / 2_f64, 1_f64 / 2_f64, 0_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new( f64::sqrt(3_f64) / 2_f64, 1_f64 / 2_f64, 0_f64));
 
@@ -3714,7 +3714,7 @@ mod slerp_tests {
     }
 
     #[test]
-    fn test_slerp_interpolation4_03() {
+    fn test_slerp_quaternion4_03() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(-1_f64 / 2_f64,  f64::sqrt(3_f64) / 2_f64, 0_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(-1_f64 / 2_f64, -f64::sqrt(3_f64) / 2_f64, 0_f64));
 
@@ -3730,7 +3730,7 @@ mod slerp_tests {
     }
 
     #[test]
-    fn test_slerp_interpolation4_04() {
+    fn test_slerp_quaternion4_04() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(-1_f64 / 2_f64, -f64::sqrt(3_f64) / 2_f64, 0_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(-1_f64 / 2_f64,  f64::sqrt(3_f64) / 2_f64, 0_f64));
 
@@ -3746,7 +3746,7 @@ mod slerp_tests {
     }
 
     #[test]
-    fn test_slerp_interpolation4_05() {
+    fn test_slerp_quaternion4_05() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(-f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64, 0_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new( f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64, 0_f64));
 
@@ -3762,7 +3762,7 @@ mod slerp_tests {
     }
 
     #[test]
-    fn test_slerp_interpolation4_06() {
+    fn test_slerp_quaternion4_06() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new( f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64, 0_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(-f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64, 0_f64));
 
@@ -3778,7 +3778,7 @@ mod slerp_tests {
     }
 
     #[test]
-    fn test_slerp_interpolation4_07() {
+    fn test_slerp_quaternion4_07() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(1_f64 / 2_f64, -f64::sqrt(3_f64) / 2_f64, 0_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(1_f64 / 2_f64,  f64::sqrt(3_f64) / 2_f64, 0_f64));
 
@@ -3794,7 +3794,7 @@ mod slerp_tests {
     }
 
     #[test]
-    fn test_slerp_interpolation4_08() {
+    fn test_slerp_quaternion4_08() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(1_f64 / 2_f64,  f64::sqrt(3_f64) / 2_f64, 0_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(1_f64 / 2_f64, -f64::sqrt(3_f64) / 2_f64, 0_f64));
 
@@ -3810,7 +3810,7 @@ mod slerp_tests {
     }
 
     #[test]
-    fn test_slerp_interpolation4_09() {
+    fn test_slerp_quaternion4_09() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new( f64::sqrt(3_f64) / 2_f64, 0_f64, 1_f64 / 2_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(-f64::sqrt(3_f64) / 2_f64, 0_f64, 1_f64 / 2_f64));
 
@@ -3826,7 +3826,7 @@ mod slerp_tests {
     }
 
     #[test]
-    fn test_slerp_interpolation4_10() {
+    fn test_slerp_quaternion4_10() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(-f64::sqrt(3_f64) / 2_f64, 0_f64, 1_f64 / 2_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new( f64::sqrt(3_f64) / 2_f64, 0_f64, 1_f64 / 2_f64));
 
@@ -3842,7 +3842,7 @@ mod slerp_tests {
     }
 
     #[test]
-    fn test_slerp_interpolation4_11() {
+    fn test_slerp_quaternion4_11() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(-1_f64 / 2_f64, 0_f64,  f64::sqrt(3_f64) / 2_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(-1_f64 / 2_f64, 0_f64, -f64::sqrt(3_f64) / 2_f64));
 
@@ -3858,7 +3858,7 @@ mod slerp_tests {
     }
 
     #[test]
-    fn test_slerp_interpolation4_12() {
+    fn test_slerp_quaternion4_12() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(-1_f64 / 2_f64, 0_f64, -f64::sqrt(3_f64) / 2_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(-1_f64 / 2_f64, 0_f64,  f64::sqrt(3_f64) / 2_f64));
 
@@ -3874,7 +3874,7 @@ mod slerp_tests {
     }
 
     #[test]
-    fn test_slerp_interpolation4_13() {
+    fn test_slerp_quaternion4_13() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(-f64::sqrt(3_f64) / 2_f64, 0_f64, -1_f64 / 2_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new( f64::sqrt(3_f64) / 2_f64, 0_f64, -1_f64 / 2_f64));
 
@@ -3890,7 +3890,7 @@ mod slerp_tests {
     }
 
     #[test]
-    fn test_slerp_interpolation4_14() {
+    fn test_slerp_quaternion4_14() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new( f64::sqrt(3_f64) / 2_f64, 0_f64, -1_f64 / 2_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(-f64::sqrt(3_f64) / 2_f64, 0_f64, -1_f64 / 2_f64));
 
@@ -3906,7 +3906,7 @@ mod slerp_tests {
     }
 
     #[test]
-    fn test_slerp_interpolation4_15() {
+    fn test_slerp_quaternion4_15() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(1_f64 / 2_f64, 0_f64, -f64::sqrt(3_f64) / 2_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(1_f64 / 2_f64, 0_f64,  f64::sqrt(3_f64) / 2_f64));
 
@@ -3922,7 +3922,7 @@ mod slerp_tests {
     }
 
     #[test]
-    fn test_slerp_interpolation4_16() {
+    fn test_slerp_quaternion4_16() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(1_f64 / 2_f64, 0_f64,  f64::sqrt(3_f64) / 2_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(1_f64 / 2_f64, 0_f64, -f64::sqrt(3_f64) / 2_f64));
 
@@ -3938,7 +3938,7 @@ mod slerp_tests {
     }
 
     #[test]
-    fn test_slerp_interpolation4_17() {
+    fn test_slerp_quaternion4_17() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(0_f64,  f64::sqrt(3_f64) / 2_f64, 1_f64 / 2_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, -f64::sqrt(3_f64) / 2_f64, 1_f64 / 2_f64));
 
@@ -3954,7 +3954,7 @@ mod slerp_tests {
     }
 
     #[test]
-    fn test_slerp_interpolation4_18() {
+    fn test_slerp_quaternion4_18() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, -f64::sqrt(3_f64) / 2_f64, 1_f64 / 2_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64,  f64::sqrt(3_f64) / 2_f64, 1_f64 / 2_f64));
 
@@ -3970,7 +3970,7 @@ mod slerp_tests {
     }
 
     #[test]
-    fn test_slerp_interpolation4_19() {
+    fn test_slerp_quaternion4_19() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, -1_f64 / 2_f64,  f64::sqrt(3_f64) / 2_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, -1_f64 / 2_f64, -f64::sqrt(3_f64) / 2_f64));
 
@@ -3986,7 +3986,7 @@ mod slerp_tests {
     }
 
     #[test]
-    fn test_slerp_interpolation4_20() {
+    fn test_slerp_quaternion4_20() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, -1_f64 / 2_f64, -f64::sqrt(3_f64) / 2_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, -1_f64 / 2_f64,  f64::sqrt(3_f64) / 2_f64));
 
@@ -4002,7 +4002,7 @@ mod slerp_tests {
     }
 
     #[test]
-    fn test_slerp_interpolation4_21() {
+    fn test_slerp_quaternion4_21() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, -f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64,  f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64));
 
@@ -4018,7 +4018,7 @@ mod slerp_tests {
     }
 
     #[test]
-    fn test_slerp_interpolation4_22() {
+    fn test_slerp_quaternion4_22() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(0_f64,  f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, -f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64));
 
@@ -4034,7 +4034,7 @@ mod slerp_tests {
     }
 
     #[test]
-    fn test_slerp_interpolation4_23() {
+    fn test_slerp_quaternion4_23() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, 1_f64 / 2_f64, -f64::sqrt(3_f64) / 2_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, 1_f64 / 2_f64,  f64::sqrt(3_f64) / 2_f64));
 
@@ -4050,7 +4050,7 @@ mod slerp_tests {
     }
 
     #[test]
-    fn test_slerp_interpolation4_24() {
+    fn test_slerp_quaternion4_24() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, 1_f64 / 2_f64,  f64::sqrt(3_f64) / 2_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, 1_f64 / 2_f64, -f64::sqrt(3_f64) / 2_f64));
 
