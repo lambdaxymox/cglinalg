@@ -2813,7 +2813,7 @@ where
 
     /// Linearly interpolate between two quaternions.
     ///
-    /// This function does not normalize the result. For normalized linear interpolations, see
+    /// This function **does not** normalize the result. For normalized linear interpolations, see
     /// [`Quaternion::nlerp`].
     ///
     /// # Examples
@@ -2821,22 +2821,63 @@ where
     /// ```
     /// # use cglinalg_core::Quaternion;
     /// #
-    /// let v0 = Quaternion::new(0_f64, 0_f64, 0_f64, 0_f64);
-    /// let v1 = Quaternion::new(10_f64, 20_f64, 30_f64, 40_f64);
+    /// let q0 = Quaternion::new(0_f64, 0_f64, 0_f64, 0_f64);
+    /// let q1 = Quaternion::new(10_f64, 20_f64, 30_f64, 40_f64);
     /// let amount = 0.7_f64;
     /// let expected = Quaternion::new(7_f64, 14_f64, 21_f64, 28_f64);
-    /// let result = v0.lerp(&v1, amount);
+    /// let result = q0.lerp(&q1, amount);
     ///
     /// assert_eq!(result, expected);
     /// ```
     #[inline]
     pub fn lerp(&self, other: &Self, amount: S) -> Self {
-        self + (other - self) * amount
+        self * (S::one() - amount) + other * amount
     }
 
     /// Compute the normalized linear interpolation between two quaternions.
     ///
+    /// This function **does** normalize the result. For non-normalized linear interpolations, see
+    /// [`Quaternion::lerp`]. Normalized linear interpolations is also called
+    /// **quaternion linear blending (QLB)**.
+    ///
     /// # Examples
+    ///
+    /// Normalized linear interpolating between two non-zero quaternions.
+    ///
+    /// ```
+    /// # use approx_cmp::assert_relative_eq;
+    /// # use cglinalg_core::{
+    /// #     Normed,
+    /// #     Quaternion,
+    /// # };
+    /// #
+    /// let q0 = Quaternion::new(1_f64, 2_f64, 3_f64, 4_f64);
+    /// let q1 = Quaternion::new(1_f64, 20_f64, 30_f64, 40_f64);
+    /// let amount = 0.7_f64;
+    /// let expected = Quaternion::new(1_f64, 14.6_f64, 21.9_f64, 29.2_f64) / f64::sqrt(1546.41_f64);
+    /// let result = q0.nlerp(&q1, amount);
+    /// #
+    /// # let unnormalized_expected = Quaternion::new(1_f64, 14.6_f64, 21.9_f64, 29.2_f64);
+    /// # let unnormalized_result = q0.lerp(&q1, amount);
+    /// # let normalized_result = unnormalized_result.normalize();
+    /// #
+    /// # assert_eq!(unnormalized_result, unnormalized_expected);
+    /// # assert_eq!(result, normalized_result);
+    /// # assert_relative_eq!(
+    /// #     unnormalized_expected.norm_squared(),
+    /// #     1546.41_f64,
+    /// #     abs_diff_all <= 1e-10,
+    /// #     relative_all <= <f64>::EPSILON
+    /// # );
+    /// # assert_eq!(normalized_result.norm_squared(), 1_f64);
+    /// #
+    ///
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// ```
+    ///
+    /// Normalized linear interpolation clamps every non-zero value to the end point of the
+    /// interpolation in the degenerate case, since zero does not represent a valid rigid
+    /// transformation.
     ///
     /// ```
     /// # use cglinalg_core::{
@@ -2844,17 +2885,41 @@ where
     /// #     Quaternion,
     /// # };
     /// #
-    /// let v0 = Quaternion::new(0_f64, 0_f64, 0_f64, 0_f64);
-    /// let v1 = Quaternion::new(10_f64, 20_f64, 30_f64, 40_f64);
+    /// let q0 = Quaternion::new(0_f64, 0_f64, 0_f64, 0_f64);
+    /// let q1 = Quaternion::new(10_f64, 20_f64, 30_f64, 40_f64);
     /// let amount = 0.7_f64;
-    /// let expected = v0.lerp(&v1, amount).normalize();
-    /// let result = v0.nlerp(&v1, amount);
+    /// let expected = q0.lerp(&q1, amount).normalize();
+    /// let result = q0.nlerp(&q1, amount);
     ///
     /// assert_eq!(result, expected);
     /// ```
+    ///
+    /// Normalized linear interpolation between two unit quaternions.
+    ///
+    /// ```
+    /// # use cglinalg_core::{
+    /// #     Normed,
+    /// #     Quaternion,
+    /// #     Vector3,
+    /// # };
+    /// #
+    /// let q0 = Quaternion::from_parts(0_f64, Vector3::new(1_f64, 0_f64, 0_f64));
+    /// let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, 1_f64, 0_f64));
+    /// let expected_mid = Quaternion::from_parts(
+    ///     0_f64,
+    ///     Vector3::new(1_f64 / f64::sqrt(2_f64), 1_f64 / f64::sqrt(2_f64), 0_f64),
+    /// );
+    ///
+    /// assert_eq!(q0.nlerp(&q1, 0.0_f64), q0);
+    /// assert_eq!(q0.nlerp(&q1, 0.5_f64), expected_mid);
+    /// assert_eq!(q0.nlerp(&q1, 1.0_f64), q1);
+    /// ```
     #[inline]
     pub fn nlerp(&self, other: &Self, amount: S) -> Self {
-        (self * (S::one() - amount) + other * amount).normalize()
+        let mut result = self.lerp(other, amount);
+        result.normalize_mut();
+
+        result
     }
 
     /// Spherically linearly interpolate between two unit quaternions.
@@ -2893,9 +2958,64 @@ where
     ///    Angle::cos(angle_expected / 2_f64),
     ///    Angle::sin(angle_expected / 2_f64) * unit_z,
     /// );
-    /// let result = q1.slerp(&q2, 0.5);
+    /// #
+    /// # assert!(q1.dot(&q2) > 0_f64);
+    /// #
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(q1.slerp(&q2, 0.0_f64), q1, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(q1.slerp(&q2, 1.0_f64), q2, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(q1.slerp(&q2, 0.5_f64), expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// ```
+    ///
+    /// Each quaternion spherical linear interpolation has two equivalent rotations.
+    ///
+    /// ```
+    /// # use approx_cmp::assert_relative_eq;
+    /// # use cglinalg_core::{
+    /// #     Quaternion,
+    /// #     Vector3,
+    /// # };
+    /// # use cglinalg_trigonometry::{
+    /// #     Angle,
+    /// #     Radians,
+    /// # };
+    /// # use core::f64;
+    /// #
+    /// let angle1 = Radians(f64::consts::FRAC_PI_2);
+    /// let angle2 = Radians(f64::consts::FRAC_PI_2 + f64::consts::FRAC_PI_4);
+    /// let unit_z = Vector3::unit_z();
+    /// let q1 = Quaternion::from_parts(
+    ///     Angle::cos(angle1 / 2_f64),
+    ///     Angle::sin(angle1 / 2_f64) * unit_z,
+    /// );
+    /// let q2 = Quaternion::from_parts(
+    ///      Angle::cos(angle2 / 2_f64),
+    ///     -Angle::sin(angle2 / 2_f64) * unit_z,
+    /// );
+    /// let angle_expected = Radians(9_f64 * f64::consts::FRAC_PI_8);
+    /// let expected = Quaternion::from_parts(
+    ///      Angle::cos(angle_expected / 2_f64),
+    ///     -Angle::sin(angle_expected / 2_f64) * unit_z,
+    /// );
+    /// #
+    /// # let cos_expected_over_two = -(1_f64 / 2_f64) * f64::sqrt(2_f64 - f64::sqrt(2_f64 + f64::sqrt(2_f64)));
+    /// # let sin_expected_over_two =  (1_f64 / 2_f64) * f64::sqrt(2_f64 + f64::sqrt(2_f64 + f64::sqrt(2_f64)));
+    /// #
+    /// # assert_relative_eq!(Angle::cos(angle_expected / 2_f64), cos_expected_over_two, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// # assert_relative_eq!(Angle::sin(angle_expected / 2_f64), sin_expected_over_two, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// # assert_relative_eq!(expected.scalar(),                  cos_expected_over_two, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// # assert_relative_eq!(
+    /// #     expected.vector(),
+    /// #     sin_expected_over_two * Vector3::new(0_f64, 0_f64, -1_f64),
+    /// #     abs_diff_all <= 1e-10,
+    /// #     relative_all <= <f64>::EPSILON,
+    /// # );
+    /// #
+    ///
+    /// assert!(q1.dot(&q2) < 0_f64);
+    /// assert_relative_eq!(q1.slerp(&q2, 0.0_f64), -q1,       abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(q1.slerp(&q2, 1.0_f64),  q2,       abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(q1.slerp(&q2, 0.5_f64),  expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn slerp(&self, other: &Self, amount: S) -> Self {

@@ -2300,7 +2300,7 @@ where
 
     /// Linearly interpolate between two dual quaternions.
     ///
-    /// This function does not normalize the result. For normalized linear interpolations, see
+    /// This function **does not** normalize the result. For normalized linear interpolations, see
     /// [`DualQuaternion::nlerp`].
     ///
     /// # Examples
@@ -2341,12 +2341,25 @@ where
     /// ```
     #[inline]
     pub fn lerp(&self, other: &Self, amount: S) -> Self {
-        self + (other - self) * amount
+        self * (S::one() - amount) + other * amount
     }
 
     /// Compute the normalized linear interpolation between two dual quaternions.
     ///
+    /// This function **does** normalize the result. For non-normalized linear interpolations, see
+    /// [`DualQuaternion::lerp`]. Normalized linear interpolations is also called
+    /// **dual quaternion linear blending (DLB)**.
+    ///
+    /// This version of normalized linear interpolation normalizes with respect to the real
+    /// semi-norm of the dual quaternion, so it may not produce a genuine screw transformation
+    /// in the case of interpolating two unit dual quaternions. In particular,
+    /// if `qq = qr + qd * eps`, Study's condition `dot(qr, qd) == 0` may not be satisfied and thus
+    /// `nlerp` may not correspond to a genuine rigid body transformation. In practice in computer
+    /// graphics or real-time simulation, this is not a big issue.
+    ///
     /// # Examples
+    ///
+    /// Normalized linear interpolating between two non-zero dual quaternions.
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
