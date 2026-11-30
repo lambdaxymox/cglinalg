@@ -405,21 +405,32 @@ mod nlerp_tests {
     }
 
     #[test]
-    fn test_nlerp_scaled_interpolation1() {
-        let q1 = Quaternion::from_parts(f64::sqrt(2_f64), Vector3::new(f64::sqrt(2_f64), 0_f64,            0_f64));
-        let q2 = Quaternion::from_parts(f64::sqrt(2_f64), Vector3::new(0_f64,            f64::sqrt(2_f64), 0_f64));
+    fn test_nlerp_quaternion_scaled1() {
+        let scale_q0 = 2_f64;
+        let scale_q1 = 2_f64;
+        let unit_q0 = Quaternion::from_parts(1_f64 / f64::sqrt(2_f64), Vector3::new(1_f64 / f64::sqrt(2_f64), 0_f64, 0_f64));
+        let unit_q1 = Quaternion::from_parts(1_f64 / f64::sqrt(2_f64), Vector3::new(0_f64, 1_f64 / f64::sqrt(2_f64), 0_f64));
+        let q0 = scale_q0 * unit_q0;
+        let q1 = scale_q1 * unit_q1;
 
+        assert!(unit_q0.dot(&unit_q1)> 0_f64);
+        assert!(q0.dot(&q1) > 0_f64);
+
+        let normalized_q0 = Quaternion::from_parts(
+            1_f64 / f64::sqrt(2_f64),
+            Vector3::new(1_f64 / f64::sqrt(2_f64), 0_f64, 0_f64),
+        );
         let normalized_q1 = Quaternion::from_parts(
-            f64::sqrt(2_f64) / 2_f64,
-            Vector3::new(f64::sqrt(2_f64) / 2_f64, 0_f64, 0_f64),
-        );
-        let normalized_q2 = Quaternion::from_parts(
-            f64::sqrt(2_f64) / 2_f64,
-            Vector3::new(0_f64, f64::sqrt(2_f64) / 2_f64, 0_f64),
+            1_f64 / f64::sqrt(2_f64),
+            Vector3::new(0_f64, 1_f64 / f64::sqrt(2_f64), 0_f64),
         );
 
-        assert_eq!(normalized_q1, q1.normalize());
-        assert_eq!(normalized_q2, q2.normalize());
+        assert!(normalized_q0.dot(&normalized_q1) > 0_f64);
+
+        assert_relative_eq!(q0.norm(), scale_q0, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q1.norm(), scale_q1, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(normalized_q0, q0.normalize(), abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(normalized_q1, q1.normalize(), abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 
         let expected_0_50 = Quaternion::from_parts(
             f64::sqrt(2_f64 / 3_f64),
@@ -434,29 +445,40 @@ mod nlerp_tests {
             Vector3::new(f64::sqrt(8_f64 / 13_f64) * (1_f64 / 4_f64), f64::sqrt(8_f64 / 13_f64) * (3_f64 / 4_f64), 0_f64),
         );
 
-        assert_relative_eq!(q1.nlerp(&q2, 0.0_f64),  normalized_q1, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q1.nlerp(&q2, 1.0_f64),  normalized_q2, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q1.nlerp(&q2, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q1.nlerp(&q2, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q1.nlerp(&q2, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.nlerp(&q1, 0.0_f64),  normalized_q0, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.nlerp(&q1, 1.0_f64),  normalized_q1, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.nlerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.nlerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.nlerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
-    fn test_nlerp_scaled_interpolation2() {
-        let q1 = Quaternion::from_parts(f64::sqrt(2_f64), Vector3::new(0_f64,            -f64::sqrt(2_f64), 0_f64));
-        let q2 = Quaternion::from_parts(f64::sqrt(2_f64), Vector3::new(f64::sqrt(2_f64),  0_f64,            0_f64));
+    fn test_nlerp_quaternion_scaled2() {
+        let scale_q0 = 2_f64;
+        let scale_q1 = 2_f64;
+        let unit_q0 = Quaternion::from_parts(1_f64 / f64::sqrt(2_f64), Vector3::new(0_f64, -1_f64 / f64::sqrt(2_f64), 0_f64));
+        let unit_q1 = Quaternion::from_parts(1_f64 / f64::sqrt(2_f64), Vector3::new(1_f64 / f64::sqrt(2_f64), 0_f64, 0_f64));
+        let q0 = scale_q0 * unit_q0;
+        let q1 = scale_q1 * unit_q1;
 
+        assert!(unit_q0.dot(&unit_q1)> 0_f64);
+        assert!(q0.dot(&q1) > 0_f64);
+
+        let normalized_q0 = Quaternion::from_parts(
+            1_f64 / f64::sqrt(2_f64),
+            Vector3::new(0_f64, -1_f64 / f64::sqrt(2_f64), 0_f64),
+        );
         let normalized_q1 = Quaternion::from_parts(
-            f64::sqrt(2_f64) / 2_f64,
-            Vector3::new(0_f64, -f64::sqrt(2_f64) / 2_f64, 0_f64),
-        );
-        let normalized_q2 = Quaternion::from_parts(
-            f64::sqrt(2_f64) / 2_f64,
-            Vector3::new(f64::sqrt(2_f64) / 2_f64, 0_f64, 0_f64),
+            1_f64 / f64::sqrt(2_f64),
+            Vector3::new(1_f64 / f64::sqrt(2_f64), 0_f64, 0_f64),
         );
 
-        assert_eq!(normalized_q1, q1.normalize());
-        assert_eq!(normalized_q2, q2.normalize());
+        assert!(normalized_q0.dot(&normalized_q1) > 0_f64);
+
+        assert_relative_eq!(q0.norm(), scale_q0, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q1.norm(), scale_q1, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(normalized_q0, q0.normalize(), abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(normalized_q1, q1.normalize(), abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 
         let expected_0_50 = Quaternion::from_parts(
             f64::sqrt(2_f64 / 3_f64),
@@ -471,11 +493,11 @@ mod nlerp_tests {
             Vector3::new(f64::sqrt(8_f64 / 13_f64) * (3_f64 / 4_f64), -f64::sqrt(8_f64 / 13_f64) * (1_f64 / 4_f64), 0_f64),
         );
 
-        assert_relative_eq!(q1.nlerp(&q2, 0.0_f64),  normalized_q1, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q1.nlerp(&q2, 1.0_f64),  normalized_q2, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q1.nlerp(&q2, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q1.nlerp(&q2, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q1.nlerp(&q2, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.nlerp(&q1, 0.0_f64),  normalized_q0, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.nlerp(&q1, 1.0_f64),  normalized_q1, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.nlerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.nlerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.nlerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
@@ -2268,7 +2290,7 @@ mod nlerp_tests {
     }
 
     #[test]
-    fn test_nlerp_interpolation4_01() {
+    fn test_nlerp_quaternion4_01() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new( f64::sqrt(3_f64) / 2_f64, 1_f64 / 2_f64, 0_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(-f64::sqrt(3_f64) / 2_f64, 1_f64 / 2_f64, 0_f64));
 
@@ -2290,7 +2312,7 @@ mod nlerp_tests {
     }
 
     #[test]
-    fn test_nlerp_interpolation4_02() {
+    fn test_nlerp_quaternion4_02() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(-f64::sqrt(3_f64) / 2_f64, 1_f64 / 2_f64, 0_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new( f64::sqrt(3_f64) / 2_f64, 1_f64 / 2_f64, 0_f64));
 
@@ -2312,7 +2334,7 @@ mod nlerp_tests {
     }
 
     #[test]
-    fn test_nlerp_interpolation4_03() {
+    fn test_nlerp_quaternion4_03() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(-1_f64 / 2_f64,  f64::sqrt(3_f64) / 2_f64, 0_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(-1_f64 / 2_f64, -f64::sqrt(3_f64) / 2_f64, 0_f64));
 
@@ -2334,7 +2356,7 @@ mod nlerp_tests {
     }
 
     #[test]
-    fn test_nlerp_interpolation4_04() {
+    fn test_nlerp_quaternion4_04() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(-1_f64 / 2_f64, -f64::sqrt(3_f64) / 2_f64, 0_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(-1_f64 / 2_f64,  f64::sqrt(3_f64) / 2_f64, 0_f64));
 
@@ -2356,7 +2378,7 @@ mod nlerp_tests {
     }
 
     #[test]
-    fn test_nlerp_interpolation4_05() {
+    fn test_nlerp_quaternion4_05() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(-f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64, 0_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new( f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64, 0_f64));
 
@@ -2378,7 +2400,7 @@ mod nlerp_tests {
     }
 
     #[test]
-    fn test_nlerp_interpolation4_06() {
+    fn test_nlerp_quaternion4_06() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new( f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64, 0_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(-f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64, 0_f64));
 
@@ -2400,7 +2422,7 @@ mod nlerp_tests {
     }
 
     #[test]
-    fn test_nlerp_interpolation4_07() {
+    fn test_nlerp_quaternion4_07() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(1_f64 / 2_f64, -f64::sqrt(3_f64) / 2_f64, 0_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(1_f64 / 2_f64,  f64::sqrt(3_f64) / 2_f64, 0_f64));
 
@@ -2422,7 +2444,7 @@ mod nlerp_tests {
     }
 
     #[test]
-    fn test_nlerp_interpolation4_08() {
+    fn test_nlerp_quaternion4_08() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(1_f64 / 2_f64,  f64::sqrt(3_f64) / 2_f64, 0_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(1_f64 / 2_f64, -f64::sqrt(3_f64) / 2_f64, 0_f64));
 
@@ -2444,7 +2466,7 @@ mod nlerp_tests {
     }
 
     #[test]
-    fn test_nlerp_interpolation4_09() {
+    fn test_nlerp_quaternion4_09() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new( f64::sqrt(3_f64) / 2_f64, 0_f64, 1_f64 / 2_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(-f64::sqrt(3_f64) / 2_f64, 0_f64, 1_f64 / 2_f64));
 
@@ -2466,7 +2488,7 @@ mod nlerp_tests {
     }
 
     #[test]
-    fn test_nlerp_interpolation4_10() {
+    fn test_nlerp_quaternion4_10() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(-f64::sqrt(3_f64) / 2_f64, 0_f64, 1_f64 / 2_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new( f64::sqrt(3_f64) / 2_f64, 0_f64, 1_f64 / 2_f64));
 
@@ -2488,7 +2510,7 @@ mod nlerp_tests {
     }
 
     #[test]
-    fn test_nlerp_interpolation4_11() {
+    fn test_nlerp_quaternion4_11() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(-1_f64 / 2_f64, 0_f64,  f64::sqrt(3_f64) / 2_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(-1_f64 / 2_f64, 0_f64, -f64::sqrt(3_f64) / 2_f64));
 
@@ -2510,7 +2532,7 @@ mod nlerp_tests {
     }
 
     #[test]
-    fn test_nlerp_interpolation4_12() {
+    fn test_nlerp_quaternion4_12() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(-1_f64 / 2_f64, 0_f64, -f64::sqrt(3_f64) / 2_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(-1_f64 / 2_f64, 0_f64,  f64::sqrt(3_f64) / 2_f64));
 
@@ -2532,7 +2554,7 @@ mod nlerp_tests {
     }
 
     #[test]
-    fn test_nlerp_interpolation4_13() {
+    fn test_nlerp_quaternion4_13() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(-f64::sqrt(3_f64) / 2_f64, 0_f64, -1_f64 / 2_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new( f64::sqrt(3_f64) / 2_f64, 0_f64, -1_f64 / 2_f64));
 
@@ -2554,7 +2576,7 @@ mod nlerp_tests {
     }
 
     #[test]
-    fn test_nlerp_interpolation4_14() {
+    fn test_nlerp_quaternion4_14() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new( f64::sqrt(3_f64) / 2_f64, 0_f64, -1_f64 / 2_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(-f64::sqrt(3_f64) / 2_f64, 0_f64, -1_f64 / 2_f64));
 
@@ -2576,7 +2598,7 @@ mod nlerp_tests {
     }
 
     #[test]
-    fn test_nlerp_interpolation4_15() {
+    fn test_nlerp_quaternion4_15() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(1_f64 / 2_f64, 0_f64, -f64::sqrt(3_f64) / 2_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(1_f64 / 2_f64, 0_f64,  f64::sqrt(3_f64) / 2_f64));
 
@@ -2598,7 +2620,7 @@ mod nlerp_tests {
     }
 
     #[test]
-    fn test_nlerp_interpolation4_16() {
+    fn test_nlerp_quaternion4_16() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(1_f64 / 2_f64, 0_f64,  f64::sqrt(3_f64) / 2_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(1_f64 / 2_f64, 0_f64, -f64::sqrt(3_f64) / 2_f64));
 
@@ -2620,7 +2642,7 @@ mod nlerp_tests {
     }
 
     #[test]
-    fn test_nlerp_interpolation4_17() {
+    fn test_nlerp_quaternion4_17() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(0_f64,  f64::sqrt(3_f64) / 2_f64, 1_f64 / 2_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, -f64::sqrt(3_f64) / 2_f64, 1_f64 / 2_f64));
 
@@ -2642,7 +2664,7 @@ mod nlerp_tests {
     }
 
     #[test]
-    fn test_nlerp_interpolation4_18() {
+    fn test_nlerp_quaternion4_18() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, -f64::sqrt(3_f64) / 2_f64, 1_f64 / 2_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64,  f64::sqrt(3_f64) / 2_f64, 1_f64 / 2_f64));
 
@@ -2664,7 +2686,7 @@ mod nlerp_tests {
     }
 
     #[test]
-    fn test_nlerp_interpolation4_19() {
+    fn test_nlerp_quaternion4_19() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, -1_f64 / 2_f64,  f64::sqrt(3_f64) / 2_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, -1_f64 / 2_f64, -f64::sqrt(3_f64) / 2_f64));
 
@@ -2686,7 +2708,7 @@ mod nlerp_tests {
     }
 
     #[test]
-    fn test_nlerp_interpolation4_20() {
+    fn test_nlerp_quaternion4_20() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, -1_f64 / 2_f64, -f64::sqrt(3_f64) / 2_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, -1_f64 / 2_f64,  f64::sqrt(3_f64) / 2_f64));
 
@@ -2708,7 +2730,7 @@ mod nlerp_tests {
     }
 
     #[test]
-    fn test_nlerp_interpolation4_21() {
+    fn test_nlerp_quaternion4_21() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, -f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64,  f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64));
 
@@ -2730,7 +2752,7 @@ mod nlerp_tests {
     }
 
     #[test]
-    fn test_nlerp_interpolation4_22() {
+    fn test_nlerp_quaternion4_22() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(0_f64,  f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, -f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64));
 
@@ -2752,7 +2774,7 @@ mod nlerp_tests {
     }
 
     #[test]
-    fn test_nlerp_interpolation4_23() {
+    fn test_nlerp_quaternion4_23() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, 1_f64 / 2_f64, -f64::sqrt(3_f64) / 2_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, 1_f64 / 2_f64,  f64::sqrt(3_f64) / 2_f64));
 
@@ -2774,7 +2796,7 @@ mod nlerp_tests {
     }
 
     #[test]
-    fn test_nlerp_interpolation4_24() {
+    fn test_nlerp_quaternion4_24() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, 1_f64 / 2_f64,  f64::sqrt(3_f64) / 2_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, 1_f64 / 2_f64, -f64::sqrt(3_f64) / 2_f64));
 
@@ -3364,9 +3386,8 @@ mod slerp_tests {
             Vector3::new((f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 1_f64 / f64::sqrt(3_f64), 0_f64),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -3400,9 +3421,8 @@ mod slerp_tests {
             Vector3::new(1_f64 / f64::sqrt(3_f64), (f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 0_f64),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -3436,9 +3456,8 @@ mod slerp_tests {
              Vector3::new((f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 1_f64 / f64::sqrt(3_f64), 0_f64),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -3472,9 +3491,8 @@ mod slerp_tests {
              Vector3::new(1_f64 / f64::sqrt(3_f64), (f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 0_f64),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -3508,9 +3526,8 @@ mod slerp_tests {
             -Vector3::new((f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 1_f64 / f64::sqrt(3_f64), 0_f64),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -3544,9 +3561,8 @@ mod slerp_tests {
             -Vector3::new(1_f64 / f64::sqrt(3_f64), (f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 0_f64),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -3580,9 +3596,8 @@ mod slerp_tests {
             -Vector3::new((f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 1_f64 / f64::sqrt(3_f64), 0_f64),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -3616,9 +3631,8 @@ mod slerp_tests {
             -Vector3::new(1_f64 / f64::sqrt(3_f64), (f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 0_f64),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -3652,9 +3666,8 @@ mod slerp_tests {
              Vector3::new(-(f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 1_f64 / f64::sqrt(3_f64), 0_f64),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -3688,9 +3701,8 @@ mod slerp_tests {
             -Vector3::new(-1_f64 / f64::sqrt(3_f64), (f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 0_f64),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -3724,9 +3736,8 @@ mod slerp_tests {
             Vector3::new(-(f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 1_f64 / f64::sqrt(3_f64), 0_f64),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -3760,9 +3771,8 @@ mod slerp_tests {
              Vector3::new(1_f64 / f64::sqrt(3_f64), -(f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 0_f64),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -3796,9 +3806,8 @@ mod slerp_tests {
             Vector3::new(-(f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 1_f64 / f64::sqrt(3_f64), 0_f64),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -3832,9 +3841,8 @@ mod slerp_tests {
             Vector3::new(-1_f64 / f64::sqrt(3_f64), (f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 0_f64),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -3868,9 +3876,8 @@ mod slerp_tests {
             Vector3::new((f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), -1_f64 / f64::sqrt(3_f64), 0_f64),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -3904,9 +3911,8 @@ mod slerp_tests {
             Vector3::new(1_f64 / f64::sqrt(3_f64), -(f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 0_f64),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -3940,9 +3946,8 @@ mod slerp_tests {
             Vector3::new((f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 0_f64, 1_f64 / f64::sqrt(3_f64)),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -3976,9 +3981,8 @@ mod slerp_tests {
             Vector3::new(1_f64 / f64::sqrt(3_f64), 0_f64, (f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64))),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -4012,9 +4016,8 @@ mod slerp_tests {
              Vector3::new((f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 0_f64, 1_f64 / f64::sqrt(3_f64)),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -4048,9 +4051,8 @@ mod slerp_tests {
             Vector3::new(1_f64 / f64::sqrt(3_f64), 0_f64, (f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64))),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -4084,9 +4086,8 @@ mod slerp_tests {
             -Vector3::new((f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 0_f64, 1_f64 / f64::sqrt(3_f64)),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -4120,9 +4121,8 @@ mod slerp_tests {
             -Vector3::new(1_f64 / f64::sqrt(3_f64), 0_f64, (f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64))),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -4156,9 +4156,8 @@ mod slerp_tests {
             -Vector3::new((f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 0_f64, 1_f64 / f64::sqrt(3_f64)),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -4192,9 +4191,8 @@ mod slerp_tests {
             -Vector3::new(1_f64 / f64::sqrt(3_f64), 0_f64, (f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64))),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -4228,9 +4226,8 @@ mod slerp_tests {
              Vector3::new(-(f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 0_f64, 1_f64 / f64::sqrt(3_f64)),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -4264,9 +4261,8 @@ mod slerp_tests {
             Vector3::new(1_f64 / f64::sqrt(3_f64), 0_f64, -(f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64))),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -4300,9 +4296,8 @@ mod slerp_tests {
             Vector3::new(-(f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 0_f64, 1_f64 / f64::sqrt(3_f64)),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -4336,9 +4331,8 @@ mod slerp_tests {
              Vector3::new( 1_f64 / f64::sqrt(3_f64), 0_f64, -(f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64))),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -4372,9 +4366,8 @@ mod slerp_tests {
             Vector3::new(-(f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 0_f64, 1_f64 / f64::sqrt(3_f64)),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -4408,9 +4401,8 @@ mod slerp_tests {
             Vector3::new(-1_f64 / f64::sqrt(3_f64), 0_f64, (f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64))),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -4444,9 +4436,8 @@ mod slerp_tests {
             Vector3::new((f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 0_f64, -1_f64 / f64::sqrt(3_f64)),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -4480,9 +4471,8 @@ mod slerp_tests {
             Vector3::new(1_f64 / f64::sqrt(3_f64), 0_f64, -(f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64))),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -4516,9 +4506,8 @@ mod slerp_tests {
             Vector3::new(0_f64, (f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 1_f64 / f64::sqrt(3_f64)),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -4552,9 +4541,8 @@ mod slerp_tests {
             Vector3::new(0_f64, 1_f64 / f64::sqrt(3_f64), (f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64))),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -4588,9 +4576,8 @@ mod slerp_tests {
             Vector3::new(0_f64, (f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 1_f64 / f64::sqrt(3_f64)),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -4624,9 +4611,8 @@ mod slerp_tests {
             Vector3::new(0_f64, 1_f64 / f64::sqrt(3_f64), (f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64))),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -4660,9 +4646,8 @@ mod slerp_tests {
             Vector3::new(0_f64, -(f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), -1_f64 / f64::sqrt(3_f64)),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -4696,9 +4681,8 @@ mod slerp_tests {
             Vector3::new(0_f64, -1_f64 / f64::sqrt(3_f64), -(f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64))),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -4732,9 +4716,8 @@ mod slerp_tests {
             Vector3::new(0_f64, -(f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), -1_f64 / f64::sqrt(3_f64)),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -4768,9 +4751,8 @@ mod slerp_tests {
             Vector3::new(0_f64, -1_f64 / f64::sqrt(3_f64), -(f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64))),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -4804,9 +4786,8 @@ mod slerp_tests {
             Vector3::new(0_f64, -(f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 1_f64 / f64::sqrt(3_f64)),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -4840,9 +4821,8 @@ mod slerp_tests {
             Vector3::new(0_f64, 1_f64 / f64::sqrt(3_f64), -(f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64))),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -4876,9 +4856,8 @@ mod slerp_tests {
             Vector3::new(0_f64, -(f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 1_f64 / f64::sqrt(3_f64)),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -4912,9 +4891,8 @@ mod slerp_tests {
             Vector3::new(0_f64, 1_f64 / f64::sqrt(3_f64), -(f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64))),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -4948,9 +4926,8 @@ mod slerp_tests {
             Vector3::new(0_f64, -(f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 1_f64 / f64::sqrt(3_f64)),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -4984,9 +4961,8 @@ mod slerp_tests {
             Vector3::new(0_f64, -1_f64 / f64::sqrt(3_f64), (f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64))),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -5020,9 +4996,8 @@ mod slerp_tests {
             Vector3::new(0_f64, (f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), -1_f64 / f64::sqrt(3_f64)),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -5057,9 +5032,8 @@ mod slerp_tests {
             Vector3::new(0_f64, 1_f64 / f64::sqrt(3_f64), -(f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64))),
         );
 
-        assert_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00);
-        assert_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00);
-
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -5178,61 +5152,87 @@ mod slerp_tests {
         assert_relative_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
         assert_relative_eq!(q0.slerp(&q1, 0.5_f64), expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
-    /*
+
     #[test]
-    fn test_slerp_scaled_interpolation1() {
-        let q1 = Quaternion::from_parts(f64::sqrt(2_f64), Vector3::new(f64::sqrt(2_f64), 0_f64,            0_f64));
-        let q2 = Quaternion::from_parts(f64::sqrt(2_f64), Vector3::new(0_f64,            f64::sqrt(2_f64), 0_f64));
+    fn test_slerp_quaternion_scaled1() {
+        let scale_q0 = 2_f64;
+        let scale_q1 = 2_f64;
+        let unit_q0 = Quaternion::from_parts(1_f64 / f64::sqrt(2_f64), Vector3::new(1_f64 / f64::sqrt(2_f64), 0_f64, 0_f64));
+        let unit_q1 = Quaternion::from_parts(1_f64 / f64::sqrt(2_f64), Vector3::new(0_f64, 1_f64 / f64::sqrt(2_f64), 0_f64));
+        let q0 = scale_q0 * unit_q0;
+        let q1 = scale_q1 * unit_q1;
 
+        assert!(unit_q0.dot(&unit_q1) > 0_f64);
+        assert!(q0.dot(&q1) > 0_f64);
+
+        let normalized_q0 = Quaternion::from_parts(
+            1_f64 / f64::sqrt(2_f64),
+            Vector3::new(1_f64 / f64::sqrt(2_f64), 0_f64, 0_f64),
+        );
         let normalized_q1 = Quaternion::from_parts(
-            f64::sqrt(2_f64) / 2_f64,
-            Vector3::new(f64::sqrt(2_f64) / 2_f64, 0_f64, 0_f64),
-        );
-        let normalized_q2 = Quaternion::from_parts(
-            f64::sqrt(2_f64) / 2_f64,
-            Vector3::new(0_f64, f64::sqrt(2_f64) / 2_f64, 0_f64),
+            1_f64 / f64::sqrt(2_f64),
+            Vector3::new(0_f64, 1_f64 / f64::sqrt(2_f64), 0_f64),
         );
 
-        assert_eq!(normalized_q1, q1.normalize());
-        assert_eq!(normalized_q2, q2.normalize());
+        assert!(normalized_q0.dot(&normalized_q1) > 0_f64);
 
+        assert_relative_eq!(q0.norm(), scale_q0, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q1.norm(), scale_q1, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(normalized_q0, q0.normalize(), abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(normalized_q1, q1.normalize(), abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+
+        let expected_0_00 = normalized_q0;
+        let expected_1_00 = normalized_q1;
         let expected_0_50 = Quaternion::from_parts(
             f64::sqrt(2_f64 / 3_f64),
-            Vector3::new(f64::sqrt(2_f64 / 3_f64) * (1_f64 / 2_f64),  f64::sqrt(2_f64 / 3_f64) * (1_f64 / 2_f64),  0_f64),
+            Vector3::new(f64::sqrt(1_f64 / 6_f64),  f64::sqrt(1_f64 / 6_f64),  0_f64),
         );
         let expected_0_25 = Quaternion::from_parts(
-            f64::sqrt(8_f64 / 13_f64),
-            Vector3::new(f64::sqrt(8_f64 / 13_f64) * (3_f64 / 4_f64), f64::sqrt(8_f64 / 13_f64) * (1_f64 / 4_f64), 0_f64),
+            (f64::sqrt(3_f64) + 1_f64) / (2_f64 * f64::sqrt(3_f64)),
+            Vector3::new(f64::sqrt(1_f64 / 3_f64), (f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 0_f64),
         );
         let expected_0_75 = Quaternion::from_parts(
-            f64::sqrt(8_f64 / 13_f64),
-            Vector3::new(f64::sqrt(8_f64 / 13_f64) * (1_f64 / 4_f64), f64::sqrt(8_f64 / 13_f64) * (3_f64 / 4_f64), 0_f64),
+            (f64::sqrt(3_f64) + 1_f64) / (2_f64 * f64::sqrt(3_f64)),
+            Vector3::new((f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), f64::sqrt(1_f64 / 3_f64), 0_f64),
         );
 
-        assert_relative_eq!(q1.nlerp(&q2, 0.0_f64),  normalized_q1, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q1.nlerp(&q2, 1.0_f64),  normalized_q2, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q1.nlerp(&q2, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q1.nlerp(&q2, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q1.nlerp(&q2, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
 
     #[test]
-    fn test_slerp_scaled_interpolation2() {
-        let q1 = Quaternion::from_parts(f64::sqrt(2_f64), Vector3::new(0_f64,            -f64::sqrt(2_f64), 0_f64));
-        let q2 = Quaternion::from_parts(f64::sqrt(2_f64), Vector3::new(f64::sqrt(2_f64),  0_f64,            0_f64));
+    fn test_slerp_quaternion_scaled2() {
+        let scale_q0 = 2_f64;
+        let scale_q1 = 2_f64;
+        let unit_q0 = Quaternion::from_parts(1_f64 / f64::sqrt(2_f64), Vector3::new(0_f64, -1_f64 / f64::sqrt(2_f64), 0_f64));
+        let unit_q1 = Quaternion::from_parts(1_f64 / f64::sqrt(2_f64), Vector3::new(1_f64 / f64::sqrt(2_f64), 0_f64, 0_f64));
+        let q0 = scale_q0 * unit_q0;
+        let q1 = scale_q1 * unit_q1;
 
+        assert!(unit_q0.dot(&unit_q1)> 0_f64);
+        assert!(q0.dot(&q1) > 0_f64);
+
+        let normalized_q0 = Quaternion::from_parts(
+            1_f64 / f64::sqrt(2_f64),
+            Vector3::new(0_f64, -1_f64 / f64::sqrt(2_f64), 0_f64),
+        );
         let normalized_q1 = Quaternion::from_parts(
-            f64::sqrt(2_f64) / 2_f64,
-            Vector3::new(0_f64, -f64::sqrt(2_f64) / 2_f64, 0_f64),
-        );
-        let normalized_q2 = Quaternion::from_parts(
-            f64::sqrt(2_f64) / 2_f64,
-            Vector3::new(f64::sqrt(2_f64) / 2_f64, 0_f64, 0_f64),
+            1_f64 / f64::sqrt(2_f64),
+            Vector3::new(1_f64 / f64::sqrt(2_f64), 0_f64, 0_f64),
         );
 
-        assert_eq!(normalized_q1, q1.normalize());
-        assert_eq!(normalized_q2, q2.normalize());
+        assert!(normalized_q0.dot(&normalized_q0) > 0_f64);
 
+        assert_relative_eq!(q0.norm(), scale_q0, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q1.norm(), scale_q1, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(normalized_q0, q0.normalize(), abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(normalized_q1, q1.normalize(), abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+
+        let expected_0_00 = normalized_q0;
+        let expected_1_00 = normalized_q1;
         let expected_0_50 = Quaternion::from_parts(
             f64::sqrt(2_f64 / 3_f64),
             Vector3::new(f64::sqrt(2_f64 / 3_f64) * (1_f64 / 2_f64),  -f64::sqrt(2_f64 / 3_f64) * (1_f64 / 2_f64),  0_f64),
@@ -5246,13 +5246,12 @@ mod slerp_tests {
             Vector3::new(f64::sqrt(8_f64 / 13_f64) * (3_f64 / 4_f64), -f64::sqrt(8_f64 / 13_f64) * (1_f64 / 4_f64), 0_f64),
         );
 
-        assert_relative_eq!(q1.nlerp(&q2, 0.0_f64),  normalized_q1, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q1.nlerp(&q2, 1.0_f64),  normalized_q2, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q1.nlerp(&q2, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q1.nlerp(&q2, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q1.nlerp(&q2, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.nlerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.nlerp(&q1, 1.0_f64),  expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.nlerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.nlerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.nlerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     }
-    */
 
     #[test]
     fn test_slerp_near_antipode1() {
