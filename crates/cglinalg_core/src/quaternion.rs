@@ -2958,12 +2958,10 @@ where
     ///    Angle::cos(angle_expected / 2_f64),
     ///    Angle::sin(angle_expected / 2_f64) * unit_z,
     /// );
-    /// #
-    /// # assert!(q1.dot(&q2) > 0_f64);
-    /// #
     ///
-    /// assert_relative_eq!(q1.slerp(&q2, 0.0_f64), q1, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    /// assert_relative_eq!(q1.slerp(&q2, 1.0_f64), q2, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert!(q1.dot(&q2) > 0_f64);
+    /// assert_relative_eq!(q1.slerp(&q2, 0.0_f64), q1,       abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(q1.slerp(&q2, 1.0_f64), q2,       abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// assert_relative_eq!(q1.slerp(&q2, 0.5_f64), expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     ///
