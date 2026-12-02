@@ -69,12 +69,12 @@ fn test_to_affine_matrix() {
     let c2r0 =  1_f64 / f64::sqrt(2_f64);
     let c2r1 = -1_f64 / f64::sqrt(2_f64);
     let c2r2 =  0_f64;
-    let c2r3 = 0_f64;
+    let c2r3 =  0_f64;
 
-    let c3r0 = 0_f64;
-    let c3r1 = 0_f64;
-    let c3r2 = 0_f64;
-    let c3r3 = 1_f64;
+    let c3r0 =  0_f64;
+    let c3r1 =  0_f64;
+    let c3r2 =  0_f64;
+    let c3r3 =  1_f64;
 
     let expected = Matrix4x4::new(
         c0r0, c0r1, c0r2, c0r3,

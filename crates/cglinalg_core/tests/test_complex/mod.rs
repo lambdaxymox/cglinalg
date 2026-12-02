@@ -1,1 +1,12 @@
-mod test_complex;
+mod test_index;
+mod test_constructor;
+mod test_arithmetic;
+mod test_norm;
+mod test_conjugate;
+mod test_arg;
+mod test_inverse;
+mod test_exp;
+mod test_logarithm;
+mod test_square_root;
+mod test_trigonometry;
+mod test_hyperbolic_trigonometry;

@@ -1,1 +1,9 @@
-mod test_dual_quaternion;
+mod test_storage;
+mod test_arithmetic;
+mod test_real_norm;
+mod test_normalization;
+mod test_conjugation;
+mod test_representation;
+mod test_rotation_application;
+mod test_rotation_translation_application;
+mod test_lerp;

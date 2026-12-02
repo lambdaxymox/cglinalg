@@ -1,1 +1,9 @@
-mod test_shear;
+mod test_shear2;
+mod test_shear3;
+mod test_shear2_inverse;
+mod test_shear2_coordinate_plane;
+mod test_shear2_noncoordinate_plane;
+mod test_shear3_inverse;
+mod test_shear3_coordinate_plane;
+mod test_shear3_noncoordinate_plane;
+mod test_shear3_trace_determinant;
