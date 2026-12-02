@@ -39,3 +39,4 @@ mod test_slerp_scaled;
 mod test_slerp3;
 mod test_slerp2;
 mod test_slerp1;
+mod test_rotation_application;
