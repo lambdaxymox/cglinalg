@@ -3,10 +3,7 @@ use cglinalg_core::{
     Quaternion,
 };
 
-use criterion::{
-    criterion_group,
-    criterion_main,
-};
+use criterion::criterion_group;
 
 use chacha20::ChaCha20Rng;
 use rand::{
@@ -169,4 +166,3 @@ criterion_group!(
     quaternion_inverse_f32,
     quaternion_sqrt_f32,
 );
-criterion_main!(quaternion_benches);

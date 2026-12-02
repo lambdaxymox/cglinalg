@@ -6,10 +6,7 @@ use cglinalg_core::{
     Vector4,
 };
 
-use criterion::{
-    criterion_group,
-    criterion_main,
-};
+use criterion::criterion_group;
 
 use chacha20::ChaCha20Rng;
 use rand::{
@@ -303,4 +300,3 @@ criterion_group!(
     vector3_normalize_f32,
     vector4_normalize_f32,
 );
-criterion_main!(vector_benchmarks);

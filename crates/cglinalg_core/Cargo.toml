@@ -67,17 +67,6 @@ chacha20 = { version = "0.10.2", features = ["rng"] }
 # overflow-checks = false
 
 [[bench]]
-name = "bench_vector"
+name = "bench_cglinalg_core"
 harness = false
-
-[[bench]]
-name = "bench_matrix"
-harness = false
-
-[[bench]]
-name = "bench_matrix_mul"
-harness = false
-
-[[bench]]
-name = "bench_quaternion"
-harness = false
+path = "benches/lib.rs"
