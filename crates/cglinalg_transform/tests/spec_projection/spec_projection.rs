@@ -107,9 +107,7 @@ where
     any::<(S, usize)>().prop_map(move |(_vfov, _aspect_ratio_i)| {
         let vfov = Radians(rescale(_vfov, S::frac_pi_6(), S::pi()));
         let aspect_ratio = choose_aspect_ratio(_aspect_ratio_i);
-
-        eprintln!("GENERATED: vfov = {:?}", vfov);
-
+        
         Perspective3::from_vfov(vfov, aspect_ratio, near, far)
     })
 }
