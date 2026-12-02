@@ -27,24 +27,24 @@ fn normal() -> Unit<Vector2<f64>> {
 }
 
 #[rustfmt::skip]
-    fn rotation() -> Matrix2x2<f64> {
-        Matrix2x2::new(
-             2_f64 / f64::sqrt(5_f64),
-             1_f64 / f64::sqrt(5_f64),
-            -1_f64 / f64::sqrt(5_f64),
-             2_f64 / f64::sqrt(5_f64),
-        )
-    }
+fn rotation() -> Matrix2x2<f64> {
+    Matrix2x2::new(
+         2_f64 / f64::sqrt(5_f64),
+         1_f64 / f64::sqrt(5_f64),
+        -1_f64 / f64::sqrt(5_f64),
+         2_f64 / f64::sqrt(5_f64),
+    )
+}
 
 #[rustfmt::skip]
-    fn rotation_inv() -> Matrix2x2<f64> {
-        Matrix2x2::new(
-             2_f64 / f64::sqrt(5_f64),
-            -1_f64 / f64::sqrt(5_f64),
-             1_f64 / f64::sqrt(5_f64),
-             2_f64 / f64::sqrt(5_f64),
-        )
-    }
+fn rotation_inv() -> Matrix2x2<f64> {
+    Matrix2x2::new(
+         2_f64 / f64::sqrt(5_f64),
+        -1_f64 / f64::sqrt(5_f64),
+         1_f64 / f64::sqrt(5_f64),
+         2_f64 / f64::sqrt(5_f64),
+    )
+}
 
 fn shear_matrix_xy() -> Matrix2x2<f64> {
     let shear_factor = shear_factor();

@@ -480,18 +480,18 @@ fn test_construction_from_rows() {
 }
 
 #[rustfmt::skip]
-    #[test]
-    fn test_constant_times_identity_is_constant_along_diagonal() {
-        let c = 802.3435169_f64;
-        let identity = Matrix3x3::identity();
-        let expected = Matrix3x3::new(
-            c,     0_f64, 0_f64,
-            0_f64, c,     0_f64,
-            0_f64, 0_f64, c,
-        );
+#[test]
+fn test_constant_times_identity_is_constant_along_diagonal() {
+    let c = 802.3435169_f64;
+    let identity = Matrix3x3::identity();
+    let expected = Matrix3x3::new(
+        c,     0_f64, 0_f64,
+        0_f64, c,     0_f64,
+        0_f64, 0_f64, c,
+    );
 
-        assert_eq!(identity * c, expected);
-    }
+    assert_eq!(identity * c, expected);
+}
 
 #[rustfmt::skip]
 #[test]
