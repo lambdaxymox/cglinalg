@@ -12,6 +12,7 @@ use cglinalg_trigonometry::Radians;
 
 use core::fmt;
 use core::ops;
+use crate::Normed;
 
 #[repr(C)]
 #[derive(Copy, Clone, Debug, PartialEq, Eq, Hash)]
@@ -2669,6 +2670,219 @@ where
         result.normalize_mut();
 
         result
+    }
+
+    /// Extracts the rotation part of a dual quaternion.
+    ///
+    /// The result from calling this method is only geometrically meaningful if the dual quaternion
+    /// is a unit dual quaternion. In particular, let `qq` be a dual quaternion. then this
+    /// function returns `qr := real(qq)`. When `qq` is a unit dual quaternion with
+    /// `dot(qr, qd) == 0`, the real part `qr` is a unit quaternion representing a pure rotation.
+    ///
+    /// # Examples
+    ///
+    /// Extracting the rotation part of a dual quaternion representing a pure translation.
+    ///
+    /// ```
+    /// # use approx_cmp::assert_relative_eq;
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// #     Unit,
+    /// #     Vector3,
+    /// # };
+    /// # use cglinalg_trigonometry::Radians;
+    /// #
+    /// # use core::f64;
+    /// #
+    /// let vector = Vector3::new(0_f64, 0_f64, 3_f64);
+    /// let translation = DualQuaternion::from_translation(&vector);
+    /// #
+    /// # assert_eq!(translation.real_norm(), 1_f64);
+    /// # assert_eq!(translation.real.dot(&translation.dual), 0_f64);
+    /// #
+    /// let expected = Quaternion::unit_s();
+    /// let result = translation.rotation();
+    ///
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// ```
+    ///
+    /// Extracting the rotation part of a dual quaternion representing a pure rotation.
+    ///
+    /// ```
+    /// # use approx_cmp::assert_relative_eq;
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// #     Unit,
+    /// #     Vector3,
+    /// # };
+    /// # use cglinalg_trigonometry::Radians;
+    /// #
+    /// # use core::f64;
+    /// #
+    /// let axis = Unit::from_value(Vector3::unit_z());
+    /// let angle = Radians(f64::consts::FRAC_PI_2);
+    /// let rotation = DualQuaternion::from_axis_angle(&axis, angle);
+    /// #
+    /// # assert_eq!(rotation.real_norm(), 1_f64);
+    /// # assert_eq!(rotation.real.dot(&rotation.dual), 0_f64);
+    /// #
+    /// let expected = Quaternion::from_axis_angle(&axis, angle);
+    /// let result = rotation.rotation();
+    ///
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// ```
+    ///
+    /// Extracting the rotation part of a dual quaternion representing a screw transformation.
+    ///
+    /// ```
+    /// # use approx_cmp::assert_relative_eq;
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// #     Unit,
+    /// #     Vector3,
+    /// # };
+    /// # use cglinalg_trigonometry::Radians;
+    /// #
+    /// # use core::f64;
+    /// #
+    /// let axis = Unit::from_value(Vector3::unit_z());
+    /// let angle = Radians(f64::consts::FRAC_PI_2);
+    /// let translation = Vector3::new(0_f64, 0_f64, 3_f64);
+    /// let screw = DualQuaternion::from_axis_angle_translation(&axis, angle, &translation);
+    /// #
+    /// # assert_eq!(screw.real_norm(), 1_f64);
+    /// # assert_eq!(screw.real.dot(&screw.dual), 0_f64);
+    /// #
+    /// let expected = Quaternion::from_axis_angle(&axis, angle);
+    /// let result = screw.rotation();
+    ///
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// ```
+    #[inline]
+    pub fn rotation(&self) -> Quaternion<S> {
+        self.real
+    }
+
+    /// Extracts the translation parts of a dual quaternion.
+    ///
+    /// The result from calling this method is only geometrically meaningful if the dual quaternion
+    /// is a unit dual quaternion. In particular, this method returns `2 * qd * conjugate(qr)`.
+    ///
+    /// To show why we Let `qq := qr + qs * eps` be a unit dual quaternion under the
+    /// real semi-norm satisfying Study's conditions, i.e. `dot(qr, qd) == 0`. Then `qr` is a unit
+    /// quaternion representing a rotation, and `qd == qt * qr / 2` is the dual part of `qq`, and
+    /// `qt` is a pure quaternion representing a translation vector. This function returns the
+    /// quaternion `qt`, which is computed by `qt = 2 * qd * conjugate(qr)`. To derive this,
+    /// multiplying the dual part by the real part, we have
+    ///
+    /// ```text
+    /// qd * conjugate(qr) == qd * inverse(qr)
+    ///                    == (1 / 2) * qt * qr * inverse(qr)
+    ///                    == (1 / 2) * qt * (qr * inverse(qr))
+    ///                    == (1 / 2) * qt
+    /// ```
+    ///
+    /// where the first equality holds since `qr` is a unit quaternion such that
+    /// `inverse(qr) == conjugate(qr) / |qr|^2 == conjugate(qr)` since `|qr| == 1`.
+    /// Multiplying both sides by `2` gives
+    ///
+    /// ```text
+    /// 2 * qd * conjugate(qr) == 2 * (1 / 2) * qt == qt
+    /// ```
+    ///
+    /// which is the desired formula for the translation part of the unit dual quaternion
+    /// representing a screw transformation.
+    ///
+    /// # Examples
+    ///
+    /// Extracting the translation part of a dual quaternion representing a pure translation.
+    ///
+    /// ```
+    /// # use approx_cmp::assert_relative_eq;
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// #     Unit,
+    /// #     Vector3,
+    /// # };
+    /// # use cglinalg_trigonometry::Radians;
+    /// #
+    /// # use core::f64;
+    /// #
+    /// let vector = Vector3::new(0_f64, 0_f64, 3_f64);
+    /// let translation = DualQuaternion::from_translation(&vector);
+    /// #
+    /// # assert_eq!(translation.real_norm(), 1_f64);
+    /// # assert_eq!(translation.real.dot(&translation.dual), 0_f64);
+    /// #
+    /// let expected = Quaternion::from_pure(vector);
+    /// let result = translation.translation();
+    ///
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// ```
+    ///
+    /// Extracting the translation part of a dual quaternion representing a pure rotation.
+    ///
+    /// ```
+    /// # use approx_cmp::assert_relative_eq;
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// #     Unit,
+    /// #     Vector3,
+    /// # };
+    /// # use cglinalg_trigonometry::Radians;
+    /// #
+    /// # use core::f64;
+    /// #
+    /// let axis = Unit::from_value(Vector3::unit_z());
+    /// let angle = Radians(f64::consts::FRAC_PI_2);
+    /// let rotation = DualQuaternion::from_axis_angle(&axis, angle);
+    /// #
+    /// # assert_eq!(rotation.real_norm(), 1_f64);
+    /// # assert_eq!(rotation.real.dot(&rotation.dual), 0_f64);
+    /// #
+    /// let expected = Quaternion::zero();
+    /// let result = rotation.translation();
+    ///
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// ```
+    ///
+    /// Extracting the translation part of a dual quaternion representing a screw transformation.
+    ///
+    /// ```
+    /// # use approx_cmp::assert_relative_eq;
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// #     Unit,
+    /// #     Vector3,
+    /// # };
+    /// # use cglinalg_trigonometry::Radians;
+    /// #
+    /// # use core::f64;
+    /// #
+    /// let axis = Unit::from_value(Vector3::unit_z());
+    /// let angle = Radians(f64::consts::FRAC_PI_2);
+    /// let translation = Vector3::new(0_f64, 0_f64, 3_f64);
+    /// let screw = DualQuaternion::from_axis_angle_translation(&axis, angle, &translation);
+    /// #
+    /// # assert_eq!(screw.real_norm(), 1_f64);
+    /// # assert_eq!(screw.real.dot(&screw.dual), 0_f64);
+    /// #
+    /// let expected = Quaternion::from_pure(translation);
+    /// let result = screw.translation();
+    ///
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// ```
+    #[inline]
+    pub fn translation(&self) -> Quaternion<S> {
+        let two = S::one() + S::one();
+
+        self.dual * self.real.conjugate() * two
     }
 }
 

@@ -3184,6 +3184,203 @@ where
         self - self.project(other)
     }
 
+    /// Extract the angle of rotation of a given quaternion.
+    ///
+    /// The angle of rotation returned by this method is in the range `[0, pi]`.
+    ///
+    /// # Examples
+    ///
+    /// Getting the angle from a rotation represented by a quaternion with rotation angle in
+    /// `[0, pi]`.
+    ///
+    /// ```
+    /// # use approx_cmp::assert_relative_eq;
+    /// # use cglinalg_core::{
+    /// #     Quaternion,
+    /// #     Unit,
+    /// #     Vector3,
+    /// # };
+    /// # use cglinalg_trigonometry::Radians;
+    /// # use core::f64;
+    /// #
+    /// let axis = Unit::from_value(Vector3::new(
+    ///     -1_f64 / f64::sqrt(3_f64),
+    ///     -1_f64 / f64::sqrt(3_f64),
+    ///      1_f64 / f64::sqrt(3_f64),
+    /// ));
+    /// let angle = Radians(f64::consts::FRAC_PI_3);
+    /// let quaternion = Quaternion::from_axis_angle(&axis, angle);
+    ///
+    /// assert_eq!(quaternion.angle(), angle);
+    /// ```
+    ///
+    /// Getting the angle from a rotation represented by a quaternion with rotation angle in
+    /// `(pi, 2 * pi]`.
+    ///
+    /// ```
+    /// # use approx_cmp::assert_relative_eq;
+    /// # use cglinalg_core::{
+    /// #     Quaternion,
+    /// #     Unit,
+    /// #     Vector3,
+    /// # };
+    /// # use cglinalg_trigonometry::Radians;
+    /// # use core::f64;
+    /// #
+    /// let axis = Unit::from_value(Vector3::new(
+    ///     -1_f64 / f64::sqrt(3_f64),
+    ///     -1_f64 / f64::sqrt(3_f64),
+    ///      1_f64 / f64::sqrt(3_f64),
+    /// ));
+    /// let angle = Radians(f64::consts::PI + f64::consts::FRAC_PI_3);
+    /// let quaternion = Quaternion::from_axis_angle(&axis, angle);
+    /// let expected = Radians(2_f64 * f64::consts::FRAC_PI_3);
+    ///
+    /// assert_relative_eq!(quaternion.angle(), expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// ```
+    #[inline]
+    pub fn angle(&self) -> Radians<S> {
+        let y = self.vector().norm();
+        let x = self.scalar().abs();
+
+        Radians::atan2(y, x) * cglinalg_numeric::cast(2_f64)
+    }
+
+    /// Extract the rotation axis of a given quaternion.
+    ///
+    /// This method returns `None` if the scalar part of the quaternion is zero. This method
+    /// returns `Some(axis)` if the scalar part of the quaternion is non-zero.
+    ///
+    /// # Examples
+    ///
+    /// Getting the axis of rotation from a rotation represented by a quaternion with rotation
+    /// angle in `[0, pi]`.
+    ///
+    /// ```
+    /// # use approx_cmp::assert_relative_eq;
+    /// # use cglinalg_core::{
+    /// #     Quaternion,
+    /// #     Unit,
+    /// #     Vector3,
+    /// # };
+    /// # use cglinalg_trigonometry::Radians;
+    /// # use core::f64;
+    /// #
+    /// let axis = Unit::from_value(Vector3::new(
+    ///     -1_f64 / f64::sqrt(3_f64),
+    ///     -1_f64 / f64::sqrt(3_f64),
+    ///      1_f64 / f64::sqrt(3_f64),
+    /// ));
+    /// let angle = Radians(f64::consts::FRAC_PI_3);
+    /// let quaternion = Quaternion::from_axis_angle(&axis, angle);
+    ///
+    /// assert_relative_eq!(quaternion.axis().unwrap(), axis, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// ```
+    ///
+    /// Getting the axis of rotation from a rotation represented by a quaternion with rotation
+    /// angle in `(pi, 2 * pi]`.
+    ///
+    /// ```
+    /// # use approx_cmp::assert_relative_eq;
+    /// # use cglinalg_core::{
+    /// #     Quaternion,
+    /// #     Unit,
+    /// #     Vector3,
+    /// # };
+    /// # use cglinalg_trigonometry::Radians;
+    /// # use core::f64;
+    /// #
+    /// let axis = Unit::from_value(Vector3::new(
+    ///     -1_f64 / f64::sqrt(3_f64),
+    ///     -1_f64 / f64::sqrt(3_f64),
+    ///      1_f64 / f64::sqrt(3_f64),
+    /// ));
+    /// let angle = Radians(f64::consts::PI + f64::consts::FRAC_PI_3);
+    /// let quaternion = Quaternion::from_axis_angle(&axis, angle);
+    ///
+    /// assert_relative_eq!(quaternion.axis().unwrap(), -axis, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// ```
+    #[inline]
+    pub fn axis(&self) -> Option<Unit<Vector3<S>>> {
+        if self.scalar() > S::zero() {
+            Some(Unit::from_value(self.vector()))
+        } else if self.scalar() < S::zero() {
+            Some(Unit::from_value(-self.vector()))
+        } else {
+            None
+        }
+    }
+
+    /// Extract the rotation axis and rotation angle of a given quaternion.
+    ///
+    /// This method returns `None` if the scalar part of the quaternion is zero. This method
+    /// returns `Some((axis, angle))` if the scalar part of the quaternion is non-zero.
+    ///
+    /// # Examples
+    ///
+    /// Getting the axis of rotation and angle of rotation from a rotation represented by a
+    /// quaternion with rotation angle in `[0, pi]`.
+    ///
+    /// ```
+    /// # use approx_cmp::assert_relative_eq;
+    /// # use cglinalg_core::{
+    /// #     Quaternion,
+    /// #     Unit,
+    /// #     Vector3,
+    /// # };
+    /// # use cglinalg_trigonometry::Radians;
+    /// # use core::f64;
+    /// #
+    /// let axis = Unit::from_value(Vector3::new(
+    ///     -1_f64 / f64::sqrt(3_f64),
+    ///     -1_f64 / f64::sqrt(3_f64),
+    ///      1_f64 / f64::sqrt(3_f64),
+    /// ));
+    /// let angle = Radians(f64::consts::FRAC_PI_3);
+    /// let quaternion = Quaternion::from_axis_angle(&axis, angle);
+    ///
+    /// let expected = (axis, angle);
+    /// let result = quaternion.axis_angle().unwrap();
+    /// let abs_diff = (Vector3::from_fill(1e-10), 1e-10);
+    /// let relative = (Vector3::from_fill(<f64>::EPSILON), <f64>::EPSILON);
+    ///
+    /// assert_relative_eq!(result, expected, abs_diff <= abs_diff, relative <= relative);
+    /// ```
+    ///
+    /// Getting the axis of rotation and angle of rotation from a rotation represented by a
+    /// quaternion with rotation angle in `(0, 2 * pi]`.
+    ///
+    /// ```
+    /// # use approx_cmp::assert_relative_eq;
+    /// # use cglinalg_core::{
+    /// #     Quaternion,
+    /// #     Unit,
+    /// #     Vector3,
+    /// # };
+    /// # use cglinalg_trigonometry::Radians;
+    /// # use core::f64;
+    /// #
+    /// let axis = Unit::from_value(Vector3::new(
+    ///     -1_f64 / f64::sqrt(3_f64),
+    ///     -1_f64 / f64::sqrt(3_f64),
+    ///      1_f64 / f64::sqrt(3_f64),
+    /// ));
+    /// let angle = Radians(f64::consts::PI + f64::consts::FRAC_PI_3);
+    /// let quaternion = Quaternion::from_axis_angle(&axis, angle);
+    ///
+    /// let expected_angle = Radians(2_f64 * f64::consts::FRAC_PI_3);
+    /// let expected = (-axis, expected_angle);
+    /// let result = quaternion.axis_angle().unwrap();
+    /// let abs_diff = (Vector3::from_fill(1e-10), 1e-10);
+    /// let relative = (Vector3::from_fill(<f64>::EPSILON), <f64>::EPSILON);
+    ///
+    /// assert_relative_eq!(result, expected, abs_diff <= abs_diff, relative <= relative);
+    /// ```
+    #[inline]
+    pub fn axis_angle(&self) -> Option<(Unit<Vector3<S>>, Radians<S>)> {
+        self.axis().map(|axis| (axis, self.angle()))
+    }
+
     /// Compute the polar decomposition of a quaternion.
     ///
     /// Every quaternion `q` can be decomposed into a polar form. A
