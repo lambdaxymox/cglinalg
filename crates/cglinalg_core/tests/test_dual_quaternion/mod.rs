@@ -17,3 +17,5 @@ mod test_nlerp4_dual;
 mod test_nlerp3_dual;
 mod test_nlerp2_dual;
 mod test_nlerp1_dual;
+mod test_nlerp;
+mod test_nlerp_noncoordinate_axis;
