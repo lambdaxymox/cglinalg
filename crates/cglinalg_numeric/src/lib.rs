@@ -72,7 +72,7 @@ where
 /// A data type with this trait can be cast to between numeric types.
 ///
 /// This trait is a facade on [`num_traits::NumCast`] to uncouple the rest of
-/// [`cglinalg`] from [`num_traits`] outside of the [`cglinalg_numeric`] crate.
+/// [`cglinalg`] from [`num_traits`] outside the [`cglinalg_numeric`] crate.
 pub trait SimdCast
 where
     Self: num_traits::NumCast,
@@ -629,7 +629,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// ```
     fn round(self) -> Self;
 
-    /// Return the integer part of `self`, where non-integer numbers are always
+    /// Return the integer part of `self`, where noninteger numbers are always
     /// truncated towards zero.
     ///
     /// # Examples

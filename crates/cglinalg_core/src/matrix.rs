@@ -1561,21 +1561,21 @@ where
     S: fmt::Display,
 {
     fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        write!(formatter, "Matrix{}x{} [", R, C).unwrap();
+        write!(formatter, "Matrix{}x{} [", R, C)?;
 
         for c in 0..(C - 1) {
-            write!(formatter, "[").unwrap();
+            write!(formatter, "[")?;
             for r in 0..(R - 1) {
-                write!(formatter, "{}, ", self.data[c][r]).unwrap();
+                write!(formatter, "{}, ", self.data[c][r])?;
             }
-            write!(formatter, "{}], ", self.data[c][R - 1]).unwrap();
+            write!(formatter, "{}], ", self.data[c][R - 1])?;
         }
 
-        write!(formatter, "[").unwrap();
+        write!(formatter, "[")?;
         for r in 0..(R - 1) {
-            write!(formatter, "{}, ", self.data[C - 1][r]).unwrap();
+            write!(formatter, "{}, ", self.data[C - 1][r])?;
         }
-        write!(formatter, "{}]", self.data[C - 1][R - 1]).unwrap();
+        write!(formatter, "{}]", self.data[C - 1][R - 1])?;
 
         write!(formatter, "]")
     }
@@ -2297,7 +2297,7 @@ where
     /// ```
     ///
     /// where `N` is the dimensionality of `m`. Since `m` is affine, `v` has
-    /// dimension `N - 1`. Morever, the matrix `m` has a form that satisfies
+    /// dimension `N - 1`. Moreover, the matrix `m` has a form that satisfies
     ///
     /// ```text
     /// forall i :: [0..(N - 1)]. m[i][i] == scale[i]

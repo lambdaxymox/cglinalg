@@ -1085,6 +1085,7 @@ where
     ///
     /// assert!(result.is_none());
     /// ```
+    #[allow(clippy::wrong_self_convention)]
     #[inline]
     pub fn from_homogeneous(&self) -> Option<Vector<S, NMINUS1>> {
         if self.data[N - 1].is_zero() { Some(self.contract()) } else { None }
@@ -1191,9 +1192,9 @@ where
     S: fmt::Display,
 {
     fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        write!(formatter, "Vector{} [", N).unwrap();
+        write!(formatter, "Vector{} [", N)?;
         for i in 0..(N - 1) {
-            write!(formatter, "{}, ", self.data[i]).unwrap();
+            write!(formatter, "{}, ", self.data[i])?;
         }
         write!(formatter, "{}]", self.data[N - 1])
     }

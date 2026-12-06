@@ -545,9 +545,9 @@ where
     S: fmt::Display,
 {
     fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        write!(formatter, "Point{} [", N).unwrap();
+        write!(formatter, "Point{} [", N)?;
         for i in 0..(N - 1) {
-            write!(formatter, "{}, ", self.coords[i]).unwrap();
+            write!(formatter, "{}, ", self.coords[i])?;
         }
         write!(formatter, "{}]", self.coords[N - 1])
     }

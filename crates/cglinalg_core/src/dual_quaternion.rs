@@ -1,3 +1,5 @@
+use crate::matrix::Matrix4x4;
+use crate::normed::Normed;
 use crate::point::Point3;
 use crate::quaternion::Quaternion;
 use crate::unit::Unit;
@@ -12,7 +14,6 @@ use cglinalg_trigonometry::Radians;
 
 use core::fmt;
 use core::ops;
-use crate::Normed;
 
 #[repr(C)]
 #[derive(Copy, Clone, Debug, PartialEq, Eq, Hash)]
@@ -1018,6 +1019,509 @@ where
         let two = one + one;
         let one_half = one / two;
         Self::from_parts(Quaternion::identity(), Quaternion::from_pure(translation * one_half))
+    }
+
+    /// Convert a dual quaternion into an affine matrix.
+    ///
+    /// The matrix returned by this method is geometrically meaningful only when the provided
+    /// dual quaternion is a unit dual quaternion satisfying Study's condition.
+    ///
+    /// Let `qq := qr + qd * eps` be a dual quaternion, let `qr := q_rs + [q_rx, q_ry, q_rz]`
+    /// be the real part of `qq`, and let `qd := q_ds + [q_dx, q_dy, q_dz]` be the dual part of
+    /// `qq`. This method computes a 4x4 homogeneous matrix of the form
+    ///
+    /// ```text
+    /// M := [ R    t ]
+    ///      [ 0^T  1 ]
+    /// ```
+    ///
+    /// where
+    ///
+    /// ```text
+    /// t := 2 * qd * conjugate(qr)
+    ///      [ 2 * (q_dx * q_rs - q_ds * q_rx + q_dz * q_ry - q_dy * q_rz) ]
+    ///   == [ 2 * (q_dy * q_rs - q_dz * q_rx - q_ds * q_ry + q_dx * q_rz) ]
+    ///      [ 2 * (q_dz * q_rs + q_dy * q_rx - q_dx * q_ry - q_ds * q_rz) ]
+    /// ```
+    ///
+    /// where `conjugate(qr)` denotes the conjugate of the quaternion `qr` and
+    ///
+    /// ```text
+    ///      [ R_00  R_10  R_20 ]
+    /// R := [ R_01  R_11  R_21 ]
+    ///      [ R_02  R_12  R_22 ]
+    ///
+    ///      [ 1 - 2 * (q_ry * q_ry + q_rz * q_rz)  2 * (q_rx * q_ry - q_rs * q_rz)      2 * (q_rs * q_ry + q_rx * q_rz)     ]
+    ///   == [ 2 * (q_rx * q_ry + q_rs * q_rz)      1 - 2 * (q_rx * q_rx + q_rz * q_rz)  2 * (q_ry * q_rz - q_rs * q_rx)     ].
+    ///      [ 2 * (q_rx * q_rz - q_rs * q_ry)      2 * (q_rs * q_rx + q_ry * q_rz)      1 - 2 * (q_rx * q_rx + q_ry * q_ry) ]
+    /// ```
+    ///
+    /// In particular, `R` is the Euler-Rodrigues formula for transforming a unit quaternion into
+    /// a rotation matrix. The matrix `M` has the form of an affine transformation, which is
+    /// geometrically meaningful for unit dual quaternions satisfying Study's condition. Let `qq`
+    /// now be a unit dual quaternion. We say that `qq` **satisfies Study's condition** provided
+    /// that
+    ///
+    /// ```text
+    /// dot(real(qq), dual(qq)) == 0.
+    /// ```
+    ///
+    /// When the unit dual quaternion `qq` satisfies Study's condition, the real and dual
+    /// components of `qq` are given as follows:
+    ///
+    /// ```text
+    /// qq == qr + qd * eps == qr + ((1 / 2) * qt * qr) * eps
+    /// ```
+    ///
+    /// where `eps` denotes the nilpotent dual component such that `eps * eps == 0`, the real part
+    /// `qr` is a quaternion representing a rotation, and `qt := 0 + v` is a pure quaternion
+    /// representing a translation. The matrix `M` resulting from this method is thus an affine
+    /// transformation matrix. The submatrix `R` is given by the Euler-Rodigues formula, and the
+    /// translation part `t` has the form
+    ///
+    /// ```text
+    /// t := 2 * qd * conjugate(qr)
+    ///   == 2 * (1 / 2) * qt * qr * conjugate(qr)
+    ///   == 2 * (1 / 2) * qt * qr * (conjugate(qr) / |qr|^2)
+    ///   == 2 * (1 / 2) * qt * qr * inverse(qr)
+    ///   == (2 * (1 / 2)) * qt * (qr * inverse(qr))
+    ///   == qt
+    ///   == 0 + v
+    ///   == v
+    /// ```
+    ///
+    /// and thus in the case of the unit dual quaterion, the `t` part is a vector, and thus
+    /// the whole matrix `M` is an affine transformation matrix.
+    ///
+    /// # Examples
+    ///
+    /// Converting a dual quaternion representing a pure translation to a matrix.
+    ///
+    /// ```
+    /// # use approx_cmp::assert_relative_eq;
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Matrix4x4,
+    /// #     Quaternion,
+    /// #     Vector3,
+    /// # };
+    /// #
+    /// let vector = Vector3::new(1_f64, 2_f64, 3_f64);
+    /// let dual_quaternion = DualQuaternion::from_translation(&vector);
+    /// #
+    /// # assert_eq!(dual_quaternion.real_norm(), 1_f64);
+    /// # assert_eq!(dual_quaternion.real.dot(&dual_quaternion.dual), 0_f64);
+    /// #
+    /// let expected = Matrix4x4::new(
+    ///     1_f64,     0_f64,     0_f64,     0_f64,
+    ///     0_f64,     1_f64,     0_f64,     0_f64,
+    ///     0_f64,     0_f64,     1_f64,     0_f64,
+    ///     vector[0], vector[1], vector[2], 1_f64,
+    /// );
+    /// let result = dual_quaternion.to_affine_matrix();
+    ///
+    /// assert_eq!(result, expected);
+    /// ```
+    ///
+    /// Converting a dual quaternion representing a pure rotation to a matrix.
+    ///
+    /// ```
+    /// # use approx_cmp::assert_relative_eq;
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Matrix4x4,
+    /// #     Quaternion,
+    /// #     Unit,
+    /// #     Vector3,
+    /// # };
+    /// # use cglinalg_trigonometry::Radians;
+    /// #
+    /// # use core::f64;
+    /// #
+    /// let axis = Unit::from_value(Vector3::unit_z());
+    /// let angle = Radians(f64::consts::FRAC_PI_3);
+    /// let dual_quaternion = DualQuaternion::from_axis_angle(&axis, angle);
+    /// #
+    /// # assert_relative_eq!(
+    /// #     dual_quaternion.real_norm(),
+    /// #     1_f64,
+    /// #     abs_diff_all <= <f64>::EPSILON,
+    /// #     relative_all <= <f64>::EPSILON,
+    /// # );
+    /// # assert_eq!(dual_quaternion.real.dot(&dual_quaternion.dual), 0_f64);
+    /// #
+    /// let cos_pi_over_3 = 1_f64 / 2_f64;
+    /// let sin_pi_over_3 = f64::sqrt(3_f64) / 2_f64;
+    /// #
+    /// # assert_relative_eq!(
+    /// #     cos_pi_over_3,
+    /// #     f64::cos(f64::consts::FRAC_PI_3),
+    /// #     abs_diff_all <= <f64>::EPSILON,
+    /// #     relative_all <= <f64>::EPSILON,
+    /// # );
+    /// # assert_relative_eq!(
+    /// #     sin_pi_over_3,
+    /// #     f64::sin(f64::consts::FRAC_PI_3),
+    /// #     abs_diff_all <= <f64>::EPSILON,
+    /// #     relative_all <= <f64>::EPSILON,
+    /// # );
+    /// #
+    /// let expected = Matrix4x4::new(
+    ///      cos_pi_over_3, sin_pi_over_3, 0_f64, 0_f64,
+    ///     -sin_pi_over_3, cos_pi_over_3, 0_f64, 0_f64,
+    ///      0_f64,         0_f64,         1_f64, 0_f64,
+    ///      0_f64,         0_f64,         0_f64, 1_f64,
+    /// );
+    /// let result = dual_quaternion.to_affine_matrix();
+    ///
+    /// assert_eq!(result, expected);
+    /// ```
+    ///
+    /// Converting a dual quaternion representing a screw transformation to a matrix.
+    ///
+    /// ```
+    /// # use approx_cmp::assert_relative_eq;
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Matrix4x4,
+    /// #     Quaternion,
+    /// #     Unit,
+    /// #     Vector3,
+    /// # };
+    /// # use cglinalg_trigonometry::Radians;
+    /// #
+    /// # use core::f64;
+    /// #
+    /// let axis = Unit::from_value(Vector3::unit_z());
+    /// let angle = Radians(f64::consts::FRAC_PI_3);
+    /// let vector = Vector3::new(0_f64, 0_f64, 5_f64);
+    /// let dual_quaternion = DualQuaternion::from_axis_angle_translation(&axis, angle, &vector);
+    /// #
+    /// # assert_relative_eq!(
+    /// #     dual_quaternion.real_norm(),
+    /// #     1_f64,
+    /// #     abs_diff_all <= <f64>::EPSILON,
+    /// #     relative_all <= <f64>::EPSILON,
+    /// # );
+    /// # assert_eq!(dual_quaternion.real.dot(&dual_quaternion.dual), 0_f64);
+    /// #
+    /// let cos_pi_over_3 = 1_f64 / 2_f64;
+    /// let sin_pi_over_3 = f64::sqrt(3_f64) / 2_f64;
+    /// #
+    /// # assert_relative_eq!(
+    /// #     cos_pi_over_3,
+    /// #     f64::cos(f64::consts::FRAC_PI_3),
+    /// #     abs_diff_all <= <f64>::EPSILON,
+    /// #     relative_all <= <f64>::EPSILON,
+    /// # );
+    /// # assert_relative_eq!(
+    /// #     sin_pi_over_3,
+    /// #     f64::sin(f64::consts::FRAC_PI_3),
+    /// #     abs_diff_all <= <f64>::EPSILON,
+    /// #     relative_all <= <f64>::EPSILON,
+    /// # );
+    /// #
+    /// let expected = Matrix4x4::new(
+    ///      cos_pi_over_3, sin_pi_over_3, 0_f64,     0_f64,
+    ///     -sin_pi_over_3, cos_pi_over_3, 0_f64,     0_f64,
+    ///      0_f64,         0_f64,         1_f64,     0_f64,
+    ///      vector[0],     vector[1],     vector[2], 1_f64,
+    /// );
+    /// let result = dual_quaternion.to_affine_matrix();
+    ///
+    /// assert_eq!(result, expected);
+    /// ```
+    #[rustfmt::skip]
+    #[inline]
+    pub fn to_affine_matrix(&self) -> Matrix4x4<S> {
+        let q_rs = self.real[0];
+        let q_rx = self.real[1];
+        let q_ry = self.real[2];
+        let q_rz = self.real[3];
+        let q_ds = self.dual[0];
+        let q_dx = self.dual[1];
+        let q_dy = self.dual[2];
+        let q_dz = self.dual[3];
+        let zero = S::zero();
+        let one = S::one();
+        let two = one + one;
+
+        let c0r0 = one - two * q_ry * q_ry - two * q_rz * q_rz;
+        let c0r1 = two * (q_rx * q_ry + q_rs * q_rz);
+        let c0r2 = two * (-q_rs * q_ry + q_rx * q_rz);
+        let c0r3 = zero;
+
+        let c1r0 = two * (q_rx * q_ry - q_rs * q_rz);
+        let c1r1 = one - two * q_rx * q_rx - two * q_rz * q_rz;
+        let c1r2 = two * (q_rs * q_rx + q_ry * q_rz);
+        let c1r3 = zero;
+
+        let c2r0 = two * (q_rs * q_ry + q_rx * q_rz);
+        let c2r1 = two * (-q_rs * q_rx + q_ry * q_rz);
+        let c2r2 = one - two * q_rx * q_rx - two * q_ry * q_ry;
+        let c2r3 = zero;
+
+        let c3r0 = two * (q_dx * q_rs - q_ds * q_rx + q_dz * q_ry - q_dy * q_rz);
+        let c3r1 = two * (q_dy * q_rs - q_dz * q_rx - q_ds * q_ry + q_dx * q_rz);
+        let c3r2 = two * (q_dz * q_rs + q_dy * q_rx - q_dx * q_ry - q_ds * q_rz);
+        let c3r3 = one;
+
+        Matrix4x4::new(
+            c0r0, c0r1, c0r2, c0r3,
+            c1r0, c1r1, c1r2, c1r3,
+            c2r0, c2r1, c2r2, c2r3,
+            c3r0, c3r1, c3r2, c3r3,
+        )
+    }
+
+    /// Convert a dual quaternion into an affine matrix.
+    ///
+    /// The matrix returned by this method is geometrically meaningful only when the provided
+    /// dual quaternion is a unit dual quaternion satisfying Study's condition.
+    ///
+    /// Let `qq := qr + qd * eps` be a dual quaternion, let `qr := q_rs + [q_rx, q_ry, q_rz]`
+    /// be the real part of `qq`, and let `qd := q_ds + [q_dx, q_dy, q_dz]` be the dual part of
+    /// `qq`. This method computes a 4x4 homogeneous matrix of the form
+    ///
+    /// ```text
+    /// M := [ R    t ]
+    ///      [ 0^T  1 ]
+    /// ```
+    ///
+    /// where
+    ///
+    /// ```text
+    /// t := 2 * qd * conjugate(qr)
+    ///      [ 2 * (q_dx * q_rs - q_ds * q_rx + q_dz * q_ry - q_dy * q_rz) ]
+    ///   == [ 2 * (q_dy * q_rs - q_dz * q_rx - q_ds * q_ry + q_dx * q_rz) ]
+    ///      [ 2 * (q_dz * q_rs + q_dy * q_rx - q_dx * q_ry - q_ds * q_rz) ]
+    /// ```
+    ///
+    /// where `conjugate(qr)` denotes the conjugate of the quaternion `qr` and
+    ///
+    /// ```text
+    ///      [ R_00  R_10  R_20 ]
+    /// R := [ R_01  R_11  R_21 ]
+    ///      [ R_02  R_12  R_22 ]
+    ///
+    ///      [ 1 - 2 * (q_ry * q_ry + q_rz * q_rz)  2 * (q_rx * q_ry - q_rs * q_rz)      2 * (q_rs * q_ry + q_rx * q_rz)     ]
+    ///   == [ 2 * (q_rx * q_ry + q_rs * q_rz)      1 - 2 * (q_rx * q_rx + q_rz * q_rz)  2 * (q_ry * q_rz - q_rs * q_rx)     ].
+    ///      [ 2 * (q_rx * q_rz - q_rs * q_ry)      2 * (q_rs * q_rx + q_ry * q_rz)      1 - 2 * (q_rx * q_rx + q_ry * q_ry) ]
+    /// ```
+    ///
+    /// In particular, `R` is the Euler-Rodrigues formula for transforming a unit quaternion into
+    /// a rotation matrix. The matrix `M` has the form of an affine transformation, which is
+    /// geometrically meaningful for unit dual quaternions satisfying Study's condition. Let `qq`
+    /// now be a unit dual quaternion. We say that `qq` **satisfies Study's condition** provided
+    /// that
+    ///
+    /// ```text
+    /// dot(real(qq), dual(qq)) == 0.
+    /// ```
+    ///
+    /// When the unit dual quaternion `qq` satisfies Study's condition, the real and dual
+    /// components of `qq` are given as follows:
+    ///
+    /// ```text
+    /// qq == qr + qd * eps == qr + ((1 / 2) * qt * qr) * eps
+    /// ```
+    ///
+    /// where `eps` denotes the nilpotent dual component such that `eps * eps == 0`, the real part
+    /// `qr` is a quaternion representing a rotation, and `qt := 0 + v` is a pure quaternion
+    /// representing a translation. The matrix `M` resulting from this method is thus an affine
+    /// transformation matrix. The submatrix `R` is given by the Euler-Rodigues formula, and the
+    /// translation part `t` has the form
+    ///
+    /// ```text
+    /// t := 2 * qd * conjugate(qr)
+    ///   == 2 * (1 / 2) * qt * qr * conjugate(qr)
+    ///   == 2 * (1 / 2) * qt * qr * (conjugate(qr) / |qr|^2)
+    ///   == 2 * (1 / 2) * qt * qr * inverse(qr)
+    ///   == (2 * (1 / 2)) * qt * (qr * inverse(qr))
+    ///   == qt
+    ///   == 0 + v
+    ///   == v
+    /// ```
+    ///
+    /// and thus in the case of the unit dual quaterion, the `t` part is a vector, and thus
+    /// the whole matrix `M` is an affine transformation matrix.
+    ///
+    /// # Examples
+    ///
+    /// Converting a dual quaternion representing a pure translation to a matrix.
+    ///
+    /// ```
+    /// # use approx_cmp::assert_relative_eq;
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Matrix4x4,
+    /// #     Quaternion,
+    /// #     Vector3,
+    /// # };
+    /// #
+    /// let vector = Vector3::new(1_f64, 2_f64, 3_f64);
+    /// let dual_quaternion = DualQuaternion::from_translation(&vector);
+    /// #
+    /// # assert_eq!(dual_quaternion.real_norm(), 1_f64);
+    /// # assert_eq!(dual_quaternion.real.dot(&dual_quaternion.dual), 0_f64);
+    /// #
+    /// let expected = Matrix4x4::new(
+    ///     1_f64,     0_f64,     0_f64,     0_f64,
+    ///     0_f64,     1_f64,     0_f64,     0_f64,
+    ///     0_f64,     0_f64,     1_f64,     0_f64,
+    ///     vector[0], vector[1], vector[2], 1_f64,
+    /// );
+    /// let mut result = Matrix4x4::zero();
+    /// dual_quaternion.to_affine_matrix_mut(&mut result);
+    ///
+    /// assert_eq!(result, expected);
+    /// ```
+    ///
+    /// Converting a dual quaternion representing a pure rotation to a matrix.
+    ///
+    /// ```
+    /// # use approx_cmp::assert_relative_eq;
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Matrix4x4,
+    /// #     Quaternion,
+    /// #     Unit,
+    /// #     Vector3,
+    /// # };
+    /// # use cglinalg_trigonometry::Radians;
+    /// #
+    /// # use core::f64;
+    /// #
+    /// let axis = Unit::from_value(Vector3::unit_z());
+    /// let angle = Radians(f64::consts::FRAC_PI_3);
+    /// let dual_quaternion = DualQuaternion::from_axis_angle(&axis, angle);
+    /// #
+    /// # assert_relative_eq!(
+    /// #     dual_quaternion.real_norm(),
+    /// #     1_f64,
+    /// #     abs_diff_all <= <f64>::EPSILON,
+    /// #     relative_all <= <f64>::EPSILON,
+    /// # );
+    /// # assert_eq!(dual_quaternion.real.dot(&dual_quaternion.dual), 0_f64);
+    /// #
+    /// let cos_pi_over_3 = 1_f64 / 2_f64;
+    /// let sin_pi_over_3 = f64::sqrt(3_f64) / 2_f64;
+    /// #
+    /// # assert_relative_eq!(
+    /// #     cos_pi_over_3,
+    /// #     f64::cos(f64::consts::FRAC_PI_3),
+    /// #     abs_diff_all <= <f64>::EPSILON,
+    /// #     relative_all <= <f64>::EPSILON,
+    /// # );
+    /// # assert_relative_eq!(
+    /// #     sin_pi_over_3,
+    /// #     f64::sin(f64::consts::FRAC_PI_3),
+    /// #     abs_diff_all <= <f64>::EPSILON,
+    /// #     relative_all <= <f64>::EPSILON,
+    /// # );
+    /// #
+    /// let expected = Matrix4x4::new(
+    ///      cos_pi_over_3, sin_pi_over_3, 0_f64, 0_f64,
+    ///     -sin_pi_over_3, cos_pi_over_3, 0_f64, 0_f64,
+    ///      0_f64,         0_f64,         1_f64, 0_f64,
+    ///      0_f64,         0_f64,         0_f64, 1_f64,
+    /// );
+    /// let mut result = Matrix4x4::zero();
+    /// dual_quaternion.to_affine_matrix_mut(&mut result);
+    ///
+    /// assert_eq!(result, expected);
+    /// ```
+    ///
+    /// Converting a dual quaternion representing a screw transformation to a matrix.
+    ///
+    /// ```
+    /// # use approx_cmp::assert_relative_eq;
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Matrix4x4,
+    /// #     Quaternion,
+    /// #     Unit,
+    /// #     Vector3,
+    /// # };
+    /// # use cglinalg_trigonometry::Radians;
+    /// #
+    /// # use core::f64;
+    /// #
+    /// let axis = Unit::from_value(Vector3::unit_z());
+    /// let angle = Radians(f64::consts::FRAC_PI_3);
+    /// let vector = Vector3::new(0_f64, 0_f64, 5_f64);
+    /// let dual_quaternion = DualQuaternion::from_axis_angle_translation(&axis, angle, &vector);
+    /// #
+    /// # assert_relative_eq!(
+    /// #     dual_quaternion.real_norm(),
+    /// #     1_f64,
+    /// #     abs_diff_all <= <f64>::EPSILON,
+    /// #     relative_all <= <f64>::EPSILON,
+    /// # );
+    /// # assert_eq!(dual_quaternion.real.dot(&dual_quaternion.dual), 0_f64);
+    /// #
+    /// let cos_pi_over_3 = 1_f64 / 2_f64;
+    /// let sin_pi_over_3 = f64::sqrt(3_f64) / 2_f64;
+    /// #
+    /// # assert_relative_eq!(
+    /// #     cos_pi_over_3,
+    /// #     f64::cos(f64::consts::FRAC_PI_3),
+    /// #     abs_diff_all <= <f64>::EPSILON,
+    /// #     relative_all <= <f64>::EPSILON,
+    /// # );
+    /// # assert_relative_eq!(
+    /// #     sin_pi_over_3,
+    /// #     f64::sin(f64::consts::FRAC_PI_3),
+    /// #     abs_diff_all <= <f64>::EPSILON,
+    /// #     relative_all <= <f64>::EPSILON,
+    /// # );
+    /// #
+    /// let expected = Matrix4x4::new(
+    ///      cos_pi_over_3, sin_pi_over_3, 0_f64,     0_f64,
+    ///     -sin_pi_over_3, cos_pi_over_3, 0_f64,     0_f64,
+    ///      0_f64,         0_f64,         1_f64,     0_f64,
+    ///      vector[0],     vector[1],     vector[2], 1_f64,
+    /// );
+    /// let mut result = Matrix4x4::zero();
+    /// dual_quaternion.to_affine_matrix_mut(&mut result);
+    ///
+    /// assert_eq!(result, expected);
+    /// ```
+    #[allow(clippy::wrong_self_convention)]
+    #[rustfmt::skip]
+    #[inline]
+    pub fn to_affine_matrix_mut(&self, matrix: &mut Matrix4x4<S>) {
+        let q_rs = self.real[0];
+        let q_rx = self.real[1];
+        let q_ry = self.real[2];
+        let q_rz = self.real[3];
+        let q_ds = self.dual[0];
+        let q_dx = self.dual[1];
+        let q_dy = self.dual[2];
+        let q_dz = self.dual[3];
+        let zero = S::zero();
+        let one = S::one();
+        let two = one + one;
+
+        matrix.c0r0 = one - two * q_ry * q_ry - two * q_rz * q_rz;
+        matrix.c0r1 = two * (q_rx * q_ry + q_rs * q_rz);
+        matrix.c0r2 = two * (-q_rs * q_ry + q_rx * q_rz);
+        matrix.c0r3 = zero;
+
+        matrix.c1r0 = two * (q_rx * q_ry - q_rs * q_rz);
+        matrix.c1r1 = one - two * q_rx * q_rx - two * q_rz * q_rz;
+        matrix.c1r2 = two * (q_rs * q_rx + q_ry * q_rz);
+        matrix.c1r3 = zero;
+
+        matrix.c2r0 = two * (q_rs * q_ry + q_rx * q_rz);
+        matrix.c2r1 = two * (-q_rs * q_rx + q_ry * q_rz);
+        matrix.c2r2 = one - two * q_rx * q_rx - two * q_ry * q_ry;
+        matrix.c2r3 = zero;
+
+        matrix.c3r0 = two * (q_dx * q_rs - q_ds * q_rx + q_dz * q_ry - q_dy * q_rz);
+        matrix.c3r1 = two * (q_dy * q_rs - q_dz * q_rx - q_ds * q_ry + q_dx * q_rz);
+        matrix.c3r2 = two * (q_dz * q_rs + q_dy * q_rx - q_dx * q_ry - q_ds * q_rz);
+        matrix.c3r3 = one;
     }
 }
 
@@ -3117,6 +3621,46 @@ where
     #[inline]
     fn from(v: &'a (S, S, S, S, S, S, S, S)) -> &'a DualQuaternion<S> {
         unsafe { &*(v as *const (S, S, S, S, S, S, S, S) as *const DualQuaternion<S>) }
+    }
+}
+
+impl<S> From<DualQuaternion<S>> for Matrix4x4<S>
+where
+    S: SimdScalarSigned,
+{
+    #[inline]
+    fn from(qq: DualQuaternion<S>) -> Matrix4x4<S> {
+        qq.to_affine_matrix()
+    }
+}
+
+impl<'a, S> From<&'a DualQuaternion<S>> for Matrix4x4<S>
+where
+    S: SimdScalarSigned,
+{
+    #[inline]
+    fn from(qq: &'a DualQuaternion<S>) -> Matrix4x4<S> {
+        qq.to_affine_matrix()
+    }
+}
+
+impl<S> From<Unit<DualQuaternion<S>>> for Matrix4x4<S>
+where
+    S: SimdScalarSigned,
+{
+    #[inline]
+    fn from(qq: Unit<DualQuaternion<S>>) -> Matrix4x4<S> {
+        qq.as_ref().to_affine_matrix()
+    }
+}
+
+impl<'a, S> From<&'a Unit<DualQuaternion<S>>> for Matrix4x4<S>
+where
+    S: SimdScalarSigned,
+{
+    #[inline]
+    fn from(qq: &'a Unit<DualQuaternion<S>>) -> Matrix4x4<S> {
+        qq.as_ref().to_affine_matrix()
     }
 }
 

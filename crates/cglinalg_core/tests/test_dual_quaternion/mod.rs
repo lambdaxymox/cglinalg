@@ -19,3 +19,5 @@ mod test_nlerp2_dual;
 mod test_nlerp1_dual;
 mod test_nlerp;
 mod test_nlerp_noncoordinate_axis;
+mod test_to_affine_matrix;
+mod test_to_affine_matrix_mut;

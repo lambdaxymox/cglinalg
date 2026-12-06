@@ -40,3 +40,7 @@ mod test_slerp3;
 mod test_slerp2;
 mod test_slerp1;
 mod test_rotation_application;
+mod test_to_affine_matrix;
+mod test_to_affine_matrix_mut;
+mod test_to_matrix;
+mod test_to_matrix_mut;
