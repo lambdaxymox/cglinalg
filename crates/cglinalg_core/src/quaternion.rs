@@ -2969,16 +2969,16 @@ where
     /// #
     /// # use core::f64;
     /// #
-    /// let angle1 = Degrees(30_f64);
-    /// let angle2 = Degrees(150_f64);
+    /// let angle0 = Degrees(30_f64);
+    /// let angle1 = Degrees(150_f64);
     /// let unit_z = Vector3::unit_z();
+    /// let q0 = Quaternion::from_parts(
+    ///    Angle::cos(angle0 / 2_f64),
+    ///    Angle::sin(angle0 / 2_f64) * unit_z,
+    /// );
     /// let q1 = Quaternion::from_parts(
     ///    Angle::cos(angle1 / 2_f64),
     ///    Angle::sin(angle1 / 2_f64) * unit_z,
-    /// );
-    /// let q2 = Quaternion::from_parts(
-    ///    Angle::cos(angle2 / 2_f64),
-    ///    Angle::sin(angle2 / 2_f64) * unit_z,
     /// );
     /// let angle_expected = Degrees(90_f64);
     /// let expected = Quaternion::from_parts(
@@ -2987,13 +2987,13 @@ where
     /// );
     /// #
     /// # assert_relative_eq!(
-    /// #     Radians::from(angle1 / 2_f64),
+    /// #     Radians::from(angle0 / 2_f64),
     /// #     Radians(f64::consts::PI / 12_f64),
     /// #     abs_diff_all <= <f64>::EPSILON,
     /// #     relative_all <= <f64>::EPSILON,
     /// # );
     /// # assert_relative_eq!(
-    /// #     Radians::from(angle2 / 2_f64),
+    /// #     Radians::from(angle1 / 2_f64),
     /// #     Radians(5_f64 * f64::consts::PI / 12_f64),
     /// #     abs_diff_all <= <f64>::EPSILON,
     /// #     relative_all <= <f64>::EPSILON,
@@ -3023,17 +3023,17 @@ where
     /// #     relative_all <= <f64>::EPSILON,
     /// # );
     /// # assert_relative_eq!(
-    /// #     q1.dot(&q2),
+    /// #     q0.dot(&q1),
     /// #     1_f64 / 2_f64,
     /// #     abs_diff_all <= <f64>::EPSILON,
     /// #     relative_all <= <f64>::EPSILON,
     /// # );
     /// #
     ///
-    /// assert!(q1.dot(&q2) > 0_f64);
-    /// assert_relative_eq!(q1.slerp(&q2, 0.0_f64), q1,       abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    /// assert_relative_eq!(q1.slerp(&q2, 1.0_f64), q2,       abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    /// assert_relative_eq!(q1.slerp(&q2, 0.5_f64), expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert!(q0.dot(&q1) > 0_f64);
+    /// assert_relative_eq!(q0.slerp(&q1, 0.0_f64), q0,       abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(q0.slerp(&q1, 1.0_f64), q1,       abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(q0.slerp(&q1, 0.5_f64), expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// Each quaternion spherical linear interpolation has two equivalent rotations.
@@ -3050,16 +3050,16 @@ where
     /// # };
     /// # use core::f64;
     /// #
-    /// let angle1 = Radians(f64::consts::FRAC_PI_2);
-    /// let angle2 = Radians(f64::consts::FRAC_PI_2 + f64::consts::FRAC_PI_4);
+    /// let angle0 = Radians(f64::consts::FRAC_PI_2);
+    /// let angle1 = Radians(f64::consts::FRAC_PI_2 + f64::consts::FRAC_PI_4);
     /// let unit_z = Vector3::unit_z();
-    /// let q1 = Quaternion::from_parts(
-    ///     Angle::cos(angle1 / 2_f64),
-    ///     Angle::sin(angle1 / 2_f64) * unit_z,
+    /// let q0 = Quaternion::from_parts(
+    ///     Angle::cos(angle0 / 2_f64),
+    ///     Angle::sin(angle0 / 2_f64) * unit_z,
     /// );
-    /// let q2 = Quaternion::from_parts(
-    ///      Angle::cos(angle2 / 2_f64),
-    ///     -Angle::sin(angle2 / 2_f64) * unit_z,
+    /// let q1 = Quaternion::from_parts(
+    ///      Angle::cos(angle1 / 2_f64),
+    ///     -Angle::sin(angle1 / 2_f64) * unit_z,
     /// );
     /// let angle_expected = Radians(7_f64 * f64::consts::FRAC_PI_8);
     /// let expected = Quaternion::from_parts(
@@ -3102,86 +3102,23 @@ where
     /// # };
     /// # assert_ulps_eq!(expected_q0_dot_q1, -0.38268343236508984_f64, abs_diff_all <= <f64>::EPSILON, ulps_all <= 1_u64);
     /// # assert_relative_eq!(
-    /// #     q1.dot(&q2),
+    /// #     q0.dot(&q1),
     /// #     expected_q0_dot_q1,
     /// #     abs_diff_all <= <f64>::EPSILON,
     /// #     relative_all <= <f64>::EPSILON,
     /// # );
     /// #
     ///
-    /// assert!(q1.dot(&q2) < 0_f64);
-    /// assert_relative_eq!(q1.slerp(&q2, 0.0_f64),  q1,       abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    /// assert_relative_eq!(q1.slerp(&q2, 1.0_f64), -q2,       abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    /// assert_relative_eq!(q1.slerp(&q2, 0.5_f64),  expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert!(q0.dot(&q1) < 0_f64);
+    /// assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  q0,       abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(q0.slerp(&q1, 1.0_f64), -q1,       abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn slerp(&self, other: &Self, amount: S) -> Self {
         Self::slerp_eps(self, other, amount, cglinalg_numeric::cast(0.0005))
     }
-
-    /*
-    #[inline]
-    fn slerp_eps(&self, other: &Self, amount: S, lerp_threshold: S) -> Self {
-        let zero = S::zero();
-        let one = S::one();
-        let normalized_self = self.normalize();
-        let normalized_other = other.normalize();
-
-        // There are two possible routes along a great circle arc between two
-        // quaternions on the two-sphere. By definition the slerp function
-        // computes the shortest path between two points on a sphere, hence we
-        // must determine which of two directions around the great circle arc
-        // swept out by the slerp function is the shortest one.
-        let (result, cos_half_theta) = if normalized_self.dot(&normalized_other) < zero {
-            // If the dot product is negative, the shortest path between two
-            // points on the great circle arc swept out by the quaternions runs
-            // in the opposite direction from the positive case, so we must
-            // negate one of the quaternions to take the short way around
-            // instead of the long way around.
-            let _result = -normalized_self;
-            (_result, _result.dot(&normalized_other))
-        } else {
-            let _result = normalized_self;
-            (_result, _result.dot(&normalized_other))
-        };
-
-        // We have two opportunities for performance optimizations:
-        //
-        // If `result == other`, there is no curve to interpolate; the angle
-        // between `result` and  `other` is zero. In this case we can return
-        // `result`.
-        if SimdScalarSigned::abs(cos_half_theta) >= one {
-            return result;
-        }
-
-        // If `result == -other` then the angle between them is 180 degrees.
-        // In this case the slerp function is not well-defined because we can
-        // rotate around any axis normal to the plane swept out by `result` and
-        // `other`.
-        //
-        // For very small angles, `sin_half_theta` is approximately equal to the
-        // angle `half_theta`. That is, `sin(theta / 2) / (theta / 2) -> 1` as
-        // `theta -> 0`. Therefore, we can use the sine of the angle between two
-        // quaternions to determine when to approximate spherical linear
-        // interpolation with normalized linear interpolation. Using the sine of
-        // the angle is also cheaper to calculate since we can derive it from the
-        // cosine we already calculated instead of calculating the angle from
-        // an inverse trigonometric function.
-        let sin_half_theta = S::sqrt(one - cos_half_theta * cos_half_theta);
-        if SimdScalarSigned::abs(sin_half_theta) < lerp_threshold {
-            return result.nlerp(&normalized_other, amount);
-        }
-
-        let half_theta = S::acos(cos_half_theta);
-        let a = S::sin((one - amount) * half_theta) / sin_half_theta;
-        let b = S::sin(amount * half_theta) / sin_half_theta;
-
-        let q_scalar = result.scalar() * a + normalized_other.scalar() * b;
-        let q_vector = result.vector() * a + normalized_other.vector() * b;
-
-        Self::from_parts(q_scalar, q_vector)
-    }
-    */
+    
     #[inline]
     fn slerp_eps(&self, other: &Self, amount: S, lerp_threshold: S) -> Self {
         let zero = S::zero();
