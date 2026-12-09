@@ -26,7 +26,7 @@ fn test_rotation1() {
 #[rustfmt::skip]
 #[test]
 fn test_rotation2() {
-    let axis: Unit<Vector3<f64>> = -Unit::from_value(Vector3::unit_z());
+    let axis: Unit<Vector3<f64>> = Unit::from_value(-Vector3::unit_z());
     let angle: Radians<f64> = Radians::full_turn_div_4();
     let expected = DualQuaternion::from_parts(
         Quaternion::from_parts(1_f64 / f64::sqrt(2_f64), Vector3::new(0_f64, 0_f64, -1_f64 / f64::sqrt(2_f64))),
@@ -56,7 +56,7 @@ fn test_rotation3() {
 #[rustfmt::skip]
 #[test]
 fn test_rotation4() {
-    let axis: Unit<Vector3<f64>> = -Unit::from_value(Vector3::unit_y());
+    let axis: Unit<Vector3<f64>> = Unit::from_value(-Vector3::unit_y());
     let angle: Radians<f64> = Radians::full_turn_div_4();
     let expected = DualQuaternion::from_parts(
         Quaternion::from_parts(1_f64 / f64::sqrt(2_f64), Vector3::new(0_f64, -1_f64 / f64::sqrt(2_f64), 0_f64)),
@@ -86,7 +86,7 @@ fn test_rotation5() {
 #[rustfmt::skip]
 #[test]
 fn test_rotation6() {
-    let axis: Unit<Vector3<f64>> = -Unit::from_value(Vector3::unit_x());
+    let axis: Unit<Vector3<f64>> = Unit::from_value(-Vector3::unit_x());
     let angle: Radians<f64> = Radians::full_turn_div_4();
     let expected = DualQuaternion::from_parts(
         Quaternion::from_parts(1_f64 / f64::sqrt(2_f64), Vector3::new(-1_f64 / f64::sqrt(2_f64), 0_f64, 0_f64)),
@@ -209,7 +209,7 @@ fn test_rotation_translation1() {
 #[rustfmt::skip]
 #[test]
 fn test_rotation_translation2() {
-    let axis: Unit<Vector3<f64>> = -Unit::from_value(Vector3::unit_z());
+    let axis: Unit<Vector3<f64>> = Unit::from_value(-Vector3::unit_z());
     let angle: Radians<f64> = Radians::full_turn_div_4();
     let distance = 3_f64;
     let direction = Vector3::new(1_f64, 1_f64, 0_f64) / f64::sqrt(2_f64);
@@ -245,7 +245,7 @@ fn test_rotation_translation3() {
 #[rustfmt::skip]
 #[test]
 fn test_rotation_translation4() {
-    let axis: Unit<Vector3<f64>> = -Unit::from_value(Vector3::unit_y());
+    let axis: Unit<Vector3<f64>> = Unit::from_value(-Vector3::unit_y());
     let angle: Radians<f64> = Radians::full_turn_div_4();
     let distance = 3_f64;
     let direction = Vector3::new(1_f64, 0_f64, 1_f64) / f64::sqrt(2_f64);
@@ -281,7 +281,7 @@ fn test_rotation_translation5() {
 #[rustfmt::skip]
 #[test]
 fn test_rotation_translation6() {
-    let axis: Unit<Vector3<f64>> = -Unit::from_value(Vector3::unit_x());
+    let axis: Unit<Vector3<f64>> = Unit::from_value(-Vector3::unit_x());
     let angle: Radians<f64> = Radians::full_turn_div_4();
     let distance = 3_f64;
     let direction = Vector3::new(0_f64, 1_f64, 1_f64) / f64::sqrt(2_f64);
@@ -379,7 +379,7 @@ fn test_inverse_rotation3() {
 
 #[test]
 fn test_inverse_rotation4() {
-    let axis: Unit<Vector3<f64>> = -Unit::from_value(Vector3::unit_z());
+    let axis: Unit<Vector3<f64>> = Unit::from_value(-Vector3::unit_z());
     let angle: Radians<f64> = Radians::full_turn_div_4();
     let dual_quaternion = DualQuaternion::from_axis_angle(&axis, angle);
     let expected = DualQuaternion::from_axis_angle(&axis, -angle);
@@ -406,7 +406,7 @@ fn test_inverse_rotation4() {
 
 #[test]
 fn test_inverse_rotation5() {
-    let axis: Unit<Vector3<f64>> = -Unit::from_value(Vector3::unit_y());
+    let axis: Unit<Vector3<f64>> = Unit::from_value(-Vector3::unit_y());
     let angle: Radians<f64> = Radians::full_turn_div_4();
     let dual_quaternion = DualQuaternion::from_axis_angle(&axis, angle);
     let expected = DualQuaternion::from_axis_angle(&axis, -angle);
@@ -433,7 +433,7 @@ fn test_inverse_rotation5() {
 
 #[test]
 fn test_inverse_rotation6() {
-    let axis: Unit<Vector3<f64>> = -Unit::from_value(Vector3::unit_x());
+    let axis: Unit<Vector3<f64>> = Unit::from_value(-Vector3::unit_x());
     let angle: Radians<f64> = Radians::full_turn_div_4();
     let dual_quaternion = DualQuaternion::from_axis_angle(&axis, angle);
     let expected = DualQuaternion::from_axis_angle(&axis, -angle);

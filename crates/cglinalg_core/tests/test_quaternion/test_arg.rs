@@ -61,7 +61,7 @@ fn test_quaternion_arg4() {
 
 #[test]
 fn test_quaternion_arg5() {
-    let angle = -Radians(f64::consts::FRAC_PI_2);
+    let angle = Radians(-f64::consts::FRAC_PI_2);
     let axis = Unit::from_value(Vector3::unit_z());
     let quaternion = Quaternion::from_axis_angle(&axis, angle);
     let expected = f64::consts::FRAC_PI_4;
@@ -72,7 +72,7 @@ fn test_quaternion_arg5() {
 
 #[test]
 fn test_quaternion_arg6() {
-    let angle = -Radians(f64::consts::PI);
+    let angle = Radians(-f64::consts::PI);
     let axis = Unit::from_value(Vector3::unit_z());
     let quaternion = Quaternion::from_axis_angle(&axis, angle);
     let expected = f64::consts::FRAC_PI_2;

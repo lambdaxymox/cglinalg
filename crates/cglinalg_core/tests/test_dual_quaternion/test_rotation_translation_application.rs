@@ -173,7 +173,7 @@ fn test_rotation_translation_applied_to_points1() {
 #[rustfmt::skip]
 #[test]
 fn test_rotation_translation_applied_to_points2() {
-    let axis: Unit<Vector3<f64>> = -Unit::from_value(Vector3::unit_z());
+    let axis: Unit<Vector3<f64>> = Unit::from_value(-Vector3::unit_z());
     let angle: Radians<f64> = Radians::full_turn_div_4();
     let translation = 4_f64 * axis.into_inner();
     let screw = DualQuaternion::from_axis_angle_translation(&axis, angle, &translation);
@@ -473,7 +473,7 @@ fn test_rotation_translation_applied_to_points3() {
 #[rustfmt::skip]
 #[test]
 fn test_rotation_translation_applied_to_points4() {
-    let axis: Unit<Vector3<f64>> = -Unit::from_value(Vector3::unit_y());
+    let axis: Unit<Vector3<f64>> = Unit::from_value(-Vector3::unit_y());
     let angle: Radians<f64> = Radians::full_turn_div_4();
     let translation = 4_f64 * axis.into_inner();
     let screw = DualQuaternion::from_axis_angle_translation(&axis, angle, &translation);
@@ -773,7 +773,7 @@ fn test_rotation_translation_applied_to_points5() {
 #[rustfmt::skip]
 #[test]
 fn test_rotation_translation_applied_to_points6() {
-    let axis: Unit<Vector3<f64>> = -Unit::from_value(Vector3::unit_x());
+    let axis: Unit<Vector3<f64>> = Unit::from_value(-Vector3::unit_x());
     let angle: Radians<f64> = Radians::full_turn_div_4();
     let translation = 4_f64 * axis.into_inner();
     let screw = DualQuaternion::from_axis_angle_translation(&axis, angle, &translation);

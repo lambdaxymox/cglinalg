@@ -126,7 +126,7 @@ fn test_coefficients() {
 fn test_sclerp_qq0() {
     let expected = qq0();
     let axis = Unit::from_value(Vector3::new(1_f64, 1_f64, 0_f64) / f64::sqrt(2_f64));
-    let angle = -Radians(f64::consts::FRAC_PI_4);
+    let angle = Radians(-f64::consts::FRAC_PI_4);
     let translation = Vector3::zero();
     let result = DualQuaternion::from_axis_angle_translation(&axis, angle, &translation);
 
@@ -177,7 +177,7 @@ fn test_sclerp_expected_0_50() {
 fn test_sclerp_expected_0_25() {
     let expected = expected_0_25();
     let axis = Unit::from_value(Vector3::new(1_f64, 1_f64, 0_f64) / f64::sqrt(2_f64));
-    let angle = -Radians(f64::consts::FRAC_PI_8);
+    let angle = Radians(-f64::consts::FRAC_PI_8);
     let translation = Vector3::new(1_f64, 1_f64, 0_f64) / 4_f64;
     let result = DualQuaternion::from_axis_angle_translation(&axis, angle, &translation);
 
@@ -211,7 +211,7 @@ fn test_sclerp_expected_0_75() {
 fn test_sclerp_qq0_interpolated() {
     let expected = qq0().sclerp(&qq1(), 0.0_f64);
     let axis = Unit::from_value(Vector3::new(1_f64, 1_f64, 0_f64) / f64::sqrt(2_f64));
-    let angle = -Radians(f64::consts::FRAC_PI_4);
+    let angle = Radians(-f64::consts::FRAC_PI_4);
     let translation = Vector3::zero();
     let result = DualQuaternion::from_axis_angle_translation(&axis, angle, &translation);
 

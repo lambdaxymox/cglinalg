@@ -126,7 +126,7 @@ fn test_coefficients() {
 fn test_nlerp_qq0() {
     let expected = qq0();
     let axis = Unit::from_value(Vector3::new(1_f64, 1_f64, 0_f64) / f64::sqrt(2_f64));
-    let angle = -Radians(f64::consts::FRAC_PI_4);
+    let angle = Radians(-f64::consts::FRAC_PI_4);
     let translation = Vector3::zero();
     let result = DualQuaternion::from_axis_angle_translation(&axis, angle, &translation);
 
@@ -211,7 +211,7 @@ fn test_nlerp_expected_0_75() {
 fn test_nlerp_qq0_interpolated() {
     let expected = qq0().nlerp(&qq1(), 0.0_f64);
     let axis = Unit::from_value(Vector3::new(1_f64, 1_f64, 0_f64) / f64::sqrt(2_f64));
-    let angle = -Radians(f64::consts::FRAC_PI_4);
+    let angle = Radians(-f64::consts::FRAC_PI_4);
     let translation = Vector3::zero();
     let result = DualQuaternion::from_axis_angle_translation(&axis, angle, &translation);
 

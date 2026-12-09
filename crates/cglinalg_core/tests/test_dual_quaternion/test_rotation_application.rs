@@ -172,7 +172,7 @@ fn test_rotation_applied_to_points1() {
 #[rustfmt::skip]
 #[test]
 fn test_rotation_applied_to_points2() {
-    let axis: Unit<Vector3<f64>> = -Unit::from_value(Vector3::unit_z());
+    let axis: Unit<Vector3<f64>> = Unit::from_value(-Vector3::unit_z());
     let angle: Radians<f64> = Radians::full_turn_div_4();
     let rotation = DualQuaternion::from_axis_angle(&axis, angle);
 
@@ -470,7 +470,7 @@ fn test_rotation_applied_to_points3() {
 #[rustfmt::skip]
 #[test]
 fn test_rotation_applied_to_points4() {
-    let axis: Unit<Vector3<f64>> = -Unit::from_value(Vector3::unit_y());
+    let axis: Unit<Vector3<f64>> = Unit::from_value(-Vector3::unit_y());
     let angle: Radians<f64> = Radians::full_turn_div_4();
     let rotation = DualQuaternion::from_axis_angle(&axis, angle);
 
@@ -768,7 +768,7 @@ fn test_rotation_applied_to_points5() {
 #[rustfmt::skip]
 #[test]
 fn test_rotation_applied_to_points6() {
-    let axis: Unit<Vector3<f64>> = -Unit::from_value(Vector3::unit_x());
+    let axis: Unit<Vector3<f64>> = Unit::from_value(-Vector3::unit_x());
     let angle: Radians<f64> = Radians::full_turn_div_4();
     let rotation = DualQuaternion::from_axis_angle(&axis, angle);
 
