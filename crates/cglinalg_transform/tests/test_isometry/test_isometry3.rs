@@ -42,7 +42,7 @@ fn test_isometry_apply_vector() {
     let expected = Vector3::new(-2_f64, 1_f64, 3_f64);
     let result = isometry.apply_vector(&vector);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -54,7 +54,7 @@ fn test_from_rotation() {
     let expected = Vector3::unit_y();
     let result = isometry.apply_vector(&vector);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -87,7 +87,7 @@ fn test_rotation_between_axis() {
     let expected = unit_y.into_inner();
     let result = isometry.apply_vector(&unit_x.into_inner());
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -99,7 +99,7 @@ fn test_rotation_between_vectors() {
     let expected = Point3::new(0_f64, 203_f64, 0_f64);
     let result = isometry.apply_point(&point);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[rustfmt::skip]
@@ -133,11 +133,11 @@ fn test_isometry_inverse() {
     let expected = point;
     let result = isometry_inv * (isometry * point);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 
     let result = isometry * (isometry_inv * point);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[rustfmt::skip]

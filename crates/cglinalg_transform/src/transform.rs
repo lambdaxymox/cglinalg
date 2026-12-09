@@ -817,7 +817,7 @@ where
     /// let transformed_vector = transform.apply_vector(&vector);
     /// let result = transform.inverse_apply_vector(&transformed_vector).unwrap();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn inverse_apply_vector(&self, vector: &Vector3<S>) -> Option<Vector3<S>> {
@@ -848,7 +848,7 @@ where
     /// let transformed_point = transform.apply_point(&point);
     /// let result = transform.inverse_apply_point(&transformed_point).unwrap();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
     pub fn inverse_apply_point(&self, point: &Point3<S>) -> Option<Point3<S>> {

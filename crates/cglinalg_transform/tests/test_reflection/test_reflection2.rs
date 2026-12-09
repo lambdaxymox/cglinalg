@@ -101,7 +101,7 @@ fn test_reflection_line_through_origin_point1() {
     let expected = Point2::new(1_f64, 2_f64);
     let result = reflection.apply_point(&point);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 /// Test the reflection through the line `y = x`.
@@ -121,7 +121,7 @@ fn test_reflection_line_through_origin_vector1() {
     let expected = Vector2::new(1_f64, 2_f64);
     let result = reflection.apply_vector(&vector);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 /// Test the reflection through the line `y = x`.
@@ -141,7 +141,7 @@ fn test_reflection_line_through_origin_point2() {
     let expected = Point2::new(1_f64, 2_f64);
     let result = reflection.apply_point(&point);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 /// Test the reflection through the line `y = x`.
@@ -161,7 +161,7 @@ fn test_reflection_line_through_origin_vector2() {
     let expected = Vector2::new(1_f64, 2_f64);
     let result = reflection.apply_vector(&vector);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 /// Test the reflection through the line `y = x`.
@@ -181,7 +181,7 @@ fn test_reflection_line_through_origin_point3() {
     let expected = Point2::new(2_f64, 2_f64);
     let result = reflection.apply_point(&point);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 /// Test the reflection through the line `y = x`.
@@ -201,7 +201,7 @@ fn test_reflection_line_through_origin_vector3() {
     let expected = Vector2::new(2_f64, 2_f64);
     let result = reflection.apply_vector(&vector);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 /// Test the reflection through the line `y = (1/2)*x + 1`.
@@ -218,7 +218,7 @@ fn test_reflection_arbitrary_line_point() {
     let expected = Point2::new(3_f64 / 5_f64, 9_f64 / 5_f64);
     let result = reflection.apply_point(&point);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 /// Test the reflection through the line `y = (1/2)*x + 1.
@@ -235,7 +235,7 @@ fn test_reflection_arbitrary_line_vector() {
     let expected = Vector2::new(7_f64 / 5_f64, 1_f64 / 5_f64);
     let result = reflection.apply_vector(&vector);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 /// Test the reflection through the line `y = (1/2)*x + 1.

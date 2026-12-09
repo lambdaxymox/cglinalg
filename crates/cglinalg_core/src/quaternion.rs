@@ -1225,7 +1225,7 @@ where
     /// );
     /// let result = quaternion.to_matrix();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// The following example shows the result of converting a unit
@@ -1251,7 +1251,7 @@ where
     /// );
     /// let result = quaternion.to_matrix();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[rustfmt::skip]
     #[inline]
@@ -1317,7 +1317,7 @@ where
     ///
     /// quaternion.to_matrix_mut(&mut result);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// The following example shows the result of converting a unit
@@ -1347,7 +1347,7 @@ where
     ///
     /// quaternion.to_matrix_mut(&mut result);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[allow(clippy::wrong_self_convention)]
     #[rustfmt::skip]
@@ -1404,7 +1404,7 @@ where
     /// );
     /// let result = quaternion.to_affine_matrix();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// The following example shows the result of converting a unit
@@ -1431,7 +1431,7 @@ where
     /// );
     /// let result = quaternion.to_affine_matrix();
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[rustfmt::skip]
     #[inline]
@@ -1508,7 +1508,7 @@ where
     ///
     /// quaternion.to_affine_matrix_mut(&mut result);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// The following example shows the result of converting a unit
@@ -1539,7 +1539,7 @@ where
     ///
     /// quaternion.to_affine_matrix_mut(&mut result);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[allow(clippy::wrong_self_convention)]
     #[rustfmt::skip]
@@ -3118,7 +3118,7 @@ where
     pub fn slerp(&self, other: &Self, amount: S) -> Self {
         Self::slerp_eps(self, other, amount, cglinalg_numeric::cast(0.0005))
     }
-    
+
     #[inline]
     fn slerp_eps(&self, other: &Self, amount: S, lerp_threshold: S) -> Self {
         let zero = S::zero();
@@ -3521,13 +3521,13 @@ where
     /// let expected = (norm, angle_over_two, Some(axis));
     /// let result = quaternion.polar_decomposition();
     ///
-    /// assert_relative_eq!(result.0, expected.0, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
-    /// assert_relative_eq!(result.1, expected.1, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result.0, expected.0, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result.1, expected.1, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// assert!(result.2.is_some());
     /// assert_relative_eq!(
     ///     result.2.unwrap().as_ref(),
     ///     expected.2.unwrap().as_ref(),
-    ///     abs_diff_all <= 1e-8,
+    ///     abs_diff_all <= 1e-10,
     ///     relative_all <= <f64>::EPSILON,
     /// );
     /// ```

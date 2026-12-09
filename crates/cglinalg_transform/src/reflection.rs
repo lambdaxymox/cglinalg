@@ -303,7 +303,7 @@ where
     /// let expected = Vector2::new(7_f64 / 5_f64, 1_f64 / 5_f64);
     /// let result = reflection.apply_vector(&vector);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// # Examples (Three Dimensions)
@@ -428,7 +428,7 @@ where
     /// let expected = Point2::new(3_f64 / 5_f64, 9_f64 / 5_f64);
     /// let result = reflection.apply_point(&point);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// # Examples (Three Dimensions)
@@ -483,7 +483,7 @@ where
     /// let expected = Vector2::new(7_f64 / 5_f64, 1_f64 / 5_f64);
     /// let result = reflection.inverse_apply_vector(&vector);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// # Examples (Three Dimensions)
@@ -534,7 +534,7 @@ where
     /// let expected = Point2::new(3_f64 / 5_f64, 9_f64 / 5_f64);
     /// let result = reflection.inverse_apply_point(&point);
     ///
-    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     ///
     /// # Examples (Three Dimensions)

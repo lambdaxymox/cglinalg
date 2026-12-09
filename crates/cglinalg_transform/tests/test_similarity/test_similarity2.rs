@@ -38,7 +38,7 @@ fn test_from_rotation() {
     let expected = Vector2::new(f64::sqrt(2_f64), f64::sqrt(2_f64));
     let result = similarity.apply_vector(&vector);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -50,7 +50,7 @@ fn test_from_angle() {
     let expected = unit_y;
     let result = similarity.apply_vector(&unit_x);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -63,7 +63,7 @@ fn test_from_isometry() {
     let expected = Point2::new(6_f64, f64::sqrt(3_f64) + 5_f64);
     let result = similarity.apply_point(&point);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[rustfmt::skip]
@@ -106,7 +106,7 @@ fn test_inverse() {
     let transformed_point = similarity.apply_point(&point);
     let result = similarity_inv.apply_point(&transformed_point);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -124,7 +124,7 @@ fn test_inverse_mut() {
     let transformed_point = similarity.apply_point(&point);
     let result = similarity_mut.apply_point(&transformed_point);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -140,7 +140,7 @@ fn test_inverse_apply_point() {
     let transformed_point = similarity.apply_point(&point);
     let result = similarity.inverse_apply_point(&transformed_point);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -156,7 +156,7 @@ fn test_inverse_apply_vector() {
     let transformed_vector = similarity.apply_vector(&vector);
     let result = similarity.inverse_apply_vector(&transformed_vector);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -171,7 +171,7 @@ fn test_apply_point() {
     let expected = Point2::new(-22_f64, 14_f64);
     let result = similarity.apply_point(&point);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -186,7 +186,7 @@ fn test_apply_vector() {
     let expected = scale * Vector2::unit_y();
     let result = similarity.apply_vector(&vector);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]

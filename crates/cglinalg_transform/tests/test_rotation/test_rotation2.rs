@@ -15,7 +15,7 @@ fn test_rotate_point1() {
     let expected = Point2::new(0_f64, 3_f64);
     let result = rotation.apply_point(&point);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -26,7 +26,7 @@ fn test_rotate_vector1() {
     let expected = 3_f64 * Vector2::unit_y();
     let result = rotation.apply_vector(&vector);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -37,7 +37,7 @@ fn test_rotate_point2() {
     let expected = 3_f64 * Point2::new(-1_f64 / 2_f64, -f64::sqrt(3_f64) / 2_f64);
     let result = rotation.apply_point(&point);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -48,7 +48,7 @@ fn test_rotate_vector2() {
     let expected = 3_f64 * Vector2::new(-1_f64 / 2_f64, -f64::sqrt(3_f64) / 2_f64);
     let result = rotation.apply_vector(&vector);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -72,7 +72,7 @@ fn test_rotation_between_axis_vectors_point2() {
     let expected = Point2::new(1_f64, 0_f64);
     let result = rotation.apply_point(&point);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -96,7 +96,7 @@ fn test_rotation_between_axis_vectors_vector2() {
     let expected = Vector2::unit_x();
     let result = rotation.apply_vector(&vector);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -108,7 +108,7 @@ fn test_rotation_between_vectors_point() {
     let expected = 3_f64 * Point2::new(1_f64, 0_f64);
     let result = rotation.apply_point(&point);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -120,7 +120,7 @@ fn test_rotation_between_vectors_vector() {
     let expected = 3_f64 * Vector2::new(1_f64 / 2_f64, -f64::sqrt(3_f64) / 2_f64);
     let result = rotation.apply_vector(&vector);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -131,7 +131,7 @@ fn test_rotation_vector3() {
     let vector = Vector2::new(f64::sqrt(2_f64), 0_f64);
     let result = rotation.apply_vector(&vector);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -143,7 +143,7 @@ fn test_rotation_inverse_vector() {
     let rotation_inv = rotation.inverse();
     let result = rotation_inv.apply_vector(&vector);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -154,7 +154,7 @@ fn test_rotation_inverse_rotate_vector() {
     let expected = Vector2::new(f64::sqrt(2_f64), 0_f64);
     let result = rotation.inverse_apply_vector(&vector);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -165,5 +165,5 @@ fn test_rotation_inverse_rotate_point() {
     let expected = Point2::new(f64::sqrt(2_f64), 0_f64);
     let result = rotation.inverse_apply_point(&point);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }

@@ -119,7 +119,7 @@ use core::fmt;
 /// );
 /// let result = Matrix3x3::from(euler);
 ///
-/// assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+/// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 /// ```
 ///
 /// # Examples (Gimbal Lock)

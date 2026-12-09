@@ -156,7 +156,7 @@ fn test_reflection_plane_through_origin_point1() {
     let expected = Point3::new(1_f64, 2_f64, 1_f64);
     let result = reflection.apply_point(&point);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 /// Test the reflection through the plane `y = x`.
@@ -177,7 +177,7 @@ fn test_reflection_plane_through_origin_vector1() {
     let expected = Vector3::new(1_f64, 2_f64, 1_f64);
     let result = reflection.apply_vector(&vector);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 /// Test the reflection through the plane `y = x`.
@@ -198,7 +198,7 @@ fn test_reflection_plane_through_origin_point2() {
     let expected = Point3::new(1_f64, 2_f64, 1_f64);
     let result = reflection.apply_point(&point);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 /// Test the reflection through the plane `y = x`.
@@ -219,7 +219,7 @@ fn test_reflection_plane_through_origin_vector2() {
     let expected = Vector3::new(1_f64, 2_f64, 1_f64);
     let result = reflection.apply_vector(&vector);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 /// Test the reflection through the plane `y = x`.
@@ -240,7 +240,7 @@ fn test_reflection_plane_through_origin_point3() {
     let expected = Point3::new(2_f64, 2_f64, 1_f64);
     let result = reflection.apply_point(&point);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 /// Test the reflection through the plane `y = x`.
@@ -261,7 +261,7 @@ fn test_reflection_plane_through_origin_vector3() {
     let expected = Vector3::new(2_f64, 2_f64, 1_f64);
     let result = reflection.apply_vector(&vector);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 /// Test the reflection through the plane `y = (1/2)*x + 1`.
@@ -279,7 +279,7 @@ fn test_reflection_arbitrary_plane_point1() {
     let expected = Point3::new(3_f64 / 5_f64, 9_f64 / 5_f64, 20_f64);
     let result = reflection.apply_point(&point);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 /// Test the reflection through the plane `y = (1/2)*x + 1.
@@ -297,7 +297,7 @@ fn test_reflection_arbitrary_plane_vector1() {
     let expected = Vector3::new(7_f64 / 5_f64, 1_f64 / 5_f64, 20_f64);
     let result = reflection.apply_vector(&vector);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 /// Test the reflection through the plane `(z - 2) + (y - 0) + (x - 0) == 0`.
@@ -316,7 +316,7 @@ fn test_reflection_arbitrary_plane_point2() {
     let expected = Point3::new(-1_f64, -1_f64, 3_f64);
     let result = reflection.apply_point(&point);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 /// Test the reflection through the plane `(z - 2) + (y - 0) + (x - 0) == 0`.
@@ -335,7 +335,7 @@ fn test_reflection_arbitrary_plane_vector2() {
     let expected = Vector3::new(1_f64 / 3_f64, 1_f64 / 3_f64, 5_f64 / 3_f64);
     let result = reflection.apply_vector(&vector);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 /// Test the reflection through the plane `y = (1/2)*x + 1.
