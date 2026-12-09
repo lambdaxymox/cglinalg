@@ -1,4 +1,4 @@
-use approx_cmp::assert_relative_eq;
+use approx_cmp::{assert_relative_eq, assert_ulps_eq};
 use cglinalg_core::{
     Quaternion,
     Vector3,
@@ -8,50 +8,60 @@ use cglinalg_trigonometry::{
     Degrees,
 };
 
+use core::f64;
+
 #[rustfmt::skip]
 #[test]
-fn test_slerp_upper_right_quadrant() {
-    let angle1 = Degrees(30_f64);
-    let angle2 = Degrees(60_f64);
+fn test_slerp_upper_right_quadrant1() {
+    let angle0 = Degrees(30_f64);
+    let angle1 = Degrees(60_f64);
     let unit_z = Vector3::unit_z();
+    let q0 = Quaternion::from_parts(
+        Angle::cos(angle0 / 2_f64),
+        Angle::sin(angle0 / 2_f64) * unit_z,
+    );
     let q1 = Quaternion::from_parts(
         Angle::cos(angle1 / 2_f64),
         Angle::sin(angle1 / 2_f64) * unit_z,
     );
-    let q2 = Quaternion::from_parts(
-        Angle::cos(angle2 / 2_f64),
-        Angle::sin(angle2 / 2_f64) * unit_z,
-    );
+
+    assert!(q0.dot(&q1) > 0_f64);
+    assert_ulps_eq!(q0.dot(&q1), f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
     let angle_expected = Degrees(45_f64);
     let expected = Quaternion::from_parts(
         Angle::cos(angle_expected / 2_f64),
         Angle::sin(angle_expected / 2_f64) * unit_z,
     );
-    let result = q1.slerp(&q2, 0.5_f64);
+    let result = q0.slerp(&q1, 0.5_f64);
 
     assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[rustfmt::skip]
 #[test]
-fn test_slerp_upper_right_quadrant1() {
-    let angle1 = Degrees(20_f64);
-    let angle2 = Degrees(70_f64);
+fn test_slerp_upper_right_quadrant2() {
+    let angle0 = Degrees(20_f64);
+    let angle1 = Degrees(70_f64);
     let unit_z = Vector3::unit_z();
+    let q0 = Quaternion::from_parts(
+        Angle::cos(angle0 / 2_f64),
+        Angle::sin(angle0 / 2_f64) * unit_z,
+    );
     let q1 = Quaternion::from_parts(
         Angle::cos(angle1 / 2_f64),
         Angle::sin(angle1 / 2_f64) * unit_z,
     );
-    let q2 = Quaternion::from_parts(
-        Angle::cos(angle2 / 2_f64),
-        Angle::sin(angle2 / 2_f64) * unit_z,
-    );
+
+    assert!(q0.dot(&q1) > 0_f64);
+    assert_ulps_eq!(q0.dot(&q1), f64::cos(5_f64 * f64::consts::PI / 36_f64), abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
     let angle_expected = Degrees(30_f64);
     let expected = Quaternion::from_parts(
         Angle::cos(angle_expected / 2_f64),
         Angle::sin(angle_expected / 2_f64) * unit_z,
     );
-    let result = q1.slerp(&q2, 0.2_f64);
+    let result = q0.slerp(&q1, 0.2_f64);
 
     assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
@@ -59,72 +69,77 @@ fn test_slerp_upper_right_quadrant1() {
 #[rustfmt::skip]
 #[test]
 fn test_slerp_upper_half_plane() {
-    let angle1 = Degrees(30_f64);
-    let angle2 = Degrees(150_f64);
+    let angle0 = Degrees(30_f64);
+    let angle1 = Degrees(150_f64);
     let unit_z = Vector3::unit_z();
+    let q0 = Quaternion::from_parts(
+        Angle::cos(angle0 / 2_f64),
+        Angle::sin(angle0 / 2_f64) * unit_z,
+    );
     let q1 = Quaternion::from_parts(
         Angle::cos(angle1 / 2_f64),
         Angle::sin(angle1 / 2_f64) * unit_z,
     );
-    let q2 = Quaternion::from_parts(
-        Angle::cos(angle2 / 2_f64),
-        Angle::sin(angle2 / 2_f64) * unit_z,
-    );
+
+    assert!(q0.dot(&q1) > 0_f64);
+    assert_ulps_eq!(q0.dot(&q1), 1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
     let angle_expected = Degrees(90_f64);
     let expected = Quaternion::from_parts(
         Angle::cos(angle_expected / 2_f64),
         Angle::sin(angle_expected / 2_f64) * unit_z,
     );
-    let result = q1.slerp(&q2, 0.5_f64);
+    let result = q0.slerp(&q1, 0.5_f64);
 
     assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[rustfmt::skip]
 #[test]
-fn test_slerp_negative_dot_product() {
-    let angle1 = Degrees(30_f64);
-    let angle2 = Degrees(240_f64);
+fn test_slerp_negative_dot_product_flips_second_argument() {
+    let angle0 = Degrees(30_f64);
+    let angle1 = Degrees(240_f64);
     let unit_z = Vector3::unit_z();
+    let q0 = Quaternion::from_parts(
+        Angle::cos(angle0 / 2_f64),
+        Angle::sin(angle0 / 2_f64) * unit_z,
+    );
     let q1 = Quaternion::from_parts(
         Angle::cos(angle1 / 2_f64),
         Angle::sin(angle1 / 2_f64) * unit_z,
     );
-    let q2 = Quaternion::from_parts(
-        Angle::cos(angle2 / 2_f64),
-        Angle::sin(angle2 / 2_f64) * unit_z,
-    );
+
+    assert!(q0.dot(&q1) < 0_f64);
+    assert_ulps_eq!(q0.dot(&q1), -f64::sqrt(2_f64 - f64::sqrt(3_f64)) / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
     // Equivalent rotation: `Degrees(315_f64)` around the `-unit_z` axis.
     let angle_expected = Degrees(-45_f64);
     let expected = Quaternion::from_parts(
         Angle::cos(angle_expected / 2_f64),
         Angle::sin(angle_expected / 2_f64) * unit_z,
     );
-    let result = q1.slerp(&q2, 0.5_f64);
+    let result = q0.slerp(&q1, 0.5_f64);
 
-    assert_relative_eq!(
-        q1.dot(&q2),
-        -f64::sqrt(2_f64 - f64::sqrt(3_f64)) / 2_f64,
-        abs_diff_all <= <f64>::EPSILON,
-        relative_all <= <f64>::EPSILON,
-    );
     assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[rustfmt::skip]
 #[test]
 fn test_slerp_endpoints0() {
-    let angle1 = Degrees(30_f64);
-    let angle2 = Degrees(240_f64);
+    let angle0 = Degrees(30_f64);
+    let angle1 = Degrees(240_f64);
     let unit_z = Vector3::unit_z();
     let q0 = Quaternion::from_parts(
+        Angle::cos(angle0 / 2_f64),
+        Angle::sin(angle0 / 2_f64) * unit_z,
+    );
+    let q1 = Quaternion::from_parts(
         Angle::cos(angle1 / 2_f64),
         Angle::sin(angle1 / 2_f64) * unit_z,
     );
-    let q1 = Quaternion::from_parts(
-        Angle::cos(angle2 / 2_f64),
-        Angle::sin(angle2 / 2_f64) * unit_z,
-    );
+
+    assert!(q0.dot(&q1) < 0_f64);
+    assert_ulps_eq!(q0.dot(&q1), -f64::sqrt(2_f64 - f64::sqrt(3_f64)) / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected = q0;
     let result = q0.slerp(&q1, 0_f64);
@@ -146,6 +161,9 @@ fn test_slerp_endpoints1() {
         Angle::cos(angle2 / 2_f64),
         Angle::sin(angle2 / 2_f64) * unit_z,
     );
+
+    assert!(q0.dot(&q1) < 0_f64);
+    assert_ulps_eq!(q0.dot(&q1), -f64::sqrt(2_f64 - f64::sqrt(3_f64)) / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected = -q1;
     let result = q0.slerp(&q1, 1_f64);
@@ -412,9 +430,10 @@ fn test_slerp_xy_plane_z_axis_slerp_x_axis_to_minus_y_axis() {
 #[test]
 fn test_slerp_interpolation1() {
     let q0 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, 1_f64 / 2_f64,  f64::sqrt(3_f64) / 2_f64));
-    let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, 0_f64,         -1_f64));
+    let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, 0_f64, -1_f64));
 
     assert!(q0.dot(&q1) < 0_f64);
+    assert_ulps_eq!(q0.dot(&q1), -f64::sqrt(3_f64) / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = -q1;
@@ -434,6 +453,7 @@ fn test_slerp_interpolation2() {
     let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, 0_f64, -1_f64));
 
     assert!(q0.dot(&q1) < 0_f64);
+    assert_ulps_eq!(q0.dot(&q1), -f64::sqrt(3_f64) / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = -q1;
@@ -453,6 +473,7 @@ fn test_slerp_interpolation3() {
     let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, 0_f64, -1_f64));
 
     assert!(q0.dot(&q1) < 0_f64);
+    assert_ulps_eq!(q0.dot(&q1), -f64::sqrt(3_f64) / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = -q1;
@@ -472,6 +493,7 @@ fn test_slerp_interpolation4() {
     let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, 0_f64, -1_f64));
 
     assert!(q0.dot(&q1) < 0_f64);
+    assert_ulps_eq!(q0.dot(&q1), -f64::sqrt(3_f64) / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = -q1;
@@ -491,6 +513,7 @@ fn test_slerp_interpolation5() {
     let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, -1_f64, 0_f64));
 
     assert!(q0.dot(&q1) < 0_f64);
+    assert_ulps_eq!(q0.dot(&q1), -f64::sqrt(3_f64) / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = -q1;
@@ -510,6 +533,7 @@ fn test_slerp_interpolation6() {
     let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, -1_f64, 0_f64));
 
     assert!(q0.dot(&q1) < 0_f64);
+    assert_ulps_eq!(q0.dot(&q1), -f64::sqrt(3_f64) / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = -q1;

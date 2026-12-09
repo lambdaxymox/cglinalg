@@ -1,4 +1,4 @@
-use approx_cmp::assert_relative_eq;
+use approx_cmp::{assert_relative_eq, assert_ulps_eq};
 use cglinalg_core::{
     Quaternion,
     Vector3,
@@ -10,6 +10,7 @@ fn test_slerp_quaternion4_01() {
     let q1 = Quaternion::from_parts(0_f64, Vector3::new(-f64::sqrt(3_f64) / 2_f64, 1_f64 / 2_f64, 0_f64));
 
     assert!(q0.dot(&q1) < 0_f64);
+    assert_ulps_eq!(q0.dot(&q1), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = -q1;
@@ -26,6 +27,7 @@ fn test_slerp_quaternion4_02() {
     let q1 = Quaternion::from_parts(0_f64, Vector3::new( f64::sqrt(3_f64) / 2_f64, 1_f64 / 2_f64, 0_f64));
 
     assert!(q0.dot(&q1) < 0_f64);
+    assert_ulps_eq!(q0.dot(&q1), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = -q1;
@@ -42,6 +44,7 @@ fn test_slerp_quaternion4_03() {
     let q1 = Quaternion::from_parts(0_f64, Vector3::new(-1_f64 / 2_f64, -f64::sqrt(3_f64) / 2_f64, 0_f64));
 
     assert!(q0.dot(&q1) < 0_f64);
+    assert_ulps_eq!(q0.dot(&q1), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = -q1;
@@ -58,6 +61,7 @@ fn test_slerp_quaternion4_04() {
     let q1 = Quaternion::from_parts(0_f64, Vector3::new(-1_f64 / 2_f64,  f64::sqrt(3_f64) / 2_f64, 0_f64));
 
     assert!(q0.dot(&q1) < 0_f64);
+    assert_ulps_eq!(q0.dot(&q1), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = -q1;
@@ -74,6 +78,7 @@ fn test_slerp_quaternion4_05() {
     let q1 = Quaternion::from_parts(0_f64, Vector3::new( f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64, 0_f64));
 
     assert!(q0.dot(&q1) < 0_f64);
+    assert_ulps_eq!(q0.dot(&q1), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = -q1;
@@ -90,6 +95,7 @@ fn test_slerp_quaternion4_06() {
     let q1 = Quaternion::from_parts(0_f64, Vector3::new(-f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64, 0_f64));
 
     assert!(q0.dot(&q1) < 0_f64);
+    assert_ulps_eq!(q0.dot(&q1), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = -q1;
@@ -106,6 +112,7 @@ fn test_slerp_quaternion4_07() {
     let q1 = Quaternion::from_parts(0_f64, Vector3::new(1_f64 / 2_f64,  f64::sqrt(3_f64) / 2_f64, 0_f64));
 
     assert!(q0.dot(&q1) < 0_f64);
+    assert_ulps_eq!(q0.dot(&q1), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = -q1;
@@ -122,6 +129,7 @@ fn test_slerp_quaternion4_08() {
     let q1 = Quaternion::from_parts(0_f64, Vector3::new(1_f64 / 2_f64, -f64::sqrt(3_f64) / 2_f64, 0_f64));
 
     assert!(q0.dot(&q1) < 0_f64);
+    assert_ulps_eq!(q0.dot(&q1), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = -q1;
@@ -138,6 +146,7 @@ fn test_slerp_quaternion4_09() {
     let q1 = Quaternion::from_parts(0_f64, Vector3::new(-f64::sqrt(3_f64) / 2_f64, 0_f64, 1_f64 / 2_f64));
 
     assert!(q0.dot(&q1) < 0_f64);
+    assert_ulps_eq!(q0.dot(&q1), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = -q1;
@@ -154,6 +163,7 @@ fn test_slerp_quaternion4_10() {
     let q1 = Quaternion::from_parts(0_f64, Vector3::new( f64::sqrt(3_f64) / 2_f64, 0_f64, 1_f64 / 2_f64));
 
     assert!(q0.dot(&q1) < 0_f64);
+    assert_ulps_eq!(q0.dot(&q1), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = -q1;
@@ -170,6 +180,7 @@ fn test_slerp_quaternion4_11() {
     let q1 = Quaternion::from_parts(0_f64, Vector3::new(-1_f64 / 2_f64, 0_f64, -f64::sqrt(3_f64) / 2_f64));
 
     assert!(q0.dot(&q1) < 0_f64);
+    assert_ulps_eq!(q0.dot(&q1), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = -q1;
@@ -186,6 +197,7 @@ fn test_slerp_quaternion4_12() {
     let q1 = Quaternion::from_parts(0_f64, Vector3::new(-1_f64 / 2_f64, 0_f64,  f64::sqrt(3_f64) / 2_f64));
 
     assert!(q0.dot(&q1) < 0_f64);
+    assert_ulps_eq!(q0.dot(&q1), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = -q1;
@@ -202,6 +214,7 @@ fn test_slerp_quaternion4_13() {
     let q1 = Quaternion::from_parts(0_f64, Vector3::new( f64::sqrt(3_f64) / 2_f64, 0_f64, -1_f64 / 2_f64));
 
     assert!(q0.dot(&q1) < 0_f64);
+    assert_ulps_eq!(q0.dot(&q1), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = -q1;
@@ -218,6 +231,7 @@ fn test_slerp_quaternion4_14() {
     let q1 = Quaternion::from_parts(0_f64, Vector3::new(-f64::sqrt(3_f64) / 2_f64, 0_f64, -1_f64 / 2_f64));
 
     assert!(q0.dot(&q1) < 0_f64);
+    assert_ulps_eq!(q0.dot(&q1), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = -q1;
@@ -234,6 +248,7 @@ fn test_slerp_quaternion4_15() {
     let q1 = Quaternion::from_parts(0_f64, Vector3::new(1_f64 / 2_f64, 0_f64,  f64::sqrt(3_f64) / 2_f64));
 
     assert!(q0.dot(&q1) < 0_f64);
+    assert_ulps_eq!(q0.dot(&q1), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = -q1;
@@ -250,6 +265,7 @@ fn test_slerp_quaternion4_16() {
     let q1 = Quaternion::from_parts(0_f64, Vector3::new(1_f64 / 2_f64, 0_f64, -f64::sqrt(3_f64) / 2_f64));
 
     assert!(q0.dot(&q1) < 0_f64);
+    assert_ulps_eq!(q0.dot(&q1), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = -q1;
@@ -266,6 +282,7 @@ fn test_slerp_quaternion4_17() {
     let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, -f64::sqrt(3_f64) / 2_f64, 1_f64 / 2_f64));
 
     assert!(q0.dot(&q1) < 0_f64);
+    assert_ulps_eq!(q0.dot(&q1), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = -q1;
@@ -282,6 +299,7 @@ fn test_slerp_quaternion4_18() {
     let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64,  f64::sqrt(3_f64) / 2_f64, 1_f64 / 2_f64));
 
     assert!(q0.dot(&q1) < 0_f64);
+    assert_ulps_eq!(q0.dot(&q1), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = -q1;
@@ -298,6 +316,7 @@ fn test_slerp_quaternion4_19() {
     let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, -1_f64 / 2_f64, -f64::sqrt(3_f64) / 2_f64));
 
     assert!(q0.dot(&q1) < 0_f64);
+    assert_ulps_eq!(q0.dot(&q1), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = -q1;
@@ -314,6 +333,7 @@ fn test_slerp_quaternion4_20() {
     let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, -1_f64 / 2_f64,  f64::sqrt(3_f64) / 2_f64));
 
     assert!(q0.dot(&q1) < 0_f64);
+    assert_ulps_eq!(q0.dot(&q1), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = -q1;
@@ -330,6 +350,7 @@ fn test_slerp_quaternion4_21() {
     let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64,  f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64));
 
     assert!(q0.dot(&q1) < 0_f64);
+    assert_ulps_eq!(q0.dot(&q1), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = -q1;
@@ -346,6 +367,7 @@ fn test_slerp_quaternion4_22() {
     let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, -f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64));
 
     assert!(q0.dot(&q1) < 0_f64);
+    assert_ulps_eq!(q0.dot(&q1), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = -q1;
@@ -378,6 +400,7 @@ fn test_slerp_quaternion4_24() {
     let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, 1_f64 / 2_f64, -f64::sqrt(3_f64) / 2_f64));
 
     assert!(q0.dot(&q1) < 0_f64);
+    assert_ulps_eq!(q0.dot(&q1), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = -q1;

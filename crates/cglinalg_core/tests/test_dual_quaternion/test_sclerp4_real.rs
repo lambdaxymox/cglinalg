@@ -18,6 +18,9 @@ fn test_sclerp_dual_quaternion4_01() {
         Vector3::new(-f64::sqrt(3_f64) / 2_f64, 1_f64 / 2_f64, 0_f64),
     ));
 
+    assert!(qq0.real.dot(&qq1.real) < 0_f64);
+    assert_ulps_eq!(qq0.real.dot(&qq1.real), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
     assert_ulps_eq!(qq0.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
     assert_ulps_eq!(qq1.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
@@ -68,6 +71,9 @@ fn test_sclerp_dual_quaternion4_02() {
         0_f64,
         Vector3::new( f64::sqrt(3_f64) / 2_f64, 1_f64 / 2_f64, 0_f64)
     ));
+
+    assert!(qq0.real.dot(&qq1.real) < 0_f64);
+    assert_ulps_eq!(qq0.real.dot(&qq1.real), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     assert_ulps_eq!(qq0.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
     assert_ulps_eq!(qq1.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
@@ -120,6 +126,9 @@ fn test_sclerp_dual_quaternion4_03() {
         Vector3::new(-1_f64 / 2_f64, -f64::sqrt(3_f64) / 2_f64, 0_f64),
     ));
 
+    assert!(qq0.real.dot(&qq1.real) < 0_f64);
+    assert_ulps_eq!(qq0.real.dot(&qq1.real), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
     assert_ulps_eq!(qq0.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
     assert_ulps_eq!(qq1.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
@@ -170,6 +179,9 @@ fn test_sclerp_dual_quaternion4_04() {
         0_f64,
         Vector3::new(-1_f64 / 2_f64,  f64::sqrt(3_f64) / 2_f64, 0_f64),
     ));
+
+    assert!(qq0.real.dot(&qq1.real) < 0_f64);
+    assert_ulps_eq!(qq0.real.dot(&qq1.real), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     assert_ulps_eq!(qq0.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
     assert_ulps_eq!(qq1.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
@@ -222,6 +234,9 @@ fn test_sclerp_dual_quaternion4_05() {
         Vector3::new( f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64, 0_f64),
     ));
 
+    assert!(qq0.real.dot(&qq1.real) < 0_f64);
+    assert_ulps_eq!(qq0.real.dot(&qq1.real), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
     assert_ulps_eq!(qq0.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
     assert_ulps_eq!(qq1.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
@@ -272,6 +287,9 @@ fn test_sclerp_dual_quaternion4_06() {
         0_f64,
         Vector3::new(-f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64, 0_f64),
     ));
+
+    assert!(qq0.real.dot(&qq1.real) < 0_f64);
+    assert_ulps_eq!(qq0.real.dot(&qq1.real), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     assert_ulps_eq!(qq0.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
     assert_ulps_eq!(qq1.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
@@ -324,6 +342,9 @@ fn test_sclerp_dual_quaternion4_07() {
         Vector3::new(1_f64 / 2_f64,  f64::sqrt(3_f64) / 2_f64, 0_f64),
     ));
 
+    assert!(qq0.real.dot(&qq1.real) < 0_f64);
+    assert_ulps_eq!(qq0.real.dot(&qq1.real), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
     assert_ulps_eq!(qq0.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
     assert_ulps_eq!(qq1.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
@@ -374,6 +395,9 @@ fn test_sclerp_dual_quaternion4_08() {
         0_f64,
         Vector3::new(1_f64 / 2_f64, -f64::sqrt(3_f64) / 2_f64, 0_f64),
     ));
+
+    assert!(qq0.real.dot(&qq1.real) < 0_f64);
+    assert_ulps_eq!(qq0.real.dot(&qq1.real), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     assert_ulps_eq!(qq0.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
     assert_ulps_eq!(qq1.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
@@ -426,6 +450,9 @@ fn test_sclerp_dual_quaternion4_09() {
         Vector3::new(-f64::sqrt(3_f64) / 2_f64, 0_f64, 1_f64 / 2_f64),
     ));
 
+    assert!(qq0.real.dot(&qq1.real) < 0_f64);
+    assert_ulps_eq!(qq0.real.dot(&qq1.real), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
     assert_ulps_eq!(qq0.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
     assert_ulps_eq!(qq1.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
@@ -476,6 +503,9 @@ fn test_sclerp_dual_quaternion4_10() {
         0_f64,
         Vector3::new( f64::sqrt(3_f64) / 2_f64, 0_f64, 1_f64 / 2_f64),
     ));
+
+    assert!(qq0.real.dot(&qq1.real) < 0_f64);
+    assert_ulps_eq!(qq0.real.dot(&qq1.real), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     assert_ulps_eq!(qq0.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
     assert_ulps_eq!(qq1.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
@@ -528,6 +558,9 @@ fn test_sclerp_dual_quaternion4_11() {
         Vector3::new(-1_f64 / 2_f64, 0_f64, -f64::sqrt(3_f64) / 2_f64),
     ));
 
+    assert!(qq0.real.dot(&qq1.real) < 0_f64);
+    assert_ulps_eq!(qq0.real.dot(&qq1.real), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
     assert_ulps_eq!(qq0.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
     assert_ulps_eq!(qq1.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
@@ -578,6 +611,9 @@ fn test_sclerp_dual_quaternion4_12() {
         0_f64,
         Vector3::new(-1_f64 / 2_f64, 0_f64,  f64::sqrt(3_f64) / 2_f64),
     ));
+
+    assert!(qq0.real.dot(&qq1.real) < 0_f64);
+    assert_ulps_eq!(qq0.real.dot(&qq1.real), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     assert_ulps_eq!(qq0.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
     assert_ulps_eq!(qq1.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
@@ -630,6 +666,9 @@ fn test_sclerp_dual_quaternion4_13() {
         Vector3::new( f64::sqrt(3_f64) / 2_f64, 0_f64, -1_f64 / 2_f64),
     ));
 
+    assert!(qq0.real.dot(&qq1.real) < 0_f64);
+    assert_ulps_eq!(qq0.real.dot(&qq1.real), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
     assert_ulps_eq!(qq0.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
     assert_ulps_eq!(qq1.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
@@ -681,6 +720,9 @@ fn test_sclerp_dual_quaternion4_14() {
         Vector3::new(-f64::sqrt(3_f64) / 2_f64, 0_f64, -1_f64 / 2_f64),
     ));
 
+    assert!(qq0.real.dot(&qq1.real) < 0_f64);
+    assert_ulps_eq!(qq0.real.dot(&qq1.real), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
     let expected_0_00 = qq0;
     let expected_1_00 = -qq1;
     let expected_0_50 = DualQuaternion::from_real(Quaternion::from_parts(
@@ -725,6 +767,9 @@ fn test_sclerp_dual_quaternion4_15() {
         0_f64,
         Vector3::new(1_f64 / 2_f64, 0_f64,  f64::sqrt(3_f64) / 2_f64),
     ));
+
+    assert!(qq0.real.dot(&qq1.real) < 0_f64);
+    assert_ulps_eq!(qq0.real.dot(&qq1.real), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     assert_ulps_eq!(qq0.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
     assert_ulps_eq!(qq1.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
@@ -777,6 +822,9 @@ fn test_sclerp_dual_quaternion4_16() {
         Vector3::new(1_f64 / 2_f64, 0_f64, -f64::sqrt(3_f64) / 2_f64),
     ));
 
+    assert!(qq0.real.dot(&qq1.real) < 0_f64);
+    assert_ulps_eq!(qq0.real.dot(&qq1.real), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
     assert_ulps_eq!(qq0.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
     assert_ulps_eq!(qq1.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
@@ -827,6 +875,9 @@ fn test_sclerp_dual_quaternion4_17() {
         0_f64,
         Vector3::new(0_f64, -f64::sqrt(3_f64) / 2_f64, 1_f64 / 2_f64),
     ));
+
+    assert!(qq0.real.dot(&qq1.real) < 0_f64);
+    assert_ulps_eq!(qq0.real.dot(&qq1.real), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     assert_ulps_eq!(qq0.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
     assert_ulps_eq!(qq1.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
@@ -879,6 +930,9 @@ fn test_sclerp_dual_quaternion4_18() {
         Vector3::new(0_f64,  f64::sqrt(3_f64) / 2_f64, 1_f64 / 2_f64),
     ));
 
+    assert!(qq0.real.dot(&qq1.real) < 0_f64);
+    assert_ulps_eq!(qq0.real.dot(&qq1.real), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
     assert_ulps_eq!(qq0.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
     assert_ulps_eq!(qq1.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
@@ -929,6 +983,9 @@ fn test_sclerp_dual_quaternion4_19() {
         0_f64,
         Vector3::new(0_f64, -1_f64 / 2_f64, -f64::sqrt(3_f64) / 2_f64),
     ));
+
+    assert!(qq0.real.dot(&qq1.real) < 0_f64);
+    assert_ulps_eq!(qq0.real.dot(&qq1.real), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     assert_ulps_eq!(qq0.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
     assert_ulps_eq!(qq1.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
@@ -981,6 +1038,9 @@ fn test_sclerp_dual_quaternion4_20() {
         Vector3::new(0_f64, -1_f64 / 2_f64,  f64::sqrt(3_f64) / 2_f64),
     ));
 
+    assert!(qq0.real.dot(&qq1.real) < 0_f64);
+    assert_ulps_eq!(qq0.real.dot(&qq1.real), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
     assert_ulps_eq!(qq0.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
     assert_ulps_eq!(qq1.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
@@ -1031,6 +1091,9 @@ fn test_sclerp_dual_quaternion4_21() {
         0_f64,
         Vector3::new(0_f64,  f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64),
     ));
+
+    assert!(qq0.real.dot(&qq1.real) < 0_f64);
+    assert_ulps_eq!(qq0.real.dot(&qq1.real), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     assert_ulps_eq!(qq0.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
     assert_ulps_eq!(qq1.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
@@ -1083,6 +1146,9 @@ fn test_sclerp_dual_quaternion4_22() {
         Vector3::new(0_f64, -f64::sqrt(3_f64) / 2_f64, -1_f64 / 2_f64),
     ));
 
+    assert!(qq0.real.dot(&qq1.real) < 0_f64);
+    assert_ulps_eq!(qq0.real.dot(&qq1.real), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
     assert_ulps_eq!(qq0.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
     assert_ulps_eq!(qq1.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
@@ -1134,6 +1200,9 @@ fn test_sclerp_dual_quaternion4_23() {
         Vector3::new(0_f64, 1_f64 / 2_f64,  f64::sqrt(3_f64) / 2_f64),
     ));
 
+    assert!(qq0.real.dot(&qq1.real) < 0_f64);
+    assert_ulps_eq!(qq0.real.dot(&qq1.real), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
     assert_ulps_eq!(qq0.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
     assert_ulps_eq!(qq1.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
@@ -1184,6 +1253,9 @@ fn test_sclerp_dual_quaternion4_24() {
         0_f64,
         Vector3::new(0_f64, 1_f64 / 2_f64, -f64::sqrt(3_f64) / 2_f64),
     ));
+
+    assert!(qq0.real.dot(&qq1.real) < 0_f64);
+    assert_ulps_eq!(qq0.real.dot(&qq1.real), -1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     assert_ulps_eq!(qq0.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
     assert_ulps_eq!(qq1.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);

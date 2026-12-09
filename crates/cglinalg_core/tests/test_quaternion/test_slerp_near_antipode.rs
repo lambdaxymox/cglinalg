@@ -11,6 +11,7 @@ fn test_slerp_near_antipode1() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, 0_f64 + epsilon, 1_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, 0_f64, -1_f64));
 
+        assert!(q0.dot(&q1) < 0_f64);
         assert_ulps_eq!(q0.dot(&q1), -1_f64, abs_diff_all <= epsilon, ulps_all <= 4_u64);
         assert_ulps_eq!(q0, -q1, abs_diff_all <= epsilon, ulps_all <= 4_u64);
 
@@ -29,6 +30,7 @@ fn test_slerp_near_antipode2() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, 0_f64 - epsilon,  1_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, 0_f64,           -1_f64));
 
+        assert!(q0.dot(&q1) < 0_f64);
         assert_ulps_eq!(q0.dot(&q1), -1_f64, abs_diff_all <= epsilon, ulps_all <= 4_u64);
         assert_ulps_eq!(q0, -q1, abs_diff_all <= epsilon, ulps_all <= 4_u64);
 
@@ -47,6 +49,7 @@ fn test_slerp_near_antipode3() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(0_f64 + epsilon, 0_f64,  1_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64,           0_f64, -1_f64));
 
+        assert!(q0.dot(&q1) < 0_f64);
         assert_ulps_eq!(q0.dot(&q1), -1_f64, abs_diff_all <= epsilon, ulps_all <= 4_u64);
         assert_ulps_eq!(q0, -q1, abs_diff_all <= epsilon, ulps_all <= 4_u64);
 
@@ -65,6 +68,7 @@ fn test_slerp_near_antipode4() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(0_f64 - epsilon, 0_f64,  1_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64,           0_f64, -1_f64));
 
+        assert!(q0.dot(&q1) < 0_f64);
         assert_ulps_eq!(q0.dot(&q1), -1_f64, abs_diff_all <= epsilon, ulps_all <= 4_u64);
         assert_ulps_eq!(q0, -q1, abs_diff_all <= epsilon, ulps_all <= 4_u64);
 
@@ -83,6 +87,7 @@ fn test_slerp_near_antipode5() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(0_f64 + epsilon,  1_f64, 0_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64,           -1_f64, 0_f64));
 
+        assert!(q0.dot(&q1) < 0_f64);
         assert_ulps_eq!(q0.dot(&q1), -1_f64, abs_diff_all <= epsilon, ulps_all <= 4_u64);
         assert_ulps_eq!(q0, -q1, abs_diff_all <= epsilon, ulps_all <= 4_u64);
 
@@ -101,6 +106,7 @@ fn test_slerp_near_antipode6() {
         let q0 = Quaternion::from_parts(0_f64, Vector3::new(0_f64 - epsilon,  1_f64, 0_f64));
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64,           -1_f64, 0_f64));
 
+        assert!(q0.dot(&q1) < 0_f64);
         assert_ulps_eq!(q0.dot(&q1), -1_f64, abs_diff_all <= epsilon, ulps_all <= 4_u64);
         assert_ulps_eq!(q0, -q1, abs_diff_all <= epsilon, ulps_all <= 4_u64);
 

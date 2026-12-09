@@ -1,4 +1,4 @@
-use approx_cmp::assert_relative_eq;
+use approx_cmp::{assert_relative_eq, assert_ulps_eq};
 use cglinalg_core::{
     DualQuaternion,
     Quaternion,
@@ -31,6 +31,9 @@ fn test_sclerp_screw_interpolation1() {
         Quaternion::from_parts( 1_f64 / f64::sqrt(2_f64), Vector3::new(0_f64, 0_f64, 1_f64 / f64::sqrt(2_f64))),
         Quaternion::from_parts(-1_f64 / f64::sqrt(8_f64), Vector3::new(0_f64, 0_f64, 1_f64 / f64::sqrt(8_f64))),
     );
+
+    assert!(qq0.real.dot(&qq1.real) > 0_f64);
+    assert_ulps_eq!(qq0.real.dot(&qq1.real), 1_f64 / f64::sqrt(2_f64), abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_50 = {
         let qq_0_50_rs =  cos_pi_over_8();
@@ -78,32 +81,17 @@ fn test_sclerp_screw_interpolation1() {
         )
     };
 
-    assert_relative_eq!(qq0.real_norm(),           1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    assert_relative_eq!(qq1.real_norm(),           1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    assert_relative_eq!(expected_0_50.real_norm(), 1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    assert_relative_eq!(expected_0_25.real_norm(), 1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    assert_relative_eq!(expected_0_75.real_norm(), 1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    assert_ulps_eq!(qq0.real_norm(),           1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(qq1.real_norm(),           1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(expected_0_50.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(expected_0_25.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(expected_0_75.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
-    assert_eq!(qq0.real.dot(&qq0.dual), 0_f64);
-    assert_eq!(qq1.real.dot(&qq1.dual), 0_f64);
-    assert_relative_eq!(
-        expected_0_50.real.dot(&expected_0_50.dual),
-        0_f64,
-        abs_diff_all <= 1e-10,
-        relative_all <= <f64>::EPSILON,
-    );
-    assert_relative_eq!(
-        expected_0_25.real.dot(&expected_0_25.dual),
-        0_f64,
-        abs_diff_all <= 1e-10,
-        relative_all <= <f64>::EPSILON,
-    );
-    assert_relative_eq!(
-        expected_0_75.real.dot(&expected_0_75.dual),
-        0_f64,
-        abs_diff_all <= 1e-10,
-        relative_all <= <f64>::EPSILON,
-    );
+    assert_ulps_eq!(qq0.real.dot(&qq0.dual),                     0_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(qq1.real.dot(&qq1.dual),                     0_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(expected_0_50.real.dot(&expected_0_50.dual), 0_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(expected_0_25.real.dot(&expected_0_25.dual), 0_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(expected_0_75.real.dot(&expected_0_75.dual), 0_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     assert_relative_eq!(qq0.sclerp(&qq1, 0.0_f64),  qq0,           abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     assert_relative_eq!(qq0.sclerp(&qq1, 1.0_f64),  qq1,           abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -123,6 +111,9 @@ fn test_sclerp_screw_interpolation2() {
         Quaternion::from_parts( 1_f64 / f64::sqrt(2_f64), Vector3::new(0_f64, 0_f64,  1_f64 / f64::sqrt(2_f64))),
         Quaternion::from_parts(-1_f64 / f64::sqrt(8_f64), Vector3::new(0_f64, 0_f64, -1_f64 / f64::sqrt(8_f64))),
     );
+
+    assert!(qq0.real.dot(&qq1.real) > 0_f64);
+    assert_ulps_eq!(qq0.real.dot(&qq1.real), 1_f64 / f64::sqrt(2_f64), abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_50 = {
         let qq_0_50_rs =  cos_pi_over_8();
@@ -170,36 +161,36 @@ fn test_sclerp_screw_interpolation2() {
         )
     };
 
-    assert_relative_eq!(qq0.real_norm(),           1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    assert_relative_eq!(qq1.real_norm(),           1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    assert_relative_eq!(expected_0_50.real_norm(), 1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    assert_relative_eq!(expected_0_25.real_norm(), 1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    assert_relative_eq!(expected_0_75.real_norm(), 1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    assert_ulps_eq!(qq0.real_norm(),           1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(qq1.real_norm(),           1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(expected_0_50.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(expected_0_25.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(expected_0_75.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
-    assert_eq!(qq0.real.dot(&qq0.dual), 0_f64);
-    assert_relative_eq!(
+    assert_ulps_eq!(qq0.real.dot(&qq0.dual), 0_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(
         qq1.real.dot(&qq1.dual),
         -1_f64 / 2_f64,
         abs_diff_all <= 1e-10,
-        relative_all <= <f64>::EPSILON,
+        ulps_all <= 4_u64,
     );
-    assert_relative_eq!(
+    assert_ulps_eq!(
         expected_0_50.real.dot(&expected_0_50.dual),
         -(2_f64 - f64::sqrt(2_f64)) / 4_f64,
         abs_diff_all <= 1e-10,
-        relative_all <= <f64>::EPSILON,
+        ulps_all <= 4_u64,
     );
-    assert_relative_eq!(
+    assert_ulps_eq!(
         expected_0_25.real.dot(&expected_0_25.dual),
         -(2_f64 - f64::sqrt(2_f64 + f64::sqrt(2_f64))) / 4_f64,
         abs_diff_all <= 1e-10,
-        relative_all <= <f64>::EPSILON,
+        ulps_all <= 4_u64,
     );
-    assert_relative_eq!(
+    assert_ulps_eq!(
         expected_0_75.real.dot(&expected_0_75.dual),
         -(2_f64 - f64::sqrt(2_f64 - f64::sqrt(2_f64))) / 4_f64,
         abs_diff_all <= 1e-10,
-        relative_all <= <f64>::EPSILON,
+        ulps_all <= 4_u64,
     );
 
     assert_relative_eq!(qq0.sclerp(&qq1, 0.0_f64),  qq0,           abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -220,6 +211,9 @@ fn test_sclerp_screw_interpolation3() {
         Quaternion::from_parts( 1_f64 / f64::sqrt(2_f64), Vector3::new(0_f64, 1_f64 / f64::sqrt(2_f64), 0_f64)),
         Quaternion::from_parts(-1_f64 / f64::sqrt(8_f64), Vector3::new(0_f64, 1_f64 / f64::sqrt(8_f64), 0_f64)),
     );
+
+    assert!(qq0.real.dot(&qq1.real) > 0_f64);
+    assert_ulps_eq!(qq0.real.dot(&qq1.real), 1_f64 / f64::sqrt(2_f64), abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_50 = {
         let qq_0_50_rs =  cos_pi_over_8();
@@ -267,32 +261,17 @@ fn test_sclerp_screw_interpolation3() {
         )
     };
 
-    assert_relative_eq!(qq0.real_norm(),           1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    assert_relative_eq!(qq1.real_norm(),           1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    assert_relative_eq!(expected_0_50.real_norm(), 1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    assert_relative_eq!(expected_0_25.real_norm(), 1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    assert_relative_eq!(expected_0_75.real_norm(), 1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    assert_ulps_eq!(qq0.real_norm(),           1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(qq1.real_norm(),           1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(expected_0_50.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(expected_0_25.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(expected_0_75.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
-    assert_eq!(qq0.real.dot(&qq0.dual), 0_f64);
-    assert_eq!(qq1.real.dot(&qq1.dual), 0_f64);
-    assert_relative_eq!(
-        expected_0_50.real.dot(&expected_0_50.dual),
-        0_f64,
-        abs_diff_all <= 1e-10,
-        relative_all <= <f64>::EPSILON,
-    );
-    assert_relative_eq!(
-        expected_0_25.real.dot(&expected_0_25.dual),
-        0_f64,
-        abs_diff_all <= 1e-10,
-        relative_all <= <f64>::EPSILON,
-    );
-    assert_relative_eq!(
-        expected_0_75.real.dot(&expected_0_75.dual),
-        0_f64,
-        abs_diff_all <= 1e-10,
-        relative_all <= <f64>::EPSILON,
-    );
+    assert_ulps_eq!(qq0.real.dot(&qq0.dual),                     0_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(qq1.real.dot(&qq1.dual),                     0_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(expected_0_50.real.dot(&expected_0_50.dual), 0_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(expected_0_25.real.dot(&expected_0_25.dual), 0_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(expected_0_75.real.dot(&expected_0_75.dual), 0_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     assert_relative_eq!(qq0.sclerp(&qq1, 0.0_f64),  qq0,           abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     assert_relative_eq!(qq0.sclerp(&qq1, 1.0_f64),  qq1,           abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -312,6 +291,9 @@ fn test_sclerp_screw_interpolation4() {
         Quaternion::from_parts( 1_f64 / f64::sqrt(2_f64), Vector3::new(0_f64,  1_f64 / f64::sqrt(2_f64), 0_f64)),
         Quaternion::from_parts(-1_f64 / f64::sqrt(8_f64), Vector3::new(0_f64, -1_f64 / f64::sqrt(8_f64), 0_f64)),
     );
+
+    assert!(qq0.real.dot(&qq1.real) > 0_f64);
+    assert_ulps_eq!(qq0.real.dot(&qq1.real), 1_f64 / f64::sqrt(2_f64), abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
      let expected_0_50 = {
         let qq_0_50_rs =  cos_pi_over_8();
@@ -359,36 +341,36 @@ fn test_sclerp_screw_interpolation4() {
         )
     };
 
-    assert_relative_eq!(qq0.real_norm(),           1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    assert_relative_eq!(qq1.real_norm(),           1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    assert_relative_eq!(expected_0_50.real_norm(), 1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    assert_relative_eq!(expected_0_25.real_norm(), 1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    assert_relative_eq!(expected_0_75.real_norm(), 1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    assert_ulps_eq!(qq0.real_norm(),           1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(qq1.real_norm(),           1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(expected_0_50.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(expected_0_25.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(expected_0_75.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
-    assert_eq!(qq0.real.dot(&qq0.dual), 0_f64);
-    assert_relative_eq!(
+    assert_ulps_eq!(qq0.real.dot(&qq0.dual), 0_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(
         qq1.real.dot(&qq1.dual),
         -1_f64 / 2_f64,
         abs_diff_all <= 1e-10,
-        relative_all <= <f64>::EPSILON,
+        ulps_all <= 4_u64,
     );
-    assert_relative_eq!(
+    assert_ulps_eq!(
         expected_0_50.real.dot(&expected_0_50.dual),
         -(2_f64 - f64::sqrt(2_f64)) / 4_f64,
         abs_diff_all <= 1e-10,
-        relative_all <= <f64>::EPSILON,
+        ulps_all <= 4_u64,
     );
-    assert_relative_eq!(
+    assert_ulps_eq!(
         expected_0_25.real.dot(&expected_0_25.dual),
         -(2_f64 - f64::sqrt(2_f64 + f64::sqrt(2_f64))) / 4_f64,
         abs_diff_all <= 1e-10,
-        relative_all <= <f64>::EPSILON,
+        ulps_all <= 4_u64,
     );
-    assert_relative_eq!(
+    assert_ulps_eq!(
         expected_0_75.real.dot(&expected_0_75.dual),
         -(2_f64 - f64::sqrt(2_f64 - f64::sqrt(2_f64))) / 4_f64,
         abs_diff_all <= 1e-10,
-        relative_all <= <f64>::EPSILON,
+        ulps_all <= 4_u64,
     );
 
     assert_relative_eq!(qq0.sclerp(&qq1, 0.0_f64),  qq0,           abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -409,6 +391,9 @@ fn test_sclerp_screw_interpolation5() {
         Quaternion::from_parts( 1_f64 / f64::sqrt(2_f64), Vector3::new(1_f64 / f64::sqrt(2_f64), 0_f64, 0_f64)),
         Quaternion::from_parts(-1_f64 / f64::sqrt(8_f64), Vector3::new(1_f64 / f64::sqrt(8_f64), 0_f64, 0_f64)),
     );
+
+    assert!(qq0.real.dot(&qq1.real) > 0_f64);
+    assert_ulps_eq!(qq0.real.dot(&qq1.real), 1_f64 / f64::sqrt(2_f64), abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_50 = {
         let qq_0_50_rs =  cos_pi_over_8();
@@ -456,32 +441,17 @@ fn test_sclerp_screw_interpolation5() {
         )
     };
 
-    assert_relative_eq!(qq0.real_norm(),           1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    assert_relative_eq!(qq1.real_norm(),           1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    assert_relative_eq!(expected_0_50.real_norm(), 1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    assert_relative_eq!(expected_0_25.real_norm(), 1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    assert_relative_eq!(expected_0_75.real_norm(), 1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    assert_ulps_eq!(qq0.real_norm(),           1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(qq1.real_norm(),           1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(expected_0_50.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(expected_0_25.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(expected_0_75.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
-    assert_eq!(qq0.real.dot(&qq0.dual), 0_f64);
-    assert_eq!(qq1.real.dot(&qq1.dual), 0_f64);
-    assert_relative_eq!(
-        expected_0_50.real.dot(&expected_0_50.dual),
-        0_f64,
-        abs_diff_all <= 1e-10,
-        relative_all <= <f64>::EPSILON,
-    );
-    assert_relative_eq!(
-        expected_0_25.real.dot(&expected_0_25.dual),
-        0_f64,
-        abs_diff_all <= 1e-10,
-        relative_all <= <f64>::EPSILON,
-    );
-    assert_relative_eq!(
-        expected_0_75.real.dot(&expected_0_75.dual),
-        0_f64,
-        abs_diff_all <= 1e-10,
-        relative_all <= <f64>::EPSILON,
-    );
+    assert_ulps_eq!(qq0.real.dot(&qq0.dual),                     0_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(qq1.real.dot(&qq1.dual),                     0_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(expected_0_50.real.dot(&expected_0_50.dual), 0_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(expected_0_25.real.dot(&expected_0_25.dual), 0_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(expected_0_75.real.dot(&expected_0_75.dual), 0_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     assert_relative_eq!(qq0.sclerp(&qq1, 0.0_f64),  qq0,           abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     assert_relative_eq!(qq0.sclerp(&qq1, 1.0_f64),  qq1,           abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -501,6 +471,9 @@ fn test_sclerp_screw_interpolation6() {
         Quaternion::from_parts( 1_f64 / f64::sqrt(2_f64), Vector3::new( 1_f64 / f64::sqrt(2_f64), 0_f64, 0_f64)),
         Quaternion::from_parts(-1_f64 / f64::sqrt(8_f64), Vector3::new(-1_f64 / f64::sqrt(8_f64), 0_f64, 0_f64)),
     );
+
+    assert!(qq0.real.dot(&qq1.real) > 0_f64);
+    assert_ulps_eq!(qq0.real.dot(&qq1.real), 1_f64 / f64::sqrt(2_f64), abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_50 = {
         let qq_0_50_rs =  cos_pi_over_8();
@@ -548,36 +521,36 @@ fn test_sclerp_screw_interpolation6() {
         )
     };
 
-    assert_relative_eq!(qq0.real_norm(),           1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    assert_relative_eq!(qq1.real_norm(),           1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    assert_relative_eq!(expected_0_50.real_norm(), 1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    assert_relative_eq!(expected_0_25.real_norm(), 1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    assert_relative_eq!(expected_0_75.real_norm(), 1_f64, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    assert_ulps_eq!(qq0.real_norm(),           1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(qq1.real_norm(),           1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(expected_0_50.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(expected_0_25.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(expected_0_75.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
-    assert_eq!(qq0.real.dot(&qq0.dual), 0_f64);
-    assert_relative_eq!(
+    assert_ulps_eq!(qq0.real.dot(&qq0.dual), 0_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(
         qq1.real.dot(&qq1.dual),
         -1_f64 / 2_f64,
         abs_diff_all <= 1e-10,
-        relative_all <= <f64>::EPSILON,
+        ulps_all <= 4_u64,
     );
-    assert_relative_eq!(
+    assert_ulps_eq!(
         expected_0_50.real.dot(&expected_0_50.dual),
         -(2_f64 - f64::sqrt(2_f64)) / 4_f64,
         abs_diff_all <= 1e-10,
-        relative_all <= <f64>::EPSILON,
+        ulps_all <= 4_u64,
     );
-    assert_relative_eq!(
+    assert_ulps_eq!(
         expected_0_25.real.dot(&expected_0_25.dual),
         -(2_f64 - f64::sqrt(2_f64 + f64::sqrt(2_f64))) / 4_f64,
         abs_diff_all <= 1e-10,
-        relative_all <= <f64>::EPSILON,
+        ulps_all <= 4_u64,
     );
-    assert_relative_eq!(
+    assert_ulps_eq!(
         expected_0_75.real.dot(&expected_0_75.dual),
         -(2_f64 - f64::sqrt(2_f64 - f64::sqrt(2_f64))) / 4_f64,
         abs_diff_all <= 1e-10,
-        relative_all <= <f64>::EPSILON,
+        ulps_all <= 4_u64,
     );
 
     assert_relative_eq!(qq0.sclerp(&qq1, 0.0_f64),  qq0,           abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);

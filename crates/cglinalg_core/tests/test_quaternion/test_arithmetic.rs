@@ -33,20 +33,20 @@ fn test_unit_axis_quaternions() {
 
 #[test]
 fn test_quaternion_addition() {
-    let q1 = Quaternion::new(1_i32, 2_i32, 3_i32, 4_i32);
-    let q2 = Quaternion::new(5_i32, 6_i32, 7_i32, 8_i32);
+    let q0 = Quaternion::new(1_i32, 2_i32, 3_i32, 4_i32);
+    let q1 = Quaternion::new(5_i32, 6_i32, 7_i32, 8_i32);
     let expected = Quaternion::new(6_i32, 8_i32, 10_i32, 12_i32);
-    let result = q1 + q2;
+    let result = q0 + q1;
 
     assert_eq!(result, expected);
 }
 
 #[test]
 fn test_quaternion_subtraction() {
-    let q1 = Quaternion::new(1_i32, 2_i32, 3_i32, 4_i32);
-    let q2 = Quaternion::new(5_i32, 6_i32, 7_i32, 8_i32);
+    let q0 = Quaternion::new(1_i32, 2_i32, 3_i32, 4_i32);
+    let q1 = Quaternion::new(5_i32, 6_i32, 7_i32, 8_i32);
     let expected = Quaternion::new(-4_i32, -4_i32, -4_i32, -4_i32);
-    let result = q1 - q2;
+    let result = q0 - q1;
 
     assert_eq!(result, expected);
 }
