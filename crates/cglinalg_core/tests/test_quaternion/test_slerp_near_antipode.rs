@@ -12,13 +12,13 @@ fn test_slerp_near_antipode1() {
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, 0_f64, -1_f64));
 
         assert_ulps_eq!(q0.dot(&q1), -1_f64, abs_diff_all <= epsilon, ulps_all <= 4_u64);
-        assert_ulps_eq!(-q0, q1, abs_diff_all <= epsilon, ulps_all <= 4_u64);
+        assert_ulps_eq!(q0, -q1, abs_diff_all <= epsilon, ulps_all <= 4_u64);
 
-        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q0.slerp(&q1, 0.50_f64), q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q0.slerp(&q1, 0.25_f64), q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q0.slerp(&q1, 0.75_f64), q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  -q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  -q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 0.50_f64), -q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 0.25_f64), -q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 0.75_f64), -q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
     }
 }
 
@@ -30,13 +30,13 @@ fn test_slerp_near_antipode2() {
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, 0_f64,           -1_f64));
 
         assert_ulps_eq!(q0.dot(&q1), -1_f64, abs_diff_all <= epsilon, ulps_all <= 4_u64);
-        assert_ulps_eq!(-q0, q1, abs_diff_all <= epsilon, ulps_all <= 4_u64);
+        assert_ulps_eq!(q0, -q1, abs_diff_all <= epsilon, ulps_all <= 4_u64);
 
-        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q0.slerp(&q1, 0.50_f64), q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q0.slerp(&q1, 0.25_f64), q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q0.slerp(&q1, 0.75_f64), q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  -q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  -q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 0.50_f64), -q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 0.25_f64), -q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 0.75_f64), -q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
     }
 }
 
@@ -48,13 +48,13 @@ fn test_slerp_near_antipode3() {
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64,           0_f64, -1_f64));
 
         assert_ulps_eq!(q0.dot(&q1), -1_f64, abs_diff_all <= epsilon, ulps_all <= 4_u64);
-        assert_ulps_eq!(-q0, q1, abs_diff_all <= epsilon, ulps_all <= 4_u64);
+        assert_ulps_eq!(q0, -q1, abs_diff_all <= epsilon, ulps_all <= 4_u64);
 
-        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q0.slerp(&q1, 0.50_f64), q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q0.slerp(&q1, 0.25_f64), q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q0.slerp(&q1, 0.75_f64), q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  -q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  -q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 0.50_f64), -q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 0.25_f64), -q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 0.75_f64), -q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
     }
 }
 
@@ -66,13 +66,13 @@ fn test_slerp_near_antipode4() {
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64,           0_f64, -1_f64));
 
         assert_ulps_eq!(q0.dot(&q1), -1_f64, abs_diff_all <= epsilon, ulps_all <= 4_u64);
-        assert_ulps_eq!(-q0, q1, abs_diff_all <= epsilon, ulps_all <= 4_u64);
+        assert_ulps_eq!(q0, -q1, abs_diff_all <= epsilon, ulps_all <= 4_u64);
 
-        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q0.slerp(&q1, 0.50_f64), q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q0.slerp(&q1, 0.25_f64), q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q0.slerp(&q1, 0.75_f64), q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  -q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  -q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 0.50_f64), -q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 0.25_f64), -q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 0.75_f64), -q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
     }
 }
 
@@ -84,13 +84,13 @@ fn test_slerp_near_antipode5() {
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64,           -1_f64, 0_f64));
 
         assert_ulps_eq!(q0.dot(&q1), -1_f64, abs_diff_all <= epsilon, ulps_all <= 4_u64);
-        assert_ulps_eq!(-q0, q1, abs_diff_all <= epsilon, ulps_all <= 4_u64);
+        assert_ulps_eq!(q0, -q1, abs_diff_all <= epsilon, ulps_all <= 4_u64);
 
-        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q0.slerp(&q1, 0.50_f64), q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q0.slerp(&q1, 0.25_f64), q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q0.slerp(&q1, 0.75_f64), q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  -q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  -q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 0.50_f64), -q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 0.25_f64), -q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 0.75_f64), -q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
     }
 }
 
@@ -102,12 +102,12 @@ fn test_slerp_near_antipode6() {
         let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64,           -1_f64, 0_f64));
 
         assert_ulps_eq!(q0.dot(&q1), -1_f64, abs_diff_all <= epsilon, ulps_all <= 4_u64);
-        assert_ulps_eq!(-q0, q1, abs_diff_all <= epsilon, ulps_all <= 4_u64);
+        assert_ulps_eq!(q0, -q1, abs_diff_all <= epsilon, ulps_all <= 4_u64);
 
-        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q0.slerp(&q1, 0.50_f64), q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q0.slerp(&q1, 0.25_f64), q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
-        assert_relative_eq!(q0.slerp(&q1, 0.75_f64), q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  -q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 1.0_f64),  -q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 0.50_f64), -q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 0.25_f64), -q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
+        assert_relative_eq!(q0.slerp(&q1, 0.75_f64), -q1, abs_diff_all <= epsilon, relative_all <= <f64>::EPSILON);
     }
 }
