@@ -148,11 +148,11 @@ fn test_slerp_quaternion3_04() {
 fn test_slerp_quaternion3_05() {
     let q0 = Quaternion::from_parts(
         1_f64 / f64::sqrt(2_f64),
-        -Vector3::new(0_f64, 1_f64 / f64::sqrt(2_f64), 0_f64),
+        Vector3::new(0_f64, -1_f64 / f64::sqrt(2_f64), 0_f64),
     );
     let q1 = Quaternion::from_parts(
         1_f64 / f64::sqrt(2_f64),
-        -Vector3::new(0_f64, 0_f64, 1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(0_f64, 0_f64, -1_f64 / f64::sqrt(2_f64)),
     );
 
     assert!(q0.dot(&q1) > 0_f64);
@@ -183,11 +183,11 @@ fn test_slerp_quaternion3_05() {
 fn test_slerp_quaternion3_06() {
     let q0 = Quaternion::from_parts(
         1_f64 / f64::sqrt(2_f64),
-        -Vector3::new(0_f64, 0_f64, 1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(0_f64, 0_f64, -1_f64 / f64::sqrt(2_f64)),
     );
     let q1 = Quaternion::from_parts(
         1_f64 / f64::sqrt(2_f64),
-        -Vector3::new(0_f64, 1_f64 / f64::sqrt(2_f64), 0_f64),
+        Vector3::new(0_f64, -1_f64 / f64::sqrt(2_f64), 0_f64),
     );
 
     assert!(q0.dot(&q1) > 0_f64);
@@ -218,11 +218,11 @@ fn test_slerp_quaternion3_06() {
 fn test_slerp_quaternion3_07() {
     let q0 = Quaternion::from_parts(
         -1_f64 / f64::sqrt(2_f64),
-        -Vector3::new(0_f64, 1_f64 / f64::sqrt(2_f64), 0_f64),
+        Vector3::new(0_f64, -1_f64 / f64::sqrt(2_f64), 0_f64),
     );
     let q1 = Quaternion::from_parts(
         -1_f64 / f64::sqrt(2_f64),
-        -Vector3::new(0_f64, 0_f64, 1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(0_f64, 0_f64, -1_f64 / f64::sqrt(2_f64)),
     );
 
     assert!(q0.dot(&q1) > 0_f64);
@@ -253,11 +253,11 @@ fn test_slerp_quaternion3_07() {
 fn test_slerp_quaternion3_08() {
     let q0 = Quaternion::from_parts(
         -1_f64 / f64::sqrt(2_f64),
-        -Vector3::new(0_f64, 0_f64, 1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(0_f64, 0_f64, -1_f64 / f64::sqrt(2_f64)),
     );
     let q1 = Quaternion::from_parts(
         -1_f64 / f64::sqrt(2_f64),
-        -Vector3::new(0_f64, 1_f64 / f64::sqrt(2_f64), 0_f64),
+        Vector3::new(0_f64, -1_f64 / f64::sqrt(2_f64), 0_f64),
     );
 
     assert!(q0.dot(&q1) > 0_f64);
@@ -428,7 +428,7 @@ fn test_slerp_quaternion3_12() {
 fn test_slerp_quaternion3_13() {
     let q0 = Quaternion::from_parts(
         1_f64 / f64::sqrt(2_f64),
-        -Vector3::new(0_f64, 1_f64 / f64::sqrt(2_f64), 0_f64),
+        Vector3::new(0_f64, -1_f64 / f64::sqrt(2_f64), 0_f64),
     );
     let q1 = Quaternion::from_parts(
         1_f64 / f64::sqrt(2_f64),
@@ -467,7 +467,7 @@ fn test_slerp_quaternion3_14() {
     );
     let q1 = Quaternion::from_parts(
         1_f64 / f64::sqrt(2_f64),
-        -Vector3::new(0_f64, 1_f64 / f64::sqrt(2_f64), 0_f64),
+        Vector3::new(0_f64, -1_f64 / f64::sqrt(2_f64), 0_f64),
     );
 
     assert!(q0.dot(&q1) > 0_f64);
@@ -502,7 +502,7 @@ fn test_slerp_quaternion3_15() {
     );
     let q1 = Quaternion::from_parts(
         1_f64 / f64::sqrt(2_f64),
-        -Vector3::new(0_f64, 0_f64, 1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(0_f64, 0_f64, -1_f64 / f64::sqrt(2_f64)),
     );
 
     assert!(q0.dot(&q1) > 0_f64);
@@ -533,7 +533,7 @@ fn test_slerp_quaternion3_15() {
 fn test_slerp_quaternion3_16() {
     let q0 = Quaternion::from_parts(
         1_f64 / f64::sqrt(2_f64),
-        -Vector3::new(0_f64, 0_f64, 1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(0_f64, 0_f64, -1_f64 / f64::sqrt(2_f64)),
     );
 
     let q1 = Quaternion::from_parts(

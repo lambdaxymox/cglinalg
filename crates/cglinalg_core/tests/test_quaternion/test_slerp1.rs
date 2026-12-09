@@ -148,11 +148,11 @@ fn test_slerp_quaternion1_04() {
 fn test_slerp_quaternion1_05() {
     let q0 = Quaternion::from_parts(
         1_f64 / f64::sqrt(2_f64),
-        -Vector3::new(1_f64 / f64::sqrt(2_f64), 0_f64, 0_f64),
+        Vector3::new(-1_f64 / f64::sqrt(2_f64), 0_f64, 0_f64),
     );
     let q1 = Quaternion::from_parts(
         1_f64 / f64::sqrt(2_f64),
-        -Vector3::new(0_f64, 1_f64 / f64::sqrt(2_f64), 0_f64),
+        Vector3::new(0_f64, -1_f64 / f64::sqrt(2_f64), 0_f64),
     );
 
     assert!(q0.dot(&q1) > 0_f64);
@@ -161,15 +161,15 @@ fn test_slerp_quaternion1_05() {
     let expected_1_00 = q1;
     let expected_0_50 = Quaternion::from_parts(
         f64::sqrt(2_f64 / 3_f64),
-        -Vector3::new(1_f64 / f64::sqrt(6_f64), 1_f64 / f64::sqrt(6_f64), 0_f64),
+        Vector3::new(-1_f64 / f64::sqrt(6_f64), -1_f64 / f64::sqrt(6_f64), 0_f64),
     );
     let expected_0_25 = Quaternion::from_parts(
         (f64::sqrt(3_f64) + 1_f64) / (2_f64 * f64::sqrt(3_f64)),
-        -Vector3::new(1_f64 / f64::sqrt(3_f64), (f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 0_f64),
+        Vector3::new(-1_f64 / f64::sqrt(3_f64), -(f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 0_f64),
     );
     let expected_0_75 = Quaternion::from_parts(
         (f64::sqrt(3_f64) + 1_f64) / (2_f64 * f64::sqrt(3_f64)),
-        -Vector3::new((f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 1_f64 / f64::sqrt(3_f64), 0_f64),
+        Vector3::new(-(f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), -1_f64 / f64::sqrt(3_f64), 0_f64),
     );
 
     assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -183,11 +183,11 @@ fn test_slerp_quaternion1_05() {
 fn test_slerp_quaternion1_06() {
     let q0 = Quaternion::from_parts(
         1_f64 / f64::sqrt(2_f64),
-        -Vector3::new(0_f64, 1_f64 / f64::sqrt(2_f64), 0_f64),
+        Vector3::new(0_f64, -1_f64 / f64::sqrt(2_f64), 0_f64),
     );
     let q1 = Quaternion::from_parts(
         1_f64 / f64::sqrt(2_f64),
-        -Vector3::new(1_f64 / f64::sqrt(2_f64), 0_f64, 0_f64),
+        Vector3::new(-1_f64 / f64::sqrt(2_f64), 0_f64, 0_f64),
     );
 
     assert!(q0.dot(&q1) > 0_f64);
@@ -196,15 +196,15 @@ fn test_slerp_quaternion1_06() {
     let expected_1_00 = q1;
     let expected_0_50 = Quaternion::from_parts(
         f64::sqrt(2_f64 / 3_f64),
-        -Vector3::new(1_f64 / f64::sqrt(6_f64), 1_f64 / f64::sqrt(6_f64), 0_f64),
+        Vector3::new(-1_f64 / f64::sqrt(6_f64), -1_f64 / f64::sqrt(6_f64), 0_f64),
     );
     let expected_0_25 = Quaternion::from_parts(
         (f64::sqrt(3_f64) + 1_f64) / (2_f64 * f64::sqrt(3_f64)),
-        -Vector3::new((f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 1_f64 / f64::sqrt(3_f64), 0_f64),
+        Vector3::new(-(f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), -1_f64 / f64::sqrt(3_f64), 0_f64),
     );
     let expected_0_75 = Quaternion::from_parts(
         (f64::sqrt(3_f64) + 1_f64) / (2_f64 * f64::sqrt(3_f64)),
-        -Vector3::new(1_f64 / f64::sqrt(3_f64), (f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 0_f64),
+        Vector3::new(-1_f64 / f64::sqrt(3_f64), -(f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 0_f64),
     );
 
     assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -218,11 +218,11 @@ fn test_slerp_quaternion1_06() {
 fn test_slerp_quaternion1_07() {
     let q0 = Quaternion::from_parts(
         -1_f64 / f64::sqrt(2_f64),
-        -Vector3::new(1_f64 / f64::sqrt(2_f64), 0_f64, 0_f64),
+        Vector3::new(-1_f64 / f64::sqrt(2_f64), 0_f64, 0_f64),
     );
     let q1 = Quaternion::from_parts(
         -1_f64 / f64::sqrt(2_f64),
-        -Vector3::new(0_f64, 1_f64 / f64::sqrt(2_f64), 0_f64),
+        Vector3::new(0_f64, -1_f64 / f64::sqrt(2_f64), 0_f64),
     );
 
     assert!(q0.dot(&q1) > 0_f64);
@@ -231,15 +231,15 @@ fn test_slerp_quaternion1_07() {
     let expected_1_00 = q1;
     let expected_0_50 = Quaternion::from_parts(
         -f64::sqrt(2_f64 / 3_f64),
-        -Vector3::new(1_f64 / f64::sqrt(6_f64), 1_f64 / f64::sqrt(6_f64), 0_f64),
+        Vector3::new(-1_f64 / f64::sqrt(6_f64), -1_f64 / f64::sqrt(6_f64), 0_f64),
     );
     let expected_0_25 = Quaternion::from_parts(
         -(f64::sqrt(3_f64) + 1_f64) / (2_f64 * f64::sqrt(3_f64)),
-        -Vector3::new(1_f64 / f64::sqrt(3_f64), (f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 0_f64),
+        Vector3::new(-1_f64 / f64::sqrt(3_f64), -(f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 0_f64),
     );
     let expected_0_75 = Quaternion::from_parts(
         -(f64::sqrt(3_f64) + 1_f64) / (2_f64 * f64::sqrt(3_f64)),
-        -Vector3::new((f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 1_f64 / f64::sqrt(3_f64), 0_f64),
+        Vector3::new(-(f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), -1_f64 / f64::sqrt(3_f64), 0_f64),
     );
 
     assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -253,11 +253,11 @@ fn test_slerp_quaternion1_07() {
 fn test_slerp_quaternion1_08() {
     let q0 = Quaternion::from_parts(
         -1_f64 / f64::sqrt(2_f64),
-        -Vector3::new(0_f64, 1_f64 / f64::sqrt(2_f64), 0_f64),
+        Vector3::new(0_f64, -1_f64 / f64::sqrt(2_f64), 0_f64),
     );
     let q1 = Quaternion::from_parts(
         -1_f64 / f64::sqrt(2_f64),
-        -Vector3::new(1_f64 / f64::sqrt(2_f64), 0_f64, 0_f64),
+        Vector3::new(-1_f64 / f64::sqrt(2_f64), 0_f64, 0_f64),
     );
 
     assert!(q0.dot(&q1) > 0_f64);
@@ -266,15 +266,15 @@ fn test_slerp_quaternion1_08() {
     let expected_1_00 = q1;
     let expected_0_50 = Quaternion::from_parts(
         -f64::sqrt(2_f64 / 3_f64),
-        -Vector3::new(1_f64 / f64::sqrt(6_f64), 1_f64 / f64::sqrt(6_f64), 0_f64),
+        Vector3::new(-1_f64 / f64::sqrt(6_f64), -1_f64 / f64::sqrt(6_f64), 0_f64),
     );
     let expected_0_25 = Quaternion::from_parts(
         -(f64::sqrt(3_f64) + 1_f64) / (2_f64 * f64::sqrt(3_f64)),
-        -Vector3::new((f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 1_f64 / f64::sqrt(3_f64), 0_f64),
+        Vector3::new(-(f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), -1_f64 / f64::sqrt(3_f64), 0_f64),
     );
     let expected_0_75 = Quaternion::from_parts(
         -(f64::sqrt(3_f64) + 1_f64) / (2_f64 * f64::sqrt(3_f64)),
-        -Vector3::new(1_f64 / f64::sqrt(3_f64), (f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 0_f64),
+        Vector3::new(-1_f64 / f64::sqrt(3_f64), -(f64::sqrt(3_f64) - 1_f64) / (2_f64 * f64::sqrt(3_f64)), 0_f64),
     );
 
     assert_relative_eq!(q0.slerp(&q1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -428,7 +428,7 @@ fn test_slerp_quaternion1_12() {
 fn test_slerp_quaternion1_13() {
     let q0 = Quaternion::from_parts(
         1_f64 / f64::sqrt(2_f64),
-        -Vector3::new(1_f64 / f64::sqrt(2_f64), 0_f64, 0_f64),
+        Vector3::new(-1_f64 / f64::sqrt(2_f64), 0_f64, 0_f64),
     );
     let q1 = Quaternion::from_parts(
         1_f64 / f64::sqrt(2_f64),
@@ -467,7 +467,7 @@ fn test_slerp_quaternion1_14() {
     );
     let q1 = Quaternion::from_parts(
         1_f64 / f64::sqrt(2_f64),
-        -Vector3::new(1_f64 / f64::sqrt(2_f64), 0_f64, 0_f64),
+        Vector3::new(-1_f64 / f64::sqrt(2_f64), 0_f64, 0_f64),
     );
 
     assert!(q0.dot(&q1) > 0_f64);
@@ -502,7 +502,7 @@ fn test_slerp_quaternion1_15() {
     );
     let q1 = Quaternion::from_parts(
         1_f64 / f64::sqrt(2_f64),
-        -Vector3::new(0_f64, 1_f64 / f64::sqrt(2_f64), 0_f64),
+        Vector3::new(0_f64, -1_f64 / f64::sqrt(2_f64), 0_f64),
     );
 
     assert!(q0.dot(&q1) > 0_f64);
@@ -533,7 +533,7 @@ fn test_slerp_quaternion1_15() {
 fn test_slerp_quaternion1_16() {
     let q0 = Quaternion::from_parts(
         1_f64 / f64::sqrt(2_f64),
-        -Vector3::new(0_f64, 1_f64 / f64::sqrt(2_f64), 0_f64),
+        Vector3::new(0_f64, -1_f64 / f64::sqrt(2_f64), 0_f64),
     );
     let q1 = Quaternion::from_parts(
         1_f64 / f64::sqrt(2_f64),
