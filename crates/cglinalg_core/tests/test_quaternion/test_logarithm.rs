@@ -24,9 +24,9 @@ fn test_quaternion_logarithm() {
     let exp_j = j.exp();
     let exp_k = k.exp();
 
-    assert_relative_eq!(exp_i.ln(), i, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
-    assert_relative_eq!(exp_j.ln(), j, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
-    assert_relative_eq!(exp_k.ln(), k, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(exp_i.ln(), i, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(exp_j.ln(), j, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(exp_k.ln(), k, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]

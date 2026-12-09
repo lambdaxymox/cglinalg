@@ -516,7 +516,7 @@ fn test_matrix_inverse() {
     );
     let result = matrix.try_inverse().unwrap();
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -586,7 +586,7 @@ fn test_matrix_times_inverse_is_identity() {
     let matrix_inverse = matrix.try_inverse().unwrap();
     let identity = Matrix2x2::identity();
 
-    assert_relative_eq!(matrix * matrix_inverse, identity, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(matrix * matrix_inverse, identity, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[rustfmt::skip]
@@ -599,7 +599,7 @@ fn test_inverse_times_matrix_is_identity() {
     let matrix_inverse = matrix.try_inverse().unwrap();
     let identity = Matrix2x2::identity();
 
-    assert_relative_eq!(matrix_inverse * matrix, identity, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(matrix_inverse * matrix, identity, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[rustfmt::skip]
@@ -639,7 +639,7 @@ fn test_matrix_inverse_inverse_equals_matrix() {
     let result = matrix.try_inverse().unwrap().try_inverse().unwrap();
     let expected = matrix;
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[rustfmt::skip]

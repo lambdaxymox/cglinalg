@@ -56,7 +56,7 @@ fn test_quaternion_arg4() {
     let expected = f64::consts::FRAC_PI_2;
     let result = quaternion.arg();
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -78,7 +78,7 @@ fn test_quaternion_arg6() {
     let expected = f64::consts::FRAC_PI_2;
     let result = quaternion.arg();
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]

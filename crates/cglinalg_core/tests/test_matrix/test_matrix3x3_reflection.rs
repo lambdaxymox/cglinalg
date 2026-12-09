@@ -101,7 +101,7 @@ fn test_from_affine_reflection_from_plane1() {
     );
     let result = Matrix3x3::from_affine_reflection(&normal, &bias);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 /// Construct a reflection matrix test case for reflection about the
@@ -122,7 +122,7 @@ fn test_from_affine_reflection_from_plane2() {
     );
     let result = Matrix3x3::from_affine_reflection(&normal, &bias);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 /// Construct an affine reflection matrix about the line `y = (1/2)x + 2`.
@@ -137,7 +137,7 @@ fn test_from_affine_reflection_from_line_that_does_not_cross_origin1() {
     let expected = Vector3::new(-1_f64, 4_f64, 1_f64);
     let result = matrix * vector;
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 /// Construct an affine reflection matrix about the line `y = (1/2)x + 2`.
@@ -152,7 +152,7 @@ fn test_from_affine_reflection_from_line_that_does_not_cross_origin2() {
     let expected = Vector3::new(-1_f64, 4_f64, 1_f64);
     let result = matrix * vector;
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[rustfmt::skip]

@@ -36,7 +36,7 @@ fn test_to_matrix() {
     );
     let result = euler.to_matrix();
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -84,7 +84,7 @@ fn test_to_affine_matrix() {
     );
     let result = euler.to_affine_matrix();
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);  
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);  
 }
 
 #[test]

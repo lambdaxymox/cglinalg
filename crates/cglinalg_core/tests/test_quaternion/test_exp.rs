@@ -105,7 +105,7 @@ fn test_quaternion_exp_inverse() {
     let expected = Quaternion::identity();
     let result = (-q).exp() * q.exp();
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]

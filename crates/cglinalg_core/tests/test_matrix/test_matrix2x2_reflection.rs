@@ -88,7 +88,7 @@ fn test_from_reflection_from_plane1() {
     );
     let result = Matrix2x2::from_reflection(&normal);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 /// Construct a reflection matrix test case for reflection about the
@@ -106,5 +106,5 @@ fn test_from_reflection_from_plane2() {
     );
     let result = Matrix2x2::from_reflection(&normal);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }

@@ -17,12 +17,12 @@ fn test_from_angle() {
     let expected = unit_y;
     let result = matrix * unit_x;
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 
     let expected = -unit_x;
     let result = matrix * unit_y;
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[rustfmt::skip]
@@ -36,7 +36,7 @@ fn test_rotation_between() {
     );
     let result = Matrix2x2::rotation_between(&unit_x, &unit_y);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[rustfmt::skip]
@@ -50,5 +50,5 @@ fn test_rotation_between_axis() {
     );
     let result = Matrix2x2::rotation_between_axis(&unit_x, &unit_y);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }

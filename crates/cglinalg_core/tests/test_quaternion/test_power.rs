@@ -20,7 +20,7 @@ fn test_quaternion_with_one_exponent_is_quaternion() {
     let expected = q;
     let result = q.powf(exponent);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -30,7 +30,7 @@ fn test_quaternion_power1() {
     let expected = Quaternion::new(-1_f64, 0_f64, 0_f64, 0_f64);
     let result = i.powf(exponent);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -40,7 +40,7 @@ fn test_quaternion_power2() {
     let expected = Quaternion::new(-1_f64, 0_f64, 0_f64, 0_f64);
     let result = j.powf(exponent);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -50,5 +50,5 @@ fn test_quaternion_power3() {
     let expected = Quaternion::new(-1_f64, 0_f64, 0_f64, 0_f64);
     let result = k.powf(exponent);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }

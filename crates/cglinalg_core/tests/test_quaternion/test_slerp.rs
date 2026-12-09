@@ -29,7 +29,7 @@ fn test_slerp_upper_right_quadrant() {
     );
     let result = q1.slerp(&q2, 0.5_f64);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[rustfmt::skip]
@@ -53,7 +53,7 @@ fn test_slerp_upper_right_quadrant1() {
     );
     let result = q1.slerp(&q2, 0.2_f64);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[rustfmt::skip]
@@ -77,7 +77,7 @@ fn test_slerp_upper_half_plane() {
     );
     let result = q1.slerp(&q2, 0.5_f64);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[rustfmt::skip]
@@ -108,7 +108,7 @@ fn test_slerp_negative_dot_product() {
         abs_diff_all <= <f64>::EPSILON,
         relative_all <= <f64>::EPSILON,
     );
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[rustfmt::skip]

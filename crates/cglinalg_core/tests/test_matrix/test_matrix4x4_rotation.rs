@@ -21,7 +21,7 @@ fn test_from_angle_x() {
     let expected = unit_z.extend(0_f64);
     let result = matrix * unit_y.extend(0_f64);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -33,7 +33,7 @@ fn test_from_angle_y() {
     let expected = unit_x.extend(0_f64);
     let result = matrix * unit_z.extend(0_f64);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -45,7 +45,7 @@ fn test_from_angle_z() {
     let expected = unit_y.extend(0_f64);
     let result = matrix * unit_x.extend(0_f64);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -57,7 +57,7 @@ fn test_from_affine_angle_x() {
     let expected = unit_z.extend(0_f64);
     let result = matrix * unit_y.extend(0_f64);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -69,7 +69,7 @@ fn test_from_affine_angle_y() {
     let expected = unit_x.extend(0_f64);
     let result = matrix * unit_z.extend(0_f64);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -81,7 +81,7 @@ fn test_from_affine_angle_z() {
     let expected = unit_y.extend(0_f64);
     let result = matrix * unit_x.extend(0_f64);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -93,7 +93,7 @@ fn test_from_affine_axis_angle() {
     let expected = Vector4::new(1_f64, 1_f64, 1_f64, 0_f64);
     let result = matrix * vector;
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -107,7 +107,7 @@ fn test_look_at_rh_at_origin() {
     let expected = minus_unit_z.extend(0_f64);
     let result = look_at * direction.normalize().extend(0_f64);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -121,7 +121,7 @@ fn test_look_at_lh_at_origin() {
     let expected = unit_z.extend(0_f64);
     let result = look_at * direction.normalize().extend(0_f64);
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -183,7 +183,7 @@ fn test_look_to_lh1() {
     let expected = unit_z;
     let result = look_to * direction.normalize().to_homogeneous();
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
@@ -196,5 +196,5 @@ fn test_look_to_lh2() {
     let expected = minus_unit_z;
     let result = look_to * (-direction).normalize().to_homogeneous();
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-8, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
