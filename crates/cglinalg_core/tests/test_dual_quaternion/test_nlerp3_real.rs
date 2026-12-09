@@ -143,11 +143,11 @@ fn test_nlerp_dual_quaternion3_04() {
 fn test_nlerp_dual_quaternion3_05() {
     let qq0 = DualQuaternion::from_real(Quaternion::from_parts(
         1_f64 / f64::sqrt(2_f64),
-        -Vector3::new(0_f64, 1_f64 / f64::sqrt(2_f64), 0_f64),
+        Vector3::new(0_f64, -1_f64 / f64::sqrt(2_f64), 0_f64),
     ));
     let qq1 = DualQuaternion::from_real(Quaternion::from_parts(
         1_f64 / f64::sqrt(2_f64),
-        -Vector3::new(0_f64, 0_f64, 1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(0_f64, 0_f64, -1_f64 / f64::sqrt(2_f64)),
     ));
 
     let expected_0_00 = qq0;
@@ -176,11 +176,11 @@ fn test_nlerp_dual_quaternion3_05() {
 fn test_nlerp_dual_quaternion3_06() {
     let qq0 = DualQuaternion::from_real(Quaternion::from_parts(
         1_f64 / f64::sqrt(2_f64),
-        -Vector3::new(0_f64, 0_f64, 1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(0_f64, 0_f64, -1_f64 / f64::sqrt(2_f64)),
     ));
     let qq1 = DualQuaternion::from_real(Quaternion::from_parts(
         1_f64 / f64::sqrt(2_f64),
-        -Vector3::new(0_f64, 1_f64 / f64::sqrt(2_f64), 0_f64),
+        Vector3::new(0_f64, -1_f64 / f64::sqrt(2_f64), 0_f64),
     ));
 
     let expected_0_00 = qq0;
@@ -209,11 +209,11 @@ fn test_nlerp_dual_quaternion3_06() {
 fn test_nlerp_dual_quaternion3_07() {
     let qq0 = DualQuaternion::from_real(Quaternion::from_parts(
         -1_f64 / f64::sqrt(2_f64),
-        -Vector3::new(0_f64, 1_f64 / f64::sqrt(2_f64), 0_f64),
+        Vector3::new(0_f64, -1_f64 / f64::sqrt(2_f64), 0_f64),
     ));
     let qq1 = DualQuaternion::from_real(Quaternion::from_parts(
         -1_f64 / f64::sqrt(2_f64),
-        -Vector3::new(0_f64, 0_f64, 1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(0_f64, 0_f64, -1_f64 / f64::sqrt(2_f64)),
     ));
 
     let expected_0_00 = qq0;
@@ -242,11 +242,11 @@ fn test_nlerp_dual_quaternion3_07() {
 fn test_nlerp_dual_quaternion3_08() {
     let qq0 = DualQuaternion::from_real(Quaternion::from_parts(
         -1_f64 / f64::sqrt(2_f64),
-        -Vector3::new(0_f64, 0_f64, 1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(0_f64, 0_f64, -1_f64 / f64::sqrt(2_f64)),
     ));
     let qq1 = DualQuaternion::from_real(Quaternion::from_parts(
         -1_f64 / f64::sqrt(2_f64),
-        -Vector3::new(0_f64, 1_f64 / f64::sqrt(2_f64), 0_f64),
+        Vector3::new(0_f64, -1_f64 / f64::sqrt(2_f64), 0_f64),
     ));
 
     let expected_0_00 = qq0;
@@ -407,7 +407,7 @@ fn test_nlerp_dual_quaternion3_12() {
 fn test_nlerp_dual_quaternion3_13() {
     let qq0 = DualQuaternion::from_real(Quaternion::from_parts(
         1_f64 / f64::sqrt(2_f64),
-        -Vector3::new(0_f64, 1_f64 / f64::sqrt(2_f64), 0_f64),
+        Vector3::new(0_f64, -1_f64 / f64::sqrt(2_f64), 0_f64),
     ));
     let qq1 = DualQuaternion::from_real(Quaternion::from_parts(
         1_f64 / f64::sqrt(2_f64),
@@ -444,7 +444,7 @@ fn test_nlerp_dual_quaternion3_14() {
     ));
     let qq1 = DualQuaternion::from_real(Quaternion::from_parts(
         1_f64 / f64::sqrt(2_f64),
-        -Vector3::new(0_f64, 1_f64 / f64::sqrt(2_f64), 0_f64),
+        Vector3::new(0_f64, -1_f64 / f64::sqrt(2_f64), 0_f64),
     ));
 
     let expected_0_00 = qq0;
@@ -477,7 +477,7 @@ fn test_nlerp_dual_quaternion3_15() {
     ));
     let qq1 = DualQuaternion::from_real(Quaternion::from_parts(
         1_f64 / f64::sqrt(2_f64),
-        -Vector3::new(0_f64, 0_f64, 1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(0_f64, 0_f64, -1_f64 / f64::sqrt(2_f64)),
     ));
 
     let expected_0_00 = qq0;
@@ -506,7 +506,7 @@ fn test_nlerp_dual_quaternion3_15() {
 fn test_nlerp_dual_quaternion3_16() {
     let qq0 = DualQuaternion::from_real(Quaternion::from_parts(
         1_f64 / f64::sqrt(2_f64),
-        -Vector3::new(0_f64, 0_f64, 1_f64 / f64::sqrt(2_f64)),
+        Vector3::new(0_f64, 0_f64, -1_f64 / f64::sqrt(2_f64)),
     ));
 
     let qq1 = DualQuaternion::from_real(Quaternion::from_parts(

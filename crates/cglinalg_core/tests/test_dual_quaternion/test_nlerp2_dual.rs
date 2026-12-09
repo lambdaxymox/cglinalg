@@ -205,14 +205,14 @@ fn test_nlerp_dual_quaternion2_05() {
         Quaternion::unit_s(),
         Quaternion::from_parts(
             1_f64 / f64::sqrt(2_f64),
-            -Vector3::new(1_f64 / f64::sqrt(2_f64), 0_f64, 0_f64),
+            Vector3::new(-1_f64 / f64::sqrt(2_f64), 0_f64, 0_f64),
         ),
     );
     let qq1 = DualQuaternion::from_parts(
         Quaternion::unit_s(),
         Quaternion::from_parts(
             1_f64 / f64::sqrt(2_f64),
-            -Vector3::new(0_f64, 0_f64, 1_f64 / f64::sqrt(2_f64)),
+            Vector3::new(0_f64, 0_f64, -1_f64 / f64::sqrt(2_f64)),
         ),
     );
 
@@ -253,14 +253,14 @@ fn test_nlerp_dual_quaternion2_06() {
         Quaternion::unit_s(),
         Quaternion::from_parts(
             1_f64 / f64::sqrt(2_f64),
-            -Vector3::new(0_f64, 0_f64, 1_f64 / f64::sqrt(2_f64)),
+            Vector3::new(0_f64, 0_f64, -1_f64 / f64::sqrt(2_f64)),
         ),
     );
     let qq1 = DualQuaternion::from_parts(
         Quaternion::unit_s(),
         Quaternion::from_parts(
             1_f64 / f64::sqrt(2_f64),
-            -Vector3::new(1_f64 / f64::sqrt(2_f64), 0_f64, 0_f64),
+            Vector3::new(-1_f64 / f64::sqrt(2_f64), 0_f64, 0_f64),
         ),
     );
 
@@ -301,14 +301,14 @@ fn test_nlerp_dual_quaternion2_07() {
         Quaternion::unit_s(),
         Quaternion::from_parts(
             -1_f64 / f64::sqrt(2_f64),
-            -Vector3::new(1_f64 / f64::sqrt(2_f64), 0_f64, 0_f64),
+            Vector3::new(-1_f64 / f64::sqrt(2_f64), 0_f64, 0_f64),
         ),
     );
     let qq1 = DualQuaternion::from_parts(
         Quaternion::unit_s(),
         Quaternion::from_parts(
             -1_f64 / f64::sqrt(2_f64),
-            -Vector3::new(0_f64, 0_f64, 1_f64 / f64::sqrt(2_f64)),
+            Vector3::new(0_f64, 0_f64, -1_f64 / f64::sqrt(2_f64)),
         ),
     );
 
@@ -349,14 +349,14 @@ fn test_nlerp_dual_quaternion2_08() {
         Quaternion::unit_s(),
         Quaternion::from_parts(
             -1_f64 / f64::sqrt(2_f64),
-            -Vector3::new(0_f64, 0_f64, 1_f64 / f64::sqrt(2_f64)),
+            Vector3::new(0_f64, 0_f64, -1_f64 / f64::sqrt(2_f64)),
         ),
     );
     let qq1 = DualQuaternion::from_parts(
         Quaternion::unit_s(),
         Quaternion::from_parts(
             -1_f64 / f64::sqrt(2_f64),
-            -Vector3::new(1_f64 / f64::sqrt(2_f64), 0_f64, 0_f64),
+            Vector3::new(-1_f64 / f64::sqrt(2_f64), 0_f64, 0_f64),
         ),
     );
 
@@ -589,7 +589,7 @@ fn test_nlerp_dual_quaternion2_13() {
         Quaternion::unit_s(),
         Quaternion::from_parts(
             1_f64 / f64::sqrt(2_f64),
-            -Vector3::new(1_f64 / f64::sqrt(2_f64), 0_f64, 0_f64),
+            Vector3::new(-1_f64 / f64::sqrt(2_f64), 0_f64, 0_f64),
         ),
     );
     let qq1 = DualQuaternion::from_parts(
@@ -644,7 +644,7 @@ fn test_nlerp_dual_quaternion2_14() {
         Quaternion::unit_s(),
         Quaternion::from_parts(
             1_f64 / f64::sqrt(2_f64),
-            -Vector3::new(1_f64 / f64::sqrt(2_f64), 0_f64, 0_f64),
+            Vector3::new(-1_f64 / f64::sqrt(2_f64), 0_f64, 0_f64),
         ),
     );
 
@@ -692,7 +692,7 @@ fn test_nlerp_dual_quaternion2_15() {
         Quaternion::unit_s(),
         Quaternion::from_parts(
             1_f64 / f64::sqrt(2_f64),
-            -Vector3::new(0_f64, 0_f64, 1_f64 / f64::sqrt(2_f64)),
+            Vector3::new(0_f64, 0_f64, -1_f64 / f64::sqrt(2_f64)),
         ),
     );
 
@@ -733,7 +733,7 @@ fn test_nlerp_dual_quaternion2_16() {
         Quaternion::unit_s(),
         Quaternion::from_parts(
             1_f64 / f64::sqrt(2_f64),
-            -Vector3::new(0_f64, 0_f64, 1_f64 / f64::sqrt(2_f64)),
+            Vector3::new(0_f64, 0_f64, -1_f64 / f64::sqrt(2_f64)),
         ),
     );
     let qq1 = DualQuaternion::from_parts(
