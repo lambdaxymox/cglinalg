@@ -1707,14 +1707,16 @@ where
             if self.im.is_nan() {
                 return Self::new(self.re.abs(), self.im);
             }
+
             if self.im.is_infinite() {
                 if self.re > S::zero() {
                     return Self::new(self.re, S::copysign(S::frac_pi_4(), self.im));
-                } else {
-                    let three = S::one() + S::one() + S::one();
-                    return Self::new(-self.re, S::copysign(three * S::frac_pi_4(), self.im));
                 }
+
+                let three = S::one() + S::one() + S::one();
+                return Self::new(-self.re, S::copysign(three * S::frac_pi_4(), self.im));
             }
+
             if self.re < S::zero() {
                 return Self::new(-self.re, S::copysign(S::pi(), self.im));
             }
@@ -1804,6 +1806,7 @@ where
 
             return Self::new(self.re, S::copysign(S::zero(), self.im));
         }
+
         if self.re.is_nan() {
             if self.im.is_infinite() {
                 return Self::new(self.im, self.re);
