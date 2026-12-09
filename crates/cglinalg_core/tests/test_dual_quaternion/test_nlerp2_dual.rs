@@ -189,7 +189,7 @@ fn test_nlerp_dual_quaternion2_04() {
         Quaternion::from_parts(
             -f64::sqrt(16_f64 / 32_f64),
             Vector3::new(f64::sqrt(9_f64 / 32_f64), 0_f64, f64::sqrt(1_f64 / 32_f64)),
-    ),
+        ),
     );
 
     assert_relative_eq!(qq0.nlerp(&qq1, 0.0_f64),  expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);

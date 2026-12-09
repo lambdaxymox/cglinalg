@@ -192,7 +192,7 @@ fn test_nlerp_expected_0_25() {
 
 #[test]
 fn test_nlerp_expected_0_75() {
-    let expected = expected_0_25();
+    let expected = expected_0_75();
     let axis = Unit::from_value(Vector3::new(1_f64, 1_f64, 0_f64) / f64::sqrt(2_f64));
     let angle = Radians(0_f64);
     let translation = Vector3::new(1_f64, 1_f64, 0_f64) / 2_f64;

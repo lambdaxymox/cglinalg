@@ -3048,25 +3048,25 @@ where
     fn slerp_eps(&self, other: &Self, amount: S, lerp_threshold: S) -> Self {
         let zero = S::zero();
         let one = S::one();
-        let unit_self = self.normalize();
-        let unit_other = other.normalize();
+        let normalized_self = self.normalize();
+        let normalized_other = other.normalize();
 
         // There are two possible routes along a great circle arc between two
         // quaternions on the two-sphere. By definition the slerp function
         // computes the shortest path between two points on a sphere, hence we
         // must determine which of two directions around the great circle arc
         // swept out by the slerp function is the shortest one.
-        let (result, cos_half_theta) = if unit_self.dot(&unit_other) < zero {
+        let (result, cos_half_theta) = if normalized_self.dot(&normalized_other) < zero {
             // If the dot product is negative, the shortest path between two
             // points on the great circle arc swept out by the quaternions runs
             // in the opposite direction from the positive case, so we must
             // negate one of the quaternions to take the short way around
             // instead of the long way around.
-            let _result = -unit_self;
-            (_result, _result.dot(&unit_other))
+            let _result = -normalized_self;
+            (_result, _result.dot(&normalized_other))
         } else {
-            let _result = unit_self;
-            (_result, _result.dot(&unit_other))
+            let _result = normalized_self;
+            (_result, _result.dot(&normalized_other))
         };
 
         // We have two opportunities for performance optimizations:
@@ -3093,15 +3093,15 @@ where
         // an inverse trigonometric function.
         let sin_half_theta = S::sqrt(one - cos_half_theta * cos_half_theta);
         if SimdScalarSigned::abs(sin_half_theta) < lerp_threshold {
-            return result.nlerp(&unit_other, amount);
+            return result.nlerp(&normalized_other, amount);
         }
 
         let half_theta = S::acos(cos_half_theta);
         let a = S::sin((one - amount) * half_theta) / sin_half_theta;
         let b = S::sin(amount * half_theta) / sin_half_theta;
 
-        let q_scalar = result.scalar() * a + unit_other.scalar() * b;
-        let q_vector = result.vector() * a + unit_other.vector() * b;
+        let q_scalar = result.scalar() * a + normalized_other.scalar() * b;
+        let q_vector = result.vector() * a + normalized_other.vector() * b;
 
         Self::from_parts(q_scalar, q_vector)
     }

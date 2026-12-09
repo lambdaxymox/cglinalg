@@ -3002,8 +3002,8 @@ where
     ///     Quaternion::from_parts(0_f64, distance_0_50 / 2_f64),
     /// );
     ///
-    /// assert_relative_eq!(qq0.nlerp(&qq1, 0.0_f64), qq0,    abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    /// assert_relative_eq!(qq0.nlerp(&qq1, 1.0_f64), qq1,    abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(qq0.nlerp(&qq1, 0.0_f64), qq0,     abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(qq0.nlerp(&qq1, 1.0_f64), qq1,     abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// assert_relative_eq!(qq0.nlerp(&qq1, 0.5_f64), qq_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// #
     /// # assert_eq!(qq0.real.dot(&qq0.dual), 0_f64);
@@ -3029,7 +3029,7 @@ where
     /// assert_relative_eq!(result_0_50, expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     ///
-    /// Normalized linear interpolation between two rotations.
+    /// Normalized linear interpolation between two dual quaternions representing rotations.
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -3059,13 +3059,36 @@ where
     /// let qq1 = DualQuaternion::from_axis_angle(&Unit::from_value(Vector3::unit_z()), angle1);
     /// let qq_0_50 = DualQuaternion::from_axis_angle(&Unit::from_value(Vector3::unit_z()), angle_0_50);
     ///
-    /// assert_relative_eq!(qq0.nlerp(&qq1, 0.0_f64), qq0,    abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    /// assert_relative_eq!(qq0.nlerp(&qq1, 1.0_f64), qq1,    abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(qq0.nlerp(&qq1, 0.0_f64), qq0,     abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(qq0.nlerp(&qq1, 1.0_f64), qq1,     abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// assert_relative_eq!(qq0.nlerp(&qq1, 0.5_f64), qq_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// #
     /// # assert_eq!(qq0.real.dot(&qq0.dual), 0_f64);
     /// # assert_eq!(qq1.real.dot(&qq1.dual), 0_f64);
     /// # assert_eq!(qq_0_50.real.dot(&qq_0_50.dual), 0_f64);
+    /// #
+    /// # let cos_pi_over_8 = f64::sqrt(2_f64 + f64::sqrt(2_f64)) / 2_f64;
+    /// # let sin_pi_over_8 = f64::sqrt(2_f64 - f64::sqrt(2_f64)) / 2_f64;
+    /// # let cos_3_pi_over_8 = f64::sqrt(2_f64 - f64::sqrt(2_f64)) / 2_f64;
+    /// # let sin_3_pi_over_8 = f64::sqrt(2_f64 + f64::sqrt(2_f64)) / 2_f64;
+    /// # let cos_pi_over_4 = 1_f64 /  f64::sqrt(2_f64);
+    /// # let sin_pi_over_4 = 1_f64 / f64::sqrt(2_f64);
+    /// # let qq0_exact = DualQuaternion::from_parts(
+    /// #     Quaternion::new(cos_pi_over_8, 0_f64, 0_f64, sin_pi_over_8),
+    /// #     Quaternion::zero(),
+    /// # );
+    /// # let qq1_exact = DualQuaternion::from_parts(
+    /// #     Quaternion::new(cos_3_pi_over_8, 0_f64, 0_f64, sin_3_pi_over_8),
+    /// #     Quaternion::zero(),
+    /// # );
+    /// # let qq_0_50_exact = DualQuaternion::from_parts(
+    /// #     Quaternion::new(cos_pi_over_4, 0_f64, 0_f64, sin_pi_over_4),
+    /// #     Quaternion::zero(),
+    /// # );
+    /// #
+    /// # assert_relative_eq!(qq0,     qq0_exact,     abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// # assert_relative_eq!(qq1,     qq1_exact,     abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// # assert_relative_eq!(qq_0_50, qq_0_50_exact, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// #
     ///
     /// let point = Point3::new(1_f64, 0_f64, 0_f64);
@@ -3174,6 +3197,393 @@ where
         result.normalize_mut();
 
         result
+    }
+
+    /// Compute the screw linear interpolation between two dual quaternions.
+    ///
+    /// # Examples
+    ///
+    /// Screw linear interpolating between two unit dual quaternions representing translations.
+    ///
+    /// ```
+    /// # use approx_cmp::assert_relative_eq;
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// #     Point3,
+    /// #     Vector3,
+    /// # };
+    /// #
+    /// fn apply_point(translation: &DualQuaternion<f64>, point: &Point3<f64>) -> Point3<f64> {
+    ///     let dual_point = DualQuaternion::new_dual_point(*point);
+    ///     let translated_dual_point = translation * dual_point * translation.conjugate_cross();
+    ///     let translated_vector = translated_dual_point.dual.vector();
+    ///
+    ///     Point3::from_vector(&translated_vector)
+    /// }
+    ///
+    /// let distance0 = Vector3::new(-1_f64,  3_f64, 4_f64);
+    /// let distance1 = Vector3::new( 2_f64, -3_f64, 1_f64);
+    /// let distance_0_50 = Vector3::new( 1_f64 / 2_f64,  0_f64,         5_f64 / 2_f64);
+    /// let distance_0_25 = Vector3::new(-1_f64 / 4_f64,  3_f64 / 2_f64, 13_f64 / 4_f64);
+    /// let distance_0_75 = Vector3::new( 5_f64 / 4_f64, -3_f64 / 2_f64, 7_f64 / 4_f64);
+    /// let qq0 = DualQuaternion::from_parts(
+    ///     Quaternion::from_parts(1_f64, Vector3::zero()),
+    ///     Quaternion::from_parts(0_f64, distance0 / 2_f64),
+    /// );
+    /// let qq1 = DualQuaternion::from_parts(
+    ///     Quaternion::from_parts(1_f64, Vector3::zero()),
+    ///     Quaternion::from_parts(0_f64, distance1 / 2_f64),
+    /// );
+    /// let qq_0_50 = DualQuaternion::from_parts(
+    ///     Quaternion::from_parts(1_f64, Vector3::zero()),
+    ///     Quaternion::from_parts(0_f64, distance_0_50 / 2_f64),
+    /// );
+    /// let qq_0_25 = DualQuaternion::from_parts(
+    ///     Quaternion::from_parts(1_f64, Vector3::zero()),
+    ///     Quaternion::from_parts(0_f64, distance_0_25 / 2_f64),
+    /// );
+    /// let qq_0_75 = DualQuaternion::from_parts(
+    ///     Quaternion::from_parts(1_f64, Vector3::zero()),
+    ///     Quaternion::from_parts(0_f64, distance_0_75 / 2_f64),
+    /// );
+    ///
+    /// assert_relative_eq!(qq0.sclerp(&qq1, 0.0_f64),  qq0,     abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(qq0.sclerp(&qq1, 1.0_f64),  qq1,     abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(qq0.sclerp(&qq1, 0.5_f64),  qq_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(qq0.sclerp(&qq1, 0.25_f64), qq_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(qq0.sclerp(&qq1, 0.75_f64), qq_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// #
+    /// # assert_eq!(qq0.real_norm(), 1_f64);
+    /// # assert_eq!(qq1.real_norm(), 1_f64);
+    /// # assert_eq!(qq_0_50.real_norm(), 1_f64);
+    /// # assert_eq!(qq_0_25.real_norm(), 1_f64);
+    /// # assert_eq!(qq_0_75.real_norm(), 1_f64);
+    /// #
+    /// # assert_eq!(qq0.real.dot(&qq0.dual), 0_f64);
+    /// # assert_eq!(qq1.real.dot(&qq1.dual), 0_f64);
+    /// # assert_eq!(qq_0_50.real.dot(&qq_0_50.dual), 0_f64);
+    /// # assert_eq!(qq_0_25.real.dot(&qq_0_25.dual), 0_f64);
+    /// # assert_eq!(qq_0_75.real.dot(&qq_0_75.dual), 0_f64);
+    /// #
+    ///
+    /// let point = Point3::new(2_f64, 3_f64, -5_f64);
+    /// let expected_0_00 = point + distance0;
+    /// let expected_1_00 = point + distance1;
+    /// let expected_0_50 = point + distance_0_50;
+    /// let expected_0_25 = point + distance_0_25;
+    /// let expected_0_75 = point + distance_0_75;
+    /// let result_0_00 = apply_point(&qq0.sclerp(&qq1, 0.0_f64), &point);
+    /// let result_1_00 = apply_point(&qq0.sclerp(&qq1, 1.0_f64), &point);
+    /// let result_0_50 = apply_point(&qq0.sclerp(&qq1, 0.5_f64), &point);
+    /// let result_0_25 = apply_point(&qq0.sclerp(&qq1, 0.25_f64), &point);
+    /// let result_0_75 = apply_point(&qq0.sclerp(&qq1, 0.75_f64), &point);
+    /// #
+    /// # assert_relative_eq!(apply_point(&qq0,     &point), expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// # assert_relative_eq!(apply_point(&qq1,     &point), expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// # assert_relative_eq!(apply_point(&qq_0_50, &point), expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// # assert_relative_eq!(apply_point(&qq_0_25, &point), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// # assert_relative_eq!(apply_point(&qq_0_75, &point), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// #
+    ///
+    /// assert_relative_eq!(result_0_00, expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result_1_00, expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result_0_50, expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result_0_25, expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result_0_75, expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// ```
+    ///
+    /// Screw linear interpolation between two unit dual quaternions representing rotations.
+    ///
+    /// ```
+    /// # use approx_cmp::assert_relative_eq;
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// #     Point3,
+    /// #     Unit,
+    /// #     Vector3,
+    /// # };
+    /// # use cglinalg_trigonometry::Radians;
+    /// #
+    /// # use core::f64;
+    /// #
+    /// fn apply_point(rotation: &DualQuaternion<f64>, point: &Point3<f64>) -> Point3<f64> {
+    ///     let dual_point = DualQuaternion::new_dual_point(*point);
+    ///     let rotated_dual_point = rotation * dual_point * rotation.conjugate_cross();
+    ///     let rotated_vector = rotated_dual_point.dual.vector();
+    ///
+    ///     Point3::from_vector(&rotated_vector)
+    /// }
+    ///
+    /// let angle0 = Radians(f64::consts::FRAC_PI_4);
+    /// let angle1 = Radians(3_f64 * f64::consts::FRAC_PI_4);
+    /// let angle_0_50 = Radians(f64::consts::FRAC_PI_2);
+    /// let angle_0_25 = Radians(3_f64 * f64::consts::FRAC_PI_8);
+    /// let angle_0_75 = Radians(5_f64 * f64::consts::FRAC_PI_8);
+    /// let qq0 = DualQuaternion::from_axis_angle(&Unit::from_value(Vector3::unit_z()), angle0);
+    /// let qq1 = DualQuaternion::from_axis_angle(&Unit::from_value(Vector3::unit_z()), angle1);
+    /// let qq_0_50 = DualQuaternion::from_axis_angle(&Unit::from_value(Vector3::unit_z()), angle_0_50);
+    /// let qq_0_25 = DualQuaternion::from_axis_angle(&Unit::from_value(Vector3::unit_z()), angle_0_25);
+    /// let qq_0_75 = DualQuaternion::from_axis_angle(&Unit::from_value(Vector3::unit_z()), angle_0_75);
+    ///
+    /// assert_relative_eq!(qq0.sclerp(&qq1, 0.0_f64),  qq0,     abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(qq0.sclerp(&qq1, 1.0_f64),  qq1,     abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(qq0.sclerp(&qq1, 0.5_f64),  qq_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(qq0.sclerp(&qq1, 0.25_f64), qq_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(qq0.sclerp(&qq1, 0.75_f64), qq_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// #
+    /// # assert_eq!(qq0.real_norm(), 1_f64);
+    /// # assert_eq!(qq1.real_norm(), 1_f64);
+    /// # assert_eq!(qq_0_50.real_norm(), 1_f64);
+    /// # assert_eq!(qq_0_25.real_norm(), 1_f64);
+    /// # assert_eq!(qq_0_75.real_norm(), 1_f64);
+    /// #
+    /// # assert_eq!(qq0.real.dot(&qq0.dual), 0_f64);
+    /// # assert_eq!(qq1.real.dot(&qq1.dual), 0_f64);
+    /// # assert_eq!(qq_0_50.real.dot(&qq_0_50.dual), 0_f64);
+    /// # assert_eq!(qq_0_25.real.dot(&qq_0_25.dual), 0_f64);
+    /// # assert_eq!(qq_0_75.real.dot(&qq_0_75.dual), 0_f64);
+    /// #
+    /// # let cos_pi_over_8 = f64::sqrt(2_f64 + f64::sqrt(2_f64)) / 2_f64;
+    /// # let sin_pi_over_8 = f64::sqrt(2_f64 - f64::sqrt(2_f64)) / 2_f64;
+    /// # let cos_3_pi_over_8 = f64::sqrt(2_f64 - f64::sqrt(2_f64)) / 2_f64;
+    /// # let sin_3_pi_over_8 = f64::sqrt(2_f64 + f64::sqrt(2_f64)) / 2_f64;
+    /// # let cos_pi_over_4 = 1_f64 /  f64::sqrt(2_f64);
+    /// # let sin_pi_over_4 = 1_f64 / f64::sqrt(2_f64);
+    /// # let cos_3_pi_over_16 = f64::sqrt(2_f64 + f64::sqrt(2_f64 - f64::sqrt(2_f64))) / 2_f64;
+    /// # let sin_3_pi_over_16 = f64::sqrt(2_f64 - f64::sqrt(2_f64 - f64::sqrt(2_f64))) / 2_f64;
+    /// # let cos_5_pi_over_16 = f64::sqrt(2_f64 - f64::sqrt(2_f64 - f64::sqrt(2_f64))) / 2_f64;
+    /// # let sin_5_pi_over_16 = f64::sqrt(2_f64 + f64::sqrt(2_f64 - f64::sqrt(2_f64))) / 2_f64;
+    /// # let qq0_exact = DualQuaternion::from_parts(
+    /// #     Quaternion::new(cos_pi_over_8, 0_f64, 0_f64, sin_pi_over_8),
+    /// #     Quaternion::zero(),
+    /// # );
+    /// # let qq1_exact = DualQuaternion::from_parts(
+    /// #     Quaternion::new(cos_3_pi_over_8, 0_f64, 0_f64, sin_3_pi_over_8),
+    /// #     Quaternion::zero(),
+    /// # );
+    /// # let qq_0_50_exact = DualQuaternion::from_parts(
+    /// #     Quaternion::new(cos_pi_over_4, 0_f64, 0_f64, sin_pi_over_4),
+    /// #     Quaternion::zero(),
+    /// # );
+    /// # let qq_0_25_exact = DualQuaternion::from_parts(
+    /// #     Quaternion::new(cos_3_pi_over_16, 0_f64, 0_f64, sin_3_pi_over_16),
+    /// #     Quaternion::zero(),
+    /// # );
+    /// # let qq_0_75_exact = DualQuaternion::from_parts(
+    /// #     Quaternion::new(cos_5_pi_over_16, 0_f64, 0_f64, sin_5_pi_over_16),
+    /// #     Quaternion::zero(),
+    /// # );
+    /// #
+    /// # assert_relative_eq!(qq0,     qq0_exact,     abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// # assert_relative_eq!(qq1,     qq1_exact,     abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// # assert_relative_eq!(qq_0_50, qq_0_50_exact, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// # assert_relative_eq!(qq_0_25, qq_0_25_exact, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// # assert_relative_eq!(qq_0_75, qq_0_75_exact, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// #
+    ///
+    /// let point = Point3::new(1_f64, 0_f64, 0_f64);
+    /// let expected_0_00 = Point3::new( f64::sqrt(1_f64 / 2_f64), f64::sqrt(1_f64 / 2_f64), 0_f64);
+    /// let expected_1_00 = Point3::new(-f64::sqrt(1_f64 / 2_f64), f64::sqrt(1_f64 / 2_f64), 0_f64);
+    /// let expected_0_50 = Point3::new( 0_f64,                    1_f64,                    0_f64);
+    /// let expected_0_25 = Point3::new( f64::sqrt(2_f64 - f64::sqrt(2_f64)) / 2_f64, f64::sqrt(2_f64 + f64::sqrt(2_f64)) / 2_f64, 0_f64);
+    /// let expected_0_75 = Point3::new(-f64::sqrt(2_f64 - f64::sqrt(2_f64)) / 2_f64, f64::sqrt(2_f64 + f64::sqrt(2_f64)) / 2_f64, 0_f64);
+    /// let result_0_00 = apply_point(&qq0.sclerp(&qq1, 0.0_f64), &point);
+    /// let result_1_00 = apply_point(&qq0.sclerp(&qq1, 1.0_f64), &point);
+    /// let result_0_50 = apply_point(&qq0.sclerp(&qq1, 0.5_f64), &point);
+    /// let result_0_25 = apply_point(&qq0.sclerp(&qq1, 0.25_f64), &point);
+    /// let result_0_75 = apply_point(&qq0.sclerp(&qq1, 0.75_f64), &point);
+    /// #
+    /// # assert_relative_eq!(apply_point(&qq0,     &point), expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// # assert_relative_eq!(apply_point(&qq1,     &point), expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// # assert_relative_eq!(apply_point(&qq_0_50, &point), expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// # assert_relative_eq!(apply_point(&qq_0_25, &point), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// # assert_relative_eq!(apply_point(&qq_0_75, &point), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// #
+    ///
+    /// assert_relative_eq!(result_0_00, expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result_1_00, expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result_0_50, expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result_0_25, expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result_0_75, expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// ```
+    ///
+    /// Screw linear interpolation between two screw motions. The first one has a translation
+    /// of zero, that that all it does is apply a rotation. The second one applies a rotation and
+    /// a translation.
+    ///
+    /// ```
+    /// # use approx_cmp::{assert_relative_eq, assert_ulps_eq};
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// #     Point3,
+    /// #     Unit,
+    /// #     Vector3,
+    /// # };
+    /// # use cglinalg_trigonometry::Radians;
+    /// #
+    /// # use core::f64;
+    /// #
+    /// fn apply_point(screw: &DualQuaternion<f64>, point: &Point3<f64>) -> Point3<f64> {
+    ///     let dual_point = DualQuaternion::new_dual_point(*point);
+    ///     let screwed_dual_point = screw * dual_point * screw.conjugate_cross();
+    ///     let screwed_vector = screwed_dual_point.dual.vector();
+    ///
+    ///     Point3::from_vector(&screwed_vector)
+    /// }
+    ///
+    /// let distance0 = Vector3::new(0_f64, 0_f64, 0_f64);
+    /// let distance1 = Vector3::new(0_f64, 0_f64, 1_f64);
+    /// let distance_0_50 = Vector3::new(0_f64, 0_f64, 1_f64 / 2_f64);
+    /// let distance_0_25 = Vector3::new(0_f64, 0_f64, 1_f64 / 4_f64);
+    /// let distance_0_75 = Vector3::new(0_f64, 0_f64, 3_f64 / 4_f64);
+    /// let angle0 = Radians(f64::consts::FRAC_PI_4);
+    /// let angle1 = Radians(3_f64 * f64::consts::FRAC_PI_4);
+    /// let angle_0_50 = Radians(f64::consts::FRAC_PI_2);
+    /// let angle_0_25 = Radians(3_f64 * f64::consts::FRAC_PI_8);
+    /// let angle_0_75 = Radians(5_f64 * f64::consts::FRAC_PI_8);
+    /// let qq0 = DualQuaternion::from_axis_angle_translation(
+    ///     &Unit::from_value(Vector3::unit_z()),
+    ///     angle0,
+    ///     &distance0,
+    /// );
+    /// let qq1 = DualQuaternion::from_axis_angle_translation(
+    ///     &Unit::from_value(Vector3::unit_z()),
+    ///     angle1,
+    ///     &distance1,
+    /// );
+    /// let qq_0_50 = DualQuaternion::from_axis_angle_translation(
+    ///     &Unit::from_value(Vector3::unit_z()),
+    ///     angle_0_50,
+    ///     &distance_0_50,
+    /// );
+    /// let qq_0_25 = DualQuaternion::from_axis_angle_translation(
+    ///     &Unit::from_value(Vector3::unit_z()),
+    ///     angle_0_25,
+    ///     &distance_0_25,
+    /// );
+    /// let qq_0_75 = DualQuaternion::from_axis_angle_translation(
+    ///     &Unit::from_value(Vector3::unit_z()),
+    ///     angle_0_75,
+    ///     &distance_0_75,
+    /// );
+    ///
+    /// assert_relative_eq!(qq0.sclerp(&qq1, 0.0_f64),  qq0,     abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(qq0.sclerp(&qq1, 1.0_f64),  qq1,     abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(qq0.sclerp(&qq1, 0.5_f64),  qq_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(qq0.sclerp(&qq1, 0.25_f64), qq_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(qq0.sclerp(&qq1, 0.75_f64), qq_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// #
+    /// # assert_eq!(qq0.real_norm(), 1_f64);
+    /// # assert_eq!(qq1.real_norm(), 1_f64);
+    /// # assert_eq!(qq_0_50.real_norm(), 1_f64);
+    /// # assert_eq!(qq_0_25.real_norm(), 1_f64);
+    /// # assert_eq!(qq_0_75.real_norm(), 1_f64);
+    /// #
+    /// # assert_eq!(qq0.real.dot(&qq0.dual), 0_f64);
+    /// # assert_eq!(qq1.real.dot(&qq1.dual), 0_f64);
+    /// # assert_ulps_eq!(qq_0_50.real.dot(&qq_0_50.dual), 0_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    /// # assert_ulps_eq!(qq_0_25.real.dot(&qq_0_25.dual), 0_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    /// # assert_ulps_eq!(qq_0_75.real.dot(&qq_0_75.dual), 0_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    /// #
+    ///
+    /// let point = Point3::new(1_f64, 0_f64, 0_f64);
+    /// let expected_0_00 = Point3::new( f64::sqrt(1_f64 / 2_f64), f64::sqrt(1_f64 / 2_f64), 0_f64);
+    /// let expected_1_00 = Point3::new(-f64::sqrt(1_f64 / 2_f64), f64::sqrt(1_f64 / 2_f64), 1_f64);
+    /// let expected_0_50 = Point3::new(0_f64, 1_f64, 1_f64 / 2_f64);
+    /// let expected_0_25 = Point3::new(
+    ///     f64::sqrt(2_f64 - f64::sqrt(2_f64)) / 2_f64,
+    ///     f64::sqrt(2_f64 + f64::sqrt(2_f64)) / 2_f64,
+    ///     1_f64 / 4_f64,
+    /// );
+    /// let expected_0_75 = Point3::new(
+    ///     -f64::sqrt(2_f64 - f64::sqrt(2_f64)) / 2_f64,
+    ///      f64::sqrt(2_f64 + f64::sqrt(2_f64)) / 2_f64,
+    ///      3_f64 / 4_f64,
+    /// );
+    /// let result_0_00 = apply_point(&qq0.sclerp(&qq1, 0.0_f64), &point);
+    /// let result_1_00 = apply_point(&qq0.sclerp(&qq1, 1.0_f64), &point);
+    /// let result_0_50 = apply_point(&qq0.sclerp(&qq1, 0.5_f64), &point);
+    /// let result_0_25 = apply_point(&qq0.sclerp(&qq1, 0.25_f64), &point);
+    /// let result_0_75 = apply_point(&qq0.sclerp(&qq1, 0.75_f64), &point);
+    /// #
+    /// # assert_relative_eq!(apply_point(&qq0,     &point), expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// # assert_relative_eq!(apply_point(&qq1,     &point), expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// # assert_relative_eq!(apply_point(&qq_0_50, &point), expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// # assert_relative_eq!(apply_point(&qq_0_25, &point), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// # assert_relative_eq!(apply_point(&qq_0_75, &point), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// #
+    ///
+    /// assert_relative_eq!(result_0_00, expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result_1_00, expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result_0_50, expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result_0_25, expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(result_0_75, expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// ```
+    #[inline]
+    pub fn sclerp(&self, other: &Self, amount: S) -> Self {
+        Self::sclerp_eps(self, other, amount, cglinalg_numeric::cast(0.0005))
+    }
+
+    #[inline]
+    fn sclerp_eps(&self, other: &Self, amount: S, lerp_threshold: S) -> Self {
+        let zero = S::zero();
+        let one = S::one();
+        let two = S::one() + S::one();
+        let one_half = one / two;
+        let normalized_self = self.normalize();
+        let normalized_other = other.normalize();
+
+        let normalized_other = if self.real.dot(&other.real) < zero {
+            -normalized_other
+        } else {
+            normalized_other
+        };
+
+        let difference = normalized_self.conjugate_star() * normalized_other;
+        let norm_squared = difference.real.vector().norm_squared();
+        if SimdScalarSigned::abs(norm_squared) < lerp_threshold {
+            return Self::lerp(&normalized_self, &normalized_other, amount);
+        }
+
+        let cos_half_angle = difference.real.scalar();
+        let sin_half_angle_squared = norm_squared;
+        let one_over_sin_half_angle_squared = one / sin_half_angle_squared;
+        let one_over_sin_half_angle = S::sqrt(one_over_sin_half_angle_squared);
+
+        let mut pitch = -two * difference.dual.scalar() * one_over_sin_half_angle;
+        let screw_axis = difference.real.vector() * one_over_sin_half_angle;
+        let moment = {
+            let lhs = difference.dual.vector() * one_over_sin_half_angle;
+            let rhs = screw_axis * (pitch * cos_half_angle * one_half) * one_over_sin_half_angle;
+            lhs - rhs
+        };
+
+        /*
+        let sin_half_angle = S::sqrt(sin_half_angle_squared);
+        let angle = amount * two * S::atan2(sin_half_angle, cos_half_angle);
+        */
+        let angle = amount * two * S::acos(cos_half_angle);
+        pitch *= amount;
+
+        let sin_amount_angle_over_two = S::sin(one_half * angle);
+        let cos_amount_angle_over_two = S::cos(one_half * angle);
+
+        let real = {
+            let q_rs = cos_amount_angle_over_two;
+            let q_rv = screw_axis * sin_amount_angle_over_two;
+            Quaternion::from_parts(q_rs, q_rv)
+        };
+        let dual = {
+            let q_ds = -pitch * one_half * sin_amount_angle_over_two;
+            let q_dv = moment * sin_amount_angle_over_two + screw_axis * (pitch * one_half * cos_amount_angle_over_two);
+            Quaternion::from_parts(q_ds, q_dv)
+        };
+        let difference_interpolated = DualQuaternion::from_parts(real, dual);
+
+        normalized_self * difference_interpolated
     }
 
     /// Extracts the rotation part of a dual quaternion.
