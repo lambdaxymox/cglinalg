@@ -1,41 +1,63 @@
 use approx_cmp::assert_relative_eq;
-use cglinalg_core::{
-    Quaternion,
-    Unit,
-    Vector3,
-};
+use cglinalg_core::{Normed, Quaternion, Unit, Vector3};
 use cglinalg_trigonometry::Radians;
 
 use core::f64;
 
+#[rustfmt::skip]
 #[test]
-fn test_quaternion_ln_exp_pi_i() {
+fn test_quaternion_ln_exp_pi_unit_pure_quaternions1() {
     let pi = f64::consts::PI;
-    let quaternion = Quaternion::unit_x() * pi;
-    let expected = Quaternion::zero();
-    let result = quaternion.exp().ln();
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    let unit_x = Quaternion::unit_x();
+    let unit_y = Quaternion::unit_y();
+    let unit_z = Quaternion::unit_z();
+    let zero = Quaternion::zero();
+
+    assert_relative_eq!(( unit_x * pi).exp().ln(), zero, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!((-unit_x * pi).exp().ln(), zero, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(( unit_y * pi).exp().ln(), zero, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!((-unit_y * pi).exp().ln(), zero, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(( unit_z * pi).exp().ln(), zero, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!((-unit_z * pi).exp().ln(), zero, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
-fn test_quaternion_ln_exp_pi_j() {
+fn test_quaternion_ln_exp_pi_unit_pure_quaternions2() {
     let pi = f64::consts::PI;
-    let quaternion = Quaternion::unit_y() * pi;
-    let expected = Quaternion::zero();
-    let result = quaternion.exp().ln();
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-}
+    let unit_px_py = Quaternion::new(0_f64,  1_f64,  1_f64, 0_f64).normalize();
+    let unit_px_ny = Quaternion::new(0_f64,  1_f64, -1_f64, 0_f64).normalize();
+    let unit_nx_py = Quaternion::new(0_f64, -1_f64,  1_f64, 0_f64).normalize();
+    let unit_nx_ny = Quaternion::new(0_f64, -1_f64, -1_f64, 0_f64).normalize();
 
-#[test]
-fn test_quaternion_ln_exp_pi_k() {
-    let pi = f64::consts::PI;
-    let quaternion = Quaternion::unit_z() * pi;
-    let expected = Quaternion::zero();
-    let result = quaternion.exp().ln();
+    let unit_px_pz = Quaternion::new(0_f64,  1_f64, 0_f64,  1_f64).normalize();
+    let unit_px_nz = Quaternion::new(0_f64,  1_f64, 0_f64, -1_f64).normalize();
+    let unit_nx_pz = Quaternion::new(0_f64, -1_f64, 0_f64,  1_f64).normalize();
+    let unit_nx_nz = Quaternion::new(0_f64, -1_f64, 0_f64, -1_f64).normalize();
 
-    assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    let unit_py_pz = Quaternion::new(0_f64, 0_f64,  1_f64,  1_f64).normalize();
+    let unit_py_nz = Quaternion::new(0_f64, 0_f64,  1_f64, -1_f64).normalize();
+    let unit_ny_pz = Quaternion::new(0_f64, 0_f64, -1_f64,  1_f64).normalize();
+    let unit_ny_nz = Quaternion::new(0_f64, 0_f64, -1_f64, -1_f64).normalize();
+
+    let zero = Quaternion::zero();
+
+    assert_relative_eq!((unit_px_py * pi).exp().ln(), zero, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!((unit_px_ny * pi).exp().ln(), zero, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!((unit_nx_py * pi).exp().ln(), zero, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!((unit_nx_ny * pi).exp().ln(), zero, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+
+    assert_relative_eq!((unit_px_pz * pi).exp().ln(), zero, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!((unit_px_nz * pi).exp().ln(), zero, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!((unit_nx_pz * pi).exp().ln(), zero, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!((unit_nx_nz * pi).exp().ln(), zero, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+
+    assert_relative_eq!((unit_py_pz * pi).exp().ln(), zero, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!((unit_py_nz * pi).exp().ln(), zero, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!((unit_ny_pz * pi).exp().ln(), zero, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!((unit_ny_nz * pi).exp().ln(), zero, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]

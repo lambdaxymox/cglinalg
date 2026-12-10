@@ -44,3 +44,5 @@ mod test_to_affine_matrix;
 mod test_to_affine_matrix_mut;
 mod test_to_matrix;
 mod test_to_matrix_mut;
+mod test_slerp_small_angles1;
+mod test_slerp_small_angles2;

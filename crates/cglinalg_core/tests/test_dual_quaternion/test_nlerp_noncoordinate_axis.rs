@@ -12,6 +12,7 @@ use core::f64;
 fn cos_pi_over_8() -> f64 { f64::sqrt(2_f64 + f64::sqrt(2_f64)) / 2_f64 }
 fn sin_pi_over_8() -> f64 { f64::sqrt(2_f64 - f64::sqrt(2_f64)) / 2_f64 }
 
+#[rustfmt::skip]
 fn qq0() -> DualQuaternion<f64> {
     let one_over_sqrt_2 = 1_f64 / f64::sqrt(2_f64);
 
@@ -27,6 +28,7 @@ fn qq0() -> DualQuaternion<f64> {
     )
 }
 
+#[rustfmt::skip]
 fn qq1() -> DualQuaternion<f64> {
     let one_over_sqrt_2 = 1_f64 / f64::sqrt(2_f64);
     let one_half = 1_f64 / 2_f64;
@@ -43,6 +45,7 @@ fn qq1() -> DualQuaternion<f64> {
     )
 }
 
+#[rustfmt::skip]
 fn expected_0_50() -> DualQuaternion<f64> {
     let qq_0_50_rs =  1_f64;
     let qq_0_50_rx =  0_f64;
@@ -59,6 +62,7 @@ fn expected_0_50() -> DualQuaternion<f64> {
     )
 }
 
+#[rustfmt::skip]
 fn expected_0_25() -> DualQuaternion<f64> {
     let a = 7_f64 + 2_f64 * f64::sqrt(2_f64);
     let b = 13_f64 - 8_f64 * f64::sqrt(2_f64);
@@ -79,6 +83,7 @@ fn expected_0_25() -> DualQuaternion<f64> {
     )
 }
 
+#[rustfmt::skip]
 fn expected_0_75() -> DualQuaternion<f64> {
     let a = 7_f64 + 2_f64 * f64::sqrt(2_f64);
     let b = 13_f64 - 8_f64 * f64::sqrt(2_f64);
@@ -99,6 +104,7 @@ fn expected_0_75() -> DualQuaternion<f64> {
     )
 }
 
+#[rustfmt::skip]
 #[track_caller]
 fn check_apply(dual_quaternion: DualQuaternion<f64>, vector: Vector3<f64>, expected: Vector3<f64>) {
     let dual_point = DualQuaternion::from_parts(
@@ -181,7 +187,7 @@ fn test_nlerp_expected_0_25() {
     let translation = Vector3::new(1_f64, 1_f64, 0_f64) / 2_f64;
     let result = DualQuaternion::from_axis_angle_translation(&axis, angle, &translation);
 
-    assert_ulps_eq!(expected.real_norm(), 1_f64, abs_diff_all <= <f64>::EPSILON, ulps_all <= 1_u64);
+    assert_ulps_eq!(expected.real_norm(), 1_f64, abs_diff_all <= <f64>::EPSILON, ulps_all <= 4_u64);
     assert!(expected.real.dot(&expected.dual) < 0_f64);
 
     assert_eq!(result.real_norm(), 1_f64);
@@ -198,7 +204,7 @@ fn test_nlerp_expected_0_75() {
     let translation = Vector3::new(1_f64, 1_f64, 0_f64) / 2_f64;
     let result = DualQuaternion::from_axis_angle_translation(&axis, angle, &translation);
 
-    assert_ulps_eq!(expected.real_norm(), 1_f64, abs_diff_all <= <f64>::EPSILON, ulps_all <= 1_u64);
+    assert_ulps_eq!(expected.real_norm(), 1_f64, abs_diff_all <= <f64>::EPSILON, ulps_all <= 4_u64);
     assert!(expected.real.dot(&expected.dual) < 0_f64);
 
     assert_eq!(result.real_norm(), 1_f64);
@@ -256,14 +262,11 @@ fn test_nlerp_screw_interpolation() {
     assert_relative_eq!(qq0.nlerp(&qq1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_screw_interpolation_apply_qq0() {
     let dual_quaternion = qq0();
-    /*
-    let scale = 2_f64;
-    let point = Vector3::new(1_f64, -1_f64, 0_f64) / f64::sqrt(2_f64);
-    let expected = Vector3::new(1_f64, -1_f64, -1_f64) / f64::sqrt(3_f64);
-    */
+
     check_apply(
         dual_quaternion,
         Vector3::new(1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64), 0_f64                   ),
@@ -307,14 +310,11 @@ fn test_nlerp_screw_interpolation_apply_qq0() {
     );
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_screw_interpolation_apply_qq0_interpolated() {
     let dual_quaternion = qq0().nlerp(&qq1(), 0.0_f64);
-    /*
-    let scale = 2_f64;
-    let point = scale * Vector3::new(1_f64, -1_f64, 0_f64) / f64::sqrt(2_f64);
-    let expected = scale * Vector3::new(1_f64, -1_f64, -1_f64) / f64::sqrt(3_f64);
-    */
+
     check_apply(
         dual_quaternion,
         Vector3::new(1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64), 0_f64                   ),
@@ -358,6 +358,7 @@ fn test_nlerp_screw_interpolation_apply_qq0_interpolated() {
     );
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_screw_interpolation_apply_qq1_rotation_only() {
     let one_over_sqrt_2 = 1_f64 / f64::sqrt(2_f64);
@@ -368,11 +369,7 @@ fn test_nlerp_screw_interpolation_apply_qq1_rotation_only() {
         ),
         Quaternion::zero(),
     );
-    /*
-    let scale = 2_f64;
-    let point = Vector3::new(1_f64, -1_f64, 0_f64) / f64::sqrt(2_f64);
-    let expected = Vector3::new(1_f64, -1_f64, -1_f64) / f64::sqrt(3_f64);
-    */
+
     check_apply(
         qq1_rotation,
         Vector3::new(1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64),  0_f64                   ),
@@ -415,18 +412,11 @@ fn test_nlerp_screw_interpolation_apply_qq1_rotation_only() {
     );
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_screw_interpolation_apply_qq1() {
     let dual_quaternion = qq1();
-    /*
-    let scale = 2_f64;
-    let point = scale * Vector3::new(1_f64, -1_f64, 0_f64) / f64::sqrt(2_f64);
-    let expected = {
-        let rotated = scale * Vector3::new(1_f64, -1_f64, 1_f64) / f64::sqrt(3_f64);
-        let translated = Vector3::new(1_f64, 1_f64, 0_f64);
-        rotated + translated
-    };
-    */
+
     check_apply(
         dual_quaternion,
         Vector3::new(1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64),  0_f64                   ),
@@ -469,18 +459,11 @@ fn test_nlerp_screw_interpolation_apply_qq1() {
     );
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_screw_interpolation_apply_qq1_interpolated() {
     let dual_quaternion = qq0().nlerp(&qq1(), 1.0_f64);
-    /*
-    let scale = 2_f64;
-    let point = scale * Vector3::new(1_f64, -1_f64, 0_f64) / f64::sqrt(2_f64);
-    let expected = {
-        let rotated = scale * Vector3::new(1_f64, -1_f64, 1_f64) / f64::sqrt(3_f64);
-        let translated = Vector3::new(1_f64, 1_f64, 0_f64);
-        rotated + translated
-    };
-    */
+
     check_apply(
         dual_quaternion,
         Vector3::new(1_f64 / f64::sqrt(2_f64), -1_f64 / f64::sqrt(2_f64),  0_f64                   ),

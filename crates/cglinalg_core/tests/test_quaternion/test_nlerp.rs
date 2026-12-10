@@ -7,6 +7,7 @@ use cglinalg_core::{
 
 use core::f64;
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_interpolation1() {
     let q0 = Quaternion::new(0_f64, 0_f64, 0_f64, 0_f64);
@@ -24,6 +25,7 @@ fn test_nlerp_interpolation1() {
     assert_eq!(q0.nlerp(&q1, 0.75_f64), expected_0_75);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_interpolation2() {
     let q0 = Quaternion::from_parts(1_f64, Vector3::new(1_f64, 1_f64, 0_f64));
@@ -42,6 +44,7 @@ fn test_nlerp_interpolation2() {
     assert_relative_eq!(q0.nlerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_interpolation3() {
     let q0 = Quaternion::new(1_f64, 1_f64, 1_f64, 1_f64);
@@ -55,6 +58,7 @@ fn test_nlerp_interpolation3() {
     assert_eq!(q0.nlerp(&q1, 0.75_f64), expected);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_interpolation4() {
     let q0 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, 1_f64 / 2_f64, f64::sqrt(3_f64) / 2_f64));
@@ -92,6 +96,7 @@ fn test_nlerp_interpolation4() {
     assert_relative_eq!(q0.nlerp(&q1, t2),      expected_t2,   abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_interpolation5() {
     let q0 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, -1_f64 / 2_f64, f64::sqrt(3_f64) / 2_f64));
@@ -129,6 +134,7 @@ fn test_nlerp_interpolation5() {
     assert_relative_eq!(q0.nlerp(&q1, t2),      expected_t2,   abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_interpolation6() {
     let q0 = Quaternion::from_parts(0_f64, Vector3::new(1_f64 / 2_f64, 0_f64, f64::sqrt(3_f64) / 2_f64));
@@ -166,6 +172,7 @@ fn test_nlerp_interpolation6() {
     assert_relative_eq!(q0.nlerp(&q1, t2),      expected_t2,   abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_interpolation7() {
     let q0 = Quaternion::from_parts(0_f64, Vector3::new(-1_f64 / 2_f64, 0_f64, f64::sqrt(3_f64) / 2_f64));
@@ -203,6 +210,7 @@ fn test_nlerp_interpolation7() {
     assert_relative_eq!(q0.nlerp(&q1, t2),      expected_t2,   abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_interpolation8() {
     let q0 = Quaternion::from_parts(0_f64, Vector3::new(1_f64 / 2_f64, f64::sqrt(3_f64) / 2_f64, 0_f64));
@@ -240,6 +248,7 @@ fn test_nlerp_interpolation8() {
     assert_relative_eq!(q0.nlerp(&q1, t2),      expected_t2,   abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_interpolation9() {
     let q0 = Quaternion::from_parts(0_f64, Vector3::new(-1_f64 / 2_f64, f64::sqrt(3_f64) / 2_f64, 0_f64));

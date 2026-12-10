@@ -33,3 +33,6 @@ mod test_sclerp3_dual;
 mod test_sclerp3_real;
 mod test_sclerp4_dual;
 mod test_sclerp4_real;
+mod test_sclerp_small_angles1;
+mod test_sclerp_small_angles2;
+mod test_sclerp_small_angles3;

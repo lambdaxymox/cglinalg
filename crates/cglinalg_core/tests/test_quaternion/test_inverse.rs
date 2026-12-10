@@ -18,7 +18,7 @@ fn test_is_invertible() {
 }
 
 #[test]
-fn test_univertible_quaternion() {
+fn test_non_invertible_quaternion() {
     let quaternion: Quaternion<f64> = Quaternion::zero();
     let expected = None;
     let result = quaternion.try_inverse();
@@ -27,7 +27,7 @@ fn test_univertible_quaternion() {
 }
 
 #[test]
-fn test_univertible_quaternion_is_not_invertible() {
+fn test_non_invertible_quaternion_is_not_invertible() {
     let quaternion: Quaternion<f64> = Quaternion::zero();
 
     assert!(!quaternion.is_invertible());

@@ -4,6 +4,7 @@ use cglinalg_core::{
     Vector3,
 };
 
+#[rustfmt::skip]
 #[test]
 fn test_slerp_quaternion3_01() {
     let q0 = Quaternion::from_parts(
@@ -40,6 +41,7 @@ fn test_slerp_quaternion3_01() {
     assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_slerp_quaternion3_02() {
     let q0 = Quaternion::from_parts(
@@ -76,6 +78,7 @@ fn test_slerp_quaternion3_02() {
     assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_slerp_quaternion3_03() {
     let q0 = Quaternion::from_parts(
@@ -112,6 +115,7 @@ fn test_slerp_quaternion3_03() {
     assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_slerp_quaternion3_04() {
     let q0 = Quaternion::from_parts(
@@ -148,6 +152,7 @@ fn test_slerp_quaternion3_04() {
     assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_slerp_quaternion3_05() {
     let q0 = Quaternion::from_parts(
@@ -184,6 +189,7 @@ fn test_slerp_quaternion3_05() {
     assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_slerp_quaternion3_06() {
     let q0 = Quaternion::from_parts(
@@ -220,6 +226,7 @@ fn test_slerp_quaternion3_06() {
     assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_slerp_quaternion3_07() {
     let q0 = Quaternion::from_parts(
@@ -256,6 +263,7 @@ fn test_slerp_quaternion3_07() {
     assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_slerp_quaternion3_08() {
     let q0 = Quaternion::from_parts(
@@ -292,6 +300,7 @@ fn test_slerp_quaternion3_08() {
     assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_slerp_quaternion3_09() {
     let q0 = Quaternion::from_parts(
@@ -328,6 +337,7 @@ fn test_slerp_quaternion3_09() {
     assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_slerp_quaternion3_10() {
     let q0 = Quaternion::from_parts(
@@ -364,6 +374,7 @@ fn test_slerp_quaternion3_10() {
     assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_slerp_quaternion3_11() {
     let q0 = Quaternion::from_parts(
@@ -400,6 +411,7 @@ fn test_slerp_quaternion3_11() {
     assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_slerp_quaternion3_12() {
     let q0 = Quaternion::from_parts(
@@ -436,6 +448,7 @@ fn test_slerp_quaternion3_12() {
     assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_slerp_quaternion3_13() {
     let q0 = Quaternion::from_parts(
@@ -472,6 +485,7 @@ fn test_slerp_quaternion3_13() {
     assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_slerp_quaternion3_14() {
     let q0 = Quaternion::from_parts(
@@ -508,6 +522,7 @@ fn test_slerp_quaternion3_14() {
     assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_slerp_quaternion3_15() {
     let q0 = Quaternion::from_parts(
@@ -544,6 +559,7 @@ fn test_slerp_quaternion3_15() {
     assert_relative_eq!(q0.slerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_slerp_quaternion3_16() {
     let q0 = Quaternion::from_parts(

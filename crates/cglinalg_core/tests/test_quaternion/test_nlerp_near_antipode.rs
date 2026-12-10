@@ -6,6 +6,7 @@ use cglinalg_core::{
 
 use core::f64;
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_near_antipode1() {
     let epsilons = [<f64>::EPSILON, 1e-12, 1e-11, 1e-10, 1e-9, 1e-8, 1e-7, 1e-6, 1e-5, 1e-4];
@@ -24,6 +25,7 @@ fn test_nlerp_near_antipode1() {
     }
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_near_antipode2() {
     let epsilons = [<f64>::EPSILON, 1e-12, 1e-11, 1e-10, 1e-9, 1e-8, 1e-7, 1e-6, 1e-5, 1e-4];
@@ -42,6 +44,7 @@ fn test_nlerp_near_antipode2() {
     }
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_near_antipode3() {
     let epsilons = [<f64>::EPSILON, 1e-12, 1e-11, 1e-10, 1e-9, 1e-8, 1e-7, 1e-6, 1e-5, 1e-4];
@@ -60,6 +63,7 @@ fn test_nlerp_near_antipode3() {
     }
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_near_antipode4() {
     let epsilons = [<f64>::EPSILON, 1e-12, 1e-11, 1e-10, 1e-9, 1e-8, 1e-7, 1e-6, 1e-5, 1e-4];
@@ -78,6 +82,7 @@ fn test_nlerp_near_antipode4() {
     }
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_near_antipode5() {
     let epsilons = [<f64>::EPSILON, 1e-12, 1e-11, 1e-10, 1e-9, 1e-8, 1e-7, 1e-6, 1e-5, 1e-4];
@@ -96,6 +101,7 @@ fn test_nlerp_near_antipode5() {
     }
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_near_antipode6() {
     let epsilons = [<f64>::EPSILON, 1e-12, 1e-11, 1e-10, 1e-9, 1e-8, 1e-7, 1e-6, 1e-5, 1e-4];

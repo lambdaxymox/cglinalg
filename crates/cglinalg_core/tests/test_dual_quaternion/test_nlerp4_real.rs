@@ -7,6 +7,7 @@ use cglinalg_core::{
 
 use core::f64;
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_dual_quaternion4_01() {
     let qq0 = DualQuaternion::from_real(Quaternion::from_parts(
@@ -38,6 +39,7 @@ fn test_nlerp_dual_quaternion4_01() {
     assert_relative_eq!(qq0.nlerp(&qq1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_dual_quaternion4_02() {
     let qq0 = DualQuaternion::from_real(Quaternion::from_parts(
@@ -69,6 +71,7 @@ fn test_nlerp_dual_quaternion4_02() {
     assert_relative_eq!(qq0.nlerp(&qq1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_dual_quaternion4_03() {
     let qq0 = DualQuaternion::from_real(Quaternion::from_parts(
@@ -100,6 +103,7 @@ fn test_nlerp_dual_quaternion4_03() {
     assert_relative_eq!(qq0.nlerp(&qq1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_dual_quaternion4_04() {
     let qq0 = DualQuaternion::from_real(Quaternion::from_parts(
@@ -131,6 +135,7 @@ fn test_nlerp_dual_quaternion4_04() {
     assert_relative_eq!(qq0.nlerp(&qq1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_dual_quaternion4_05() {
     let qq0 = DualQuaternion::from_real(Quaternion::from_parts(
@@ -162,6 +167,7 @@ fn test_nlerp_dual_quaternion4_05() {
     assert_relative_eq!(qq0.nlerp(&qq1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_dual_quaternion4_06() {
     let qq0 = DualQuaternion::from_real(Quaternion::from_parts(
@@ -193,6 +199,7 @@ fn test_nlerp_dual_quaternion4_06() {
     assert_relative_eq!(qq0.nlerp(&qq1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_dual_quaternion4_07() {
     let qq0 = DualQuaternion::from_real(Quaternion::from_parts(
@@ -224,6 +231,7 @@ fn test_nlerp_dual_quaternion4_07() {
     assert_relative_eq!(qq0.nlerp(&qq1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_dual_quaternion4_08() {
     let qq0 = DualQuaternion::from_real(Quaternion::from_parts(
@@ -255,6 +263,7 @@ fn test_nlerp_dual_quaternion4_08() {
     assert_relative_eq!(qq0.nlerp(&qq1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_dual_quaternion4_09() {
     let qq0 = DualQuaternion::from_real(Quaternion::from_parts(
@@ -286,6 +295,7 @@ fn test_nlerp_dual_quaternion4_09() {
     assert_relative_eq!(qq0.nlerp(&qq1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_dual_quaternion4_10() {
     let qq0 = DualQuaternion::from_real(Quaternion::from_parts(
@@ -317,6 +327,7 @@ fn test_nlerp_dual_quaternion4_10() {
     assert_relative_eq!(qq0.nlerp(&qq1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_dual_quaternion4_11() {
     let qq0 = DualQuaternion::from_real(Quaternion::from_parts(
@@ -348,6 +359,7 @@ fn test_nlerp_dual_quaternion4_11() {
     assert_relative_eq!(qq0.nlerp(&qq1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_dual_quaternion4_12() {
     let qq0 = DualQuaternion::from_real(Quaternion::from_parts(
@@ -379,6 +391,7 @@ fn test_nlerp_dual_quaternion4_12() {
     assert_relative_eq!(qq0.nlerp(&qq1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_dual_quaternion4_13() {
     let qq0 = DualQuaternion::from_real(Quaternion::from_parts(
@@ -410,6 +423,7 @@ fn test_nlerp_dual_quaternion4_13() {
     assert_relative_eq!(qq0.nlerp(&qq1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_dual_quaternion4_14() {
     let qq0 = DualQuaternion::from_real(Quaternion::from_parts(
@@ -441,6 +455,7 @@ fn test_nlerp_dual_quaternion4_14() {
     assert_relative_eq!(qq0.nlerp(&qq1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_dual_quaternion4_15() {
     let qq0 = DualQuaternion::from_real(Quaternion::from_parts(
@@ -472,6 +487,7 @@ fn test_nlerp_dual_quaternion4_15() {
     assert_relative_eq!(qq0.nlerp(&qq1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_dual_quaternion4_16() {
     let qq0 = DualQuaternion::from_real(Quaternion::from_parts(
@@ -503,6 +519,7 @@ fn test_nlerp_dual_quaternion4_16() {
     assert_relative_eq!(qq0.nlerp(&qq1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_dual_quaternion4_17() {
     let qq0 = DualQuaternion::from_real(Quaternion::from_parts(
@@ -534,6 +551,7 @@ fn test_nlerp_dual_quaternion4_17() {
     assert_relative_eq!(qq0.nlerp(&qq1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_dual_quaternion4_18() {
     let qq0 = DualQuaternion::from_real(Quaternion::from_parts(
@@ -565,6 +583,7 @@ fn test_nlerp_dual_quaternion4_18() {
     assert_relative_eq!(qq0.nlerp(&qq1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_dual_quaternion4_19() {
     let qq0 = DualQuaternion::from_real(Quaternion::from_parts(
@@ -596,6 +615,7 @@ fn test_nlerp_dual_quaternion4_19() {
     assert_relative_eq!(qq0.nlerp(&qq1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_dual_quaternion4_20() {
     let qq0 = DualQuaternion::from_real(Quaternion::from_parts(
@@ -627,6 +647,7 @@ fn test_nlerp_dual_quaternion4_20() {
     assert_relative_eq!(qq0.nlerp(&qq1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_dual_quaternion4_21() {
     let qq0 = DualQuaternion::from_real(Quaternion::from_parts(
@@ -658,6 +679,7 @@ fn test_nlerp_dual_quaternion4_21() {
     assert_relative_eq!(qq0.nlerp(&qq1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_dual_quaternion4_22() {
     let qq0 = DualQuaternion::from_real(Quaternion::from_parts(
@@ -689,6 +711,7 @@ fn test_nlerp_dual_quaternion4_22() {
     assert_relative_eq!(qq0.nlerp(&qq1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_dual_quaternion4_23() {
     let qq0 = DualQuaternion::from_real(Quaternion::from_parts(
@@ -720,6 +743,7 @@ fn test_nlerp_dual_quaternion4_23() {
     assert_relative_eq!(qq0.nlerp(&qq1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_dual_quaternion4_24() {
     let qq0 = DualQuaternion::from_real(Quaternion::from_parts(

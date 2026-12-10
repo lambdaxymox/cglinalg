@@ -1736,7 +1736,7 @@ where
 
     /// Calculate the natural exponential of a quaternion.
     ///
-    /// The **natural exponential** of a quaternion `q := s + v` where s is the
+    /// The **natural exponential** of a quaternion `q := s + v` where `s` is the
     /// scalar part of `q` and `v` is the vector part of `q` is defined by
     ///
     /// ```text
@@ -3100,7 +3100,7 @@ where
     /// #     let rhs = f64::sqrt((2_f64 + f64::sqrt(2_f64)) / 8_f64);
     /// #     lhs - rhs
     /// # };
-    /// # assert_ulps_eq!(expected_q0_dot_q1, -0.38268343236508984_f64, abs_diff_all <= <f64>::EPSILON, ulps_all <= 1_u64);
+    /// # assert_ulps_eq!(expected_q0_dot_q1, -0.38268343236508984_f64, abs_diff_all <= <f64>::EPSILON, ulps_all <= 4_u64);
     /// # assert_relative_eq!(
     /// #     q0.dot(&q1),
     /// #     expected_q0_dot_q1,

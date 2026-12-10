@@ -3545,6 +3545,16 @@ where
         let difference = normalized_self.conjugate_star() * normalized_other;
         let norm_squared = difference.real.vector().norm_squared();
         if SimdScalarSigned::abs(norm_squared) < lerp_threshold {
+            /*
+            let new_rotation = normalized_self.rotation();
+            let translation_self = normalized_self.translation();
+            let translation_other = normalized_other.translation();
+            let new_translation = {
+                let translation_amount = Quaternion::lerp(&translation_self, &translation_other, amount);
+                new_rotation * translation_amount * one_half
+            };
+            return Self::from_parts(new_rotation, new_translation);
+            */
             return Self::lerp(&normalized_self, &normalized_other, amount);
         }
 

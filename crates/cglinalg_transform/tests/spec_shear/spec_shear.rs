@@ -198,15 +198,15 @@ where
 }
 
 fn strategy_shear2_f64_any() -> impl Strategy<Value = Shear2<f64>> {
-    let min_value = 1_f64;
-    let max_value = 1_000_000_f64;
+    let min_value = 0.001_f64;
+    let max_value = 1_000_f64;
 
     strategy_shear2_signed_from_abs_range(min_value, max_value)
 }
 
 fn strategy_shear3_f64_any() -> impl Strategy<Value = Shear3<f64>> {
-    let min_value = 1_f64;
-    let max_value = 1_000_000_f64;
+    let min_value = 0.001_f64;
+    let max_value = 1_000_f64;
 
     strategy_shear3_signed_from_abs_range(min_value, max_value)
 }
@@ -341,7 +341,6 @@ where
     Ok(())
 }
 
-/*
 /// The determinant of a shearing transformation matrix is one.
 ///
 /// Given a shear matrix `s`
@@ -360,7 +359,6 @@ where
 
     Ok(())
 }
-*/
 
 /// The matrix of a shearing transformation is asymmetric.
 ///
@@ -452,7 +450,7 @@ mod shear2_f64_props {
         #[test]
         fn prop_approx_shear2_determinant(s in super::strategy_shear2_f64_any()) {
             let s: super::Shear2<f64> = s;
-            super::prop_approx_shear2_determinant(s, 1e-4)?
+            super::prop_approx_shear2_determinant(s, 1e-8)?
         }
 
         #[test]
@@ -471,6 +469,12 @@ mod shear3_f64_props {
         fn prop_approx_shear3_trace(s in super::strategy_shear3_f64_any()) {
             let s: super::Shear3<f64> = s;
             super::prop_approx_shear3_trace(s, 1e-8)?
+        }
+
+        #[test]
+        fn prop_approx_shear3_determinant(s in super::strategy_shear3_f64_any()) {
+            let s: super::Shear3<f64> = s;
+            super::prop_approx_shear3_determinant(s, 1e-8)?
         }
 
         #[test]

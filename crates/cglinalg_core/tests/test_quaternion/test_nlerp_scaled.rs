@@ -6,6 +6,7 @@ use cglinalg_core::{
 
 use core::f64;
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_quaternion_scaled01() {
     let scale_q0 = 2_f64;
@@ -47,6 +48,7 @@ fn test_nlerp_quaternion_scaled01() {
     assert_relative_eq!(q0.nlerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_quaternion_scaled02() {
     let scale_q0 = 2_f64;
@@ -88,6 +90,7 @@ fn test_nlerp_quaternion_scaled02() {
     assert_relative_eq!(q0.nlerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_quaternion_scaled03() {
     let scale_q0 = 2_f64;
@@ -129,6 +132,7 @@ fn test_nlerp_quaternion_scaled03() {
     assert_relative_eq!(q0.nlerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_quaternion_scaled04() {
     let scale_q0 = 2_f64;
@@ -170,6 +174,7 @@ fn test_nlerp_quaternion_scaled04() {
     assert_relative_eq!(q0.nlerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_quaternion_scaled05() {
     let scale_q0 = 2_f64;
@@ -211,6 +216,7 @@ fn test_nlerp_quaternion_scaled05() {
     assert_relative_eq!(q0.nlerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_quaternion_scaled06() {
     let scale_q0 = 2_f64;
@@ -252,6 +258,7 @@ fn test_nlerp_quaternion_scaled06() {
     assert_relative_eq!(q0.nlerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_quaternion_scaled07() {
     let scale_q0 = 2_f64;
@@ -293,6 +300,7 @@ fn test_nlerp_quaternion_scaled07() {
     assert_relative_eq!(q0.nlerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_quaternion_scaled08() {
     let scale_q0 = 2_f64;
@@ -334,6 +342,7 @@ fn test_nlerp_quaternion_scaled08() {
     assert_relative_eq!(q0.nlerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_quaternion_scaled09() {
     let scale_q0 = 2_f64;
@@ -375,6 +384,7 @@ fn test_nlerp_quaternion_scaled09() {
     assert_relative_eq!(q0.nlerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_quaternion_scaled10() {
     let scale_q0 = 2_f64;
@@ -416,6 +426,7 @@ fn test_nlerp_quaternion_scaled10() {
     assert_relative_eq!(q0.nlerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_quaternion_scaled11() {
     let scale_q0 = 2_f64;
@@ -457,6 +468,7 @@ fn test_nlerp_quaternion_scaled11() {
     assert_relative_eq!(q0.nlerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_quaternion_scaled12() {
     let scale_q0 = 2_f64;
@@ -498,6 +510,7 @@ fn test_nlerp_quaternion_scaled12() {
     assert_relative_eq!(q0.nlerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_quaternion_scaled13() {
     let scale_q0 = 2_f64;
@@ -539,6 +552,7 @@ fn test_nlerp_quaternion_scaled13() {
     assert_relative_eq!(q0.nlerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_quaternion_scaled14() {
     let scale_q0 = 2_f64;
@@ -580,6 +594,7 @@ fn test_nlerp_quaternion_scaled14() {
     assert_relative_eq!(q0.nlerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_quaternion_scaled15() {
     let scale_q0 = 2_f64;
@@ -621,6 +636,7 @@ fn test_nlerp_quaternion_scaled15() {
     assert_relative_eq!(q0.nlerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_nlerp_quaternion_scaled16() {
     let scale_q0 = 2_f64;

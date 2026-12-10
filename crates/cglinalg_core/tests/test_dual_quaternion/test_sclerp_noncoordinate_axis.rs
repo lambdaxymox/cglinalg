@@ -14,6 +14,7 @@ fn sin_pi_over_8() -> f64 { f64::sqrt(2_f64 - f64::sqrt(2_f64)) / 2_f64 }
 fn cos_pi_over_16() -> f64 { f64::sqrt(2_f64 + f64::sqrt(2_f64 + f64::sqrt(2_f64))) / 2_f64 }
 fn sin_pi_over_16() -> f64 { f64::sqrt(2_f64 - f64::sqrt(2_f64 + f64::sqrt(2_f64))) / 2_f64 }
 
+#[rustfmt::skip]
 fn qq0() -> DualQuaternion<f64> {
     let one_over_sqrt_2 = 1_f64 / f64::sqrt(2_f64);
 
@@ -29,6 +30,7 @@ fn qq0() -> DualQuaternion<f64> {
     )
 }
 
+#[rustfmt::skip]
 fn qq1() -> DualQuaternion<f64> {
     let one_over_sqrt_2 = 1_f64 / f64::sqrt(2_f64);
     let one_half = 1_f64 / 2_f64;
@@ -45,6 +47,7 @@ fn qq1() -> DualQuaternion<f64> {
     )
 }
 
+#[rustfmt::skip]
 fn expected_0_50() -> DualQuaternion<f64> {
     let qq_0_50_rs = 1_f64;
     let qq_0_50_rx = 0_f64;
@@ -61,6 +64,7 @@ fn expected_0_50() -> DualQuaternion<f64> {
     )
 }
 
+#[rustfmt::skip]
 fn expected_0_25() -> DualQuaternion<f64> {
     let a = cos_pi_over_16();
     let b = f64::sqrt((2_f64 - f64::sqrt(2_f64 + f64::sqrt(2_f64))) / 2_f64) / 2_f64;
@@ -80,6 +84,7 @@ fn expected_0_25() -> DualQuaternion<f64> {
     )
 }
 
+#[rustfmt::skip]
 fn expected_0_75() -> DualQuaternion<f64> {
     let a = cos_pi_over_16();
     let b = f64::sqrt((2_f64 - f64::sqrt(2_f64 + f64::sqrt(2_f64))) / 2_f64) / 2_f64;
@@ -241,6 +246,7 @@ fn test_sclerp_qq1_interpolated() {
     assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= 1e-15);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_sclerp_screw_interpolation() {
     let qq0 = qq0();
@@ -256,6 +262,7 @@ fn test_sclerp_screw_interpolation() {
     assert_relative_eq!(qq0.sclerp(&qq1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_sclerp_screw_interpolation_apply_qq0() {
     let dual_quaternion = qq0();
@@ -303,6 +310,7 @@ fn test_sclerp_screw_interpolation_apply_qq0() {
     );
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_sclerp_screw_interpolation_apply_qq0_interpolated() {
     let dual_quaternion = qq0().sclerp(&qq1(), 0.0_f64);
@@ -350,6 +358,7 @@ fn test_sclerp_screw_interpolation_apply_qq0_interpolated() {
     );
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_sclerp_screw_interpolation_apply_qq1_rotation_only() {
     let one_over_sqrt_2 = 1_f64 / f64::sqrt(2_f64);
@@ -403,6 +412,7 @@ fn test_sclerp_screw_interpolation_apply_qq1_rotation_only() {
     );
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_sclerp_screw_interpolation_apply_qq1() {
     let dual_quaternion = qq1();
@@ -449,6 +459,7 @@ fn test_sclerp_screw_interpolation_apply_qq1() {
     );
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_sclerp_screw_interpolation_apply_qq1_interpolated() {
     let dual_quaternion = qq0().sclerp(&qq1(), 1.0_f64);
