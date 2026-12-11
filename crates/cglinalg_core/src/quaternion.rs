@@ -2840,6 +2840,14 @@ where
     /// This function **does not** normalize the result. For normalized linear interpolations, see
     /// [`Quaternion::nlerp`].
     ///
+    /// The formula for quaternion linear interpolation is given as follows: let `q0` and `q1` be
+    /// quaternions, and let `t` be a number in the interval `[0, 1]`. Then the
+    /// **linear interpolation** of `q0` and `q1` at `t` is given by
+    ///
+    /// ```text
+    /// lerp(q0, q1, t) := (1 - t) * q0 + t * q1.
+    /// ```
+    ///
     /// # Examples
     ///
     /// ```
@@ -2863,6 +2871,24 @@ where
     /// This function **does** normalize the result. For non-normalized linear interpolations, see
     /// [`Quaternion::lerp`]. Normalized linear interpolations is also called
     /// **quaternion linear blending (QLB)**.
+    ///
+    /// The formula for normalized linear interpolation is given as follows: let `q0` and `q1` be
+    /// quaternions, and let `t` be a number in the interval `[0, 1]`. Then the
+    /// **normalized linear interpolation** of `q0` and `q1` at `t` is given by
+    ///
+    /// ```text
+    ///                       (1 - t) * q0 + t * q1
+    /// nlerp(q0, q1, t) := -------------------------.
+    ///                      |(1 - t) * q0 + t * q1|
+    ///
+    /// ```
+    ///
+    /// In particular, `nlerp` computes `lerp(q0, q1, t)`, then normalizes the result. This
+    /// corresponds to constructing a chord between `q0` and `q1`, and then projecting it onto the
+    /// 3-sphere. For unit quaternions, this operation corresponds to interpolating between along
+    /// the shortest path between `q0` and `q1` on the 3-sphere at variable speed. In
+    /// particular, this method computes the same great circle arc that [`slerp`] does, but
+    /// [`slerp`] interpolates between `q0` and `q1` at constant speed.
     ///
     /// # Examples
     ///
@@ -2938,6 +2964,8 @@ where
     /// assert_eq!(q0.nlerp(&q1, 0.5_f64), expected_mid);
     /// assert_eq!(q0.nlerp(&q1, 1.0_f64), q1);
     /// ```
+    ///
+    /// [`slerp`]: Quaternion::slerp
     #[inline]
     pub fn nlerp(&self, other: &Self, amount: S) -> Self {
         let mut result = self.lerp(other, amount);
@@ -2952,6 +2980,40 @@ where
     /// slerp function is not well-defined because we can rotate about any axis
     /// normal to the plane swept out by the quaternions to get from one to the
     /// other. The vector normal to the quaternions is not unique in this case.
+    ///
+    /// The formula for spherical linear interpolation is given as follows: let `q0` and `q1` be
+    /// quaternions, and let `t` be a number in the interval `[0, 1]`. Then the
+    /// **spherical linear interpolation** of `q0` and `q1` at `t` is given by
+    ///
+    /// ```text
+    ///                      sin((1 - t) * angle)          sin(t * angle)
+    /// slerp(q0, q1, t) := ---------------------- * q0 + ---------------- * q1_prime
+    ///                           sin(angle)                 sin(angle)
+    /// ```
+    ///
+    /// where
+    ///
+    /// ```text
+    /// cos(angle) := dot(q0, q1)
+    ///                                               {  q1  if dot(q0, q1) >= 0
+    /// q1_prime := (-1)^(sign(dot(q0, q1)))) * q1 == {
+    ///                                               { -q1  if dot(q0, q1) <  0
+    /// ```
+    ///
+    /// The unit quaternions `q1` and `-q1` represent the same rotation: we can rotate angle
+    /// `angle` about axis `axis` or we can rotate angle `-angle` about axis `-axis`. Since
+    /// either quaternion represents the same rotation, this method interpolates between `q0`
+    /// and `-q1` when `dot(q0, q1) < 0` since this corresponds to the shortest angle between `q0`
+    /// and `q1` on `S^3`. When `dot(q0, q1) >= 0`, the shortest angle between the rotations
+    /// represented by `q0` and `q1` on `S^3` is given by `q1` itself. Both `slerp` and [`nlerp`]
+    /// agree with each other at `t = 1 / 2`, that is `slerp(q0, q1, 1/2) == nlerp(q0, q1, 1/2)`.
+    /// This method is not well-defined when `q0` and `q1` are antipode, i.e. when
+    /// `dot(q0, q1) ~= -1` because `q1` and `-q1` represent the same rotation, so when `q0 ~= -q1`
+    /// there is no way to distinguish which representative we are working with.
+    ///
+    /// This method computes the same great circle arc that [`nlerp`] does, but [`nlerp`]
+    /// interpolates between `q0` and `q1` at variable speed, whereas this method interpolates the
+    /// same great circle arc at constant speed.
     ///
     /// # Examples
     ///
@@ -3114,6 +3176,8 @@ where
     /// assert_relative_eq!(q0.slerp(&q1, 1.0_f64), -q1,       abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// assert_relative_eq!(q0.slerp(&q1, 0.5_f64),  expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
+    ///
+    /// [`nlerp`]: Quaternion::nlerp
     #[inline]
     pub fn slerp(&self, other: &Self, amount: S) -> Self {
         Self::slerp_eps(self, other, amount, cglinalg_numeric::cast(0.0005))

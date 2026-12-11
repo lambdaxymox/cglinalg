@@ -15,6 +15,36 @@ use cglinalg_trigonometry::Radians;
 use core::fmt;
 use core::ops;
 
+/// A stack allocated dual quaternion.
+///
+/// This data type represents dual quaternions as a pair of quaternions in `[real, dual]` storage
+/// order.
+///
+/// The primary use case for dual quaternions is the compact representation of screw motions.
+/// A screw motion is a transformation that combines a translation along and a rotation about
+/// the same axis. More precisely, dual quaternions is compactly represent the group `SE(3)` of
+/// rigid body transformations (screw motions) using unit dual quaternions that satisfy Study's
+/// condition. We say that a dual quaternion `qq` satisfies **Study's condition** provided that
+/// `dot(real(qq), dual(qq)) == 0` where `real(qq)` denotes the **real part** of `qq` and
+/// `dual(qq)` denotes the **dual part** of `qq`. In particular, the real and dual parts of `qq`
+/// are orthogonal as quaternions.
+///
+/// Dual quaternions have two equivalent forms. They can either be seen as quaternions of
+/// **dual numbers**, which are numbers of the form `a + b * eps` where `eps * eps == 0`, or they
+/// can be seen as a sum of quaternions `qr + qd * eps` where `eps * eps == 0`. This data type
+/// represents dual quaternions in the second form. The tradeoffs with the quaternion
+/// representation are
+///
+/// (1) It cannot suppor transcendental functions of dual quaternions, such as `exp`, `ln`, or
+///     `sqrt`, as these require dual numbers or dual vectors as arguments. This data type does
+///     not provide those.
+/// (2) It cannot support taking the dual quaternion norm, since that is a dual number not a real
+///     number. This data type only provides the real semi-norm.
+/// (3) Dual quaternion blending cannot normalize pure translations with zero rotational component
+///     since the real semi-norm is zero.
+///
+/// This allows us to define dual quaternions using only machinery based on real-valued scalars
+/// instead of having to introduce dual numbers.
 #[repr(C)]
 #[derive(Copy, Clone, Debug, PartialEq, Eq, Hash)]
 pub struct DualQuaternion<S> {
@@ -2054,6 +2084,19 @@ where
 {
     /// Computes the squared real semi-norm of a dual quaternion.
     ///
+    /// The squared real semi-norm is defined as follows: let `qq` be a dual quaternion. The
+    /// **squared real semi-norm** of `qq` is given by
+    ///
+    /// ```text
+    /// real_norm_squared(qq) := norm_squared(real(qq))
+    /// ```
+    ///
+    /// or equivalently, writing `qq := qr + qd * eps`, we get
+    /// `real_norm_squared(qq) := norm_squared(qr)`. This
+    /// is called a semi-norm because it's not a true norm (as in normed space), since it is not
+    /// point separating, i.e. there exists a dual quaternion `pp` such that
+    /// `real_norm_squared(qq - pp) == 0` but `qq != pp`.
+    ///
     /// # Examples
     ///
     /// ```
@@ -2085,6 +2128,38 @@ where
     ///
     /// assert_eq!(result, expected);
     /// ```
+    ///
+    /// The squared real semi-norm is not point-separating.
+    ///
+    /// ```
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// #     Unit,
+    /// #     Vector3,
+    /// # };
+    /// # use cglinalg_trigonometry::{
+    /// #     Angle,
+    /// #     Radians,
+    /// # };
+    /// #
+    /// let axis = Unit::from_value(Vector3::unit_y());
+    /// let angle = Radians::full_turn_div_6();
+    /// let real_part = Quaternion::from_axis_angle(&axis, angle);
+    /// let qq1 = DualQuaternion::from_parts(
+    ///     real_part,
+    ///     Quaternion::from_parts(0_f64, Vector3::zero()),
+    /// );
+    /// let qq2 = DualQuaternion::from_parts(
+    ///     real_part,
+    ///     Quaternion::from_parts(1_f64, Vector3::zero()),
+    /// );
+    ///
+    /// assert_eq!(qq1.real, qq2.real);
+    /// assert_ne!(qq1.dual, qq2.dual);
+    /// assert_eq!(qq1.real_norm_squared(), qq2.real_norm_squared());
+    /// assert_ne!(qq1, qq2);
+    /// ```
     #[inline]
     pub fn real_norm_squared(&self) -> S {
         self.real.norm_squared()
@@ -2096,6 +2171,18 @@ where
     S: SimdScalarFloat,
 {
     /// Computes the real semi-norm of a dual quaternion.
+    ///
+    /// The real semi-norm is defined as follows: let `qq` be a dual quaternion. The
+    /// **real semi-norm** of `qq` is given by
+    ///
+    /// ```text
+    /// real_norm(qq) := norm(real(qq))
+    /// ```
+    ///
+    /// or equivalently, writing `qq := qr + qd * eps`, we get `real_norm(qq) := norm(qr)`. This
+    /// is called a semi-norm because it's not a true norm (as in normed space), since it is not
+    /// point separating, i.e. there exists a dual quaternion `pp` such that
+    /// `real_norm(qq - pp) == 0` but `qq != pp`.
     ///
     /// # Examples
     ///
@@ -2128,12 +2215,66 @@ where
     ///
     /// assert_eq!(result, expected);
     /// ```
+    ///
+    /// The real semi-norm is not point-separating.
+    ///
+    /// ```
+    /// # use cglinalg_core::{
+    /// #     DualQuaternion,
+    /// #     Quaternion,
+    /// #     Unit,
+    /// #     Vector3,
+    /// # };
+    /// # use cglinalg_trigonometry::{
+    /// #     Angle,
+    /// #     Radians,
+    /// # };
+    /// #
+    /// let axis = Unit::from_value(Vector3::unit_y());
+    /// let angle = Radians::full_turn_div_6();
+    /// let real_part = Quaternion::from_axis_angle(&axis, angle);
+    /// let qq1 = DualQuaternion::from_parts(
+    ///     real_part,
+    ///     Quaternion::from_parts(0_f64, Vector3::zero()),
+    /// );
+    /// let qq2 = DualQuaternion::from_parts(
+    ///     real_part,
+    ///     Quaternion::from_parts(1_f64, Vector3::zero()),
+    /// );
+    ///
+    /// assert_eq!(qq1.real, qq2.real);
+    /// assert_ne!(qq1.dual, qq2.dual);
+    /// assert_eq!(qq1.real_norm(), qq2.real_norm());
+    /// assert_ne!(qq1, qq2);
+    /// ```
     #[inline]
     pub fn real_norm(&self) -> S {
         self.real.norm()
     }
 
-    /// Normalizes a dual quaternion to a unit dual quaternion.
+    /// Normalizes a dual quaternion to a unit dual quaternion with respect to the real semi-norm.
+    ///
+    /// Real normalization is defined as follows: let `qq := qr + qs * eps` be a non-zero dual
+    /// quaternion. Then the **(real) normalization** of `qq` is given by
+    ///
+    /// ```text
+    /// normalize(qq) := qr / real_norm(qr) + (qd / real_norm(qd)) * eps.
+    /// ```
+    ///
+    /// In particular, when the dual quaternion `qq` satisfies Study's condition,
+    /// `dot(qr, qd) == 0` the normalized dual quaternion also satisfies Study's condition.
+    /// Let `qq_n := normalize(qq) == qr_n + qd_n * eps` be the normalized version of `qq`. Then
+    ///
+    /// ```text
+    /// dot(qr_n, qd_n) == (qr / real_norm(qr), qd / real_norm(qr))`
+    ///                 == dot(qr, qd) / (real_norm(qr))^2
+    ///                 == 0
+    /// ```
+    ///
+    /// and since `real_norm(qqn) == 1`, the normalized form of `qq` is a valid rigid
+    /// transformation. In particular, in the case of dual quaternions that satisfy Study's
+    /// condition, we do not need the full dual quaternion normalization since real normalization
+    /// produces a rigid transformation.
     ///
     /// # Examples
     ///
@@ -2191,6 +2332,28 @@ where
     }
 
     /// Normalizes a dual quaternion to a unit dual quaternion.
+    ///
+    /// Real normalization is defined as follows: let `qq := qr + qs * eps` be a non-zero dual
+    /// quaternion. Then the **(real) normalization** of `qq` is given by
+    ///
+    /// ```text
+    /// normalize(qq) := qr / real_norm(qr) + (qd / real_norm(qd)) * eps.
+    /// ```
+    ///
+    /// In particular, when the dual quaternion `qq` satisfies Study's condition,
+    /// `dot(qr, qd) == 0` the normalized dual quaternion also satisfies Study's condition.
+    /// Let `qq_n := normalize(qq) == qr_n + qd_n * eps` be the normalized version of `qq`. Then
+    ///
+    /// ```text
+    /// dot(qr_n, qd_n) == (qr / real_norm(qr), qd / real_norm(qr))`
+    ///                 == dot(qr, qd) / (real_norm(qr))^2
+    ///                 == 0
+    /// ```
+    ///
+    /// and since `real_norm(qqn) == 1`, the normalized form of `qq` is a valid rigid
+    /// transformation. In particular, in the case of dual quaternions that satisfy Study's
+    /// condition, we do not need the full dual quaternion normalization since real normalization
+    /// produces a rigid transformation.
     ///
     /// # Examples
     ///
@@ -2258,6 +2421,28 @@ where
     ///
     /// If the real semi-norm of the dual quaternion is smaller than the threshold `threshold`, the
     /// function returns `None`.
+    ///
+    /// Real normalization is defined as follows: let `qq := qr + qs * eps` be a non-zero dual
+    /// quaternion. Then the **(real) normalization** of `qq` is given by
+    ///
+    /// ```text
+    /// normalize(qq) := qr / real_norm(qr) + (qd / real_norm(qd)) * eps.
+    /// ```
+    ///
+    /// In particular, when the dual quaternion `qq` satisfies Study's condition,
+    /// `dot(qr, qd) == 0` the normalized dual quaternion also satisfies Study's condition.
+    /// Let `qq_n := normalize(qq) == qr_n + qd_n * eps` be the normalized version of `qq`. Then
+    ///
+    /// ```text
+    /// dot(qr_n, qd_n) == (qr / real_norm(qr), qd / real_norm(qr))`
+    ///                 == dot(qr, qd) / (real_norm(qr))^2
+    ///                 == 0
+    /// ```
+    ///
+    /// and since `real_norm(qqn) == 1`, the normalized form of `qq` is a valid rigid
+    /// transformation. In particular, in the case of dual quaternions that satisfy Study's
+    /// condition, we do not need the full dual quaternion normalization since real normalization
+    /// produces a rigid transformation.
     ///
     /// # Examples
     ///
@@ -2360,6 +2545,28 @@ where
     ///
     /// If the real semi-norm of the dual quaternion is smaller than the threshold `threshold`, the
     /// function does not mutate `self` and returns `None`.
+    ///
+    /// Real normalization is defined as follows: let `qq := qr + qs * eps` be a non-zero dual
+    /// quaternion. Then the **(real) normalization** of `qq` is given by
+    ///
+    /// ```text
+    /// normalize(qq) := qr / real_norm(qr) + (qd / real_norm(qd)) * eps.
+    /// ```
+    ///
+    /// In particular, when the dual quaternion `qq` satisfies Study's condition,
+    /// `dot(qr, qd) == 0` the normalized dual quaternion also satisfies Study's condition.
+    /// Let `qq_n := normalize(qq) == qr_n + qd_n * eps` be the normalized version of `qq`. Then
+    ///
+    /// ```text
+    /// dot(qr_n, qd_n) == (qr / real_norm(qr), qd / real_norm(qr))`
+    ///                 == dot(qr, qd) / (real_norm(qr))^2
+    ///                 == 0
+    /// ```
+    ///
+    /// and since `real_norm(qqn) == 1`, the normalized form of `qq` is a valid rigid
+    /// transformation. In particular, in the case of dual quaternions that satisfy Study's
+    /// condition, we do not need the full dual quaternion normalization since real normalization
+    /// produces a rigid transformation.
     ///
     /// # Examples
     ///
@@ -2616,6 +2823,57 @@ where
 
     /// Compute the inverse of a dual quaternion.
     ///
+    /// The inverse of a dual quaternion is defined as follows. Let `qq := qr + qd * eps` be a
+    /// non-zero dual quaternion. The **inverse** of `qq` is the dual quaternion `qq_inv` such
+    /// that `qq_inv * qq == id_DQ`, where `id_DQ` denotes the unit dual quaternion, defined by
+    /// `id_DQ == id_H + 0 * eps` where `id_H := 1 + [0, 0, 0]` denotes the identity quaternion.
+    /// In component form, the inverse is given by
+    ///
+    /// ```text
+    /// qq_inv := inverse(qq) == inverse(qr) - (inverse(qr) * qd * inverse(qr)) * eps
+    /// ```
+    ///
+    /// where `inverse(qr)` denotes the inverse quaternion to the real part of `qq`, `qr`. To show
+    /// that this formula produces **the** inverse of `qq`, observe that
+    ///
+    /// ```text
+    /// qq_inv * qq == (inverse(qr) - (inverse(qr) * qd * inverse(qr)) * eps) * (qr + qd * eps)
+    ///             == inverse(qr) * qr
+    ///              + (inverse(qr) * qd) * eps
+    ///              - (inverse(qr) * qd * inverse(qr) * qr) * eps
+    ///              - (inverse(qr) * qd * inverse(qr) * qd) * eps * eps
+    ///             == inverse(qr) * qr
+    ///              + (inverse(qr) * qd) * eps
+    ///              - (inverse(qr) * qd * inverse(qr) * qr) * eps
+    ///             == inverse(qr) * qr + (inverse(qr) * qd - inverse(qr) * qd * (inverse(qr) * qr))
+    ///             == id_H + (inverse(qr) * qd - inverse(qr) * qd) * eps
+    ///             == id_H + 0 * eps
+    ///             =: id_DQ
+    /// ```
+    ///
+    /// one the left. Therefore, this formulaproduces a left inverse for `qq` Mutiplying by
+    /// `qq_inv` on the right-hand side, we have
+    ///
+    /// ```text
+    /// qq * qq_inv == (qr + qd * eps) * (inverse(qr) - (inverse(qr) * qd * inverse(qr)) * eps)
+    ///             == (qr * inverse(qr))
+    ///              - (qr * (inverse(qr) * qd * inverse(qr))) * eps
+    ///              + (qd * inverse(qr)) * eps
+    ///              - (qd * inverse(qr) * qd * inverse(qr)) * eps * eps
+    ///             == (qr * inverse(qr))
+    ///              - (qr * (inverse(qr) * qd * inverse(qr))) * eps
+    ///              + (qd * inverse(qr)) * eps
+    ///             == (qr * inverse(qr))
+    ///              + (-(qr * (inverse(qr) * qd * inverse(qr))) + (qd * inverse(qr))) * eps
+    ///             == (qr * inverse(qr))
+    ///              + (qd * inverse(qr) - (qr * inverse(qr)) * qd * inverse(qr)) * eps
+    ///             == id_H + (qd * inverse(qr) - qd * inverse(qr)) * eps
+    ///             == id_H + 0 * eps
+    ///             == id_DQ
+    /// ```
+    ///
+    /// and thus `qq_inv` is a right inverse for `qq`. Therefore, `qq_inv` is an inverse for `qq`.
+    ///
     /// # Safety
     ///
     /// Panics if the dual quaternion is not invertible.
@@ -2713,6 +2971,57 @@ where
     /// inverse. In this case the function return `None`. Otherwise, it returns
     /// the inverse of `self`.
     ///
+    /// The inverse of a dual quaternion is defined as follows. Let `qq := qr + qd * eps` be a
+    /// non-zero dual quaternion. The **inverse** of `qq` is the dual quaternion `qq_inv` such
+    /// that `qq_inv * qq == id_DQ`, where `id_DQ` denotes the unit dual quaternion, defined by
+    /// `id_DQ == id_H + 0 * eps` where `id_H := 1 + [0, 0, 0]` denotes the identity quaternion.
+    /// In component form, the inverse is given by
+    ///
+    /// ```text
+    /// qq_inv := inverse(qq) == inverse(qr) - (inverse(qr) * qd * inverse(qr)) * eps
+    /// ```
+    ///
+    /// where `inverse(qr)` denotes the inverse quaternion to the real part of `qq`, `qr`. To show
+    /// that this formula produces **the** inverse of `qq`, observe that
+    ///
+    /// ```text
+    /// qq_inv * qq == (inverse(qr) - (inverse(qr) * qd * inverse(qr)) * eps) * (qr + qd * eps)
+    ///             == inverse(qr) * qr
+    ///              + (inverse(qr) * qd) * eps
+    ///              - (inverse(qr) * qd * inverse(qr) * qr) * eps
+    ///              - (inverse(qr) * qd * inverse(qr) * qd) * eps * eps
+    ///             == inverse(qr) * qr
+    ///              + (inverse(qr) * qd) * eps
+    ///              - (inverse(qr) * qd * inverse(qr) * qr) * eps
+    ///             == inverse(qr) * qr + (inverse(qr) * qd - inverse(qr) * qd * (inverse(qr) * qr))
+    ///             == id_H + (inverse(qr) * qd - inverse(qr) * qd) * eps
+    ///             == id_H + 0 * eps
+    ///             =: id_DQ
+    /// ```
+    ///
+    /// one the left. Therefore, this formulaproduces a left inverse for `qq` Mutiplying by
+    /// `qq_inv` on the right-hand side, we have
+    ///
+    /// ```text
+    /// qq * qq_inv == (qr + qd * eps) * (inverse(qr) - (inverse(qr) * qd * inverse(qr)) * eps)
+    ///             == (qr * inverse(qr))
+    ///              - (qr * (inverse(qr) * qd * inverse(qr))) * eps
+    ///              + (qd * inverse(qr)) * eps
+    ///              - (qd * inverse(qr) * qd * inverse(qr)) * eps * eps
+    ///             == (qr * inverse(qr))
+    ///              - (qr * (inverse(qr) * qd * inverse(qr))) * eps
+    ///              + (qd * inverse(qr)) * eps
+    ///             == (qr * inverse(qr))
+    ///              + (-(qr * (inverse(qr) * qd * inverse(qr))) + (qd * inverse(qr))) * eps
+    ///             == (qr * inverse(qr))
+    ///              + (qd * inverse(qr) - (qr * inverse(qr)) * qd * inverse(qr)) * eps
+    ///             == id_H + (qd * inverse(qr) - qd * inverse(qr)) * eps
+    ///             == id_H + 0 * eps
+    ///             == id_DQ
+    /// ```
+    ///
+    /// and thus `qq_inv` is a right inverse for `qq`. Therefore, `qq_inv` is an inverse for `qq`.
+    ///
     /// # Examples
     ///
     /// Inverting a dual quaternion representing a rotation.
@@ -2808,6 +3117,14 @@ where
     /// This function **does not** normalize the result. For normalized linear interpolations, see
     /// [`DualQuaternion::nlerp`].
     ///
+    /// The formula for dual quaternion linear interpolation is given as follows: let `qq0` and
+    /// `qq1` be dual quaternions, and let `t` be a number in the interval `[0, 1]`. Then the
+    /// **linear interpolation** of `qq0` and `qq1` at `t` is given by
+    ///
+    /// ```text
+    /// lerp(qq0, qq1, t) := (1 - t) * qq0 + t * qq1.
+    /// ```
+    ///
     /// # Examples
     ///
     /// ```
@@ -2849,7 +3166,8 @@ where
         self * (S::one() - amount) + other * amount
     }
 
-    /// Compute the normalized linear interpolation between two dual quaternions.
+    /// Compute the normalized linear interpolation between two dual quaternions with respect to
+    /// the real semi-norm.
     ///
     /// This function **does** normalize the result. For non-normalized linear interpolations, see
     /// [`DualQuaternion::lerp`]. Normalized linear interpolations is also called
@@ -2859,7 +3177,40 @@ where
     /// semi-norm of the dual quaternion, so it may not produce a genuine screw transformation
     /// in the case of interpolating two unit dual quaternions. In particular,
     /// if `qq = qr + qd * eps`, Study's condition `dot(qr, qd) == 0` may not be satisfied and thus
-    /// `nlerp` may not correspond to a genuine rigid body transformation.
+    /// `nlerp` may not correspond to a genuine rigid body transformation. In particular, dual
+    /// quaternion blending only produces rigid blends when the interpolants are both pure
+    /// translations with non-zero real part, or they are both pure rotations. DLB only produces
+    /// **approximate** rigid blend when the interpolants are both unit dual quaternions with a
+    /// non-zero and a non-zero translation.
+    ///
+    /// The formula for normalized linear interpolation is given as follows: let `qq0` and `qq1` be
+    /// dual quaternions, and let `t` be a number in the interval `[0, 1]`. Then the
+    /// **normalized linear interpolation** of `qq0` and `qq1` at `t` is given by
+    ///
+    /// ```text
+    ///                           ((1 - t) * qq0 + t * qq1
+    /// nlerp(q0, q1, t) := ------------------------------------.
+    ///                      real_norm((1 - t) * qq0 + t * qq1)
+    ///
+    /// ```
+    ///
+    /// In particular, `nlerp` computes `lerp(q0, q1, t)`, then normalizes the result with respect
+    /// to the real semi-norm. This method is not well-defined when the real part is zero.
+    ///
+    /// For more details on calculating rigid transformations with dual quaternions, see the
+    /// references.
+    ///
+    /// ## References
+    ///
+    /// * [1] K. Daniilidis, "Hand-Eye Calibration Using Dual Quaternions,"
+    ///   *The International Journal of Robotics Research*, vol. 18, no. 3,
+    ///   pp. 286–298, 1999.
+    /// * [2] L. Kavan, S. Collins, C. O'Sullivan, and J. Žára, "Dual Quaternions
+    ///   for Rigid Transformation Blending," Technical Report TCD-CS-2006-46,
+    ///   Trinity College Dublin, 2006.
+    /// * [3] L. Kavan, S. Collins, J. Žára, and C. O'Sullivan, "Skinning with
+    ///   Dual Quaternions," in *Proceedings of the 2007 Symposium on Interactive
+    ///   3D Graphics and Games (I3D '07)*, pp. 39–46, 2007.
     ///
     /// # Examples
     ///
@@ -3200,6 +3551,164 @@ where
     }
 
     /// Compute the screw linear interpolation between two dual quaternions.
+    ///
+    /// This method is well-defined only for unit dual quaternions. When the end points `qq0` and
+    /// `qq1` represent rigid transformation, each interpolated dual quaternion calculated by this
+    /// method is also approximately a rigid transformation.
+    ///
+    /// In particular, this method approximately satisfies the following: Let `qq0` and `qq1` be
+    /// dual quaternions such that `real_norm(qq0) == 1`, `real_norm(qq1) == 1`,
+    /// `dot(qq0.real, qq0.dual) == 0`, and `dot(qq1.real, qq1.dual) == 0`. Then
+    ///
+    /// ```text
+    /// forall t :: [0, 1]. qq_t := sclerp(qq0, qq1, t) ==>
+    ///     dot(real(qq_t), dual(qq_t)) == 0 and real_norm(qq_t) == 1
+    /// ```
+    ///
+    /// so that each interpolated dual quaternion is also a rigid transformation when `qq0` and
+    /// `qq1` are rigid transformations.
+    ///
+    /// # Formal Properties Of Screw Linear Interpolation
+    ///
+    /// ## Defining ScLERP
+    ///
+    /// The cosine and sine of the dual angle `aa := a1 + a2 * eps` satisfy the following
+    ///
+    /// ```text
+    /// cos(aa) := cos(a1 + a2 * eps) == cos(a1) - a2 * sin(a1) * eps
+    /// sin(aa) := sin(a1 + a2 * eps) == sin(a1) + a2 * cos(a1) * eps
+    /// ```
+    ///
+    /// Let `qq0` and `qq1` be unit dual quaternions satisfying Study's condition. Let `qq0_inv`
+    /// be the inverse of `qq0`. Every unit dual quaternion `qq` can be written in the form
+    ///
+    /// ```text
+    /// qq == cos(aa / 2) + sin(aa / 2) * ss
+    /// ```
+    ///
+    /// where `ss := l + m * eps` is a unit dual vector with zero scalar part representing the
+    /// line about which `qq` represents a screw motion, and `aa := a + d * eps` is the dual
+    /// angle representing the rotation angle and displacement distance for the screw motion.
+    ///
+    /// The power of a unit dual quaternion `qq` raised to the power `t` is given by
+    ///
+    /// ```text
+    /// qq^t := cos(t * (aa / 2)) + ss * sin(t * (aa / 2)).
+    /// ```
+    ///
+    /// The cosine of `qq^t` unpacks as
+    ///
+    /// ```text
+    /// cos(t * (aa / 2)) == cos(t * (a + d * eps) / 2)
+    ///                   == cos((t * a + t * d + eps) / 2)
+    ///                   == cos((t * a / 2) + (t * d / 2) * eps).
+    ///                   == cos(t * (a / 2)) - (t * (d / 2)) * sin(t * (d / 2)) * eps.
+    /// ```
+    ///
+    /// and the sine of `qq^t` unpack as
+    ///
+    /// ```text
+    /// sin(t * (aa / 2)) == sin(t * (a + d * eps) / 2)
+    ///                   == sin((t * a + t * d + eps) / 2)
+    ///                   == sin((t * a / 2) + (t * d / 2) * eps)
+    ///                   == sin(t * (a / 2)) + (t * (d / 2)) * cos(t * (d / 2)) * eps
+    /// ```
+    ///
+    /// so that
+    ///
+    /// ```text
+    /// qq^t := cos(t * (aa / 2)) + ss * sin(t * (aa / 2))
+    ///      == cos(t * (a / 2)) + sin(t * (a / 2)) * l
+    ///       + (-(t * d / 2) * sin(t * (a / 2)) + (t * d / 2) * cos(t * (a / 2)) * l + sin(t * (a / 2)) * m) * eps
+    /// ```
+    ///
+    /// where `l` is the screw axis, `m` is the moment vector, `a` is the angle of rotation about
+    /// `l` represented by `qq`.
+    ///
+    /// The **screw linear interpolation** of `qq0` and `qq1` at `t` is given by
+    ///
+    /// ```text
+    /// sclerp(qq0, qq1, t) := qq0 * (inverse(qq0) * qq1)^t.
+    /// ```
+    ///
+    /// We now need to work out how to compute screw linear interpolation.
+    ///
+    /// ## Computing ScLERP
+    ///
+    /// From screw theory, the expression `inverse(qq0) * qq1` represents the
+    /// **relative difference** between the unit dual quaternions `qq0` and `qq1`. We can represent
+    /// this unit dual quaternion in **Plücker coordinates** via
+    ///
+    /// ```text
+    /// inverse(qq0) * qq1 == qr_s + qr_v + (qd_s + qd_v) * eps
+    /// ```
+    ///
+    /// where
+    ///
+    /// ```text
+    /// qr_s == cos(theta / 2)
+    /// qr_v == sin(theta / 2) * l
+    /// qd_s == -(d / 2) * sin(theta / 2)
+    /// qd_v == sin(theta / 2) * m + (d / 2) * cos(theta / 2) * l
+    /// ```
+    ///
+    /// where `theta` is the relative angle between the dual quaterions, `l` is the screw axis
+    /// (the axis of rotation and translation), `d` is the translation distance along the screw
+    /// axis, and `m` is the moment vector. We can derive the screw parameters from
+    /// `inverse(qq0) * qq1` as
+    ///
+    /// ```text
+    /// a =  2 * arccos(qr_s)
+    /// d = -(2 / sin(a / 2)) * qd_v
+    /// l =  (1 / sin(a / 2) * qr_v
+    /// m =  (1 / sin(a / 2)) * qd_v - (d / 2) * (cos(a / 2) / sin(a / 2)) * l
+    /// ```
+    ///
+    /// The power of the difference then becomes
+    ///
+    /// ```text
+    /// (inverse(qq0) * qq1)^t
+    ///     := cos(t * (aa / 2)) + ss * sin(t * (aa / 2))
+    ///     == cos(t * (a / 2)) + sin(t * (a / 2)) * l
+    ///      + (-(t * d / 2) * sin(t * (a / 2)) + (t * d / 2) * cos(t * (a / 2)) * l + sin(t * (a / 2)) * m) * eps
+    ///     == { cos((t * a) / 2) + ss * sin((t * a) / 2) * l }
+    ///      + { (-(t * d / 2) * sin((t * a) / 2) + (t * d / 2) * cos((t * a) / 2) * l + sin((t * a) / 2) * m) } * eps
+    /// ```
+    ///
+    /// where the screw parameters `a`, `d`, `l`, and `m` were derived from `inverse(qq0) * qq1`.
+    /// We compute the screw linear inerpolation at `t` between `qq0` and `qq1` by first
+    /// calculating `inverse(qq0) * qq1`, extracting the screw parameters, applying the
+    /// screw parameters to compute `(inverse(qq0) * qq1)^t`, then finally computing the screw
+    /// linear interpolation by `qq0 * (inverse(qq0) * qq1)^t`.
+    ///
+    /// At the end points, we have `sclerp(qq0, qq1, 0) == qq0` and `sclerp(qq0, qq1, 1) == qq1`.
+    /// To see this, observe that
+    ///
+    /// ```text
+    /// sclerp(qq0, qq1, 0) == qq0 * (inverse(qq0) * qq1)^0
+    ///                     == qq0 * id_DQ
+    ///                     == qq0
+    /// sclerp(qq0, qq1, 1) == qq0 * (inverse(qq0) * qq1)^1
+    ///                     == qq0 * (inverse(qq0) * qq1
+    ///                     == (qq0 * inverse(qq0)) * qq1
+    ///                     == id_DQ * qq1
+    ///                     == qq1
+    /// ```
+    ///
+    /// For more details on calculating rigid transformations with dual quaternions, see the
+    /// references.
+    ///
+    /// ## References
+    ///
+    /// * [1] K. Daniilidis, "Hand-Eye Calibration Using Dual Quaternions,"
+    ///   *The International Journal of Robotics Research*, vol. 18, no. 3,
+    ///   pp. 286–298, 1999.
+    /// * [2] L. Kavan, S. Collins, C. O'Sullivan, and J. Žára, "Dual Quaternions
+    ///   for Rigid Transformation Blending," Technical Report TCD-CS-2006-46,
+    ///   Trinity College Dublin, 2006.
+    /// * [3] L. Kavan, S. Collins, J. Žára, and C. O'Sullivan, "Skinning with
+    ///   Dual Quaternions," in *Proceedings of the 2007 Symposium on Interactive
+    ///   3D Graphics and Games (I3D '07)*, pp. 39–46, 2007.
     ///
     /// # Examples
     ///
@@ -3696,7 +4205,7 @@ where
     /// is a unit dual quaternion. In particular, this method returns `2 * qd * conjugate(qr)`.
     ///
     /// To show why we Let `qq := qr + qs * eps` be a unit dual quaternion under the
-    /// real semi-norm satisfying Study's conditions, i.e. `dot(qr, qd) == 0`. Then `qr` is a unit
+    /// real semi-norm satisfying Study's condition, i.e. `dot(qr, qd) == 0`. Then `qr` is a unit
     /// quaternion representing a rotation, and `qd == qt * qr / 2` is the dual part of `qq`, and
     /// `qt` is a pure quaternion representing a translation vector. This function returns the
     /// quaternion `qt`, which is computed by `qt = 2 * qd * conjugate(qr)`. To derive this,
