@@ -39,10 +39,10 @@ fn test_nlerp_screw_interpolation1() {
         let qq_0_25_rx =  0_f64;
         let qq_0_25_ry =  0_f64;
         let qq_0_25_rz =  f64::sqrt((20_f64 - 6_f64 * f64::sqrt(2_f64)) / 82_f64) / 2_f64;
-        let qq_0_25_ds = -1_f64 / (2_f64 * f64::sqrt(20_f64 + 6_f64 * f64::sqrt(2_f64)));
+        let qq_0_25_ds = -f64::sqrt((20_f64 - 6_f64 * f64::sqrt(2_f64)) / 82_f64) / 4_f64;
         let qq_0_25_dx =  0_f64;
         let qq_0_25_dy =  0_f64;
-        let qq_0_25_dz =  1_f64 / (2_f64 * f64::sqrt(20_f64 + 6_f64 * f64::sqrt(2_f64)));
+        let qq_0_25_dz =  f64::sqrt((20_f64 - 6_f64 * f64::sqrt(2_f64)) / 82_f64) / 4_f64;
 
         DualQuaternion::from_parts(
             Quaternion::new(qq_0_25_rs, qq_0_25_rx, qq_0_25_ry, qq_0_25_rz),
@@ -104,10 +104,10 @@ fn test_nlerp_screw_interpolation2() {
         let qq_0_25_rx =  0_f64;
         let qq_0_25_ry =  0_f64;
         let qq_0_25_rz =  f64::sqrt((20_f64 - 6_f64 * f64::sqrt(2_f64)) / 82_f64) / 2_f64;
-        let qq_0_25_ds = -1_f64 / (2_f64 * f64::sqrt(20_f64 + 6_f64 * f64::sqrt(2_f64)));
+        let qq_0_25_ds = -f64::sqrt((20_f64 - 6_f64 * f64::sqrt(2_f64)) / 82_f64) / 4_f64;
         let qq_0_25_dx =  0_f64;
         let qq_0_25_dy =  0_f64;
-        let qq_0_25_dz = -1_f64 / (2_f64 * f64::sqrt(20_f64 + 6_f64 * f64::sqrt(2_f64)));
+        let qq_0_25_dz = -f64::sqrt((20_f64 - 6_f64 * f64::sqrt(2_f64)) / 82_f64) / 4_f64;
 
         DualQuaternion::from_parts(
             Quaternion::new(qq_0_25_rs, qq_0_25_rx, qq_0_25_ry, qq_0_25_rz),
@@ -169,9 +169,9 @@ fn test_nlerp_screw_interpolation3() {
         let qq_0_25_rx =  0_f64;
         let qq_0_25_ry =  f64::sqrt((20_f64 - 6_f64 * f64::sqrt(2_f64)) / 82_f64) / 2_f64;
         let qq_0_25_rz =  0_f64;
-        let qq_0_25_ds = -1_f64 / (2_f64 * f64::sqrt(20_f64 + 6_f64 * f64::sqrt(2_f64)));
+        let qq_0_25_ds = -f64::sqrt((20_f64 - 6_f64 * f64::sqrt(2_f64)) / 82_f64) / 4_f64;
         let qq_0_25_dx =  0_f64;
-        let qq_0_25_dy =  1_f64 / (2_f64 * f64::sqrt(20_f64 + 6_f64 * f64::sqrt(2_f64)));
+        let qq_0_25_dy =  f64::sqrt((20_f64 - 6_f64 * f64::sqrt(2_f64)) / 82_f64) / 4_f64;
         let qq_0_25_dz =  0_f64;
 
         DualQuaternion::from_parts(
@@ -234,9 +234,9 @@ fn test_nlerp_screw_interpolation4() {
         let qq_0_25_rx =  0_f64;
         let qq_0_25_ry =  f64::sqrt((20_f64 - 6_f64 * f64::sqrt(2_f64)) / 82_f64) / 2_f64;
         let qq_0_25_rz =  0_f64;
-        let qq_0_25_ds = -1_f64 / (2_f64 * f64::sqrt(20_f64 + 6_f64 * f64::sqrt(2_f64)));
+        let qq_0_25_ds = -f64::sqrt((20_f64 - 6_f64 * f64::sqrt(2_f64)) / 82_f64) / 4_f64;
         let qq_0_25_dx =  0_f64;
-        let qq_0_25_dy = -1_f64 / (2_f64 * f64::sqrt(20_f64 + 6_f64 * f64::sqrt(2_f64)));
+        let qq_0_25_dy = -f64::sqrt((20_f64 - 6_f64 * f64::sqrt(2_f64)) / 82_f64) / 4_f64;
         let qq_0_25_dz =  0_f64;
 
         DualQuaternion::from_parts(
@@ -299,8 +299,8 @@ fn test_nlerp_screw_interpolation5() {
         let qq_0_25_rx =  f64::sqrt((20_f64 - 6_f64 * f64::sqrt(2_f64)) / 82_f64) / 2_f64;
         let qq_0_25_ry =  0_f64;
         let qq_0_25_rz =  0_f64;
-        let qq_0_25_ds = -1_f64 / (2_f64 * f64::sqrt(20_f64 + 6_f64 * f64::sqrt(2_f64)));
-        let qq_0_25_dx =  1_f64 / (2_f64 * f64::sqrt(20_f64 + 6_f64 * f64::sqrt(2_f64)));
+        let qq_0_25_ds = -f64::sqrt((20_f64 - 6_f64 * f64::sqrt(2_f64)) / 82_f64) / 4_f64;
+        let qq_0_25_dx =  f64::sqrt((20_f64 - 6_f64 * f64::sqrt(2_f64)) / 82_f64) / 4_f64;
         let qq_0_25_dy =  0_f64;
         let qq_0_25_dz =  0_f64;
 
@@ -364,8 +364,8 @@ fn test_nlerp_screw_interpolation6() {
         let qq_0_25_rx =  f64::sqrt((20_f64 - 6_f64 * f64::sqrt(2_f64)) / 82_f64) / 2_f64;
         let qq_0_25_ry =  0_f64;
         let qq_0_25_rz =  0_f64;
-        let qq_0_25_ds = -1_f64 / (2_f64 * f64::sqrt(20_f64 + 6_f64 * f64::sqrt(2_f64)));
-        let qq_0_25_dx = -1_f64 / (2_f64 * f64::sqrt(20_f64 + 6_f64 * f64::sqrt(2_f64)));
+        let qq_0_25_ds = -f64::sqrt((20_f64 - 6_f64 * f64::sqrt(2_f64)) / 82_f64) / 4_f64;
+        let qq_0_25_dx = -f64::sqrt((20_f64 - 6_f64 * f64::sqrt(2_f64)) / 82_f64) / 4_f64;
         let qq_0_25_dy =  0_f64;
         let qq_0_25_dz =  0_f64;
 
