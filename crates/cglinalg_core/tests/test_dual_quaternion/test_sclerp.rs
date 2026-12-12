@@ -7,18 +7,12 @@ use cglinalg_core::{
 
 use core::f64;
 
-fn cos_pi_over_4() -> f64 { 1_f64 / f64::sqrt(2_f64) }
-fn sin_pi_over_4() -> f64 { 1_f64 / f64::sqrt(2_f64) }
 fn cos_pi_over_8() -> f64 { f64::sqrt(2_f64 + f64::sqrt(2_f64)) / 2_f64 }
 fn sin_pi_over_8() -> f64 { f64::sqrt(2_f64 - f64::sqrt(2_f64)) / 2_f64 }
 fn cos_pi_over_16() -> f64 { f64::sqrt(2_f64 + f64::sqrt(2_f64 + f64::sqrt(2_f64))) / 2_f64 }
 fn sin_pi_over_16() -> f64 { f64::sqrt(2_f64 - f64::sqrt(2_f64 + f64::sqrt(2_f64))) / 2_f64 }
-fn cos_3_pi_over_8() -> f64 { f64::sqrt(2_f64 - f64::sqrt(2_f64)) / 2_f64 }
-fn sin_3_pi_over_8() -> f64 { f64::sqrt(2_f64 + f64::sqrt(2_f64)) / 2_f64 }
 fn cos_3_pi_over_16() -> f64 { f64::sqrt(2_f64 + f64::sqrt(2_f64 - f64::sqrt(2_f64))) / 2_f64 }
 fn sin_3_pi_over_16() -> f64 { f64::sqrt(2_f64 - f64::sqrt(2_f64 - f64::sqrt(2_f64))) / 2_f64 }
-fn cos_5_pi_over_16() -> f64 { f64::sqrt(2_f64 - f64::sqrt(2_f64 - f64::sqrt(2_f64))) / 2_f64 }
-fn sin_5_pi_over_16() -> f64 { f64::sqrt(2_f64 + f64::sqrt(2_f64 - f64::sqrt(2_f64))) / 2_f64 }
 
 #[rustfmt::skip]
 #[test]

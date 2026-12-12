@@ -40,7 +40,7 @@ fn test_sclerp_dual_quaternion4_01() {
     ));
     let expected_0_75 = DualQuaternion::from_real(Quaternion::from_parts(
         0_f64,
-        Vector3::new(f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64, -(f64::sqrt(6_f64) - f64::sqrt(2_f64)) / 4_f64, 0_f64),
+        Vector3::new(f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64, -f64::sqrt(2_f64 - f64::sqrt(3_f64)) / 2_f64, 0_f64),
     ));
 
     assert_ulps_eq!(expected_0_00.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
@@ -95,7 +95,7 @@ fn test_sclerp_dual_quaternion4_02() {
     ));
     let expected_0_75 = DualQuaternion::from_real(Quaternion::from_parts(
         0_f64,
-        Vector3::new(-f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64, -(f64::sqrt(6_f64) - f64::sqrt(2_f64)) / 4_f64, 0_f64),
+        Vector3::new(-f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64, -f64::sqrt(2_f64 - f64::sqrt(3_f64)) / 2_f64, 0_f64),
     ));
 
     assert_ulps_eq!(expected_0_00.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
@@ -146,7 +146,7 @@ fn test_sclerp_dual_quaternion4_03() {
     ));
     let expected_0_25 = DualQuaternion::from_real(Quaternion::from_parts(
         0_f64,
-        Vector3::new(-(f64::sqrt(6_f64) - f64::sqrt(2_f64)) / 4_f64, f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64, 0_f64),
+        Vector3::new(-f64::sqrt(2_f64 - f64::sqrt(3_f64)) / 2_f64, f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64, 0_f64),
     ));
     let expected_0_75 = DualQuaternion::from_real(Quaternion::from_parts(
         0_f64,
@@ -201,7 +201,7 @@ fn test_sclerp_dual_quaternion4_04() {
     ));
     let expected_0_25 = DualQuaternion::from_real(Quaternion::from_parts(
         0_f64,
-        Vector3::new(-(f64::sqrt(6_f64) - f64::sqrt(2_f64)) / 4_f64, -f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64, 0_f64),
+        Vector3::new(-f64::sqrt(2_f64 - f64::sqrt(3_f64)) / 2_f64, -f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64, 0_f64),
     ));
     let expected_0_75 = DualQuaternion::from_real(Quaternion::from_parts(
         0_f64,
@@ -256,7 +256,7 @@ fn test_sclerp_dual_quaternion4_05() {
     ));
     let expected_0_25 = DualQuaternion::from_real(Quaternion::from_parts(
         0_f64,
-        Vector3::new(-f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64, -(f64::sqrt(6_f64) - f64::sqrt(2_f64)) / 4_f64, 0_f64),
+        Vector3::new(-f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64, -f64::sqrt(2_f64 - f64::sqrt(3_f64)) / 2_f64, 0_f64),
     ));
     let expected_0_75 = DualQuaternion::from_real(Quaternion::from_parts(
         0_f64,
@@ -311,7 +311,7 @@ fn test_sclerp_dual_quaternion4_06() {
     ));
     let expected_0_25 = DualQuaternion::from_real(Quaternion::from_parts(
         0_f64,
-        Vector3::new(f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64, -(f64::sqrt(6_f64) - f64::sqrt(2_f64)) / 4_f64, 0_f64),
+        Vector3::new(f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64, -f64::sqrt(2_f64 - f64::sqrt(3_f64)) / 2_f64, 0_f64),
     ));
     let expected_0_75 = DualQuaternion::from_real(Quaternion::from_parts(
         0_f64,
@@ -370,7 +370,7 @@ fn test_sclerp_dual_quaternion4_07() {
     ));
     let expected_0_75 = DualQuaternion::from_real(Quaternion::from_parts(
         0_f64,
-        Vector3::new(-(f64::sqrt(6_f64) - f64::sqrt(2_f64)) / 4_f64, -f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64, 0_f64),
+        Vector3::new(-f64::sqrt(2_f64 - f64::sqrt(3_f64)) / 2_f64, -f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64, 0_f64),
     ));
 
     assert_ulps_eq!(expected_0_00.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
@@ -425,7 +425,7 @@ fn test_sclerp_dual_quaternion4_08() {
     ));
     let expected_0_75 = DualQuaternion::from_real(Quaternion::from_parts(
         0_f64,
-        Vector3::new(-(f64::sqrt(6_f64) - f64::sqrt(2_f64)) / 4_f64, f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64, 0_f64),
+        Vector3::new(-f64::sqrt(2_f64 - f64::sqrt(3_f64)) / 2_f64, f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64, 0_f64),
     ));
 
     assert_ulps_eq!(expected_0_00.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
@@ -480,7 +480,7 @@ fn test_sclerp_dual_quaternion4_09() {
     ));
     let expected_0_75 = DualQuaternion::from_real(Quaternion::from_parts(
         0_f64,
-        Vector3::new(f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64, 0_f64, -(f64::sqrt(6_f64) - f64::sqrt(2_f64)) / 4_f64),
+        Vector3::new(f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64, 0_f64, -f64::sqrt(2_f64 - f64::sqrt(3_f64)) / 2_f64),
     ));
 
     assert_ulps_eq!(expected_0_00.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
@@ -535,7 +535,7 @@ fn test_sclerp_dual_quaternion4_10() {
     ));
     let expected_0_75 = DualQuaternion::from_real(Quaternion::from_parts(
         0_f64,
-        Vector3::new(-f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64, 0_f64, -(f64::sqrt(6_f64) - f64::sqrt(2_f64)) / 4_f64),
+        Vector3::new(-f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64, 0_f64, -f64::sqrt(2_f64 - f64::sqrt(3_f64)) / 2_f64),
     ));
 
     assert_ulps_eq!(expected_0_00.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
@@ -586,7 +586,7 @@ fn test_sclerp_dual_quaternion4_11() {
     ));
     let expected_0_25 = DualQuaternion::from_real(Quaternion::from_parts(
         0_f64,
-        Vector3::new(-(f64::sqrt(6_f64) - f64::sqrt(2_f64)) / 4_f64, 0_f64, f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64),
+        Vector3::new(-f64::sqrt(2_f64 - f64::sqrt(3_f64)) / 2_f64, 0_f64, f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64),
     ));
     let expected_0_75 = DualQuaternion::from_real(Quaternion::from_parts(
         0_f64,
@@ -641,7 +641,7 @@ fn test_sclerp_dual_quaternion4_12() {
     ));
     let expected_0_25 = DualQuaternion::from_real(Quaternion::from_parts(
         0_f64,
-        Vector3::new(-(f64::sqrt(6_f64) - f64::sqrt(2_f64)) / 4_f64, 0_f64, -f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64),
+        Vector3::new(-f64::sqrt(2_f64 - f64::sqrt(3_f64)) / 2_f64, 0_f64, -f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64),
     ));
     let expected_0_75 = DualQuaternion::from_real(Quaternion::from_parts(
         0_f64,
@@ -696,7 +696,7 @@ fn test_sclerp_dual_quaternion4_13() {
     ));
     let expected_0_25 = DualQuaternion::from_real(Quaternion::from_parts(
         0_f64,
-        Vector3::new(-f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64, 0_f64, -(f64::sqrt(6_f64) - f64::sqrt(2_f64)) / 4_f64),
+        Vector3::new(-f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64, 0_f64, -f64::sqrt(2_f64 - f64::sqrt(3_f64)) / 2_f64),
     ));
     let expected_0_75 = DualQuaternion::from_real(Quaternion::from_parts(
         0_f64,
@@ -745,7 +745,7 @@ fn test_sclerp_dual_quaternion4_14() {
     ));
     let expected_0_25 = DualQuaternion::from_real(Quaternion::from_parts(
         0_f64,
-        Vector3::new(f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64, 0_f64, -(f64::sqrt(6_f64) - f64::sqrt(2_f64)) / 4_f64),
+        Vector3::new(f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64, 0_f64, -f64::sqrt(2_f64 - f64::sqrt(3_f64)) / 2_f64),
     ));
     let expected_0_75 = DualQuaternion::from_real(Quaternion::from_parts(
         0_f64,
@@ -804,7 +804,7 @@ fn test_sclerp_dual_quaternion4_15() {
     ));
     let expected_0_75 = DualQuaternion::from_real(Quaternion::from_parts(
         0_f64,
-        Vector3::new(-(f64::sqrt(6_f64) - f64::sqrt(2_f64)) / 4_f64, 0_f64, -f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64),
+        Vector3::new(-f64::sqrt(2_f64 - f64::sqrt(3_f64)) / 2_f64, 0_f64, -f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64),
     ));
 
     assert_ulps_eq!(expected_0_00.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
@@ -859,7 +859,7 @@ fn test_sclerp_dual_quaternion4_16() {
     ));
     let expected_0_75 = DualQuaternion::from_real(Quaternion::from_parts(
         0_f64,
-        Vector3::new(-(f64::sqrt(6_f64) - f64::sqrt(2_f64)) / 4_f64, 0_f64, f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64),
+        Vector3::new(-f64::sqrt(2_f64 - f64::sqrt(3_f64)) / 2_f64, 0_f64, f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64),
     ));
 
     assert_ulps_eq!(expected_0_00.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
@@ -914,7 +914,7 @@ fn test_sclerp_dual_quaternion4_17() {
     ));
     let expected_0_75 = DualQuaternion::from_real(Quaternion::from_parts(
         0_f64,
-        Vector3::new(0_f64, f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64, -(f64::sqrt(6_f64) - f64::sqrt(2_f64)) / 4_f64),
+        Vector3::new(0_f64, f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64, -f64::sqrt(2_f64 - f64::sqrt(3_f64)) / 2_f64),
     ));
 
     assert_ulps_eq!(expected_0_00.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
@@ -969,7 +969,7 @@ fn test_sclerp_dual_quaternion4_18() {
     ));
     let expected_0_75 = DualQuaternion::from_real(Quaternion::from_parts(
         0_f64,
-        Vector3::new(0_f64, -f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64, -(f64::sqrt(6_f64) - f64::sqrt(2_f64)) / 4_f64),
+        Vector3::new(0_f64, -f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64, -f64::sqrt(2_f64 - f64::sqrt(3_f64)) / 2_f64),
     ));
 
     assert_ulps_eq!(expected_0_00.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
@@ -1020,7 +1020,7 @@ fn test_sclerp_dual_quaternion4_19() {
     ));
     let expected_0_25 = DualQuaternion::from_real(Quaternion::from_parts(
         0_f64,
-        Vector3::new(0_f64, -(f64::sqrt(6_f64) - f64::sqrt(2_f64)) / 4_f64, f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64),
+        Vector3::new(0_f64, -f64::sqrt(2_f64 - f64::sqrt(3_f64)) / 2_f64, f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64),
     ));
     let expected_0_75 = DualQuaternion::from_real(Quaternion::from_parts(
         0_f64,
@@ -1075,7 +1075,7 @@ fn test_sclerp_dual_quaternion4_20() {
     ));
     let expected_0_25 = DualQuaternion::from_real(Quaternion::from_parts(
         0_f64,
-        Vector3::new(0_f64, -(f64::sqrt(6_f64) - f64::sqrt(2_f64)) / 4_f64, -f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64),
+        Vector3::new(0_f64, -f64::sqrt(2_f64 - f64::sqrt(3_f64)) / 2_f64, -f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64),
     ));
     let expected_0_75 = DualQuaternion::from_real(Quaternion::from_parts(
         0_f64,
@@ -1130,7 +1130,7 @@ fn test_sclerp_dual_quaternion4_21() {
     ));
     let expected_0_25 = DualQuaternion::from_real(Quaternion::from_parts(
         0_f64,
-        Vector3::new(0_f64, -f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64, -(f64::sqrt(6_f64) - f64::sqrt(2_f64)) / 4_f64),
+        Vector3::new(0_f64, -f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64, -f64::sqrt(2_f64 - f64::sqrt(3_f64)) / 2_f64),
     ));
     let expected_0_75 = DualQuaternion::from_real(Quaternion::from_parts(
         0_f64,
@@ -1185,7 +1185,7 @@ fn test_sclerp_dual_quaternion4_22() {
     ));
     let expected_0_25 = DualQuaternion::from_real(Quaternion::from_parts(
         0_f64,
-        Vector3::new(0_f64, f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64, -(f64::sqrt(6_f64) - f64::sqrt(2_f64)) / 4_f64),
+        Vector3::new(0_f64, f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64, -f64::sqrt(2_f64 - f64::sqrt(3_f64)) / 2_f64),
     ));
     let expected_0_75 = DualQuaternion::from_real(Quaternion::from_parts(
         0_f64,
@@ -1244,7 +1244,7 @@ fn test_sclerp_dual_quaternion4_23() {
     ));
     let expected_0_75 = DualQuaternion::from_real(Quaternion::from_parts(
         0_f64,
-        Vector3::new(0_f64, -(f64::sqrt(6_f64) - f64::sqrt(2_f64)) / 4_f64, -f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64),
+        Vector3::new(0_f64, -f64::sqrt(2_f64 - f64::sqrt(3_f64)) / 2_f64, -f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64),
     ));
 
     assert_ulps_eq!(expected_0_00.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
@@ -1299,7 +1299,7 @@ fn test_sclerp_dual_quaternion4_24() {
     ));
     let expected_0_75 = DualQuaternion::from_real(Quaternion::from_parts(
         0_f64,
-        Vector3::new(0_f64, -(f64::sqrt(6_f64) - f64::sqrt(2_f64)) / 4_f64, f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64),
+        Vector3::new(0_f64, -f64::sqrt(2_f64 - f64::sqrt(3_f64)) / 2_f64, f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64),
     ));
 
     assert_ulps_eq!(expected_0_00.real_norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
@@ -1319,4 +1319,22 @@ fn test_sclerp_dual_quaternion4_24() {
     assert_relative_eq!(qq0.sclerp(&qq1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     assert_relative_eq!(qq0.sclerp(&qq1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     assert_relative_eq!(qq0.sclerp(&qq1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+}
+
+#[test]
+fn test_cos_pi_over_12() {
+    let angle = f64::consts::PI / 12_f64;
+    let expected = f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64;
+    let result = f64::cos(angle);
+
+    assert_ulps_eq!(result, expected, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+}
+
+#[test]
+fn test_sin_pi_over_12() {
+    let angle = f64::consts::PI / 12_f64;
+    let expected = f64::sqrt(2_f64 - f64::sqrt(3_f64)) / 2_f64;
+    let result = f64::sin(angle);
+
+    assert_ulps_eq!(result, expected, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 }

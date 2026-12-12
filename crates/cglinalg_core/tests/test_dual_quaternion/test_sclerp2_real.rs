@@ -886,3 +886,30 @@ fn test_sclerp_dual_quaternion2_16() {
     assert_relative_eq!(qq0.sclerp(&qq1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     assert_relative_eq!(qq0.sclerp(&qq1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
+
+#[test]
+fn test_cos_arc_cos_value1() {
+    let angle_over_two = 0.6154797086703873_f64;
+    let expected = f64::sqrt(2_f64 / 3_f64);
+    let result = f64::cos(angle_over_two);
+
+    assert_ulps_eq!(result, expected, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+}
+
+#[test]
+fn test_sin_arc_cos_value1() {
+    let angle_over_two = 0.6154797086703873_f64;
+    let expected = f64::sqrt(1_f64 / 3_f64);
+    let result = f64::sin(angle_over_two);
+
+    assert_ulps_eq!(result, expected, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+}
+
+#[test]
+fn test_cos_arc_cos_value2() {
+    let angle_over_two = 0.6621452356455523_f64;
+    let expected = (3_f64 + f64::sqrt(3_f64)) / 6_f64;
+    let result = f64::cos(angle_over_two);
+
+    assert_ulps_eq!(result, expected, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+}

@@ -28,6 +28,9 @@ fn test_slerp_upper_right_quadrant1() {
     assert!(q0.dot(&q1) > 0_f64);
     assert_ulps_eq!(q0.dot(&q1), f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
+    assert_ulps_eq!(q0.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(q1.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
     let angle_expected = Degrees(45_f64);
     let expected = Quaternion::from_parts(
         Angle::cos(angle_expected / 2_f64),
@@ -55,6 +58,9 @@ fn test_slerp_upper_right_quadrant2() {
 
     assert!(q0.dot(&q1) > 0_f64);
     assert_ulps_eq!(q0.dot(&q1), f64::cos(5_f64 * f64::consts::PI / 36_f64), abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
+    assert_ulps_eq!(q0.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(q1.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let angle_expected = Degrees(30_f64);
     let expected = Quaternion::from_parts(
@@ -84,6 +90,9 @@ fn test_slerp_upper_half_plane() {
     assert!(q0.dot(&q1) > 0_f64);
     assert_ulps_eq!(q0.dot(&q1), 1_f64 / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
+    assert_ulps_eq!(q0.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(q1.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
     let angle_expected = Degrees(90_f64);
     let expected = Quaternion::from_parts(
         Angle::cos(angle_expected / 2_f64),
@@ -111,6 +120,9 @@ fn test_slerp_negative_dot_product_flips_second_argument() {
 
     assert!(q0.dot(&q1) < 0_f64);
     assert_ulps_eq!(q0.dot(&q1), -f64::sqrt(2_f64 - f64::sqrt(3_f64)) / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
+    assert_ulps_eq!(q0.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(q1.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     // Equivalent rotation: `Degrees(315_f64)` around the `-unit_z` axis.
     let angle_expected = Degrees(-45_f64);
@@ -141,6 +153,9 @@ fn test_slerp_endpoints0() {
     assert!(q0.dot(&q1) < 0_f64);
     assert_ulps_eq!(q0.dot(&q1), -f64::sqrt(2_f64 - f64::sqrt(3_f64)) / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
+    assert_ulps_eq!(q0.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(q1.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
     let expected = q0;
     let result = q0.slerp(&q1, 0_f64);
 
@@ -165,6 +180,9 @@ fn test_slerp_endpoints1() {
     assert!(q0.dot(&q1) < 0_f64);
     assert_ulps_eq!(q0.dot(&q1), -f64::sqrt(2_f64 - f64::sqrt(3_f64)) / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
+    assert_ulps_eq!(q0.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(q1.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
     let expected = -q1;
     let result = q0.slerp(&q1, 1_f64);
 
@@ -180,6 +198,9 @@ fn test_slerp_xy_plane_z_axis_slerp_x_axis_to_y_axis() {
     let q1 = Quaternion::from_parts(0_f64, Vector3::new(0_f64, 1_f64, 0_f64));
 
     assert_eq!(q0.dot(&q1), 0_f64);
+
+    assert_ulps_eq!(q0.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(q1.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = q1;
@@ -214,6 +235,9 @@ fn test_slerp_xy_plane_z_axis_slerp_y_axis_to_x_axis() {
 
     assert_eq!(q0.dot(&q1), 0_f64);
 
+    assert_ulps_eq!(q0.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(q1.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
     let expected_0_00 = q0;
     let expected_1_00 = q1;
     let expected_0_50 = Quaternion::from_parts(
@@ -246,6 +270,9 @@ fn test_slerp_xy_plane_z_axis_slerp_y_axis_to_minus_x_axis() {
     let q1 = Quaternion::from_parts(0_f64, Vector3::new(-1_f64, 0_f64, 0_f64));
 
     assert_eq!(q0.dot(&q1), 0_f64);
+
+    assert_ulps_eq!(q0.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(q1.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = q1;
@@ -280,6 +307,9 @@ fn test_slerp_xy_plane_z_axis_slerp_minus_x_axis_to_y_axis() {
 
     assert_eq!(q0.dot(&q1), 0_f64);
 
+    assert_ulps_eq!(q0.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(q1.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
     let expected_0_00 = q0;
     let expected_1_00 = q1;
     let expected_0_50 = Quaternion::from_parts(
@@ -312,6 +342,9 @@ fn test_slerp_xy_plane_z_axis_slerp_minus_x_axis_to_minus_y_axis() {
     let q1 = Quaternion::from_parts(0_f64, Vector3::new( 0_f64, -1_f64, 0_f64));
 
     assert_eq!(q0.dot(&q1), 0_f64);
+
+    assert_ulps_eq!(q0.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(q1.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = q1;
@@ -346,6 +379,9 @@ fn test_slerp_xy_plane_z_axis_slerp_minus_y_axis_to_minus_x_axis() {
 
     assert_eq!(q0.dot(&q1), 0_f64);
 
+    assert_ulps_eq!(q0.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(q1.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
     let expected_0_00 = q0;
     let expected_1_00 = q1;
     let expected_0_50 = Quaternion::from_parts(
@@ -378,6 +414,9 @@ fn test_slerp_xy_plane_z_axis_slerp_minus_y_axis_to_y_axis() {
     let q1 = Quaternion::from_parts(0_f64, Vector3::new(1_f64,  0_f64, 0_f64));
 
     assert_eq!(q0.dot(&q1), 0_f64);
+
+    assert_ulps_eq!(q0.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(q1.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = q1;
@@ -412,6 +451,9 @@ fn test_slerp_xy_plane_z_axis_slerp_x_axis_to_minus_y_axis() {
 
     assert_eq!(q0.dot(&q1), 0_f64);
 
+    assert_ulps_eq!(q0.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(q1.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
     let expected_0_00 = q0;
     let expected_1_00 = q1;
     let expected_0_50 = Quaternion::from_parts(
@@ -444,6 +486,9 @@ fn test_slerp_interpolation1() {
     assert!(q0.dot(&q1) < 0_f64);
     assert_ulps_eq!(q0.dot(&q1), -f64::sqrt(3_f64) / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
+    assert_ulps_eq!(q0.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(q1.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
     let expected_0_00 = q0;
     let expected_1_00 = -q1;
     let expected_0_50 = Quaternion::from_parts(
@@ -464,6 +509,9 @@ fn test_slerp_interpolation2() {
 
     assert!(q0.dot(&q1) < 0_f64);
     assert_ulps_eq!(q0.dot(&q1), -f64::sqrt(3_f64) / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
+    assert_ulps_eq!(q0.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(q1.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = -q1;
@@ -486,6 +534,9 @@ fn test_slerp_interpolation3() {
     assert!(q0.dot(&q1) < 0_f64);
     assert_ulps_eq!(q0.dot(&q1), -f64::sqrt(3_f64) / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
+    assert_ulps_eq!(q0.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(q1.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
     let expected_0_00 = q0;
     let expected_1_00 = -q1;
     let expected_0_50 = Quaternion::from_parts(
@@ -506,6 +557,9 @@ fn test_slerp_interpolation4() {
 
     assert!(q0.dot(&q1) < 0_f64);
     assert_ulps_eq!(q0.dot(&q1), -f64::sqrt(3_f64) / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
+    assert_ulps_eq!(q0.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(q1.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = -q1;
@@ -528,6 +582,9 @@ fn test_slerp_interpolation5() {
     assert!(q0.dot(&q1) < 0_f64);
     assert_ulps_eq!(q0.dot(&q1), -f64::sqrt(3_f64) / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
+    assert_ulps_eq!(q0.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(q1.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
     let expected_0_00 = q0;
     let expected_1_00 = -q1;
     let expected_0_50 = Quaternion::from_parts(
@@ -549,6 +606,9 @@ fn test_slerp_interpolation6() {
     assert!(q0.dot(&q1) < 0_f64);
     assert_ulps_eq!(q0.dot(&q1), -f64::sqrt(3_f64) / 2_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
+    assert_ulps_eq!(q0.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(q1.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
     let expected_0_00 = q0;
     let expected_1_00 = -q1;
     let expected_0_50 = Quaternion::from_parts(
@@ -559,4 +619,36 @@ fn test_slerp_interpolation6() {
     assert_relative_eq!(q0.slerp(&q1, 0.0_f64), expected_0_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     assert_relative_eq!(q0.slerp(&q1, 1.0_f64), expected_1_00, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     assert_relative_eq!(q0.slerp(&q1, 0.5_f64), expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+}
+
+#[test]
+fn test_cos_pi_over_8() {
+    let expected = f64::sqrt(2_f64 + f64::sqrt(2_f64)) / 2_f64;
+    let result = f64::cos(f64::consts::FRAC_PI_8);
+
+    assert_ulps_eq!(result, expected, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+}
+
+#[test]
+fn test_sin_pi_over_8() {
+    let expected = f64::sqrt(2_f64 - f64::sqrt(2_f64)) / 2_f64;
+    let result = f64::sin(f64::consts::FRAC_PI_8);
+
+    assert_ulps_eq!(result, expected, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+}
+
+#[test]
+fn test_cos_pi_over_12() {
+    let expected = f64::sqrt(2_f64 + f64::sqrt(3_f64)) / 2_f64;
+    let result = f64::cos(f64::consts::PI / 12_f64);
+
+    assert_ulps_eq!(result, expected, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+}
+
+#[test]
+fn test_sin_pi_over_12() {
+    let expected = f64::sqrt(2_f64 - f64::sqrt(3_f64)) / 2_f64;
+    let result = f64::sin(f64::consts::PI / 12_f64);
+
+    assert_ulps_eq!(result, expected, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 }

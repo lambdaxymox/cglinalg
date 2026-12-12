@@ -20,6 +20,9 @@ fn run_test_slerp_quaternion_small_angles_xy_plane_x_axis(delta_theta: f64) {
     assert!(q0.dot(&q1) > 0_f64);
     assert_ulps_eq!(q0.dot(&q1), expected_dot, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
+    assert_ulps_eq!(q0.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(q1.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
     let expected_0_00 = q0;
     let expected_1_00 = q1;
     let expected_0_50 = Quaternion::from_parts(0_f64, Vector3::new(1_f64, 0_f64, 0_f64));
@@ -42,6 +45,9 @@ fn run_test_slerp_quaternion_small_angles_xy_plane_y_axis(delta_theta: f64) {
 
     assert!(q0.dot(&q1) > 0_f64);
     assert_ulps_eq!(q0.dot(&q1), expected_dot, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
+    assert_ulps_eq!(q0.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(q1.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = q1;
@@ -66,6 +72,9 @@ fn run_test_slerp_quaternion_small_angles_xy_plane_minus_x_axis(delta_theta: f64
     assert!(q0.dot(&q1) > 0_f64);
     assert_ulps_eq!(q0.dot(&q1), expected_dot, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
+    assert_ulps_eq!(q0.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(q1.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
     let expected_0_00 = q0;
     let expected_1_00 = q1;
     let expected_0_50 = Quaternion::from_parts(0_f64, Vector3::new(-1_f64, 0_f64, 0_f64));
@@ -88,6 +97,9 @@ fn run_test_slerp_quaternion_small_angles_xy_plane_minus_y_axis(delta_theta: f64
 
     assert!(q0.dot(&q1) > 0_f64);
     assert_ulps_eq!(q0.dot(&q1), expected_dot, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+
+    assert_ulps_eq!(q0.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+    assert_ulps_eq!(q1.norm(), 1_f64, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 
     let expected_0_00 = q0;
     let expected_1_00 = q1;

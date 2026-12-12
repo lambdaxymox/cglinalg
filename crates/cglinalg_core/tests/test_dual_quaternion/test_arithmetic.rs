@@ -1,7 +1,6 @@
 use cglinalg_core::{
     DualQuaternion,
     Quaternion,
-    Unit,
     Vector3,
 };
 

@@ -1,6 +1,5 @@
 use approx_cmp::assert_relative_eq;
 use cglinalg_core::{
-    Normed,
     Quaternion,
     Vector3,
 };

@@ -1,4 +1,4 @@
-use approx_cmp::assert_relative_eq;
+use approx_cmp::{assert_relative_eq, assert_ulps_eq};
 use cglinalg_core::{
     Quaternion,
     Vector3,
@@ -580,4 +580,40 @@ fn test_nlerp_quaternion2_16() {
     assert_relative_eq!(q0.nlerp(&q1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     assert_relative_eq!(q0.nlerp(&q1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     assert_relative_eq!(q0.nlerp(&q1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+}
+
+#[test]
+fn test_cos_arc_cos_value1() {
+    let angle_over_two = 0.6154797086703873_f64;
+    let expected = f64::sqrt(2_f64 / 3_f64);
+    let result = f64::cos(angle_over_two);
+
+    assert_ulps_eq!(result, expected, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+}
+
+#[test]
+fn test_sin_arc_cos_value1() {
+    let angle_over_two = 0.6154797086703873_f64;
+    let expected = f64::sqrt(1_f64 / 3_f64);
+    let result = f64::sin(angle_over_two);
+
+    assert_ulps_eq!(result, expected, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+}
+
+#[test]
+fn test_cos_arc_cos_value2() {
+    let angle_over_two = 0.6689640742684071_f64;
+    let expected = f64::sqrt(16_f64 / 26_f64);
+    let result = f64::cos(angle_over_two);
+
+    assert_ulps_eq!(result, expected, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
+}
+
+#[test]
+fn test_sin_arc_cos_value3() {
+    let angle_over_two = 1.0068536854342678_f64;
+    let expected = f64::sqrt(4_f64 / 14_f64);
+    let result = f64::cos(angle_over_two);
+
+    assert_ulps_eq!(result, expected, abs_diff_all <= 1e-10, ulps_all <= 4_u64);
 }
