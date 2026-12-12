@@ -23,7 +23,7 @@ fn test_nlerp_screw_interpolation1() {
         let qq_0_50_rs =  f64::sqrt(2_f64 + f64::sqrt(2_f64)) / 2_f64;
         let qq_0_50_rx =  0_f64;
         let qq_0_50_ry =  0_f64;
-        let qq_0_50_rz =  1_f64 / f64::sqrt(2_f64 * (2_f64 + f64::sqrt(2_f64)));
+        let qq_0_50_rz =  f64::sqrt(2_f64 - f64::sqrt(2_f64)) / 2_f64;
         let qq_0_50_ds = -f64::sqrt(2_f64 - f64::sqrt(2_f64)) / 4_f64;
         let qq_0_50_dx =  0_f64;
         let qq_0_50_dy =  0_f64;
@@ -88,7 +88,7 @@ fn test_nlerp_screw_interpolation2() {
         let qq_0_50_rs =  f64::sqrt(2_f64 + f64::sqrt(2_f64)) / 2_f64;
         let qq_0_50_rx =  0_f64;
         let qq_0_50_ry =  0_f64;
-        let qq_0_50_rz =  1_f64 / f64::sqrt(2_f64 * (2_f64 + f64::sqrt(2_f64)));
+        let qq_0_50_rz =  f64::sqrt(2_f64 - f64::sqrt(2_f64)) / 2_f64;
         let qq_0_50_ds = -f64::sqrt(2_f64 - f64::sqrt(2_f64)) / 4_f64;
         let qq_0_50_dx =  0_f64;
         let qq_0_50_dy =  0_f64;
@@ -152,7 +152,7 @@ fn test_nlerp_screw_interpolation3() {
     let expected_0_50 = {
         let qq_0_50_rs =  f64::sqrt(2_f64 + f64::sqrt(2_f64)) / 2_f64;
         let qq_0_50_rx =  0_f64;
-        let qq_0_50_ry =  1_f64 / f64::sqrt(2_f64 * (2_f64 + f64::sqrt(2_f64)));
+        let qq_0_50_ry =  f64::sqrt(2_f64 - f64::sqrt(2_f64)) / 2_f64;
         let qq_0_50_rz =  0_f64;
         let qq_0_50_ds = -f64::sqrt(2_f64 - f64::sqrt(2_f64)) / 4_f64;
         let qq_0_50_dx =  0_f64;
@@ -217,7 +217,7 @@ fn test_nlerp_screw_interpolation4() {
     let expected_0_50 = {
         let qq_0_50_rs =  f64::sqrt(2_f64 + f64::sqrt(2_f64)) / 2_f64;
         let qq_0_50_rx =  0_f64;
-        let qq_0_50_ry =  1_f64 / f64::sqrt(2_f64 * (2_f64 + f64::sqrt(2_f64)));
+        let qq_0_50_ry =  f64::sqrt(2_f64 - f64::sqrt(2_f64)) / 2_f64;
         let qq_0_50_rz =  0_f64;
         let qq_0_50_ds = -f64::sqrt(2_f64 - f64::sqrt(2_f64)) / 4_f64;
         let qq_0_50_dx =  0_f64;
@@ -281,7 +281,7 @@ fn test_nlerp_screw_interpolation5() {
 
     let expected_0_50 = {
         let qq_0_50_rs =  f64::sqrt(2_f64 + f64::sqrt(2_f64)) / 2_f64;
-        let qq_0_50_rx =  1_f64 / f64::sqrt(2_f64 * (2_f64 + f64::sqrt(2_f64)));
+        let qq_0_50_rx =  f64::sqrt(2_f64 - f64::sqrt(2_f64)) / 2_f64;
         let qq_0_50_ry =  0_f64;
         let qq_0_50_rz =  0_f64;
         let qq_0_50_ds = -f64::sqrt(2_f64 - f64::sqrt(2_f64)) / 4_f64;
@@ -346,7 +346,7 @@ fn test_nlerp_screw_interpolation6() {
 
     let expected_0_50 = {
         let qq_0_50_rs =  f64::sqrt(2_f64 + f64::sqrt(2_f64)) / 2_f64;
-        let qq_0_50_rx =  1_f64 / f64::sqrt(2_f64 * (2_f64 + f64::sqrt(2_f64)));
+        let qq_0_50_rx =  f64::sqrt(2_f64 - f64::sqrt(2_f64)) / 2_f64;
         let qq_0_50_ry =  0_f64;
         let qq_0_50_rz =  0_f64;
         let qq_0_50_ds = -f64::sqrt(2_f64 - f64::sqrt(2_f64)) / 4_f64;
