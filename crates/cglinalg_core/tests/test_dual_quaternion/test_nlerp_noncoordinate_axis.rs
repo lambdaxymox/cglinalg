@@ -275,22 +275,23 @@ fn test_nlerp_screw_interpolation() {
 
     assert_relative_eq!(qq0.nlerp(&qq1, 0.0_f64), qq0, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     assert_relative_eq!(qq0.nlerp(&qq1, 1.0_f64), qq1, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    assert_relative_eq!(qq0.nlerp(&qq1, 0.5_f64),
+    assert_relative_eq!(
+        qq0.nlerp(&qq1, 0.5_f64),
         expected_0_50,
         abs_diff_all <= 1e-10,
-        relative_all <= <f64>::EPSILON
+        relative_all <= <f64>::EPSILON,
     );
     assert_relative_eq!(
         qq0.nlerp(&qq1, 0.25_f64),
         expected_0_25,
         abs_diff_all <= 1e-10,
-        relative_all <= <f64>::EPSILON
+        relative_all <= <f64>::EPSILON,
     );
     assert_relative_eq!(
         qq0.nlerp(&qq1, 0.75_f64),
         expected_0_75,
         abs_diff_all <= 1e-10,
-        relative_all <= <f64>::EPSILON
+        relative_all <= <f64>::EPSILON,
     );
 }
 
