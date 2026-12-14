@@ -1120,7 +1120,7 @@ where
     ///   == v
     /// ```
     ///
-    /// and thus in the case of the unit dual quaterion, the `t` part is a vector, and thus
+    /// and thus in the case of the unit dual quaternion, the `t` part is a vector, and thus
     /// the whole matrix `M` is an affine transformation matrix.
     ///
     /// # Examples
@@ -1373,7 +1373,7 @@ where
     ///   == v
     /// ```
     ///
-    /// and thus in the case of the unit dual quaterion, the `t` part is a vector, and thus
+    /// and thus in the case of the unit dual quaternion, the `t` part is a vector, and thus
     /// the whole matrix `M` is an affine transformation matrix.
     ///
     /// # Examples
@@ -3652,7 +3652,7 @@ where
     /// qd_v == sin(theta / 2) * m + (d / 2) * cos(theta / 2) * l
     /// ```
     ///
-    /// where `theta` is the relative angle between the dual quaterions, `l` is the screw axis
+    /// where `theta` is the relative angle between the dual quaternions, `l` is the screw axis
     /// (the axis of rotation and translation), `d` is the translation distance along the screw
     /// axis, and `m` is the moment vector. We can derive the screw parameters from
     /// `inverse(qq0) * qq1` as
