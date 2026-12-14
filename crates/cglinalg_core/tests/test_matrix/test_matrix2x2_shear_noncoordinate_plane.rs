@@ -56,8 +56,18 @@ fn shear_matrix_xy() -> Matrix2x2<f64> {
 fn test_from_shear_rotation_angle() {
     let rotation_angle = rotation_angle();
 
-    assert_relative_eq!(rotation_angle.cos(), 2_f64 / f64::sqrt(5_f64), abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    assert_relative_eq!(rotation_angle.sin(), 1_f64 / f64::sqrt(5_f64), abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(
+        rotation_angle.cos(),
+        2_f64 / f64::sqrt(5_f64),
+        abs_diff_all <= 1e-10,
+        relative_all <= <f64>::EPSILON
+    );
+    assert_relative_eq!(
+        rotation_angle.sin(),
+        1_f64 / f64::sqrt(5_f64),
+        abs_diff_all <= 1e-10,
+        relative_all <= <f64>::EPSILON
+    );
 }
 
 #[test]

@@ -216,7 +216,7 @@ fn strategy_angle_f64_any() -> impl Strategy<Value = Radians<f64>> {
 /// Isometries preserve vector norms.
 ///
 /// Given an isometry `M` and a vector `v`
-/// 
+///
 /// ```text
 /// norm(M * v) == norm(v)
 /// ```
@@ -240,7 +240,7 @@ where
 /// All isometries are invertible. Isometries commute with their inverses.
 ///
 /// Given an isometry `M`
-/// 
+///
 /// ```text
 /// M * inverse(M) == inverse(M) * M == 1
 /// ```
@@ -279,7 +279,7 @@ where
 /// pointwise.
 ///
 /// Given an isometry `M` and a point `p`
-/// 
+///
 /// ```text
 /// M * (inverse(M) * p) == p
 /// inverse(M) * (M * p) == p
@@ -310,7 +310,7 @@ where
 /// pointwise.
 ///
 /// Given an isometry `M` and a vector `v`
-/// 
+///
 /// ```text
 /// M * (inverse(M) * v) == v
 /// inverse(M) * (M * v) == v
@@ -341,7 +341,7 @@ where
 /// one rotation with the angles added up.
 ///
 /// Given an isometry `M` that rotates the **xy-plane**, and angles `angle1` and `angle2`
-/// 
+///
 /// ```text
 /// M(angle1) * M(angle2) == M(angle1 + angle2)
 /// ```
@@ -374,7 +374,7 @@ where
 ///
 /// Given an isometry `M` that rotates the plane perpendicular to the unit vector `axis`, and
 /// angles `angle1` and `angle2`
-/// 
+///
 /// ```text
 /// M(axis, angle1) * M(axis, angle2) == M(axis, angle1 + angle2)
 /// ```

@@ -1800,7 +1800,7 @@ where
 /// The quaternionic hyperbolic tangent satisfies the following relation.
 ///
 /// Given a quaternion `q`
-/// 
+///
 /// ```text
 /// tanh(-q) == -tanh(q)
 /// ```

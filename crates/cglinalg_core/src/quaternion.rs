@@ -4122,7 +4122,7 @@ where
     /// ```text
     /// tanh(q) := tanh(s)
     /// ```
-    /// 
+    ///
     /// when `norm(v) == 0`. This function is well-defined for real quaternions because
     /// `sin(|v|) / |v| -> 1` as `|v| -> 0`, so that the vector part of `tanh(q)` goes
     /// to zero as `|v| -> 0`.

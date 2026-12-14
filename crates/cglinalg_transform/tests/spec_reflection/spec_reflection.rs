@@ -178,7 +178,7 @@ fn strategy_point_f64_any<const N: usize>() -> impl Strategy<Value = Point<f64, 
 /// The determinant of a reflection matrix is negative one.
 ///
 /// Given a reflection `R`
-/// 
+///
 /// ```text
 /// det(matrix(R)) == -1
 /// ```
@@ -202,7 +202,7 @@ where
 /// The determinant of a reflection matrix is negative one.
 ///
 /// Given a reflection `R`
-/// 
+///
 /// ```text
 /// det(matrix(R)) == -1
 /// ```
@@ -226,7 +226,7 @@ where
 /// Reflections preserve vector norms, i.e. every reflection is an isometry.
 ///
 /// Given a reflection `r` and a vector `v`
-/// 
+///
 /// ```text
 /// norm(r * v) == norm(v)
 /// ```
@@ -251,7 +251,7 @@ where
 /// the same reflection matrix yields the original point.
 ///
 /// Given a reflection `R` and a point `p`
-/// 
+///
 /// ```text
 /// R * (R * p) == p
 /// ```
@@ -280,7 +280,7 @@ where
 /// the same reflection matrix yields the original vector.
 ///
 /// Given a reflection `R` and a vector `v`
-/// 
+///
 /// ```text
 /// R * (R * v) == v
 /// ```

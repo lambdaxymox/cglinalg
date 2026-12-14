@@ -1,4 +1,7 @@
-use approx_cmp::{assert_relative_eq, assert_ulps_eq};
+use approx_cmp::{
+    assert_relative_eq,
+    assert_ulps_eq,
+};
 use cglinalg_core::{
     DualQuaternion,
     Quaternion,
@@ -175,7 +178,7 @@ fn run_test_sclerp_dual_quaternion_small_angles_xy_plane_minus_y_axis(delta_thet
 fn test_sclerp_dual_quaternion_small_angles_xy_plane1() {
     let delta_theta = f64::consts::PI / 360_f64;
     let max_relative = 1e-4;
-    
+
     run_test_sclerp_dual_quaternion_small_angles_xy_plane_x_axis(delta_theta, max_relative);
     run_test_sclerp_dual_quaternion_small_angles_xy_plane_y_axis(delta_theta, max_relative);
     run_test_sclerp_dual_quaternion_small_angles_xy_plane_minus_x_axis(delta_theta, max_relative);
@@ -186,7 +189,7 @@ fn test_sclerp_dual_quaternion_small_angles_xy_plane1() {
 fn test_sclerp_dual_quaternion_small_angles_xy_plane2() {
     let delta_theta = f64::consts::PI / 720_f64;
     let max_relative = 1e-4;
-    
+
     run_test_sclerp_dual_quaternion_small_angles_xy_plane_x_axis(delta_theta, max_relative);
     run_test_sclerp_dual_quaternion_small_angles_xy_plane_y_axis(delta_theta, max_relative);
     run_test_sclerp_dual_quaternion_small_angles_xy_plane_minus_x_axis(delta_theta, max_relative);
@@ -197,7 +200,7 @@ fn test_sclerp_dual_quaternion_small_angles_xy_plane2() {
 fn test_sclerp_dual_quaternion_small_angles_xy_plane3() {
     let delta_theta = f64::consts::PI / 3600_f64;
     let max_relative = 1e-6;
-    
+
     run_test_sclerp_dual_quaternion_small_angles_xy_plane_x_axis(delta_theta, max_relative);
     run_test_sclerp_dual_quaternion_small_angles_xy_plane_y_axis(delta_theta, max_relative);
     run_test_sclerp_dual_quaternion_small_angles_xy_plane_minus_x_axis(delta_theta, max_relative);
@@ -208,7 +211,7 @@ fn test_sclerp_dual_quaternion_small_angles_xy_plane3() {
 fn test_sclerp_dual_quaternion_small_angles_xy_plane4() {
     let delta_theta = f64::consts::PI / 36000_f64;
     let max_relative = 1e-8;
-    
+
     run_test_sclerp_dual_quaternion_small_angles_xy_plane_x_axis(delta_theta, max_relative);
     run_test_sclerp_dual_quaternion_small_angles_xy_plane_y_axis(delta_theta, max_relative);
     run_test_sclerp_dual_quaternion_small_angles_xy_plane_minus_x_axis(delta_theta, max_relative);

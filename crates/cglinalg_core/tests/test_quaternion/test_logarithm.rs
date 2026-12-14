@@ -1,5 +1,10 @@
 use approx_cmp::assert_relative_eq;
-use cglinalg_core::{Normed, Quaternion, Unit, Vector3};
+use cglinalg_core::{
+    Normed,
+    Quaternion,
+    Unit,
+    Vector3,
+};
 use cglinalg_trigonometry::Radians;
 
 use core::f64;
@@ -9,7 +14,7 @@ fn test_quaternion_logarithm_unit_s() {
     let unit_s = Quaternion::<f64>::identity();
     let zero = Quaternion::<f64>::zero();
 
-    assert_eq!(unit_s.ln(),  zero);
+    assert_eq!(unit_s.ln(), zero);
     assert_eq!((-unit_s).ln(), zero);
 }
 

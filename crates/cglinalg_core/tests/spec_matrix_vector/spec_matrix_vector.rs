@@ -139,7 +139,7 @@ where
 /// A row vector times a column vector equals the dot product.
 ///
 /// Given a row vector `m` and a column vector `v`
-/// 
+///
 /// ```text
 /// m * v == dot(transpose(m), v)
 /// ```

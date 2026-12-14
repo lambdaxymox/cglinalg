@@ -1,5 +1,8 @@
 use approx_cmp::assert_relative_eq;
-use cglinalg_core::{Quaternion, Vector3};
+use cglinalg_core::{
+    Quaternion,
+    Vector3,
+};
 
 use core::f64;
 

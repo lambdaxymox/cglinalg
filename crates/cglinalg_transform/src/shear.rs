@@ -495,19 +495,19 @@ where
     /// of the shearing transformation, a shearing direction `v` inside `S`, a normal
     /// vector `n` perpendicular to `S`, and a shearing factor `m`. The
     /// **shearing transformation** is defined geometrically by
-    /// 
+    ///
     /// ```text
     /// H(p) := p + (m * dot(p - Q, n)) * v
     /// ```
-    /// 
+    ///
     /// where `p` is a point in Euclidean space. The inverse of `H` is given by
-    /// 
+    ///
     /// ```text
     /// Hinv(p) := p - (m * dot(p - Q, n)) * v
     /// ```
-    /// 
+    ///
     /// To see this, we do a simple computation.
-    /// 
+    ///
     /// ```text
     /// Hinv(H(p)) == H(p) - (m * dot(H(p) - Q, n)) * v
     ///            == H(p) - (m * dot(p + m * dot(p - Q, n) * v - Q, n)) * v
@@ -518,7 +518,7 @@ where
     ///            == p + [m * dot(p - Q, n)] * v - [m * dot(p - Q, n)] * v
     ///            == p
     /// ```
-    /// 
+    ///
     /// and we see that `Hinv` is indeed the inverse of `H`. The sixth equality follows
     /// from the fact that the set `{v, n, v x n}` together with `Q` define an
     /// affine coordinate frame, so that `dot(v, n) == 0`.
@@ -800,7 +800,7 @@ where
     /// # Parameters
     ///
     /// The shearing transformation constructor has the following parameters
-    /// 
+    ///
     /// * `shear_factor`: The amount by which a point in a plane parallel to the shearing
     ///    plane gets sheared.
     /// * `direction`: The direction along which the shearing happens.
@@ -810,7 +810,7 @@ where
     ///
     /// Shearing a rotated square parallel to the line `y == (1 / 2) * x` along the
     /// line `y == (1 / 2) * x`.
-    /// 
+    ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
     /// # use cglinalg_core::{
@@ -937,7 +937,7 @@ where
     /// # Parameters
     ///
     /// The shearing transformation constructor has four parameters
-    /// 
+    ///
     /// * `origin`: The origin of the affine frame for the shearing transformation.
     /// * `shear_factor`: The amount by which a point in a plane parallel to the shearing
     ///    plane gets sheared.

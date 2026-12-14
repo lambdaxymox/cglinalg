@@ -123,6 +123,7 @@ fn test_dual_quaternion_try_normalize2() {
     assert_eq!(unit_dz.try_normalize(<f64>::EPSILON), None);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_dual_quaternion_try_normalize3() {
     #[track_caller]

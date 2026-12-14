@@ -1200,7 +1200,7 @@ where
 /// ```text
 /// l2_norm(v) == norm(v)
 /// ```
-/// 
+///
 /// where equality is exact.
 fn prop_l2_norm_norm_synonyms<S, const N: usize>(v: Vector<S, N>) -> Result<(), TestCaseError>
 where

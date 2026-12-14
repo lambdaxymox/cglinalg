@@ -1,4 +1,7 @@
-use approx_cmp::{assert_relative_eq, assert_ulps_eq};
+use approx_cmp::{
+    assert_relative_eq,
+    assert_ulps_eq,
+};
 use cglinalg_core::{
     Quaternion,
     Vector3,

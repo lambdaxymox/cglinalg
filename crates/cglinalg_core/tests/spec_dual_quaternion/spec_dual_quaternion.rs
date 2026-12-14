@@ -1,5 +1,10 @@
 use approx_cmp::relative_eq;
-use cglinalg_core::{DualQuaternion, Quaternion, Vector, Vector3};
+use cglinalg_core::{
+    DualQuaternion,
+    Quaternion,
+    Vector,
+    Vector3,
+};
 use cglinalg_numeric::{
     SimdScalar,
     SimdScalarFloat,
@@ -8,7 +13,12 @@ use cglinalg_numeric::{
 
 use proptest::prelude::*;
 
-fn strategy_dual_quaternion_rotation_translation<S>(min_value: S, max_value: S, min_angle: S, max_angle: S) -> impl Strategy<Value = DualQuaternion<S>>
+fn strategy_dual_quaternion_rotation_translation<S>(
+    min_value: S,
+    max_value: S,
+    min_angle: S,
+    max_angle: S,
+) -> impl Strategy<Value = DualQuaternion<S>>
 where
     S: SimdScalarFloat + Arbitrary,
 {
@@ -40,18 +50,15 @@ where
 
         Unit::from_value(unnormalized_axis)
     });
-    let strategy_angle = any::<S>().prop_map(move |_angle| {
-        Radians(SimdScalarSigned::abs(rescale(_angle, min_angle, max_angle)))
-    });
+    let strategy_angle = any::<S>().prop_map(move |_angle| Radians(SimdScalarSigned::abs(rescale(_angle, min_angle, max_angle))));
     let strategy_translation = any::<[S; 3]>().prop_map(move |array| {
         let vector = Vector::from(array);
 
         rescale_vector(vector, min_value, max_value)
     });
 
-    (strategy_axis, strategy_angle, strategy_translation).prop_map(move |(axis, angle, translation)| {
-        DualQuaternion::from_axis_angle_translation(&axis, angle, &translation)
-    })
+    (strategy_axis, strategy_angle, strategy_translation)
+        .prop_map(move |(axis, angle, translation)| DualQuaternion::from_axis_angle_translation(&axis, angle, &translation))
 }
 
 fn strategy_quaternion_unit_polar_from_range<S>(min_angle: S, max_angle: S) -> impl Strategy<Value = Quaternion<S>>
@@ -166,18 +173,14 @@ fn strategy_dual_quaternion_i32_any() -> impl Strategy<Value = DualQuaternion<i3
     let strategy1 = strategy_quaternion_i32_any();
     let strategy2 = strategy_quaternion_i32_any();
 
-    (strategy1, strategy2).prop_map(move |(real, dual)| {
-        DualQuaternion::from_parts(real, dual)
-    })
+    (strategy1, strategy2).prop_map(move |(real, dual)| DualQuaternion::from_parts(real, dual))
 }
 
 fn strategy_dual_quaternion_f64_any() -> impl Strategy<Value = DualQuaternion<f64>> {
     let strategy1 = strategy_quaternion_f64_any();
     let strategy2 = strategy_quaternion_f64_any();
 
-    (strategy1, strategy2).prop_map(move |(real, dual)| {
-        DualQuaternion::from_parts(real, dual)
-    })
+    (strategy1, strategy2).prop_map(move |(real, dual)| DualQuaternion::from_parts(real, dual))
 }
 
 fn strategy_quaternion_i32_any() -> impl Strategy<Value = Quaternion<i32>> {
@@ -193,9 +196,7 @@ fn strategy_dual_quaternion_i32_real_norm_squared() -> impl Strategy<Value = Dua
     let strategy1 = strategy_quaternion_i32_norm_squared();
     let strategy2 = strategy_quaternion_i32_norm_squared();
 
-    (strategy1, strategy2).prop_map(move |(real, dual)| {
-        DualQuaternion::from_parts(real, dual)
-    })
+    (strategy1, strategy2).prop_map(move |(real, dual)| DualQuaternion::from_parts(real, dual))
 }
 
 fn strategy_dual_quaternion_i32_real() -> impl Strategy<Value = DualQuaternion<i32>> {
@@ -227,18 +228,14 @@ where
 }
 
 fn strategy_dual_quaternion_f64_translation() -> impl Strategy<Value = DualQuaternion<f64>> {
-    strategy_vector_any::<f64, 3>().prop_map(|vector| {
-        DualQuaternion::from_translation(&vector)
-    })
+    strategy_vector_any::<f64, 3>().prop_map(|vector| DualQuaternion::from_translation(&vector))
 }
 
 fn strategy_dual_quaternion_f64_rotation() -> impl Strategy<Value = DualQuaternion<f64>> {
     let min_angle = 0_f64;
     let max_angle = f64::two_pi();
 
-    strategy_quaternion_unit_polar_from_range(min_angle, max_angle).prop_map(|quaternion| {
-        DualQuaternion::from_real(quaternion)
-    })
+    strategy_quaternion_unit_polar_from_range(min_angle, max_angle).prop_map(|quaternion| DualQuaternion::from_real(quaternion))
 }
 
 fn strategy_dual_quaternion_f64_rotation_translation() -> impl Strategy<Value = DualQuaternion<f64>> {
@@ -419,7 +416,11 @@ where
 /// ```text
 /// (q1 + qq2) + qq3 == qq1 + (qq2 + qq3)
 /// ```
-fn prop_dual_quaternion_addition_associative<S>(qq1: DualQuaternion<S>, qq2: DualQuaternion<S>, qq3: DualQuaternion<S>) -> Result<(), TestCaseError>
+fn prop_dual_quaternion_addition_associative<S>(
+    qq1: DualQuaternion<S>,
+    qq2: DualQuaternion<S>,
+    qq3: DualQuaternion<S>,
+) -> Result<(), TestCaseError>
 where
     S: SimdScalar,
 {
@@ -603,7 +604,11 @@ where
 /// ```text
 /// (qq1 * qq2) * qq3 == qq1 * (qq2 * qq3)
 /// ```
-fn prop_dual_quaternion_multiplication_associative<S>(qq1: DualQuaternion<S>, qq2: DualQuaternion<S>, qq3: DualQuaternion<S>) -> Result<(), TestCaseError>
+fn prop_dual_quaternion_multiplication_associative<S>(
+    qq1: DualQuaternion<S>,
+    qq2: DualQuaternion<S>,
+    qq3: DualQuaternion<S>,
+) -> Result<(), TestCaseError>
 where
     S: SimdScalar,
 {
@@ -688,7 +693,11 @@ where
 /// ```text
 /// qq1 * (qq2 + qq3) == qq1 * qq2 + qq1 * qq3
 /// ```
-fn prop_dual_quaternion_multiplication_left_distributive<S>(qq1: DualQuaternion<S>, qq2: DualQuaternion<S>, qq3: DualQuaternion<S>) -> Result<(), TestCaseError>
+fn prop_dual_quaternion_multiplication_left_distributive<S>(
+    qq1: DualQuaternion<S>,
+    qq2: DualQuaternion<S>,
+    qq3: DualQuaternion<S>,
+) -> Result<(), TestCaseError>
 where
     S: SimdScalar,
 {
@@ -974,7 +983,12 @@ where
 {
     let zero = DualQuaternion::zero();
     prop_assume!(qq.is_dual());
-    prop_assert!(relative_eq!(qq * qq, zero, abs_diff_all <= tolerance, relative_all <= S::default_epsilon()));
+    prop_assert!(relative_eq!(
+        qq * qq,
+        zero,
+        abs_diff_all <= tolerance,
+        relative_all <= S::default_epsilon()
+    ));
 
     Ok(())
 }
@@ -1128,12 +1142,16 @@ fn prop_dual_quaternion_rotation_translation_study_condition<S>(qq: DualQuaterni
 where
     S: SimdScalarFloat,
 {
-    prop_assert!(relative_eq!(
-        qq.real.dot(&qq.dual),
-        S::zero(),
-        abs_diff_all <= tolerance,
-        relative_all <= S::default_epsilon(),
-    ), "qq.real.dot(&qq.dual) = {}", qq.real.dot(&qq.dual));
+    prop_assert!(
+        relative_eq!(
+            qq.real.dot(&qq.dual),
+            S::zero(),
+            abs_diff_all <= tolerance,
+            relative_all <= S::default_epsilon(),
+        ),
+        "qq.real.dot(&qq.dual) = {}",
+        qq.real.dot(&qq.dual)
+    );
 
     Ok(())
 }

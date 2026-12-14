@@ -108,7 +108,7 @@ pub trait SimdScalarSigned: SimdScalar + num_traits::Signed {
     /// # Examples
     ///
     /// Examples of using `is_sign_positive` with floating point numbers.
-    /// 
+    ///
     /// ```
     /// # use cglinalg_numeric::SimdScalarSigned;
     /// # use core::f64;
@@ -125,7 +125,7 @@ pub trait SimdScalarSigned: SimdScalar + num_traits::Signed {
     /// ```
     ///
     /// Examples of using `is_sign_positive` with integers.
-    /// 
+    ///
     /// ```
     /// # use cglinalg_numeric::SimdScalarSigned;
     /// # use core::i32;
@@ -143,7 +143,7 @@ pub trait SimdScalarSigned: SimdScalar + num_traits::Signed {
     /// # Examples
     ///
     /// Examples of using `is_sign_negative` with floating point numbers.
-    /// 
+    ///
     /// ```
     /// # use cglinalg_numeric::SimdScalarSigned;
     /// # use core::f64;
@@ -160,7 +160,7 @@ pub trait SimdScalarSigned: SimdScalar + num_traits::Signed {
     /// ```
     ///
     /// Examples of using `is_sign_negative` with integers.
-    /// 
+    ///
     /// ```
     /// # use cglinalg_numeric::SimdScalarSigned;
     /// # use core::i32;
@@ -176,7 +176,7 @@ pub trait SimdScalarSigned: SimdScalar + num_traits::Signed {
     /// Copy the sign of `sign` to `self`.
     ///
     /// The `copysign` function is defined as follows. Given a number `x` and a number `sign`
-    /// 
+    ///
     /// ```text
     /// copysign(x) == signum(sign) * abs(x)
     /// ```
@@ -184,7 +184,7 @@ pub trait SimdScalarSigned: SimdScalar + num_traits::Signed {
     /// # Examples
     ///
     /// Examples of using `copysign` with floating point numbers.
-    /// 
+    ///
     /// ```
     /// # use cglinalg_numeric::SimdScalarSigned;
     /// # use core::f64;
@@ -202,7 +202,7 @@ pub trait SimdScalarSigned: SimdScalar + num_traits::Signed {
     /// ```
     ///
     /// Examples of using `copysign` with integers.
-    /// 
+    ///
     /// ```
     /// # use cglinalg_numeric::SimdScalarSigned;
     /// # use core::i32;
@@ -221,17 +221,17 @@ pub trait SimdScalarSigned: SimdScalar + num_traits::Signed {
     ///
     /// The signum of a number is the number of the same type that represents its sign,
     /// such that given a number `x`
-    /// 
+    ///
     /// ```text
     /// signum(x) * abs(x) == x
     /// ```
-    /// 
+    ///
     /// NOTE: this is a more general condition than the definition
-    /// 
+    ///
     /// ```text
     /// signum(x) := if x > 0 { 1 } else if x < 0 { -1 } else { 0 }
     /// ```
-    /// 
+    ///
     /// For floating point number types, the number `0` is also
     /// signed: `signum(+0.0) == +1.0` and `signum(-0.0) == -1.0`. Moreover, the
     /// value `NaN` evaluates to `NaN`. Indeed, the direct definition for `signum` does
@@ -241,7 +241,7 @@ pub trait SimdScalarSigned: SimdScalar + num_traits::Signed {
     /// # Examples
     ///
     /// Examples of using `signum` with floating point numbers.
-    /// 
+    ///
     /// ```
     /// # use cglinalg_numeric::SimdScalarSigned;
     /// # use core::f64;
@@ -261,7 +261,7 @@ pub trait SimdScalarSigned: SimdScalar + num_traits::Signed {
     /// ```
     ///
     /// Examples of using `signum` with integers.
-    /// 
+    ///
     /// ```
     /// # use cglinalg_numeric::SimdScalarSigned;
     /// # use core::i32;
@@ -279,24 +279,24 @@ pub trait SimdScalarSigned: SimdScalar + num_traits::Signed {
     /// Calculate the absolute value of the number.
     ///
     /// The absolute value of a number `x` is the number of the same type that satisfies
-    /// 
+    ///
     /// ```text
     /// abs(x) == signum(x) * x
     /// ```
-    /// 
+    ///
     /// For integer types, this corresponds to the conventional mathematical formula
-    /// 
+    ///
     /// ```text
     /// abs(x) == if x >= 0 { x } else { -x }
     /// ```
-    /// 
+    ///
     /// whereas for floating point types, the first relation accounts for the case where
     /// `x` is `NaN`.
     ///
     /// # Examples
     ///
     /// Examples of using `abs` with floating point numbers.
-    /// 
+    ///
     /// ```
     /// # use cglinalg_numeric::SimdScalarSigned;
     /// # use core::f64;
@@ -311,7 +311,7 @@ pub trait SimdScalarSigned: SimdScalar + num_traits::Signed {
     /// ```
     ///
     /// Examples of using `abs` with integers.
-    /// 
+    ///
     /// ```
     /// # use cglinalg_numeric::SimdScalarSigned;
     /// # use core::i32;
@@ -333,7 +333,7 @@ pub trait SimdScalarOrd: SimdScalar + PartialOrd {
     /// # Examples
     ///
     /// Examples of using `max` with floating point numbers.
-    /// 
+    ///
     /// ```
     /// # use cglinalg_numeric::SimdScalarOrd;
     /// # use core::f64;
@@ -343,7 +343,7 @@ pub trait SimdScalarOrd: SimdScalar + PartialOrd {
     /// ```
     ///
     /// Examples of using `max` with integers.
-    /// 
+    ///
     /// ```
     /// # use cglinalg_numeric::SimdScalarOrd;
     /// #
@@ -357,7 +357,7 @@ pub trait SimdScalarOrd: SimdScalar + PartialOrd {
     /// # Examples
     ///
     /// Examples of using `min` with floating point numbers.
-    /// 
+    ///
     /// ```
     /// # use cglinalg_numeric::SimdScalarOrd;
     /// # use core::f64;
@@ -367,7 +367,7 @@ pub trait SimdScalarOrd: SimdScalar + PartialOrd {
     /// ```
     ///
     /// Examples of using `min` with integers.
-    /// 
+    ///
     /// ```
     /// # use cglinalg_numeric::SimdScalarOrd;
     /// # use core::i32;
@@ -385,7 +385,7 @@ pub trait SimdScalarOrd: SimdScalar + PartialOrd {
     /// # Examples
     ///
     /// Examples of using `clamp` with floating point numbers.
-    /// 
+    ///
     /// ```
     /// # use cglinalg_numeric::SimdScalarOrd;
     /// # use core::f64;
@@ -397,7 +397,7 @@ pub trait SimdScalarOrd: SimdScalar + PartialOrd {
     /// ```
     ///
     /// Examples of using `clamp` with integers.
-    /// 
+    ///
     /// ```
     /// # use cglinalg_numeric::SimdScalarOrd;
     /// # use core::i32;
@@ -436,7 +436,7 @@ pub trait SimdScalarBounded: SimdScalar + SimdScalarOrd {
     /// # Examples
     ///
     /// An example of using `min_value` with floating point numbers.
-    /// 
+    ///
     /// ```
     /// # use cglinalg_numeric::SimdScalarBounded;
     /// # use core::f64;
@@ -447,7 +447,7 @@ pub trait SimdScalarBounded: SimdScalar + SimdScalarOrd {
     /// ```
     ///
     /// An example of using `min_value` with integers.
-    /// 
+    ///
     /// ```
     /// # use cglinalg_numeric::SimdScalarBounded;
     /// # use core::i32;
@@ -463,7 +463,7 @@ pub trait SimdScalarBounded: SimdScalar + SimdScalarOrd {
     /// # Examples
     ///
     /// An example of using `max_value` with floating point numbers.
-    /// 
+    ///
     /// ```
     /// # use cglinalg_numeric::SimdScalarBounded;
     /// # use core::f64;
@@ -474,7 +474,7 @@ pub trait SimdScalarBounded: SimdScalar + SimdScalarOrd {
     /// ```
     ///
     /// An example of using `max_value` with integers.
-    /// 
+    ///
     /// ```
     /// # use cglinalg_numeric::SimdScalarBounded;
     /// # use core::i32;
@@ -662,11 +662,11 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     ///
     /// Given a floating point number `self`, and floating point numbers `a` and
     /// `b`, the **fused multiply-add** operation is given by
-    /// 
+    ///
     /// ```text
     /// mul_add(self, a, b) := (self * a) + b
     /// ```
-    /// 
+    ///
     /// where the entire operation is done with only one rounding error, yielding
     /// a more accurate result than doing one multiply and one add separately. A
     /// fused multiply-add operation can also be more performant than an unfused one
@@ -724,19 +724,19 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// The return value is the arc tangent of the quotient of the two input values.
     /// That is, given inputs `x` and `y`, and an angle `theta` whose tangent
     /// satisfies
-    /// 
+    ///
     /// ```text
     /// tan2(theta) := y / x
     /// ```
-    /// 
+    ///
     /// The `atan2` function is defined as
-    /// 
+    ///
     /// ```text
     /// atan2(y, x) := atan(y / x) == theta
     /// ```
     ///
     /// The return values fall into the following value ranges.
-    /// 
+    ///
     /// ```text
     /// x = 0 and y = 0 -> 0
     /// x >= 0          ->  arctan(y / x)       in [-pi / 2, pi / 2]
@@ -893,7 +893,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     ///
     /// Given a floating point number `x`, the **hyperbolic sine** of `x` is given
     /// by
-    /// 
+    ///
     /// ```text
     /// sinh(x) := (1 / 2) * (exp(x) - exp(-x))
     /// ```
@@ -918,7 +918,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     ///
     /// Given a floating point number `x`, the **hyperbolic cosine** of `x` is given
     /// by
-    /// 
+    ///
     /// ```text
     /// cosh(x) := (1 / 2) * (exp(x) + exp(-x))
     /// ```
@@ -943,7 +943,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     ///
     /// Given a floating point number `x`, the **hyperbolic tangent** of `x` is given
     /// by
-    /// 
+    ///
     /// ```text
     /// tanh(x) := (exp(x) - exp(-x)) / (exp(x) + exp(-x))
     /// ```
@@ -1158,7 +1158,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     ///
     /// The **exponential** function is defined as follows. Given a floating point
     /// number `x`
-    /// 
+    ///
     /// ```text
     /// exp(x) = e^x
     /// ```
@@ -1181,7 +1181,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// Compute the exponential of the number `self` with respect to base 2.
     ///
     /// Given a floating point number `x`, the `epx2` function is defined by
-    /// 
+    ///
     /// ```text
     /// exp2(x) := 2^x
     /// ```
@@ -1379,7 +1379,7 @@ pub trait SimdScalarFloat: SimdScalarSigned + SimdScalarOrd + SimdScalarBounded 
     /// # Examples
     ///
     /// An example of using `min_positive` with floating point numbers.
-    /// 
+    ///
     /// ```
     /// # use cglinalg_numeric::SimdScalarFloat;
     /// # use core::f64;

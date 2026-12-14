@@ -271,7 +271,7 @@ fn strategy_point_i32_any<const N: usize>() -> impl Strategy<Value = Point<i32, 
 /// of the shearing transformation.
 ///
 /// Given a shear matrix `s` in `N` dimensions.
-/// 
+///
 /// ```text
 /// trace(to_affine_matrix(s)) == N + 1
 /// ```
@@ -296,7 +296,7 @@ where
 /// of the shearing transformation.
 ///
 /// Given a shear matrix `s` in `N` dimensions.
-/// 
+///
 /// ```text
 /// trace(to_affine_matrix(s)) == N + 1
 /// ```
@@ -320,7 +320,7 @@ where
 /// The determinant of a shearing transformation matrix is one.
 ///
 /// Given a shear matrix `s`
-/// 
+///
 /// ```text
 /// determinant(to_affine_matrix(s)) == 1
 /// ```
@@ -355,7 +355,12 @@ where
     let lhs = s.to_affine_matrix().determinant();
     let rhs = S::one();
 
-    prop_assert!(relative_eq!(lhs, rhs, abs_diff_all <= tolerance, relative_all <= S::default_epsilon()));
+    prop_assert!(relative_eq!(
+        lhs,
+        rhs,
+        abs_diff_all <= tolerance,
+        relative_all <= S::default_epsilon()
+    ));
 
     Ok(())
 }
@@ -364,7 +369,7 @@ where
 ///
 /// Given a shearing transformation `s`, of dimension `N`, let `m` be the matrix
 /// of `s`. Then the matrix of `s` satisfies
-/// 
+///
 /// ```text
 /// exists i in 0..N. exists j in 0..N. m[i][j] != m[j][i].
 /// ```
@@ -383,7 +388,7 @@ where
 ///
 /// Given a shearing transformation `s`, of dimension `N`, let `m` be the matrix
 /// of `s`. Then the matrix of `s` satisfies
-/// 
+///
 /// ```text
 /// exists i in 0..N. exists j in 0..N. m[i][j] != m[j][i].
 /// ```
@@ -420,7 +425,7 @@ where
 /// The shearing transformation satisfies the following property.
 ///
 /// Given a shearing transformation `s` and a point `v`
-/// 
+///
 /// ```text
 /// inverse_apply_vector(apply_vector(v)) == v
 /// ```

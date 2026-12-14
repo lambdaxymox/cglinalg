@@ -1,4 +1,8 @@
-use approx_cmp::{assert_relative_eq, assert_relative_ne, assert_ulps_eq};
+use approx_cmp::{
+    assert_relative_eq,
+    assert_relative_ne,
+    assert_ulps_eq,
+};
 use cglinalg_core::{
     DualQuaternion,
     Quaternion,
@@ -9,8 +13,12 @@ use cglinalg_trigonometry::Radians;
 
 use core::f64;
 
-fn cos_pi_over_8() -> f64 { f64::sqrt(2_f64 + f64::sqrt(2_f64)) / 2_f64 }
-fn sin_pi_over_8() -> f64 { f64::sqrt(2_f64 - f64::sqrt(2_f64)) / 2_f64 }
+fn cos_pi_over_8() -> f64 {
+    f64::sqrt(2_f64 + f64::sqrt(2_f64)) / 2_f64
+}
+fn sin_pi_over_8() -> f64 {
+    f64::sqrt(2_f64 - f64::sqrt(2_f64)) / 2_f64
+}
 
 #[rustfmt::skip]
 fn qq0() -> DualQuaternion<f64> {
@@ -121,8 +129,18 @@ fn check_apply(dual_quaternion: DualQuaternion<f64>, vector: Vector3<f64>, expec
 fn test_coefficients() {
     let eps = <f64>::EPSILON;
 
-    assert_relative_eq!(f64::cos(f64::consts::PI / 8_f64), cos_pi_over_8(), abs_diff_all <= eps, relative_all <= eps);
-    assert_relative_eq!(f64::sin(f64::consts::PI / 8_f64), sin_pi_over_8(), abs_diff_all <= eps, relative_all <= eps);
+    assert_relative_eq!(
+        f64::cos(f64::consts::PI / 8_f64),
+        cos_pi_over_8(),
+        abs_diff_all <= eps,
+        relative_all <= eps
+    );
+    assert_relative_eq!(
+        f64::sin(f64::consts::PI / 8_f64),
+        sin_pi_over_8(),
+        abs_diff_all <= eps,
+        relative_all <= eps
+    );
 
     assert_relative_eq!(cos_pi_over_8(), 0.9238795325112868_f64, abs_diff_all <= eps, relative_all <= eps);
     assert_relative_eq!(sin_pi_over_8(), 0.3826834323650898_f64, abs_diff_all <= eps, relative_all <= eps);
@@ -255,11 +273,25 @@ fn test_nlerp_screw_interpolation() {
     let expected_0_25 = expected_0_25();
     let expected_0_75 = expected_0_75();
 
-    assert_relative_eq!(qq0.nlerp(&qq1, 0.0_f64),  qq0,           abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    assert_relative_eq!(qq0.nlerp(&qq1, 1.0_f64),  qq1,           abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    assert_relative_eq!(qq0.nlerp(&qq1, 0.5_f64),  expected_0_50, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    assert_relative_eq!(qq0.nlerp(&qq1, 0.25_f64), expected_0_25, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    assert_relative_eq!(qq0.nlerp(&qq1, 0.75_f64), expected_0_75, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(qq0.nlerp(&qq1, 0.0_f64), qq0, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(qq0.nlerp(&qq1, 1.0_f64), qq1, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(qq0.nlerp(&qq1, 0.5_f64),
+        expected_0_50,
+        abs_diff_all <= 1e-10,
+        relative_all <= <f64>::EPSILON
+    );
+    assert_relative_eq!(
+        qq0.nlerp(&qq1, 0.25_f64),
+        expected_0_25,
+        abs_diff_all <= 1e-10,
+        relative_all <= <f64>::EPSILON
+    );
+    assert_relative_eq!(
+        qq0.nlerp(&qq1, 0.75_f64),
+        expected_0_75,
+        abs_diff_all <= 1e-10,
+        relative_all <= <f64>::EPSILON
+    );
 }
 
 #[rustfmt::skip]

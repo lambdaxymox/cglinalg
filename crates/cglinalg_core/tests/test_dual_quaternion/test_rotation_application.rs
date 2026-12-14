@@ -4,16 +4,16 @@ use cglinalg_core::{
     Unit,
     Vector3,
 };
-use cglinalg_trigonometry::{Angle, Radians};
+use cglinalg_trigonometry::{
+    Angle,
+    Radians,
+};
 
 use approx_cmp::assert_relative_eq;
 
 #[track_caller]
 fn check_apply(rotation: DualQuaternion<f64>, vector: Vector3<f64>, expected: Vector3<f64>) {
-    let dual_point = DualQuaternion::from_parts(
-        Quaternion::unit_s(),
-        Quaternion::from_pure(vector),
-    );
+    let dual_point = DualQuaternion::from_parts(Quaternion::unit_s(), Quaternion::from_pure(vector));
     let rotated_dual_point = rotation * dual_point * rotation.conjugate_cross();
     let result = rotated_dual_point.dual.vector();
 

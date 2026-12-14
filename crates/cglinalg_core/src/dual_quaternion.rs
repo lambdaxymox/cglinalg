@@ -3,7 +3,10 @@ use crate::normed::Normed;
 use crate::point::Point3;
 use crate::quaternion::Quaternion;
 use crate::unit::Unit;
-use crate::vector::{Vector, Vector3};
+use crate::vector::{
+    Vector,
+    Vector3,
+};
 use cglinalg_numeric::{
     SimdCast,
     SimdScalar,
@@ -227,11 +230,15 @@ where
     {
         let real = Quaternion::new(
             op(self.real.as_slice()[0]),
-            op(self.real.as_slice()[1]), op(self.real.as_slice()[2]), op(self.real.as_slice()[3]),
+            op(self.real.as_slice()[1]),
+            op(self.real.as_slice()[2]),
+            op(self.real.as_slice()[3]),
         );
         let dual = Quaternion::new(
             op(self.dual.as_slice()[0]),
-            op(self.dual.as_slice()[1]), op(self.dual.as_slice()[2]), op(self.dual.as_slice()[3]),
+            op(self.dual.as_slice()[1]),
+            op(self.dual.as_slice()[2]),
+            op(self.dual.as_slice()[3]),
         );
 
         DualQuaternion { real, dual }
@@ -283,9 +290,7 @@ where
 
     #[inline]
     fn as_vector(&self) -> &Vector<S, 8> {
-        unsafe {
-            &*(self.as_ptr() as *const [S; 8] as *const Vector<S, 8>)
-        }
+        unsafe { &*(self.as_ptr() as *const [S; 8] as *const Vector<S, 8>) }
     }
 }
 
@@ -449,7 +454,7 @@ where
     ///
     /// A zero dual quaternion is a dual quaternion `zero` such that given another
     /// dual quaternion `qq`
-    /// 
+    ///
     /// ```text
     /// qq + zero == zero + qq = qq
     /// ```
@@ -948,10 +953,10 @@ where
     /// ```
     #[inline]
     pub fn new_dual_point(point: Point3<S>) -> Self {
-        Self::from_parts(
-            Quaternion::identity(),
-            Quaternion::new(S::zero(), point[0], point[1], point[2]),
-        )
+        let real = Quaternion::identity();
+        let dual = Quaternion::new(S::zero(), point[0], point[1], point[2]);
+
+        Self::from_parts(real, dual)
     }
 }
 
@@ -4598,11 +4603,7 @@ where
     S: fmt::Display,
 {
     fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        writeln!(
-            formatter,
-            "({}) + ({}) * eps",
-            self.real, self.dual,
-        )
+        writeln!(formatter, "({}) + ({}) * eps", self.real, self.dual)
     }
 }
 

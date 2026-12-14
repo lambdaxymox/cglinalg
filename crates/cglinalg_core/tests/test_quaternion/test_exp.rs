@@ -1,4 +1,7 @@
-use approx_cmp::{assert_abs_diff_eq, assert_relative_eq};
+use approx_cmp::{
+    assert_abs_diff_eq,
+    assert_relative_eq,
+};
 use cglinalg_core::{
     Normed,
     Quaternion,

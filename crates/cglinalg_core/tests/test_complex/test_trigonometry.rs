@@ -54,8 +54,14 @@ fn test_complex_cos() {
 #[test]
 fn test_complex_cos_special_values() {
     assert_eq!(Complex::cos(Complex::new(0_f64, 0_f64)), Complex::new(1_f64, 0_f64));
-    assert_eq!(Complex::cos(Complex::new(0_f64, <f64>::INFINITY)), Complex::new(<f64>::INFINITY, 0_f64));
-    assert_eq!(Complex::cos(Complex::new(0_f64, <f64>::INFINITY)), Complex::new(<f64>::INFINITY, 0_f64));
+    assert_eq!(
+        Complex::cos(Complex::new(0_f64, <f64>::INFINITY)),
+        Complex::new(<f64>::INFINITY, 0_f64)
+    );
+    assert_eq!(
+        Complex::cos(Complex::new(0_f64, <f64>::INFINITY)),
+        Complex::new(<f64>::INFINITY, 0_f64)
+    );
 
     let z_nan0 = Complex::cos(Complex::new(0_f64, <f64>::NAN));
     assert!(z_nan0.real().is_nan());
@@ -247,7 +253,10 @@ fn test_complex_sin() {
 #[test]
 fn test_complex_sin_special_values() {
     assert_eq!(Complex::sin(Complex::new(0_f64, 0_f64)), Complex::new(0_f64, 0_f64));
-    assert_eq!(Complex::sin(Complex::new(0_f64, <f64>::INFINITY)), Complex::new(0_f64, <f64>::INFINITY));
+    assert_eq!(
+        Complex::sin(Complex::new(0_f64, <f64>::INFINITY)),
+        Complex::new(0_f64, <f64>::INFINITY)
+    );
 
     let z_nan1 = Complex::sin(Complex::new(0_f64, <f64>::NAN));
     assert_eq!(z_nan1.real(), 0_f64);
@@ -426,7 +435,10 @@ fn test_complex_tan_special_values() {
     assert!(z_nan3.real().is_nan());
     assert!(z_nan3.imaginary().is_nan());
 
-    assert_eq!(Complex::tan(Complex::new(<f64>::INFINITY, <f64>::INFINITY)), Complex::new(0_f64, 1_f64));
+    assert_eq!(
+        Complex::tan(Complex::new(<f64>::INFINITY, <f64>::INFINITY)),
+        Complex::new(0_f64, 1_f64)
+    );
 
     let z_nan4 = Complex::tan(Complex::new(<f64>::INFINITY, <f64>::NAN));
     assert!(z_nan4.real().is_nan());

@@ -23,7 +23,7 @@ use core::fmt;
 /// y in [-pi/2, pi/2]
 /// z in [-pi, pi]
 /// ```
-/// 
+///
 /// where each interval includes its endpoints. There is no one correct way to
 /// apply Euler angles, but the ZYX rotation order is one of the most commonly
 /// use rotation orders used in computer graphics.
@@ -39,13 +39,13 @@ use core::fmt;
 /// Let's give a couple examples of Euler angles.
 ///
 /// An Euler rotation can be represented as a product three rotations.
-/// 
+///
 /// ```text
 /// R(roll, yaw, pitch) == R_x(roll) * R_y(yaw) * R_z(pitch)
 /// ```
-/// 
+///
 /// The corresponding rotation matrices are
-/// 
+///
 /// ```text
 ///               [ 1   0            0         ]
 /// R_x(roll)  := [ 0   cos(roll)   -sin(roll) ]
@@ -59,11 +59,11 @@ use core::fmt;
 /// R_z(pitch) := [ sin(pitch)    cos(pitch)   0 ]
 ///               [ 0             0            1 ]
 /// ```
-/// 
+///
 /// Let's examine what happens when the yaw angle is `pi / 2`. The cosine of
 /// and sine of this angle are `cos(pi / 2) == 0` and `sin(pi / 2) == 1`.
 /// Plugging this into the rotation equations gives the rotation matrix
-/// 
+///
 /// ```text
 ///      [ 1   0            0         ]   [  0   0   1 ]   [ cos(pitch)   -sin(pitch)   0 ]
 /// R == [ 0   cos(roll)   -sin(roll) ] * [  0   1   0 ] * [ sin(pitch)    cos(pitch)   0 ]
@@ -81,7 +81,7 @@ use core::fmt;
 ///   == [  sin(roll + pitch)   cos(roll + pitch) 0 ]
 ///      [ -cos(roll + pitch)   sin(roll + pitch) 0 ]
 /// ```
-/// 
+///
 /// Changing either the values of the `pitch` or the `roll` has the same
 /// effect: it rotates an object about the **z-axis**. We have lost the ability
 /// to roll about the **x-axis**.
@@ -89,7 +89,7 @@ use core::fmt;
 /// # Examples (No Gimbal Lock)
 ///
 /// The following example is a rotation without gimbal lock.
-/// 
+///
 /// ```
 /// # use approx_cmp::assert_relative_eq;
 /// # use cglinalg_core::{
@@ -260,13 +260,13 @@ where
     /// `R_x(roll)`, `R_y(yaw)`, and `R_z(pitch)` denote the rotations about
     /// the **x-axis**, **y-axis**, and **z-axis**, respectively. The Euler rotation
     /// is decomposed as follows:
-    /// 
+    ///
     /// ```text
     /// R(roll, yaw, pitch) == R_x(roll) * R_y(yaw) * R_z(pitch)
     /// ```
-    /// 
+    ///
     /// The corresponding rotation matrices are
-    /// 
+    ///
     /// ```text
     ///               [ 1   0            0         ]
     /// R_x(roll)  := [ 0   cos(roll)   -sin(roll) ]
@@ -280,9 +280,9 @@ where
     /// R_z(pitch) := [ sin(pitch)    cos(pitch)   0 ]
     ///               [ 0             0            1 ]
     /// ```
-    /// 
+    ///
     /// Multiplying out the axial rotations yields the following rotation matrix.
-    /// 
+    ///
     /// ```text
     ///                        [ m[0, 0]   m[1, 0]   m[2, 0] ]
     /// R(roll, yaw, pitch) == [ m[0, 1]   m[1, 1]   m[2, 1] ]
@@ -298,7 +298,7 @@ where
     /// m[2, 1] := -cos(yaw) * sin(roll)
     /// m[2, 2] :=  cos(yaw) * cos(roll)
     /// ```
-    /// 
+    ///
     /// This yields the entries in the rotation matrix.
     ///
     /// # Examples
@@ -377,13 +377,13 @@ where
     /// and `R_z(pitch)` denote the rotations about the
     /// **x-axis**, **y-axis**, and **z-axis**, respectively. The Euler rotation
     /// is decomposed as follows
-    /// 
+    ///
     /// ```text
     /// R(roll, yaw, pitch) == R_x(roll) * R_y(yaw) * R_z(pitch)
     /// ```
-    /// 
+    ///
     /// The corresponding rotation matrices are
-    /// 
+    ///
     /// ```text
     ///               [ 1   0            0         ]
     /// R_x(roll)  := [ 0   cos(roll)   -sin(roll) ]
@@ -397,9 +397,9 @@ where
     /// R_z(pitch) := [ sin(pitch)    cos(pitch)   0 ]
     ///               [ 0             0            1 ]
     /// ```
-    /// 
+    ///
     /// Multiplying out the axial rotations yields the following rotation matrix.
-    /// 
+    ///
     /// ```text
     ///                        [ m[0, 0]   m[1, 0]   m[2, 0] ]
     /// R(roll, yaw, pitch) == [ m[0, 1]   m[1, 1]   m[2, 1] ]
@@ -415,17 +415,17 @@ where
     /// m[2, 1] := -cos(yaw) * sin(roll)
     /// m[2, 2] :=  cos(yaw) * cos(roll)
     /// ```
-    /// 
+    ///
     /// This yields the entries in the rotation matrix. Since an affine rotation
     /// matrix has no translation terms in it, the final matrix has the form
-    /// 
+    ///
     /// ```text
     ///                        [ m[0, 0]   m[1, 0]   m[2, 0]   0 ]
     /// R(roll, yaw, pitch) == [ m[0, 1]   m[1, 1]   m[2, 1]   0 ]
     ///                        [ m[0, 2]   m[1, 2]   m[2, 2]   0 ]
     ///                        [ 0         0         0         1 ]
     /// ```
-    /// 
+    ///
     /// as desired.
     ///
     /// # Examples

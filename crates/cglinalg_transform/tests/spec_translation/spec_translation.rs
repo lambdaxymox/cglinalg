@@ -55,7 +55,7 @@ where
 /// Translations preserve the differences between points.
 ///
 /// Given a translation `T`, and points `p1` and `p2`
-/// 
+///
 /// ```text
 /// T(p1 - p2) == p1 - p2
 /// ```
@@ -79,12 +79,12 @@ where
 /// original point remains.
 ///
 /// Given a translation `T` and a point `p`
-/// 
+///
 /// ```text
 /// (T * inverse(T)) * p == p
 /// (inverse(T) * T) * p == p
 /// ```
-/// 
+///
 /// This property is meant to test the interaction of translations with points.
 fn prop_translation_translation_inverse_is_original_point<S, const N: usize>(
     t: Translation<S, N>,
@@ -103,7 +103,7 @@ where
 /// with its inverse.
 ///
 /// Given a translation `T`
-/// 
+///
 /// ```text
 /// T * inverse(T) == inverse(T) * T == Identity
 /// ```
@@ -125,7 +125,7 @@ where
 /// Translation composition is associative.
 ///
 /// Given translations `T1`, `T2`, and `T3`
-/// 
+///
 /// ```text
 /// (T1 * T2) * T3 == T1 * (T2 * T3)
 /// ```

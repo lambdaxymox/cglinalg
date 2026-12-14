@@ -4,7 +4,10 @@ use cglinalg_core::{
     Unit,
     Vector3,
 };
-use cglinalg_trigonometry::{Angle, Radians};
+use cglinalg_trigonometry::{
+    Angle,
+    Radians,
+};
 
 use approx_cmp::assert_relative_eq;
 

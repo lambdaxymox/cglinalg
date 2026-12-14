@@ -46,7 +46,7 @@ where
     /// # Examples (Two Dimensions)
     ///
     /// A reflection about the **y-axis** using the origin as the bias.
-    /// 
+    ///
     /// ```
     /// # use cglinalg_core::{
     /// #     Point2,
@@ -76,7 +76,7 @@ where
     /// # Examples (Three Dimensions)
     ///
     /// A reflection about the plane `x + y == -z`.
-    /// 
+    ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
     /// # use cglinalg_core::{
@@ -111,7 +111,7 @@ where
     /// # Examples (Two Dimensions)
     ///
     /// A reflection about the **y-axis** using the origin as the bias.
-    /// 
+    ///
     /// ```
     /// # use cglinalg_core::{
     /// #     Point2,
@@ -131,7 +131,7 @@ where
     /// # Examples (Three Dimensions)
     ///
     /// A reflection about the plane `x + y == -z`.
-    /// 
+    ///
     /// ```
     /// # use cglinalg_core::{
     /// #     Point3,
@@ -160,7 +160,7 @@ where
     /// # Examples (Two Dimensions)
     ///
     /// A reflection about the **y-axis** using the origin as the bias.
-    /// 
+    ///
     /// ```
     /// # use cglinalg_core::{
     /// #     Point2,
@@ -181,7 +181,7 @@ where
     /// # Examples (Three Dimensions)
     ///
     /// A reflection about the plane `x + y == -z`.
-    /// 
+    ///
     /// ```
     /// # use cglinalg_core::{
     /// #     Point3,
@@ -226,14 +226,14 @@ where
     /// parallel to `n`. Stated different, `v_per` is parallel to the mirror plane `M`
     /// and `v_par` is perpendicular to the mirror plane `M`. The reflection `Ref` acts
     /// on `v_per` and `v_par` as follows
-    /// 
+    ///
     /// ```text
     /// Ref(v_per) :=  v_per
     /// Ref(v_par) := -v_par
     /// ```
-    /// 
+    ///
     /// by definition. This means that the reflection on vectors is defined by
-    /// 
+    ///
     /// ```text
     /// Ref(v) := Ref(v_per + v_par)
     ///        := Ref(v_per) + Ref(v_par)
@@ -243,9 +243,9 @@ where
     ///        == v - 2 * v_par
     ///        == v - (2 * dot(v, n)) * n
     /// ```
-    /// 
+    ///
     /// and reflection on points is defined by
-    /// 
+    ///
     /// ```text
     /// Ref(P) := Ref(Q + (P - Q))
     ///        := Q + Ref(P - Q)
@@ -254,32 +254,32 @@ where
     ///        == I * P - (2 * dot(P, n)) * n + (2 * dot(Q, n)) * n
     ///        == [I - 2 * outer(n, n)] * P + (2 * dot(Q, n)) * n
     /// ```
-    /// 
+    ///
     /// and the corresponding affine matrix has the form
-    /// 
+    ///
     /// ```text
     /// M := [ I - 2 * outer(n, n)   2 * dot(Q, n) * n ]
     ///      [ 0^T                   1                 ]
     /// ```
-    /// 
+    ///
     /// geometrically. In the standard basis in two-dimensional Euclidean space, we
     /// have
-    /// 
+    ///
     /// ```text
     ///      [  1 - 2 * n.x * n.x   -2 * n.x * n.y       2 * dot(Q, n) * n.x ]
     /// M == [ -2 * n.y * n.x        1 - 2 * n.y * n.y   2 * dot(Q, n) * n.y ]
     ///      [  0                    0                   1                   ]
     /// ```
-    /// 
+    ///
     /// and in three-dimensional Euclidean space we have
-    /// 
+    ///
     /// ```text
     ///      [  1 - 2 * n.x * n.x   -2 * n.x * n.y       -2 * n.x * n.z        2 * dot(Q, n) * n.x ]
     /// M == [ -2 * n.y * n.x        1 - 2 * n.y * n.y   -2 * n.y * n.z        2 * dot(Q, n) * n.y ]
     ///      [ -2 * n.z * n.x       -2 * n.z * n.y        1 - 2 * n.z * n.z    2 * dot(Q, n) * n.z ]
     ///      [  0                    0                    0                    1                   ]
     /// ```
-    /// 
+    ///
     /// which correspond exactly to how the respective matrices are implemented.
     ///
     /// # Examples (Two Dimensions)
@@ -351,14 +351,14 @@ where
     /// parallel to `n`. Stated different, `v_per` is parallel to the mirror plane `M`
     /// and `v_par` is perpendicular to the mirror plane `M`. The reflection `Ref` acts
     /// on `v_per` and `v_par` as follows
-    /// 
+    ///
     /// ```text
     /// Ref(v_per) :=  v_per
     /// Ref(v_par) := -v_par
     /// ```
-    /// 
+    ///
     /// by definition. This means that the reflection on vectors is defined by
-    /// 
+    ///
     /// ```text
     /// Ref(v) := Ref(v_per + v_par)
     ///        := Ref(v_per) + Ref(v_par)
@@ -368,9 +368,9 @@ where
     ///        == v - 2 * v_par
     ///        == v - (2 * dot(v, n)) * n
     /// ```
-    /// 
+    ///
     /// and reflection on points is defined by
-    /// 
+    ///
     /// ```text
     /// Ref(P) := Ref(Q + (P - Q))
     ///        := Q + Ref(P - Q)
@@ -379,32 +379,32 @@ where
     ///        == I * P - (2 * dot(P, n)) * n + (2 * dot(Q, n)) * n
     ///        == [I - 2 * outer(n, n)] * P + (2 * dot(Q, n)) * n
     /// ```
-    /// 
+    ///
     /// and the corresponding affine matrix has the form
-    /// 
+    ///
     /// ```text
     /// M := [ I - 2 * outer(n, n)   2 * dot(Q, n) * n ]
     ///      [ 0^T                   1                 ]
     /// ```
-    /// 
+    ///
     /// geometrically. In the standard basis in two-dimensional Euclidean space, we
     /// have
-    /// 
+    ///
     /// ```text
     ///      [  1 - 2 * n.x * n.x   -2 * n.x * n.y       2 * dot(Q, n) * n.x ]
     /// M == [ -2 * n.y * n.x        1 - 2 * n.y * n.y   2 * dot(Q, n) * n.y ]
     ///      [  0                    0                   1                   ]
     /// ```
-    /// 
+    ///
     /// and in three-dimensional Euclidean space we have
-    /// 
+    ///
     /// ```text
     ///      [  1 - 2 * n.x * n.x   -2 * n.x * n.y       -2 * n.x * n.z        2 * dot(Q, n) * n.x ]
     /// M == [ -2 * n.y * n.x        1 - 2 * n.y * n.y   -2 * n.y * n.z        2 * dot(Q, n) * n.y ]
     ///      [ -2 * n.z * n.x       -2 * n.z * n.y        1 - 2 * n.z * n.z    2 * dot(Q, n) * n.z ]
     ///      [  0                    0                    0                    1                   ]
     /// ```
-    /// 
+    ///
     /// which correspond exactly to how the respective matrices are implemented.
     ///
     /// # Examples (Two Dimensions)
@@ -565,26 +565,26 @@ where
     ///
     /// The inverse of a reflection transformation is the reflection transformation
     /// itself. That is, given a reflection `r`
-    /// 
+    ///
     /// ```text
     /// inverse(r) == r
     /// ```
-    /// 
+    ///
     /// Every reflection transformation satisfies
-    /// 
+    ///
     /// ```text
     /// r * r == id
     /// ```
-    /// 
+    ///
     /// where `id` is the identity transformation. In other words, given a
     /// point `p`
-    /// 
+    ///
     /// ```text
     /// r * (r * p) == (r * r) * p == p
     /// ```
-    /// 
+    ///
     /// and given a vector `v`
-    /// 
+    ///
     /// ```text
     /// r * (r * v) == (r * r) * v == v
     /// ```
@@ -754,7 +754,7 @@ where
     /// # Examples
     ///
     /// A reflection about the plane `y == 2 * x`.
-    /// 
+    ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
     /// # use cglinalg_core::{
@@ -789,7 +789,7 @@ where
     /// # Examples
     ///
     /// A reflection about the plane `y == 2 * x`.
-    /// 
+    ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
     /// # use cglinalg_core::{
@@ -850,7 +850,7 @@ where
     /// # Examples
     ///
     /// A reflection about the plane `x + y == -z`.
-    /// 
+    ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
     /// # use cglinalg_core::{
@@ -886,7 +886,7 @@ where
     /// # Examples
     ///
     /// A reflection about the plane `x + y == -z`.
-    /// 
+    ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
     /// # use cglinalg_core::{

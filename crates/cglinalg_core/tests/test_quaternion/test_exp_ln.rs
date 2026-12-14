@@ -1,5 +1,10 @@
 use approx_cmp::assert_relative_eq;
-use cglinalg_core::{Normed, Quaternion, Unit, Vector3};
+use cglinalg_core::{
+    Normed,
+    Quaternion,
+    Unit,
+    Vector3,
+};
 use cglinalg_trigonometry::Radians;
 
 use core::f64;

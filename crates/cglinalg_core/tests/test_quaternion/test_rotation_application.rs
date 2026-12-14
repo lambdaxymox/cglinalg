@@ -1,11 +1,13 @@
+use approx_cmp::assert_relative_eq;
 use cglinalg_core::{
     Quaternion,
     Unit,
     Vector3,
 };
-use cglinalg_trigonometry::{Angle, Radians};
-
-use approx_cmp::assert_relative_eq;
+use cglinalg_trigonometry::{
+    Angle,
+    Radians,
+};
 
 #[track_caller]
 fn check_apply(rotation: Quaternion<f64>, vector: Vector3<f64>, expected: Vector3<f64>) {

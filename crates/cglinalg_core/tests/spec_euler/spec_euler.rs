@@ -131,7 +131,7 @@ where
 /// determinant of one.
 ///
 /// Given a set of Euler angles `euler`, we have
-/// 
+///
 /// ```text
 /// determinant(to_affine_matrix(euler)) == 1
 /// ```

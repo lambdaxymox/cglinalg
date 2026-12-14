@@ -1,4 +1,7 @@
-use approx_cmp::{assert_relative_eq, assert_ulps_eq};
+use approx_cmp::{
+    assert_relative_eq,
+    assert_ulps_eq,
+};
 use cglinalg_core::{
     DualQuaternion,
     Quaternion,
@@ -9,9 +12,15 @@ use cglinalg_trigonometry::Radians;
 
 use core::f64;
 
-fn cos_pi_over_8() -> f64 { f64::sqrt(2_f64 + f64::sqrt(2_f64)) / 2_f64 }
-fn sin_pi_over_8() -> f64 { f64::sqrt(2_f64 - f64::sqrt(2_f64)) / 2_f64 }
-fn cos_pi_over_16() -> f64 { f64::sqrt(2_f64 + f64::sqrt(2_f64 + f64::sqrt(2_f64))) / 2_f64 }
+fn cos_pi_over_8() -> f64 {
+    f64::sqrt(2_f64 + f64::sqrt(2_f64)) / 2_f64
+}
+fn sin_pi_over_8() -> f64 {
+    f64::sqrt(2_f64 - f64::sqrt(2_f64)) / 2_f64
+}
+fn cos_pi_over_16() -> f64 {
+    f64::sqrt(2_f64 + f64::sqrt(2_f64 + f64::sqrt(2_f64))) / 2_f64
+}
 /*
 fn sin_pi_over_16() -> f64 { f64::sqrt(2_f64 - f64::sqrt(2_f64 + f64::sqrt(2_f64))) / 2_f64 }
 */
@@ -108,16 +117,14 @@ fn expected_0_75() -> DualQuaternion<f64> {
 
 #[track_caller]
 fn check_apply(dual_quaternion: DualQuaternion<f64>, vector: Vector3<f64>, expected: Vector3<f64>) {
-    let dual_point = DualQuaternion::from_parts(
-        Quaternion::unit_s(),
-        Quaternion::from_pure(vector),
-    );
+    let dual_point = DualQuaternion::from_parts(Quaternion::unit_s(), Quaternion::from_pure(vector));
     let applied_dual_point = dual_quaternion * dual_point * dual_quaternion.conjugate_cross();
     let result = applied_dual_point.dual.vector();
 
     assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
+#[rustfmt::skip]
 #[test]
 fn test_coefficients() {
     let eps = <f64>::EPSILON;
