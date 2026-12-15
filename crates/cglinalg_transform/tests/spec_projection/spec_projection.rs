@@ -78,7 +78,7 @@ where
     }
 }
 
-fn strategy_perspectivefov3_from_range<S>(near: S, far: S) -> impl Strategy<Value = Perspective3<S>>
+fn strategy_perspective_fov3_from_range<S>(near: S, far: S) -> impl Strategy<Value = Perspective3<S>>
 where
     S: SimdScalarFloat + Arbitrary,
 {
@@ -104,15 +104,15 @@ where
         aspects[i % aspects.len()]
     }
 
-    any::<(S, usize)>().prop_map(move |(_vfov, _aspect_ratio_i)| {
-        let vfov = Radians(rescale(_vfov, S::frac_pi_6(), S::pi()));
+    any::<(S, usize)>().prop_map(move |(_vertical_fov, _aspect_ratio_i)| {
+        let vertical_fov = Radians(rescale(_vertical_fov, S::frac_pi_6(), S::pi()));
         let aspect_ratio = choose_aspect_ratio(_aspect_ratio_i);
 
-        Perspective3::from_vfov(vfov, aspect_ratio, near, far)
+        Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far)
     })
 }
 
-fn strategy_perspectivefov3_line_point<S>(near: S, far: S) -> impl Strategy<Value = (Perspective3<S>, PointLine<S>)>
+fn strategy_perspective_fov3_line_point<S>(near: S, far: S) -> impl Strategy<Value = (Perspective3<S>, PointLine<S>)>
 where
     S: SimdScalarFloat + Arbitrary,
 {
@@ -138,15 +138,15 @@ where
         aspects[i % aspects.len()]
     }
 
-    any::<(S, usize, [S; 2], [S; 2])>().prop_map(move |(_vfov, _aspect_ratio_i, _point_near, _point_far)| {
-        let vfov = Radians(rescale(_vfov, S::frac_pi_6(), S::pi()));
+    any::<(S, usize, [S; 2], [S; 2])>().prop_map(move |(_vertical_fov, _aspect_ratio_i, _point_near, _point_far)| {
+        let vertical_fov = Radians(rescale(_vertical_fov, S::frac_pi_6(), S::pi()));
         let aspect_ratio = choose_aspect_ratio(_aspect_ratio_i);
-        let perspective = Perspective3::from_vfov(vfov, aspect_ratio, near, far);
+        let perspective = Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far);
         let one = S::one();
         let two = one + one;
-        let top_near = near.abs() * Radians::tan(vfov / two);
+        let top_near = near.abs() * Radians::tan(vertical_fov / two);
         let right_near = aspect_ratio * top_near;
-        let top_far = far.abs() * Radians::tan(vfov / two);
+        let top_far = far.abs() * Radians::tan(vertical_fov / two);
         let right_far = aspect_ratio * top_far;
         let start = Point3::new(
             rescale(_point_near[0], -right_near, right_near),
@@ -164,7 +164,7 @@ where
     })
 }
 
-fn strategy_perspectivefov3_line_vector<S>(near: S, far: S) -> impl Strategy<Value = (Perspective3<S>, VectorLine<S>)>
+fn strategy_perspective_fov3_line_vector<S>(near: S, far: S) -> impl Strategy<Value = (Perspective3<S>, VectorLine<S>)>
 where
     S: SimdScalarFloat + Arbitrary,
 {
@@ -190,15 +190,15 @@ where
         aspects[i % aspects.len()]
     }
 
-    any::<(S, usize, [S; 2], [S; 2])>().prop_map(move |(_vfov, _aspect_ratio_i, _point_near, _point_far)| {
-        let vfov = Radians(rescale(_vfov, S::frac_pi_6(), S::pi()));
+    any::<(S, usize, [S; 2], [S; 2])>().prop_map(move |(_vertical_fov, _aspect_ratio_i, _point_near, _point_far)| {
+        let vertical_fov = Radians(rescale(_vertical_fov, S::frac_pi_6(), S::pi()));
         let aspect_ratio = choose_aspect_ratio(_aspect_ratio_i);
-        let perspective = Perspective3::from_vfov(vfov, aspect_ratio, near, far);
+        let perspective = Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far);
         let one = S::one();
         let two = one + one;
-        let top_near = near.abs() * Radians::tan(vfov / two);
+        let top_near = near.abs() * Radians::tan(vertical_fov / two);
         let right_near = aspect_ratio * top_near;
-        let top_far = far.abs() * Radians::tan(vfov / two);
+        let top_far = far.abs() * Radians::tan(vertical_fov / two);
         let right_far = aspect_ratio * top_far;
         let start = Vector3::new(
             rescale(_point_near[0], -right_near, right_near),
@@ -216,7 +216,7 @@ where
     })
 }
 
-fn strategy_perspectivefov3_lines_eye_point<S>(near: S, far: S) -> impl Strategy<Value = (Perspective3<S>, PointLine<S>)>
+fn strategy_perspective_fov3_lines_eye_point<S>(near: S, far: S) -> impl Strategy<Value = (Perspective3<S>, PointLine<S>)>
 where
     S: SimdScalarFloat + Arbitrary,
 {
@@ -242,13 +242,13 @@ where
         aspects[i % aspects.len()]
     }
 
-    any::<(S, usize, [S; 2], [S; 2])>().prop_map(move |(_vfov, _aspect_ratio_i, _point_near, _point_far)| {
-        let vfov = Radians(rescale(_vfov, S::frac_pi_6(), S::pi()));
+    any::<(S, usize, [S; 2], [S; 2])>().prop_map(move |(_vertical_fov, _aspect_ratio_i, _point_near, _point_far)| {
+        let vertical_fov = Radians(rescale(_vertical_fov, S::frac_pi_6(), S::pi()));
         let aspect_ratio = choose_aspect_ratio(_aspect_ratio_i);
-        let perspective = Perspective3::from_vfov(vfov, aspect_ratio, near, far);
+        let perspective = Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far);
         let one = S::one();
         let two = one + one;
-        let top_far = far.abs() * Radians::tan(vfov / two);
+        let top_far = far.abs() * Radians::tan(vertical_fov / two);
         let right_far = aspect_ratio * top_far;
         let end = Point3::new(
             rescale(_point_far[0], -right_far, right_far),
@@ -262,7 +262,7 @@ where
     })
 }
 
-fn strategy_perspectivefov3_lines_eye_vector<S>(near: S, far: S) -> impl Strategy<Value = (Perspective3<S>, VectorLine<S>)>
+fn strategy_perspective_fov3_lines_eye_vector<S>(near: S, far: S) -> impl Strategy<Value = (Perspective3<S>, VectorLine<S>)>
 where
     S: SimdScalarFloat + Arbitrary,
 {
@@ -288,13 +288,13 @@ where
         aspects[i % aspects.len()]
     }
 
-    any::<(S, usize, [S; 2], [S; 2])>().prop_map(move |(_vfov, _aspect_ratio_i, _point_near, _point_far)| {
-        let vfov = Radians(rescale(_vfov, S::frac_pi_6(), S::pi()));
+    any::<(S, usize, [S; 2], [S; 2])>().prop_map(move |(_vertical_fov, _aspect_ratio_i, _point_near, _point_far)| {
+        let vertical_fov = Radians(rescale(_vertical_fov, S::frac_pi_6(), S::pi()));
         let aspect_ratio = choose_aspect_ratio(_aspect_ratio_i);
-        let perspective = Perspective3::from_vfov(vfov, aspect_ratio, near, far);
+        let perspective = Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far);
         let one = S::one();
         let two = one + one;
-        let top_far = far.abs() * Radians::tan(vfov / two);
+        let top_far = far.abs() * Radians::tan(vertical_fov / two);
         let right_far = aspect_ratio * top_far;
         let end = Vector3::new(
             rescale(_point_far[0], -right_far, right_far),
@@ -308,7 +308,7 @@ where
     })
 }
 
-fn strategy_perspectivefov3_from_range_positive<S>(near: S, far: S) -> impl Strategy<Value = Perspective3<S>>
+fn strategy_perspective_fov3_from_range_positive<S>(near: S, far: S) -> impl Strategy<Value = Perspective3<S>>
 where
     S: SimdScalarFloat + Arbitrary,
 {
@@ -334,11 +334,11 @@ where
         aspects[i % aspects.len()]
     }
 
-    any::<(S, usize)>().prop_map(move |(_vfov, _aspect_ratio_i)| {
-        let vfov = Radians(rescale(_vfov.abs(), S::frac_pi_6(), S::pi()));
+    any::<(S, usize)>().prop_map(move |(_vertical_fov, _aspect_ratio_i)| {
+        let vertical_fov = Radians(rescale(_vertical_fov.abs(), S::frac_pi_6(), S::pi()));
         let aspect_ratio = choose_aspect_ratio(_aspect_ratio_i);
 
-        Perspective3::from_vfov(vfov, aspect_ratio, near, far)
+        Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far)
     })
 }
 
@@ -725,12 +725,12 @@ where
 }
 
 #[cfg(test)]
-mod projectionfov3_f64_props {
+mod projection_fov3_f64_props {
     use proptest::prelude::*;
     proptest! {
         #[test]
         fn prop_approx_perspective_projection_near_plane_point(
-            m in super::strategy_perspectivefov3_from_range(0.1_f64, 100_f64),
+            m in super::strategy_perspective_fov3_from_range(0.1_f64, 100_f64),
             p in super::strategy_point2_any(),
         ) {
             let m: super::Perspective3<f64> = m;
@@ -740,7 +740,7 @@ mod projectionfov3_f64_props {
 
         #[test]
         fn prop_approx_perspective_projection_near_plane_vector(
-            m in super::strategy_perspectivefov3_from_range(0.1_f64, 100_f64),
+            m in super::strategy_perspective_fov3_from_range(0.1_f64, 100_f64),
             v in super::strategy_vector2_any(),
         ) {
             let m: super::Perspective3<f64> = m;
@@ -750,7 +750,7 @@ mod projectionfov3_f64_props {
 
         #[test]
         fn prop_approx_perspective_projection_far_plane_point(
-            m in super::strategy_perspectivefov3_from_range(0.1_f64, 100_f64),
+            m in super::strategy_perspective_fov3_from_range(0.1_f64, 100_f64),
             p in super::strategy_point2_any(),
         ) {
             let m: super::Perspective3<f64> = m;
@@ -760,7 +760,7 @@ mod projectionfov3_f64_props {
 
         #[test]
         fn prop_approx_perspective_projection_far_plane_vector(
-            m in super::strategy_perspectivefov3_from_range(0.1_f64, 100_f64),
+            m in super::strategy_perspective_fov3_from_range(0.1_f64, 100_f64),
             v in super::strategy_vector2_any(),
         ) {
             let m: super::Perspective3<f64> = m;
@@ -770,7 +770,7 @@ mod projectionfov3_f64_props {
 
         #[test]
         fn prop_perspective_projection_preserves_z_depth_ordering_point(
-            (m, l) in super::strategy_perspectivefov3_line_point(0.1_f64, 100_f64),
+            (m, l) in super::strategy_perspective_fov3_line_point(0.1_f64, 100_f64),
             t1 in super::strategy_interval(0_f64, 1_f64),
             t2 in super::strategy_interval(0_f64, 1_f64),
         ) {
@@ -783,7 +783,7 @@ mod projectionfov3_f64_props {
 
         #[test]
         fn prop_perspective_projection_preserves_z_depth_ordering_vector(
-            (m, l) in super::strategy_perspectivefov3_line_vector(0.1_f64, 100_f64),
+            (m, l) in super::strategy_perspective_fov3_line_vector(0.1_f64, 100_f64),
             t1 in super::strategy_interval(0_f64, 1_f64),
             t2 in super::strategy_interval(0_f64, 1_f64),
         ) {
@@ -795,7 +795,7 @@ mod projectionfov3_f64_props {
 
         #[test]
         fn prop_approx_perspective_projection_lines_through_eye_parallel_to_z_axis_point(
-            (m, l) in super::strategy_perspectivefov3_lines_eye_point(0.1_f64, 100_f64),
+            (m, l) in super::strategy_perspective_fov3_lines_eye_point(0.1_f64, 100_f64),
         ) {
             let m: super::Perspective3<f64> = m;
             let l: super::PointLine<f64> = l;
@@ -804,7 +804,7 @@ mod projectionfov3_f64_props {
 
         #[test]
         fn prop_approx_perspective_projection_lines_through_eye_parallel_to_z_axis_vector(
-            (m, l) in super::strategy_perspectivefov3_lines_eye_vector(0.1_f64, 100_f64),
+            (m, l) in super::strategy_perspective_fov3_lines_eye_vector(0.1_f64, 100_f64),
         ) {
             let m: super::Perspective3<f64> = m;
             let l: super::VectorLine<f64> = l;
@@ -818,37 +818,37 @@ mod projectionfov3_f64_frustum_parameter_props {
     use proptest::prelude::*;
     proptest! {
         #[test]
-        fn prop_perspective_projection_parameter_left(m in super::strategy_perspectivefov3_from_range_positive(0.1_f64, 100_f64)) {
+        fn prop_perspective_projection_parameter_left(m in super::strategy_perspective_fov3_from_range_positive(0.1_f64, 100_f64)) {
             let m: super::Perspective3<f64> = m;
             super::prop_perspective_projection_parameter_left(m)?
         }
 
         #[test]
-        fn prop_perspective_projection_parameter_right(m in super::strategy_perspectivefov3_from_range_positive(0.1_f64, 100_f64)) {
+        fn prop_perspective_projection_parameter_right(m in super::strategy_perspective_fov3_from_range_positive(0.1_f64, 100_f64)) {
             let m: super::Perspective3<f64> = m;
             super::prop_perspective_projection_parameter_right(m)?
         }
 
         #[test]
-        fn prop_perspective_projection_parameter_bottom(m in super::strategy_perspectivefov3_from_range_positive(0.1_f64, 100_f64)) {
+        fn prop_perspective_projection_parameter_bottom(m in super::strategy_perspective_fov3_from_range_positive(0.1_f64, 100_f64)) {
             let m: super::Perspective3<f64> = m;
             super::prop_perspective_projection_parameter_bottom(m)?
         }
 
         #[test]
-        fn prop_perspective_projection_parameter_top(m in super::strategy_perspectivefov3_from_range_positive(0.1_f64, 100_f64)) {
+        fn prop_perspective_projection_parameter_top(m in super::strategy_perspective_fov3_from_range_positive(0.1_f64, 100_f64)) {
             let m: super::Perspective3<f64> = m;
             super::prop_perspective_projection_parameter_top(m)?
         }
 
         #[test]
-        fn prop_perspective_projection_parameter_near(m in super::strategy_perspectivefov3_from_range_positive(0.1_f64, 100_f64)) {
+        fn prop_perspective_projection_parameter_near(m in super::strategy_perspective_fov3_from_range_positive(0.1_f64, 100_f64)) {
             let m: super::Perspective3<f64> = m;
             super::prop_perspective_projection_parameter_near(m)?
         }
 
         #[test]
-        fn prop_perspective_projection_parameter_far(m in super::strategy_perspectivefov3_from_range_positive(0.1_f64, 100_f64)) {
+        fn prop_perspective_projection_parameter_far(m in super::strategy_perspective_fov3_from_range_positive(0.1_f64, 100_f64)) {
             let m: super::Perspective3<f64> = m;
             super::prop_perspective_projection_parameter_far(m)?
         }

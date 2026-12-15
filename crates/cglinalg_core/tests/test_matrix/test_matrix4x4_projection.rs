@@ -25,7 +25,7 @@ fn test_from_orthographic() {
 #[rustfmt::skip]
 #[test]
 fn test_from_perspective_fov() {
-    let vfov = Degrees(72_f32);
+    let vertical_fov = Degrees(72_f32);
     let aspect_ratio = 800_f32 / 600_f32;
     let near = 0.1_f32;
     let far = 100_f32;
@@ -35,7 +35,7 @@ fn test_from_perspective_fov() {
         0_f32,         0_f32,         -1.002002_f32, -1_f32,
         0_f32,         0_f32,         -0.2002002_f32, 0_f32,
     );
-    let result = Matrix4x4::from_perspective_vfov(vfov, aspect_ratio, near, far);
+    let result = Matrix4x4::from_perspective_fov(vertical_fov, aspect_ratio, near, far);
 
     assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f32>::EPSILON);
 }

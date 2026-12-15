@@ -73,13 +73,13 @@ fn test_perspective_projection_rectangular_parameters() {
 #[rustfmt::skip]
 #[test]
 fn test_perspective_projection_fov_matrix() {
-    let vfov = Degrees(72_f64);
+    let vertical_fov = Degrees(72_f64);
     let aspect_ratio = 800_f64 / 600_f64;
     let near = 0.1_f64;
     let far = 100_f64;
-    let tan_vfov_over_two = f64::sqrt(5_f64 - 2_f64 * f64::sqrt(5_f64));
-    let c0r0 = 3_f64 / (4_f64 * tan_vfov_over_two);
-    let c1r1 = 1_f64 / tan_vfov_over_two;
+    let tan_vertical_fov_over_two = f64::sqrt(5_f64 - 2_f64 * f64::sqrt(5_f64));
+    let c0r0 = 3_f64 / (4_f64 * tan_vertical_fov_over_two);
+    let c1r1 = 1_f64 / tan_vertical_fov_over_two;
     let c2r2 = -100.1_f64 / 99.9_f64;
     let c3r2 = -2_f64 * (100_f64 * (1_f64 / 10_f64)) / (100_f64 - (1_f64 / 10_f64));
     let expected = Matrix4x4::new(
@@ -88,7 +88,7 @@ fn test_perspective_projection_fov_matrix() {
         0_f64, 0_f64, c2r2,  -1_f64,
         0_f64, 0_f64, c3r2,   0_f64,
     );
-    let result = Matrix4x4::from_perspective_vfov(vfov, aspect_ratio, near, far);
+    let result = Matrix4x4::from_perspective_fov(vertical_fov, aspect_ratio, near, far);
 
     assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
@@ -96,13 +96,13 @@ fn test_perspective_projection_fov_matrix() {
 #[rustfmt::skip]
 #[test]
 fn test_perspective_projection_fov_transformation() {
-    let vfov = Degrees(72_f64);
+    let vertical_fov = Degrees(72_f64);
     let aspect_ratio = 800_f64 / 600_f64;
     let near = 0.1_f64;
     let far = 100_f64;
-    let tan_vfov_over_two = f64::sqrt(5_f64 - 2_f64 * f64::sqrt(5_f64));
-    let c0r0 = 3_f64 / (4_f64 * tan_vfov_over_two);
-    let c1r1 = 1_f64 / tan_vfov_over_two;
+    let tan_vertical_fov_over_two = f64::sqrt(5_f64 - 2_f64 * f64::sqrt(5_f64));
+    let c0r0 = 3_f64 / (4_f64 * tan_vertical_fov_over_two);
+    let c1r1 = 1_f64 / tan_vertical_fov_over_two;
     let c2r2 = -100.1_f64 / 99.9_f64;
     let c3r2 = -2_f64 * (100_f64 * (1_f64 / 10_f64)) / (100_f64 - (1_f64 / 10_f64));
     let expected = Matrix4x4::new(
@@ -111,7 +111,7 @@ fn test_perspective_projection_fov_transformation() {
         0_f64, 0_f64, c2r2,  -1_f64,
         0_f64, 0_f64, c3r2,   0_f64,
     );
-    let perspective = Perspective3::from_vfov(vfov, aspect_ratio, near, far);
+    let perspective = Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far);
     let result = perspective.matrix();
 
     assert_relative_eq!(result, &expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
@@ -120,11 +120,11 @@ fn test_perspective_projection_fov_transformation() {
 #[rustfmt::skip]
 #[test]
 fn test_perspective_projection_fov_rectangular_parameters() {
-    let vfov = Degrees(72_f64);
+    let vertical_fov = Degrees(72_f64);
     let aspect_ratio = 800_f64 / 600_f64;
     let near = 0.1_f64;
     let far = 100_f64;
-    let perspective = Perspective3::from_vfov(vfov, aspect_ratio, near, far);
+    let perspective = Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far);
     let expected_left =  (1_f64 / 10_f64) * (4_f64 / 3_f64) * f64::sqrt(5_f64 - 2_f64 * f64::sqrt(5_f64));
     let expected_right = (1_f64 / 10_f64) * (4_f64 / 3_f64) * f64::sqrt(5_f64 - 2_f64 * f64::sqrt(5_f64));
     let expected_bottom = (1_f64 / 10_f64) * (f64::sqrt(5_f64 - 2_f64 * f64::sqrt(5_f64)));
@@ -141,27 +141,27 @@ fn test_perspective_projection_fov_rectangular_parameters() {
 #[rustfmt::skip]
 #[test]
 fn test_perspective_projection_fov_fov_parameters() {
-    let vfov = Degrees(72_f64);
+    let vertical_fov = Degrees(72_f64);
     let aspect_ratio = 800_f64 / 600_f64;
     let near = 0.1_f64;
     let far = 100_f64;
-    let perspective = Perspective3::from_vfov(vfov, aspect_ratio, near, far);
-    let expected_vfov = vfov.into();
+    let perspective = Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far);
+    let expected_vertical_fov = vertical_fov.into();
 
-    assert_relative_eq!(perspective.vfov(),         expected_vfov, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    assert_relative_eq!(perspective.aspect_ratio(), aspect_ratio,  abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    assert_relative_eq!(perspective.near(),         near,          abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    assert_relative_eq!(perspective.far(),          far,           abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(perspective.vertical_fov(), expected_vertical_fov, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(perspective.aspect_ratio(), aspect_ratio,          abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(perspective.near(),         near,                  abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    assert_relative_eq!(perspective.far(),          far,                   abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
 }
 
 #[test]
 fn test_perspective_projection_fov_unproject_point() {
-    let vfov = Degrees(72_f64);
+    let vertical_fov = Degrees(72_f64);
     let aspect_ratio = 800_f64 / 600_f64;
     let near = 0.1_f64;
     let far = 100_f64;
     let point = Point3::new(-2_f64, 2_f64, -50_f64);
-    let projection = Perspective3::from_vfov(vfov, aspect_ratio, near, far);
+    let projection = Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far);
     let expected = point;
     let projected_point = projection.project_point(&expected);
     let result = projection.unproject_point(&projected_point);
@@ -171,12 +171,12 @@ fn test_perspective_projection_fov_unproject_point() {
 
 #[test]
 fn test_perspective_projection_fov_unproject_vector() {
-    let vfov = Degrees(72_f64);
+    let vertical_fov = Degrees(72_f64);
     let aspect_ratio = 800_f64 / 600_f64;
     let near = 0.1_f64;
     let far = 100_f64;
     let vector = Vector3::new(-2_f64, 2_f64, -50_f64);
-    let projection = Perspective3::from_vfov(vfov, aspect_ratio, near, far);
+    let projection = Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far);
     let expected = vector;
     let projected_vector = projection.project_vector(&expected);
     let result = projection.unproject_vector(&projected_vector);

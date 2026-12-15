@@ -7104,7 +7104,7 @@ where
     }
 
     /// Construct a perspective projection matrix based on the `near`
-    /// plane, the `far` plane and the vertical field of view angle `vfov` and
+    /// plane, the `far` plane and the vertical field of view angle `vertical_fov` and
     /// the horizontal/vertical aspect ratio `aspect_ratio`.
     ///
     /// The `near` and `far` parameters are the absolute values of the positions
@@ -7250,7 +7250,7 @@ where
     ///
     /// * the aspect ratio `aspect_ratio`: the ratio of the width of the viewport
     ///   to the height of the viewport.
-    /// * The vertical field of view angle `vfov`: the angle subtended by the
+    /// * The vertical field of view angle `vertical_fov`: the angle subtended by the
     ///   vertical part of the viewport from the origin.
     /// * The **near plane** placement `near`: the distance of the front clipping plane
     ///   from the origin along the **negative z-axis**.
@@ -7261,8 +7261,8 @@ where
     ///
     /// ```text
     /// aspect_ratio > 0
-    /// vfov         > 0
-    /// vfov         < pi
+    /// vertical_fov > 0
+    /// vertical_fov < pi
     /// far          > near > 0
     /// ```
     ///
@@ -7284,8 +7284,8 @@ where
     /// where
     ///
     /// ```text
-    /// m[0, 0] ==  1 / (aspect_ratio * tan(vfov / 2))
-    /// m[1, 1] ==  1 / tan(vfov / 2)
+    /// m[0, 0] ==  1 / (aspect_ratio * tan(vertical_fov / 2))
+    /// m[1, 1] ==  1 / tan(vertical_fov / 2)
     /// m[2, 2] == -(far + near) / (far - near)
     /// m[3, 2] == -(2 * far * near) / (far - near)
     /// ```
@@ -7309,20 +7309,20 @@ where
     ///              == right / top
     /// ```
     ///
-    /// The tangent of the field of view angle `vfov` satisfies
+    /// The tangent of the field of view angle `vertical_fov` satisfies
     ///
     /// ```text
-    /// tan(vfov / 2) == top / near
+    /// tan(vertical_fov / 2) == top / near
     /// ```
     ///
     /// We can now define the general frustum parameters in terms of the symmetric vertical
     /// field of view parameters
     ///
     /// ```text
-    /// right  == aspect * near * tan(vfov / 2)
-    /// left   == aspect * near * tan(vfov / 2)
-    /// top    == near * tan(vfov / 2)
-    /// bottom == near * tan(vfov / 2)
+    /// right  == aspect * near * tan(vertical_fov / 2)
+    /// left   == aspect * near * tan(vertical_fov / 2)
+    /// top    == near * tan(vertical_fov / 2)
+    /// bottom == near * tan(vertical_fov / 2)
     /// ```
     ///
     /// and substituting these into the general perspective projection matrix
@@ -7331,13 +7331,13 @@ where
     /// m[0, 0] == (2 * near) / (right + left)
     ///         == (2 * near) / (2 * right)
     ///         == near / right
-    ///         == near / (near * aspect * tan(vfov / 2))
-    ///         == 1 / (aspect * tan(vfov / 2))
+    ///         == near / (near * aspect * tan(vertical_fov / 2))
+    ///         == 1 / (aspect * tan(vertical_fov / 2))
     /// m[1, 1] == (2 * near) / (top + bottom)
     ///         == (2 * near) / (2 * top)
     ///         == near / top
-    ///         == near / (near * tan(vfov / 2))
-    ///         == 1 / tan(vfov / 2)
+    ///         == near / (near * tan(vertical_fov / 2))
+    ///         == 1 / tan(vertical_fov / 2)
     /// m[2, 2] == -(far + near) / (far - near)
     /// m[3, 2] == -(2 * far * near) / (far - near)
     /// m[2, 0] == (right - left) / (right + left)
@@ -7360,8 +7360,8 @@ where
     /// where
     ///
     /// ```text
-    /// m[0, 0] ==  1 / (aspect_ratio * tan(vfov / 2))
-    /// m[1, 1] ==  1 / tan(vfov / 2)
+    /// m[0, 0] ==  1 / (aspect_ratio * tan(vertical_fov / 2))
+    /// m[1, 1] ==  1 / tan(vertical_fov / 2)
     /// m[2, 2] == -(far + near) / (far - near)
     /// m[3, 2] == -(2 * far * near) / (far - near)
     /// ```
@@ -7375,7 +7375,7 @@ where
     /// # use cglinalg_core::Matrix4x4;
     /// # use cglinalg_trigonometry::Degrees;
     /// #
-    /// let vfov = Degrees(72_f32);
+    /// let vertical_fov = Degrees(72_f32);
     /// let aspect_ratio = 800_f32 / 600_f32;
     /// let near = 0.1_f32;
     /// let far = 100_f32;
@@ -7385,20 +7385,20 @@ where
     ///     0_f32,         0_f32,         -1.002002_f32,  -1_f32,
     ///     0_f32,         0_f32,         -0.2002002_f32,  0_f32,
     /// );
-    /// let result = Matrix4x4::from_perspective_vfov(vfov, aspect_ratio, near, far);
+    /// let result = Matrix4x4::from_perspective_fov(vertical_fov, aspect_ratio, near, far);
     ///
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-6, relative_all <= <f32>::EPSILON);
     /// ```
     #[rustfmt::skip]
     #[inline]
-    pub fn from_perspective_vfov<A>(vfov: A, aspect_ratio: S, near: S, far: S) -> Self
+    pub fn from_perspective_fov<A>(vertical_fov: A, aspect_ratio: S, near: S, far: S) -> Self
     where
         A: Into<Radians<S>>,
     {
         let zero = S::zero();
         let one = S::one();
         let two = one + one;
-        let range = Angle::tan(vfov.into() / two) * near;
+        let range = Angle::tan(vertical_fov.into() / two) * near;
 
         let c0r0 = (two * near) / (range * aspect_ratio + range * aspect_ratio);
         let c0r1 = zero;

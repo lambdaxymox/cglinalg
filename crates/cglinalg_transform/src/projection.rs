@@ -314,7 +314,7 @@ where
     }
 
     /// Construct a perspective projection matrix based on the `near`
-    /// plane, the `far` plane and the vertical field of view angle `vfov` and
+    /// plane, the `far` plane and the vertical field of view angle `vertical_fov` and
     /// the horizontal/vertical aspect ratio `aspect_ratio`.
     ///
     /// The `near` and `far` parameters are the absolute values of the positions
@@ -460,7 +460,7 @@ where
     ///
     /// * the aspect ratio `aspect_ratio`: the ratio of the width of the viewport
     ///   to the height of the viewport.
-    /// * The vertical field of view angle `vfov`: the angle subtended by the
+    /// * The vertical field of view angle `vertical_fov`: the angle subtended by the
     ///   vertical part of the viewport from the origin.
     /// * The **near plane** placement `near`: the distance of the front clipping plane
     ///   from the origin along the **negative z-axis**.
@@ -471,8 +471,8 @@ where
     ///
     /// ```text
     /// aspect_ratio > 0
-    /// vfov         > 0
-    /// vfov         < pi
+    /// vertical_fov > 0
+    /// vertical_fov < pi
     /// far          > near > 0
     /// ```
     ///
@@ -494,8 +494,8 @@ where
     /// where
     ///
     /// ```text
-    /// m[0, 0] ==  1 / (aspect_ratio * tan(vfov / 2))
-    /// m[1, 1] ==  1 / tan(vfov / 2)
+    /// m[0, 0] ==  1 / (aspect_ratio * tan(vertical_fov / 2))
+    /// m[1, 1] ==  1 / tan(vertical_fov / 2)
     /// m[2, 2] == -(far + near) / (far - near)
     /// m[3, 2] == -(2 * far * near) / (far - near)
     /// ```
@@ -519,20 +519,20 @@ where
     ///              == right / top
     /// ```
     ///
-    /// The tangent of the field of view angle `vfov` satisfies
+    /// The tangent of the field of view angle `vertical_fov` satisfies
     ///
     /// ```text
-    /// tan(vfov / 2) == top / near
+    /// tan(vertical_fov / 2) == top / near
     /// ```
     ///
     /// We can now define the general frustum parameters in terms of the symmetric vertical
     /// field of view parameters
     ///
     /// ```text
-    /// right  == aspect * near * tan(vfov / 2)
-    /// left   == aspect * near * tan(vfov / 2)
-    /// top    == near * tan(vfov / 2)
-    /// bottom == near * tan(vfov / 2)
+    /// right  == aspect * near * tan(vertical_fov / 2)
+    /// left   == aspect * near * tan(vertical_fov / 2)
+    /// top    == near * tan(vertical_fov / 2)
+    /// bottom == near * tan(vertical_fov / 2)
     /// ```
     ///
     /// and substituting these into the general perspective projection matrix
@@ -541,13 +541,13 @@ where
     /// m[0, 0] == (2 * near) / (right + left)
     ///         == (2 * near) / (2 * right)
     ///         == near / right
-    ///         == near / (near * aspect * tan(vfov / 2))
-    ///         == 1 / (aspect * tan(vfov / 2))
+    ///         == near / (near * aspect * tan(vertical_fov / 2))
+    ///         == 1 / (aspect * tan(vertical_fov / 2))
     /// m[1, 1] == (2 * near) / (top + bottom)
     ///         == (2 * near) / (2 * top)
     ///         == near / top
-    ///         == near / (near * tan(vfov / 2))
-    ///         == 1 / tan(vfov / 2)
+    ///         == near / (near * tan(vertical_fov / 2))
+    ///         == 1 / tan(vertical_fov / 2)
     /// m[2, 2] == -(far + near) / (far - near)
     /// m[3, 2] == -(2 * far * near) / (far - near)
     /// m[2, 0] == (right - left) / (right + left)
@@ -570,8 +570,8 @@ where
     /// where
     ///
     /// ```text
-    /// m[0, 0] ==  1 / (aspect_ratio * tan(vfov / 2))
-    /// m[1, 1] ==  1 / tan(vfov / 2)
+    /// m[0, 0] ==  1 / (aspect_ratio * tan(vertical_fov / 2))
+    /// m[1, 1] ==  1 / tan(vertical_fov / 2)
     /// m[2, 2] == -(far + near) / (far - near)
     /// m[3, 2] == -(2 * far * near) / (far - near)
     /// ```
@@ -585,25 +585,25 @@ where
     /// # use cglinalg_transform::Perspective3;
     /// # use cglinalg_trigonometry::Degrees;
     /// #
-    /// let vfov = Degrees(72_f64);
+    /// let vertical_fov = Degrees(72_f64);
     /// let aspect_ratio = 800_f64 / 600_f64;
     /// let near = 0.1_f64;
     /// let far = 100_f64;
-    /// let perspective = Perspective3::from_vfov(vfov, aspect_ratio, near, far);
+    /// let perspective = Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far);
     ///
-    /// assert_relative_eq!(perspective.vfov(),         vfov.into(),  abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    /// assert_relative_eq!(perspective.aspect_ratio(), aspect_ratio, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    /// assert_relative_eq!(perspective.near(),         near,         abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
-    /// assert_relative_eq!(perspective.far(),          far,          abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(perspective.vertical_fov(), vertical_fov.into(), abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(perspective.aspect_ratio(), aspect_ratio,        abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(perspective.near(),         near,                abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
+    /// assert_relative_eq!(perspective.far(),          far,                 abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
-    pub fn from_vfov<A>(vfov: A, aspect_ratio: S, near: S, far: S) -> Self
+    pub fn from_vertical_fov<A>(vertical_fov: A, aspect_ratio: S, near: S, far: S) -> Self
     where
         A: Into<Radians<S>>,
     {
-        let spec_vfov = vfov.into();
+        let spec_vertical_fov = vertical_fov.into();
 
         Self {
-            matrix: Matrix4x4::from_perspective_vfov(spec_vfov, aspect_ratio, near, far),
+            matrix: Matrix4x4::from_perspective_fov(spec_vertical_fov, aspect_ratio, near, far),
         }
     }
 
@@ -627,11 +627,11 @@ where
     /// # use cglinalg_transform::Perspective3;
     /// # use cglinalg_trigonometry::Degrees;
     /// #
-    /// let vfov = Degrees(72_f64);
+    /// let vertical_fov = Degrees(72_f64);
     /// let aspect_ratio = 800_f64 / 600_f64;
     /// let near = 0.1_f64;
     /// let far = 100_f64;
-    /// let perspective = Perspective3::from_vfov(vfov, aspect_ratio, near, far);
+    /// let perspective = Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far);
     /// let expected = aspect_ratio;
     /// let result = perspective.aspect_ratio();
     ///
@@ -691,18 +691,18 @@ where
     /// # use cglinalg_transform::Perspective3;
     /// # use cglinalg_trigonometry::Degrees;
     /// #
-    /// let vfov = Degrees(72_f64);
+    /// let vertical_fov = Degrees(72_f64);
     /// let aspect_ratio = 800_f64 / 600_f64;
     /// let near = 0.1_f64;
     /// let far = 100_f64;
-    /// let perspective = Perspective3::from_vfov(vfov, aspect_ratio, near, far);
-    /// let expected = vfov.into();
-    /// let result = perspective.vfov();
+    /// let perspective = Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far);
+    /// let expected = vertical_fov.into();
+    /// let result = perspective.vertical_fov();
     ///
     /// assert_relative_eq!(result, expected, abs_diff_all <= 1e-10, relative_all <= <f64>::EPSILON);
     /// ```
     #[inline]
-    pub fn vfov(&self) -> Radians<S> {
+    pub fn vertical_fov(&self) -> Radians<S> {
         // The perspective projection matrix has the form
         //
         // ```text
@@ -740,34 +740,34 @@ where
         // to the **yz-plane**. The vector `bottom_v` is the position of the
         // **bottom plane** parallel to the **yz-plane**.
         //
-        // Next, we derive the formulae for the tangents of the angles `angle_vfov_t`
-        // and `angle_vfov_b` in terms of frustum parameters. The cosine and sine
-        // of `angle_vfov_t` are defined by
+        // Next, we derive the formulae for the tangents of the angles `angle_vertical_fov_t`
+        // and `angle_vertical_fov_b` in terms of frustum parameters. The cosine and sine
+        // of `angle_vertical_fov_t` are defined by
         //
         // ```text
-        // cos(angle_vfov_t) := dot(top_v, -z_hat) / |top_v| == near / |top_v|
-        // sin(angle_vfov_t) := dot(top_v, y_hat) / |top_v| == top / |top_v|
+        // cos(angle_vertical_fov_t) := dot(top_v, -z_hat) / |top_v| == near / |top_v|
+        // sin(angle_vertical_fov_t) := dot(top_v, y_hat) / |top_v| == top / |top_v|
         // ```
         //
-        // The cosine and since of `angle_vfov_b` are defined by
+        // The cosine and since of `angle_vertical_fov_b` are defined by
         //
         // ```text
-        // cos(angle_vfov_b) := dot(bottom_v, -z_hat) / |bottom_v| == near / |bottom_v|
-        // sin(angle_vfov_b) := dot(bottom_v, -y_hat) / |bottom_v| == bottom / |bottom_v|
+        // cos(angle_vertical_fov_b) := dot(bottom_v, -z_hat) / |bottom_v| == near / |bottom_v|
+        // sin(angle_vertical_fov_b) := dot(bottom_v, -y_hat) / |bottom_v| == bottom / |bottom_v|
         // ```
         //
-        // The tangent of the angle `angle_vfov_t` is given by
+        // The tangent of the angle `angle_vertical_fov_t` is given by
         //
         // ```text
-        // tan(angle_vfov_t) := sin(angle_vfov_t) / cos(angle_vfov_t)
+        // tan(angle_vertical_fov_t) := sin(angle_vertical_fov_t) / cos(angle_vertical_fov_t)
         //                   == (top / | top_v |) / (near / |top_v|)
         //                   == top / near
         // ```
         //
-        // The tangent of the angle `angle_vfov_b` is given by
+        // The tangent of the angle `angle_vertical_fov_b` is given by
         //
         // ```text
-        // tan(angle_vfov_b) := sin(angle_vfov_b) / cos(angle_vfov_b)
+        // tan(angle_vertical_fov_b) := sin(angle_vertical_fov_b) / cos(angle_vertical_fov_b)
         //                   == (bottom / | bottom_v |) / (near / |bottom_v|)
         //                   == bottom / near
         // ```
@@ -775,28 +775,29 @@ where
         // Therefore
         //
         // ```text
-        // tan(angle_vfov_t) == top / near
-        // tan(angle_vfov_b) == bottom / near
+        // tan(angle_vertical_fov_t) == top / near
+        // tan(angle_vertical_fov_b) == bottom / near
         // ```
         //
         // The vertical field of view angle of the viewport is given by
         //
         // ```text
-        // angle_vfov == angle_vfov_b + angle_vfov_t
+        // angle_vertical_fov == angle_vertical_fov_b + angle_vertical_fov_t
         // ```
         //
         // Using the summation formula for tangents of angles
         //
         // ```text
-        // tan(angle_vfov) == tan(angle_vfov_b + angle_vfov_t)
-        //                 == [tan(angle_vfov_b) + tan(angle_vfov_t)] / [1 - tan(angle_vfov_b) * tan(angle_vfov_t)]
+        // tan(angle_vertical_fov)
+        //     == tan(angle_vertical_fov_b + angle_vertical_fov_t)
+        //     == [tan(angle_vertical_fov_b) + tan(angle_vertical_fov_t)] / [1 - tan(angle_vertical_fov_b) * tan(angle_vertical_fov_t)]
         // ```
         //
         // This completes the derivation of the tangent of the vertical field of
         // view in terms of frustum parameters.
         //
         // Next, we derive the tangent formulae in terms of elements of the projection
-        // matrix. Consider the relation for `angle_vfov_t`
+        // matrix. Consider the relation for `angle_vertical_fov_t`
         //
         // ```text
         // (top - bottom) / (top + bottom) == m[2, 1]
@@ -811,7 +812,7 @@ where
         // (2 * top) / (top + bottom) == m[2, 1] + 1
         // ```
         //
-        // Now consider the relation for `angle_vfov_b`
+        // Now consider the relation for `angle_vertical_fov_b`
         //
         // ```text
         // (top - bottom) / (top + bottom) == m[2, 1]
@@ -832,19 +833,19 @@ where
         // (2 * near) / (top + bottom) == m[1, 1]
         // ```
         //
-        // Consider the tangent formula for `angle_vfov_t`
+        // Consider the tangent formula for `angle_vertical_fov_t`
         //
         // ```text
-        // tan(angle_vfov_t) == top / near
-        //                   == (2 * top) / (2 * near)
-        //                   == [(2 * top) / (top + bottom)] / [(2 * near) / (top + bottom)]
-        //                   == (m[2, 1] + 1) / m[1, 1]
+        // tan(angle_vertical_fov_t) == top / near
+        //                           == (2 * top) / (2 * near)
+        //                           == [(2 * top) / (top + bottom)] / [(2 * near) / (top + bottom)]
+        //                           == (m[2, 1] + 1) / m[1, 1]
         // ```
         //
-        // and now consider the tangent formula for `angle_vfov_b`
+        // and now consider the tangent formula for `angle_vertical_fov_b`
         //
         // ```text
-        // tan(angle_vfov_b) == bottom / near
+        // tan(angle_vertical_fov_b) == bottom / near
         //                   == (2 * bottom) / (2 * near)
         //                   == [(2 * bottom) / (top + bottom)] / [(2 * near) / (top + bottom)]
         //                   == (-m[2, 1] + 1) / m[1, 1]
@@ -855,11 +856,11 @@ where
         // Finally, we substitute the tangent formulas into the tangent summation formula
         //
         // ```text
-        // tan(angle_vfov_t) + tan(angle_vfov_b)
+        // tan(angle_vertical_fov_t) + tan(angle_vertical_fov_b)
         //     == [(m[2, 1] + 1) / m[1, 1]] + [(-m[2, 1] + 1) / m[1, 1]]
         //     == 2 / m[1, 1]
         //
-        // 1 - tan(angle_vfov_t) * tan(angle_vfov_b)
+        // 1 - tan(angle_vertical_fov_t) * tan(angle_vertical_fov_b)
         //     == 1 - [(-m[2, 1] + 1) / m[1, 1]] * [(m[2, 1] + 1) / m[1, 1]]
         //     == (m[1, 1] * m[1, 1] - (1 + m[2, 1] * m[2, 1])) / (m[1, 1] * m[1, 1])
         //     == (m[2, 1] * m[2, 1] + m[1, 1] * m[1, 1] - 1) / (m[1, 1] * m[1, 1])
@@ -868,8 +869,8 @@ where
         // Finally, substituting the above into the tangent formula
         //
         // ```text
-        // tan(angle_vfov)
-        //     == [tan(angle_vfov_t + angle_vfov_b)] / [1 - tan(angle_vfov_t) * tan(angle_vfov_b)]
+        // tan(angle_vertical_fov)
+        //     == [tan(angle_vertical_fov_t + angle_vertical_fov_b)] / [1 - tan(angle_vertical_fov_t) * tan(angle_vertical_fov_b)]
         //     == (2 * m[1, 1]) / (m[2, 1] * m[2, 1] + m[1, 1] * m[1, 1] - 1)
         //     == numerator / denominator
         // ```
@@ -880,10 +881,10 @@ where
         let two = one + one;
         let numerator = two * self.matrix[1][1];
         let denominator = self.matrix[2][1] * self.matrix[2][1] + self.matrix[1][1] * self.matrix[1][1] - one;
-        let tan_vfov = numerator / denominator;
-        let vfov = tan_vfov.atan();
+        let tan_vertical_fov = numerator / denominator;
+        let vertical_fov = tan_vertical_fov.atan();
 
-        Radians(vfov)
+        Radians(vertical_fov)
     }
 
     /// Get the position of the **near plane** of the viewing
@@ -917,11 +918,11 @@ where
     /// # use cglinalg_transform::Perspective3;
     /// # use cglinalg_trigonometry::Degrees;
     /// #
-    /// let vfov = Degrees(72_f64);
+    /// let vertical_fov = Degrees(72_f64);
     /// let aspect_ratio = 800_f64 / 600_f64;
     /// let near = 0.1_f64;
     /// let far = 100_f64;
-    /// let perspective = Perspective3::from_vfov(vfov, aspect_ratio, near, far);
+    /// let perspective = Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far);
     /// let expected = near;
     /// let result = perspective.near();
     ///
@@ -1059,11 +1060,11 @@ where
     /// # use cglinalg_transform::Perspective3;
     /// # use cglinalg_trigonometry::Degrees;
     /// #
-    /// let vfov = Degrees(72_f64);
+    /// let vertical_fov = Degrees(72_f64);
     /// let aspect_ratio = 800_f64 / 600_f64;
     /// let near = 0.1_f64;
     /// let far = 100_f64;
-    /// let perspective = Perspective3::from_vfov(vfov, aspect_ratio, near, far);
+    /// let perspective = Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far);
     /// let expected = far;
     /// let result = perspective.far();
     ///
@@ -1204,11 +1205,11 @@ where
     /// # use cglinalg_trigonometry::Degrees;
     /// # use core::f64;
     /// #
-    /// let vfov = Degrees(72_f64);
+    /// let vertical_fov = Degrees(72_f64);
     /// let aspect_ratio = 800_f64 / 600_f64;
     /// let near = 0.1_f64;
     /// let far = 100_f64;
-    /// let perspective = Perspective3::from_vfov(vfov, aspect_ratio, near, far);
+    /// let perspective = Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far);
     /// let expected = (1_f64 / 10_f64) * (4_f64 / 3_f64) * f64::sqrt(5_f64 - 2_f64 * f64::sqrt(5_f64));
     /// let result = perspective.right();
     ///
@@ -1344,11 +1345,11 @@ where
     /// # use cglinalg_trigonometry::Degrees;
     /// # use core::f64;
     /// #
-    /// let vfov = Degrees(72_f64);
+    /// let vertical_fov = Degrees(72_f64);
     /// let aspect_ratio = 800_f64 / 600_f64;
     /// let near = 0.1_f64;
     /// let far = 100_f64;
-    /// let perspective = Perspective3::from_vfov(vfov, aspect_ratio, near, far);
+    /// let perspective = Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far);
     /// let expected = (1_f64 / 10_f64) * (4_f64 / 3_f64) * f64::sqrt(5_f64 - 2_f64 * f64::sqrt(5_f64));
     /// let result = perspective.left();
     ///
@@ -1483,11 +1484,11 @@ where
     /// # use cglinalg_trigonometry::Degrees;
     /// # use core::f64;
     /// #
-    /// let vfov = Degrees(72_f64);
+    /// let vertical_fov = Degrees(72_f64);
     /// let aspect_ratio = 800_f64 / 600_f64;
     /// let near = 0.1_f64;
     /// let far = 100_f64;
-    /// let perspective = Perspective3::from_vfov(vfov, aspect_ratio, near, far);
+    /// let perspective = Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far);
     /// let expected = (1_f64 / 10_f64) * (f64::sqrt(5_f64 - 2_f64 * f64::sqrt(5_f64)));
     /// let result = perspective.top();
     ///
@@ -1623,11 +1624,11 @@ where
     /// # use cglinalg_trigonometry::Degrees;
     /// # use core::f64;
     /// #
-    /// let vfov = Degrees(72_f64);
+    /// let vertical_fov = Degrees(72_f64);
     /// let aspect_ratio = 800_f64 / 600_f64;
     /// let near = 0.1_f64;
     /// let far = 100_f64;
-    /// let perspective = Perspective3::from_vfov(vfov, aspect_ratio, near, far);
+    /// let perspective = Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far);
     /// let expected = (1_f64 / 10_f64) * (f64::sqrt(5_f64 - 2_f64 * f64::sqrt(5_f64)));
     /// let result = perspective.bottom();
     ///
@@ -1767,14 +1768,14 @@ where
     /// #     Degrees,
     /// # };
     /// #
-    /// let vfov = Degrees(90_f64);
-    /// let tan_half_vfov = (vfov / 2_f64).tan();
+    /// let vertical_fov = Degrees(90_f64);
+    /// let tan_half_vertical_fov = (vertical_fov / 2_f64).tan();
     /// let aspect_ratio = 800_f64 / 600_f64;
     /// let near = 1_f64;
     /// let far = 100_f64;
-    /// let perspective = Perspective3::from_vfov(vfov, aspect_ratio, near, far);
-    /// let c0r0 = 1_f64 / (aspect_ratio * tan_half_vfov);
-    /// let c1r1 = 1_f64 / (tan_half_vfov);
+    /// let perspective = Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far);
+    /// let c0r0 = 1_f64 / (aspect_ratio * tan_half_vertical_fov);
+    /// let c1r1 = 1_f64 / (tan_half_vertical_fov);
     /// let c2r2 = -(far + near) / (far - near);
     /// let c3r2 = (-2_f64 * far * near) / (far - near);
     /// let expected = Matrix4x4::new(
@@ -1806,11 +1807,11 @@ where
     /// # use cglinalg_trigonometry::Degrees;
     /// # use core::f64;
     /// #
-    /// let vfov = Degrees(90_f64);
+    /// let vertical_fov = Degrees(90_f64);
     /// let aspect_ratio = 800_f64 / 600_f64;
     /// let near = 1_f64;
     /// let far = 100_f64;
-    /// let perspective = Perspective3::from_vfov(vfov, aspect_ratio, near, far);
+    /// let perspective = Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far);
     /// let result = perspective.view_unit_right();
     /// let expected = Unit::from_value(Vector3::unit_x());
     ///
@@ -1835,11 +1836,11 @@ where
     /// # use cglinalg_trigonometry::Degrees;
     /// # use core::f64;
     /// #
-    /// let vfov = Degrees(90_f64);
+    /// let vertical_fov = Degrees(90_f64);
     /// let aspect_ratio = 800_f64 / 600_f64;
     /// let near = 1_f64;
     /// let far = 100_f64;
-    /// let perspective = Perspective3::from_vfov(vfov, aspect_ratio, near, far);
+    /// let perspective = Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far);
     /// let result = perspective.view_unit_up();
     /// let expected = Unit::from_value(Vector3::unit_y());
     ///
@@ -1864,11 +1865,11 @@ where
     /// # use cglinalg_trigonometry::Degrees;
     /// # use core::f64;
     /// #
-    /// let vfov = Degrees(90_f64);
+    /// let vertical_fov = Degrees(90_f64);
     /// let aspect_ratio = 800_f64 / 600_f64;
     /// let near = 1_f64;
     /// let far = 100_f64;
-    /// let perspective = Perspective3::from_vfov(vfov, aspect_ratio, near, far);
+    /// let perspective = Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far);
     /// let result = perspective.view_unit_depth();
     /// let expected = Unit::from_value(Vector3::unit_z());
     ///
@@ -1896,11 +1897,11 @@ where
     /// # use cglinalg_trigonometry::Degrees;
     /// # use core::f64;
     /// #
-    /// let vfov = Degrees(90_f64);
+    /// let vertical_fov = Degrees(90_f64);
     /// let aspect_ratio = 800_f64 / 600_f64;
     /// let near = 1_f64;
     /// let far = 100_f64;
-    /// let perspective = Perspective3::from_vfov(vfov, aspect_ratio, near, far);
+    /// let perspective = Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far);
     /// let result = perspective.view_unit_right();
     /// let expected = Unit::from_value(Vector3::unit_x());
     ///
@@ -1925,11 +1926,11 @@ where
     /// # use cglinalg_trigonometry::Degrees;
     /// # use core::f64;
     /// #
-    /// let vfov = Degrees(90_f64);
+    /// let vertical_fov = Degrees(90_f64);
     /// let aspect_ratio = 800_f64 / 600_f64;
     /// let near = 1_f64;
     /// let far = 100_f64;
-    /// let perspective = Perspective3::from_vfov(vfov, aspect_ratio, near, far);
+    /// let perspective = Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far);
     /// let result = perspective.clip_unit_right();
     /// let expected = Unit::from_value(Vector3::unit_x());
     ///
@@ -1954,11 +1955,11 @@ where
     /// # use cglinalg_trigonometry::Degrees;
     /// # use core::f64;
     /// #
-    /// let vfov = Degrees(90_f64);
+    /// let vertical_fov = Degrees(90_f64);
     /// let aspect_ratio = 800_f64 / 600_f64;
     /// let near = 1_f64;
     /// let far = 100_f64;
-    /// let perspective = Perspective3::from_vfov(vfov, aspect_ratio, near, far);
+    /// let perspective = Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far);
     /// let result = perspective.clip_unit_up();
     /// let expected = Unit::from_value(Vector3::unit_y());
     ///
@@ -1983,11 +1984,11 @@ where
     /// # use cglinalg_trigonometry::Degrees;
     /// # use core::f64;
     /// #
-    /// let vfov = Degrees(90_f64);
+    /// let vertical_fov = Degrees(90_f64);
     /// let aspect_ratio = 800_f64 / 600_f64;
     /// let near = 1_f64;
     /// let far = 100_f64;
-    /// let perspective = Perspective3::from_vfov(vfov, aspect_ratio, near, far);
+    /// let perspective = Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far);
     /// let result = perspective.clip_unit_depth();
     /// let expected = Unit::from_value(Vector3::unit_z());
     ///
@@ -2015,11 +2016,11 @@ where
     /// # use cglinalg_trigonometry::Degrees;
     /// # use core::f64;
     /// #
-    /// let vfov = Degrees(90_f64);
+    /// let vertical_fov = Degrees(90_f64);
     /// let aspect_ratio = 800_f64 / 600_f64;
     /// let near = 1_f64;
     /// let far = 100_f64;
-    /// let perspective = Perspective3::from_vfov(vfov, aspect_ratio, near, far);
+    /// let perspective = Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far);
     /// let result = perspective.clip_unit_gaze();
     /// let expected = Unit::from_value(Vector3::unit_z());
     ///
@@ -2041,11 +2042,11 @@ where
     /// # use cglinalg_trigonometry::Degrees;
     /// # use core::f64;
     /// #
-    /// let vfov = Degrees(90_f64);
+    /// let vertical_fov = Degrees(90_f64);
     /// let aspect_ratio = 800_f64 / 600_f64;
     /// let near = 1_f64;
     /// let far = 100_f64;
-    /// let perspective = Perspective3::from_vfov(vfov, aspect_ratio, near, far);
+    /// let perspective = Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far);
     /// let result = perspective.clip_ndc_bounds();
     /// let expected = ((-1_f64, 1_f64), (-1_f64, 1_f64), (-1_f64, 1_f64));
     ///
@@ -2093,12 +2094,12 @@ where
     /// #     Degrees,
     /// # };
     /// #
-    /// let vfov = Degrees(90_f64);
-    /// let tan_half_vfov = (vfov / 2_f64).tan();
+    /// let vertical_fov = Degrees(90_f64);
+    /// let tan_half_vertical_fov = (vertical_fov / 2_f64).tan();
     /// let aspect_ratio = 800_f64 / 600_f64;
     /// let near = 1_f64;
     /// let far = 100_f64;
-    /// let perspective = Perspective3::from_vfov(vfov, aspect_ratio, near, far);
+    /// let perspective = Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far);
     /// let point = Point3::new(-1_f64, -1_f64, 30_f64);
     /// let expected = Point3::new(3_f64 / 120_f64, 1_f64 / 30_f64, 3230_f64 / 2970_f64);
     /// let result = perspective.project_point(&point);
@@ -2153,12 +2154,12 @@ where
     /// #     Degrees,
     /// # };
     /// #
-    /// let vfov = Degrees(90_f64);
-    /// let tan_half_vfov = (vfov / 2_f64).tan();
+    /// let vertical_fov = Degrees(90_f64);
+    /// let tan_half_vertical_fov = (vertical_fov / 2_f64).tan();
     /// let aspect_ratio = 800_f64 / 600_f64;
     /// let near = 1_f64;
     /// let far = 100_f64;
-    /// let perspective = Perspective3::from_vfov(vfov, aspect_ratio, near, far);
+    /// let perspective = Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far);
     /// let vector = Vector3::new(-1_f64, -1_f64, 30_f64);
     /// let expected = Vector3::new(3_f64 / 120_f64, 1_f64 / 30_f64, 3230_f64 / 2970_f64);
     /// let result = perspective.project_vector(&vector);
@@ -2214,12 +2215,12 @@ where
     /// #     Degrees,
     /// # };
     /// #
-    /// let vfov = Degrees(90_f64);
-    /// let tan_half_vfov = (vfov / 2_f64).tan();
+    /// let vertical_fov = Degrees(90_f64);
+    /// let tan_half_vertical_fov = (vertical_fov / 2_f64).tan();
     /// let aspect_ratio = 800_f64 / 600_f64;
     /// let near = 1_f64;
     /// let far = 100_f64;
-    /// let perspective = Perspective3::from_vfov(vfov, aspect_ratio, near, far);
+    /// let perspective = Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far);
     /// let point = Point3::new(-1_f64, -1_f64, 30_f64);
     /// let projected_point = perspective.project_point(&point);
     /// let expected = point;
@@ -2311,12 +2312,12 @@ where
     /// #     Degrees,
     /// # };
     /// #
-    /// let vfov = Degrees(90_f64);
-    /// let tan_half_vfov = (vfov / 2_f64).tan();
+    /// let vertical_fov = Degrees(90_f64);
+    /// let tan_half_vertical_fov = (vertical_fov / 2_f64).tan();
     /// let aspect_ratio = 800_f64 / 600_f64;
     /// let near = 1_f64;
     /// let far = 100_f64;
-    /// let perspective = Perspective3::from_vfov(vfov, aspect_ratio, near, far);
+    /// let perspective = Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far);
     /// let vector = Vector3::new(-1_f64, -1_f64, 30_f64);
     /// let projected_vector = perspective.project_vector(&vector);
     /// let expected = vector;
@@ -2406,14 +2407,14 @@ where
     /// #     Degrees,
     /// # };
     /// #
-    /// let vfov = Degrees(90_f64);
-    /// let tan_half_vfov = (vfov / 2_f64).tan();
+    /// let vertical_fov = Degrees(90_f64);
+    /// let tan_half_vertical_fov = (vertical_fov / 2_f64).tan();
     /// let aspect_ratio = 800_f64 / 600_f64;
     /// let near = 1_f64;
     /// let far = 100_f64;
-    /// let perspective = Perspective3::from_vfov(vfov, aspect_ratio, near, far);
-    /// let c0r0 = 1_f64 / (aspect_ratio * tan_half_vfov);
-    /// let c1r1 = 1_f64 / (tan_half_vfov);
+    /// let perspective = Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far);
+    /// let c0r0 = 1_f64 / (aspect_ratio * tan_half_vertical_fov);
+    /// let c1r1 = 1_f64 / (tan_half_vertical_fov);
     /// let c2r2 = -(far + near) / (far - near);
     /// let c3r2 = (-2_f64 * far * near) / (far - near);
     /// let expected = Matrix4x4::new(
@@ -2476,14 +2477,14 @@ where
     /// #     Degrees,
     /// # };
     /// #
-    /// let vfov = Degrees(90_f64);
-    /// let tan_half_vfov = (vfov / 2_f64).tan();
+    /// let vertical_fov = Degrees(90_f64);
+    /// let tan_half_vertical_fov = (vertical_fov / 2_f64).tan();
     /// let aspect_ratio = 800_f64 / 600_f64;
     /// let near = 1_f64;
     /// let far = 100_f64;
-    /// let perspective = Perspective3::from_vfov(vfov, aspect_ratio, near, far);
-    /// let c0r0 = 1_f64 / (aspect_ratio * tan_half_vfov);
-    /// let c1r1 = 1_f64 / (tan_half_vfov);
+    /// let perspective = Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far);
+    /// let c0r0 = 1_f64 / (aspect_ratio * tan_half_vertical_fov);
+    /// let c1r1 = 1_f64 / (tan_half_vertical_fov);
     /// let c2r2 = -(far + near) / (far - near);
     /// let c3r2 = (-2_f64 * far * near) / (far - near);
     /// let expected = Transform3::from_matrix_unchecked(Matrix4x4::new(
@@ -4202,11 +4203,11 @@ where
     /// # use cglinalg_trigonometry::Degrees;
     /// # use core::f64;
     /// #
-    /// let vfov = Degrees(90_f64);
+    /// let vertical_fov = Degrees(90_f64);
     /// let aspect_ratio = 800_f64 / 600_f64;
     /// let near = 1_f64;
     /// let far = 100_f64;
-    /// let orthographic = Perspective3::from_vfov(vfov, aspect_ratio, near, far);
+    /// let orthographic = Perspective3::from_vertical_fov(vertical_fov, aspect_ratio, near, far);
     /// let result = orthographic.clip_ndc_bounds();
     /// let expected = ((-1_f64, 1_f64), (-1_f64, 1_f64), (-1_f64, 1_f64));
     ///
