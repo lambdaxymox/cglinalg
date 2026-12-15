@@ -5,7 +5,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Change log dates follow the ISO 8601 standard (YEAR-MONTH-DAY).
 
 ## [0.24.0] - 2026-12-14
-- Add dual quaternion support and change semantics of quaternion slerp method.
+- Add dual quaternion support and change semantics of the quaternion slerp method.
 
 ### Added
 - Introduce dual quaternions.
@@ -13,7 +13,7 @@ Change log dates follow the ISO 8601 standard (YEAR-MONTH-DAY).
 ### Changed
 - Changed `Quaternion::slerp` to negate the target quaternion instead of the source 
   quaternion when the dot product between them is negative.
-- Filled out the test suite for quaternionic analysis function and interpolation functions.
+- Filled out the test suite for quaternionic analysis functions and interpolation functions.
 
 ## [0.23.0] - 2026-11-19
 - Remove `rand_isaac` in favor of `chacha20` for generating benchmark cases.
