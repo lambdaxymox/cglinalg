@@ -36,3 +36,6 @@ mod test_sclerp_small_angles3;
 mod test_storage;
 mod test_to_affine_matrix;
 mod test_to_affine_matrix_mut;
+mod test_try_inverse;
+mod test_inverse;
+mod test_is_invertible;

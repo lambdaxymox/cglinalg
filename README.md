@@ -76,6 +76,8 @@ Specific features of the library include:
 
 * Basic linear algebra with matrices and vectors up to dimension four.
 * Quaternions, Euler angles, and rotation matrices for doing rotations.
+* Dual quaternions for implementing screw motions, skinning, and other 
+  volume-preserving transformation.
 * All data types are parametrized to work over a large range of numerical types.
 * An optional transformation system for working with affine and projective 
   transformations on points and vectors. This library distinguishes points from 
@@ -86,5 +88,3 @@ Specific features of the library include:
 * Orthographic projections and perspective projections for camera models.
 * Typed angles and typed angle trigonometry that statically guarantee that 
   trigonometry is done in the right units.
-* The library makes heavy use of property testing ensure code correctness.
-* The library makes heavy use of statistical microbenchmarking.

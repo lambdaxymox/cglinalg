@@ -5,11 +5,12 @@ use cglinalg_core::{
 
 use approx_cmp::assert_relative_eq;
 
+#[rustfmt::skip]
 #[test]
 fn test_dual_quaternion_real_norm1() {
     let qq = DualQuaternion::from_parts(
-        Quaternion::new(-8_f64, -27_f64, 59_f64, 51_f64),
-        Quaternion::new(51_f64, 98_f64, -71_f64, 99_f64),
+        Quaternion::new(-8_f64,  -27_f64,  59_f64, 51_f64),
+        Quaternion::new( 51_f64,  98_f64, -71_f64, 99_f64),
     );
     let expected = 82.91561976_f64;
     let result = qq.real_norm();
