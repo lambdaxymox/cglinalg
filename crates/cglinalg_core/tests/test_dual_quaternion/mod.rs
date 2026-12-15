@@ -1,5 +1,7 @@
 mod test_arithmetic;
 mod test_conjugation;
+mod test_inverse;
+mod test_is_invertible;
 mod test_lerp;
 mod test_nlerp;
 mod test_nlerp1_dual;
@@ -37,5 +39,3 @@ mod test_storage;
 mod test_to_affine_matrix;
 mod test_to_affine_matrix_mut;
 mod test_try_inverse;
-mod test_inverse;
-mod test_is_invertible;
