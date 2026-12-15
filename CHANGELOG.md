@@ -4,8 +4,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Change log dates follow the ISO 8601 standard (YEAR-MONTH-DAY).
 
+## [0.25.0] - 2026-12-14
+Change projection matrix constructor name.
+
+### Changed
+- Changed `Matrix4x4::from_persepctive_vfov` to `Matrix4x4::from_perspective_fov`.
+- Renamed usages of the word `vfov` in the documentation to `vertical_fov` instead.
+
 ## [0.24.0] - 2026-12-14
-- Add dual quaternion support and change semantics of the quaternion slerp method.
+Add dual quaternion support and change semantics of the quaternion slerp method.
 
 ### Added
 - Introduce dual quaternions.
@@ -16,14 +23,21 @@ Change log dates follow the ISO 8601 standard (YEAR-MONTH-DAY).
 - Filled out the test suite for quaternionic analysis functions and interpolation functions.
 
 ## [0.23.0] - 2026-11-19
-- Remove `rand_isaac` in favor of `chacha20` for generating benchmark cases.
+Remove dependency on `rand_isaac`.
+
+### Changed
+- Remove `rand_isaac` in favor of `chacha20` for generating benchmark cases since `rand_isaac` 
+  is no longer supported.
 
 ## [0.22.0] - 2025-03-13
+Migrate to the latest Rust edition.
+
+### Changed
 - Migrate to Rust Edition 2024. 
 - Fix benchmark internals to reflect changes between Edition 2021 and Edition 2024.
 
 ## [0.21.0] - 2024-08-26
-- Redesign projection matrix specification.
+Redesign projection matrix specification.
 
 ### Added
 - Added much more documentation on the mathematical properties of the projection 
