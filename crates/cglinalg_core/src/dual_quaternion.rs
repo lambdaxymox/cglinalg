@@ -1730,7 +1730,7 @@ where
         Self::from_parts(self.real.conjugate(), self.dual.conjugate())
     }
 
-    /// Compute the quat conjugate of a dual quaternion, replacing the original value
+    /// Compute the star conjugate of a dual quaternion, replacing the original value
     /// with the quaternion conjugated one.
     ///
     /// Given a dual quaternion `qq := qr + qd * eps`, where `eps` is the unit dual-only dual
