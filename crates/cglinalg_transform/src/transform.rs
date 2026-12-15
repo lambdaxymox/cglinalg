@@ -644,9 +644,9 @@ where
 
     /// Compute the inverse of the transformation.
     ///
-    /// # Safety
+    /// # Panics
     ///
-    /// Panics if the transformation is not invertible.
+    /// This method panics if the transformation is not invertible.
     ///
     /// # Examples
     ///
@@ -764,9 +764,9 @@ where
 
     /// Compute the inverse of the transformation.
     ///
-    /// # Safety
+    /// # Panics
     ///
-    /// Panics if the transformation is not invertible.
+    /// This method panics if the transformation is not invertible.
     ///
     /// # Examples
     ///

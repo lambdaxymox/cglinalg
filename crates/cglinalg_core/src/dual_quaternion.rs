@@ -2878,9 +2878,9 @@ where
     ///
     /// and thus `qq_inv` is a right inverse for `qq`. Therefore, `qq_inv` is an inverse for `qq`.
     ///
-    /// # Safety
+    /// # Panics
     ///
-    /// Panics if the dual quaternion is not invertible.
+    /// This method panics if the dual quaternion is not invertible.
     ///
     /// # Examples
     ///

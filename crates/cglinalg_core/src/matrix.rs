@@ -2745,9 +2745,9 @@ where
     ///
     /// where `1` denotes the identity matrix. The matrix `m` is unique.
     ///
-    /// # Safety
+    /// # Panics
     ///
-    /// Panics if the matrix is not invertible.
+    /// This method panics if the matrix is not invertible.
     ///
     /// ```
     /// # use approx_cmp::assert_relative_eq;
@@ -3426,9 +3426,9 @@ where
     ///
     /// where `1` denotes the identity matrix. The matrix `m` is unique.
     ///
-    /// # Safety
+    /// # Panics
     ///
-    /// Panics if the matrix is not invertible.
+    /// This method panics if the matrix is not invertible.
     ///
     /// # Examples
     ///
@@ -5591,9 +5591,9 @@ where
     ///
     /// where `1` denotes the identity matrix. The matrix `m` is unique.
     ///
-    /// # Safety
+    /// # Panics
     ///
-    /// Panics if the matrix is not invertible.
+    /// This method panics if the matrix is not invertible.
     ///
     /// # Examples
     ///
@@ -8033,9 +8033,9 @@ where
     ///
     /// where `1` denotes the identity matrix. The matrix `m` is unique.
     ///
-    /// # Safety
+    /// # Panics
     ///
-    /// Panics if the matrix is not invertible.
+    /// This method panics if the matrix is not invertible.
     ///
     /// # Examples
     ///

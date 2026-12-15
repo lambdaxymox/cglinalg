@@ -1247,9 +1247,9 @@ where
 
     /// Calculate the multiplicative inverse of a complex number.
     ///
-    /// # Safety
+    /// # Panics
     ///
-    /// Panics if the complex number is not invertible.
+    /// This method panics if the complex number is not invertible.
     ///
     /// # Examples
     ///

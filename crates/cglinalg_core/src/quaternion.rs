@@ -1643,9 +1643,9 @@ where
 
     /// Compute the inverse of a quaternion.
     ///
-    /// # Safety
+    /// # Panics
     ///
-    /// Panics if the quaternion is not invertible.
+    /// This method panics if the quaternion is not invertible.
     ///
     /// # Examples
     ///
