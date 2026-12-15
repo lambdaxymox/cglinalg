@@ -1,31 +1,34 @@
 use cglinalg_core::Quaternion;
 
 #[test]
-fn test_as_ref() {
-    let q = Quaternion::new(1_i32, 2_i32, 3_i32, 4_i32);
-    let q_ref: &[i32; 4] = q.as_ref();
-
-    assert_eq!(q_ref, &[1_i32, 2_i32, 3_i32, 4_i32]);
-}
-
-#[test]
-fn test_indices_match_components() {
-    let q = Quaternion::new(1_i32, 2_i32, 3_i32, 4_i32);
-
-    assert_eq!(q[0], q.s);
-    assert_eq!(q[1], q.v.x);
-    assert_eq!(q[2], q.v.y);
-    assert_eq!(q[3], q.v.z);
-}
-
-#[test]
-fn test_all_indices_and_ranges() {
+fn test_components() {
     let q = Quaternion::new(1_i32, 2_i32, 3_i32, 4_i32);
 
     assert_eq!(q[0], 1_i32);
     assert_eq!(q[1], 2_i32);
     assert_eq!(q[2], 3_i32);
     assert_eq!(q[3], 4_i32);
+}
+
+#[test]
+#[should_panic]
+fn test_components_out_of_bounds1() {
+    let q = Quaternion::new(1_i32, 2_i32, 3_i32, 4_i32);
+
+    assert_eq!(q[4], q[4]);
+}
+
+#[test]
+#[should_panic]
+fn test_components_out_of_bounds2() {
+    let q = Quaternion::new(1_i32, 2_i32, 3_i32, 4_i32);
+
+    assert_eq!(q[usize::MAX], q[usize::MAX]);
+}
+
+#[test]
+fn test_all_slices() {
+    let q = Quaternion::new(1_i32, 2_i32, 3_i32, 4_i32);
 
     assert_eq!(&q[0..0], &[]);
     assert_eq!(&q[1..1], &[]);
@@ -63,17 +66,19 @@ fn test_all_indices_and_ranges() {
 }
 
 #[test]
-#[should_panic]
-fn test_quaternion_components_out_of_bounds1() {
+fn test_as_ref() {
     let q = Quaternion::new(1_i32, 2_i32, 3_i32, 4_i32);
+    let q_ref: &[i32; 4] = q.as_ref();
 
-    assert_eq!(q[4], q[4]);
+    assert_eq!(q_ref, &[1_i32, 2_i32, 3_i32, 4_i32]);
 }
 
 #[test]
-#[should_panic]
-fn test_quaternion_components_out_of_bounds2() {
+fn test_indices_match_components() {
     let q = Quaternion::new(1_i32, 2_i32, 3_i32, 4_i32);
 
-    assert_eq!(q[usize::MAX], q[usize::MAX]);
+    assert_eq!(q[0], q.s);
+    assert_eq!(q[1], q.v.x);
+    assert_eq!(q[2], q.v.y);
+    assert_eq!(q[3], q.v.z);
 }

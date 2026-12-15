@@ -6,49 +6,6 @@ use cglinalg_core::{
 };
 
 #[test]
-fn test_components1() {
-    let point = Point1::new(1_i32);
-
-    assert_eq!(point[0], 1_i32);
-
-    assert_eq!(&point[0..0], &[]);
-    assert_eq!(&point[1..1], &[]);
-
-    assert_eq!(&point[0..1], &[1_i32]);
-
-    assert_eq!(&point[0..], &[1_i32]);
-    assert_eq!(&point[1..], &[]);
-
-    assert_eq!(&point[..0], &[]);
-    assert_eq!(&point[..1], &[1_i32]);
-
-    assert_eq!(&point[..], &[1_i32]);
-}
-
-#[test]
-fn test_components2() {
-    let point = Point1::new(1_i32);
-
-    assert_eq!(point.x, point[0]);
-}
-
-#[test]
-#[should_panic]
-fn test_point_components_out_of_bounds1() {
-    let point = Point1::new(1_i32);
-
-    assert_eq!(point[1], point[1]);
-}
-
-#[test]
-#[should_panic]
-fn test_point_components_out_of_bounds2() {
-    let point = Point1::new(1_i32);
-
-    assert_eq!(point[usize::MAX], point[usize::MAX]);
-}
-
-#[test]
 fn test_addition() {
     let p = Point1::new(27.6189_f64);
     let v = Vector1::new(258.083_f64);

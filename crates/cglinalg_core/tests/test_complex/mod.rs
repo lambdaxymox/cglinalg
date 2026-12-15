@@ -10,3 +10,4 @@ mod test_logarithm;
 mod test_norm;
 mod test_square_root;
 mod test_trigonometry;
+mod test_storage;

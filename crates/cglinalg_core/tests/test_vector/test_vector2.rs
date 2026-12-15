@@ -5,57 +5,6 @@ use cglinalg_core::{
 };
 
 #[test]
-fn test_components1() {
-    let vector = Vector2::new(1_i32, 2_i32);
-
-    assert_eq!(vector[0], 1_i32);
-    assert_eq!(vector[1], 2_i32);
-
-    assert_eq!(&vector[0..0], &[]);
-    assert_eq!(&vector[1..1], &[]);
-    assert_eq!(&vector[2..2], &[]);
-
-    assert_eq!(&vector[0..1], &[1_i32]);
-    assert_eq!(&vector[1..2], &[2_i32]);
-
-    assert_eq!(&vector[0..2], &[1_i32, 2_i32]);
-
-    assert_eq!(&vector[0..], &[1_i32, 2_i32]);
-    assert_eq!(&vector[1..], &[2_i32]);
-    assert_eq!(&vector[2..], &[]);
-
-    assert_eq!(&vector[..0], &[]);
-    assert_eq!(&vector[..1], &[1_i32]);
-    assert_eq!(&vector[..2], &[1_i32, 2_i32]);
-
-    assert_eq!(&vector[..], &[1_i32, 2_i32]);
-}
-
-#[test]
-fn test_components2() {
-    let vector = Vector2::new(1_i32, 2_i32);
-
-    assert_eq!(vector.x, vector[0]);
-    assert_eq!(vector.y, vector[1]);
-}
-
-#[test]
-#[should_panic]
-fn test_vector_components_out_of_bounds1() {
-    let vector = Vector2::new(1_f32, 2_f32);
-
-    assert_eq!(vector[2], vector[2]);
-}
-
-#[test]
-#[should_panic]
-fn test_vector_components_out_of_bounds2() {
-    let vector = Vector2::new(1_f32, 2_f32);
-
-    assert_eq!(vector[usize::MAX], vector[usize::MAX]);
-}
-
-#[test]
 fn test_addition1() {
     // let c = 802.3435169_f32;
     let vector1 = Vector2::from((80_f32, 43.569_f32));
