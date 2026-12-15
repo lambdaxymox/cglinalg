@@ -333,7 +333,7 @@ fn test_quaternion_arg_branches() {
 #[test]
 fn test_scales1() {
     let scales = scales1();
-    for (i, scale) in scales.iter().copied().enumerate() {
+    for scale in scales.iter().copied() {
         assert!(scale > 0_f64);
     }
 }

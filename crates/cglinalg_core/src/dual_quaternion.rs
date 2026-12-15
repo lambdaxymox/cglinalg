@@ -1,5 +1,4 @@
 use crate::matrix::Matrix4x4;
-use crate::normed::Normed;
 use crate::point::Point3;
 use crate::quaternion::Quaternion;
 use crate::unit::Unit;

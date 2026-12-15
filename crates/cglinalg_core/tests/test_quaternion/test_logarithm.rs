@@ -917,7 +917,6 @@ fn test_quaternion_logarithm_approaching_principal_branch_boundary2() {
 #[rustfmt::skip]
 #[test]
 fn test_quaternion_logarithm_approaching_principal_branch_boundary3() {
-    let pi = f64::consts::PI;
     let scale = 3_f64;
     let axes = [
         Unit::from_value(Vector3::unit_x()), Unit::from_value(-Vector3::unit_x()),
@@ -944,7 +943,6 @@ fn test_quaternion_logarithm_approaching_principal_branch_boundary3() {
 #[rustfmt::skip]
 #[test]
 fn test_quaternion_logarithm_approaching_principal_branch_boundary4() {
-    let pi = f64::consts::PI;
     let scale = 3_f64;
     let axes = [
         Unit::from_value(Vector3::unit_x()), Unit::from_value(-Vector3::unit_x()),
