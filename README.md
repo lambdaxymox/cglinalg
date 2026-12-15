@@ -78,7 +78,7 @@ Specific features of the library include:
 * Quaternions, Euler angles, and rotation matrices for doing rotations.
 * Dual quaternions for implementing screw motions, skinning, and other 
   volume-preserving transformations.
-* All data types are parametrized to work over a large range of numerical types.
+* All data types are parameterized to work over a large range of numerical types.
 * An optional transformation system for working with affine and projective 
   transformations on points and vectors. This library distinguishes points from 
   vectors and locations in space vs. displacements in space. This matters when 

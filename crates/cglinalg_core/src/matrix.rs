@@ -6783,7 +6783,7 @@ where
     /// * The **basis** is `B_c := { [1, 0, 0]^T, [0, 1, 0]^T, [0, 0, 1]^T }` where
     ///   `x_hat := [1, 0, 0]^T`, `y_hat := [0, 1, 0]^T`, and `z_hat := [0, 0, 1]^T`.
     /// * The orthonormal frame `(O_c, B_c)` has a left-handed orientation.
-    /// * The **view volume** is parametrized by `[-left, right] x [-bottom, top] x [near, far]`.
+    /// * The **view volume** is parameterized by `[-left, right] x [-bottom, top] x [near, far]`.
     ///
     /// The **canonical view volume** is the vector space `V_cvv := (R^3, O_cvv, B_cvv)` where
     ///
@@ -6792,7 +6792,7 @@ where
     /// * The **basis** is `B_cvv := { [1, 0, 0]^T, [0, 1, 0]^T, [0, 0, 1]^T }` where
     ///   `x_hat := [1, 0, 0]^T`, `y_hat := [0, 1, 0]^T`, and `z_hat := [0, 0, 1]^T`.
     /// * The orthonormal frame `(O_cvv, B_cvv)` has a left-handed orientation.
-    /// * The **view volume** is parametrized by `[-1, 1] x [-1, 1] x [-1, 1]`.
+    /// * The **view volume** is parameterized by `[-1, 1] x [-1, 1] x [-1, 1]`.
     ///
     /// # Parameter Specification
     ///
@@ -6973,7 +6973,7 @@ where
     /// * The **basis** is `B_c := { [1, 0, 0]^T, [0, 1, 0]^T, [0, 0, 1]^T }` where
     ///   `x_hat := [1, 0, 0]^T`, `y_hat := [0, 1, 0]^T`, and `z_hat := [0, 0, 1]^T`.
     /// * The orthonormal frame `(O_c, B_c)` has a left-handed orientation.
-    /// * The **view volume** is parametrized by `[-left, right] x [-bottom, top] x [near, far]`.
+    /// * The **view volume** is parameterized by `[-left, right] x [-bottom, top] x [near, far]`.
     ///
     /// The **canonical view volume** is the vector space `V_cvv := (R^3, O_cvv, B_cvv)` where
     ///
@@ -6982,7 +6982,7 @@ where
     /// * The **basis** is `B_cvv := { [1, 0, 0]^T, [0, 1, 0]^T, [0, 0, 1]^T }` where
     ///   `x_hat := [1, 0, 0]^T`, `y_hat := [0, 1, 0]^T`, and `z_hat := [0, 0, 1]^T`.
     /// * The orthonormal frame `(O_cvv, B_cvv)` has a left-handed orientation.
-    /// * The **view volume** is parametrized by `[-1, 1] x [-1, 1] x [-1, 1]`.
+    /// * The **view volume** is parameterized by `[-1, 1] x [-1, 1] x [-1, 1]`.
     ///
     /// # Parameter Specification
     ///
@@ -7170,7 +7170,7 @@ where
     /// * The **basis** is `B_c := { [1, 0, 0]^T, [0, 1, 0]^T, [0, 0, 1]^T }` where
     ///   `x_hat := [1, 0, 0]^T`, `y_hat := [0, 1, 0]^T`, and `z_hat := [0, 0, 1]^T`.
     /// * The orthonormal frame `(O_c, B_c)` has a left-handed orientation.
-    /// * The **view volume** is parametrized by `[-left, right] x [-bottom, top] x [near, far]`.
+    /// * The **view volume** is parameterized by `[-left, right] x [-bottom, top] x [near, far]`.
     ///
     /// The **canonical view volume** is the vector space `V_cvv := (R^3, O_cvv, B_cvv)` where
     ///
@@ -7179,7 +7179,7 @@ where
     /// * The **basis** is `B_cvv := { [1, 0, 0]^T, [0, 1, 0]^T, [0, 0, 1]^T }` where
     ///   `x_hat := [1, 0, 0]^T`, `y_hat := [0, 1, 0]^T`, and `z_hat := [0, 0, 1]^T`.
     /// * The orthonormal frame `(O_cvv, B_cvv)` has a left-handed orientation.
-    /// * The **view volume** is parametrized by `[-1, 1] x [-1, 1] x [-1, 1]`.
+    /// * The **view volume** is parameterized by `[-1, 1] x [-1, 1] x [-1, 1]`.
     ///
     /// # Parameter Specification
     ///
