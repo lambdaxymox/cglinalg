@@ -33,7 +33,7 @@ To use the library in your project, add **cglinalg** as a dependency in your
 
 ```toml
 [dependencies]
-cglinalg = "0.23.0"
+cglinalg = "0.24.0"
 ```
 
 After that, place the crate declaration in either your `lib.rs` file or 
